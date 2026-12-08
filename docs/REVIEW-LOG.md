@@ -67,3 +67,6 @@ Duyệt ngày 08/12/2026 (anh Dũng bổ sung logo, font tiếng Việt, hồ s�
 
 ## Hạng mục 2b: Trang giới thiệu và hướng dẫn (hướng dẫn sử dụng, cách học, tổng quan chương trình, ứng dụng minh họa, tầm nhìn/sứ mệnh/giá trị)
 Duyệt ngày 08/12/2026 theo yêu cầu anh Dũng. Tiêu chí chấm: H1–H8, B5, B6, C1–C5, C7, D1, D2, D5, D7, E2, F1, F2, F3, F4, F7.
+
+## Hạng mục 2c: Bộ đếm ẩn danh (lượt xem, tổng người, đang online)
+Anh Dũng chọn "Đếm ẩn danh, hiện công khai" ngày 08/12/2026. Tiêu chí chấm: H9, H10, E1, E2, E6, E7, F1–F4, F7, G2. Làm sau Hạng mục 2b.

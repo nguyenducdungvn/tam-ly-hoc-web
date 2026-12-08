@@ -70,6 +70,8 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | H5 | B | /ung-dung/ ghi rõ là ví dụ minh họa, không hứa kết quả, không phán xét người "chưa học"; tuân thủ D1–D5 (không chẩn đoán, không gán nhãn người thân) | Đọc, tìm cụm từ chẩn đoán/gán nhãn |
 | H6 | B | /gioi-thieu/ có Tầm nhìn, Sứ mệnh, Giá trị đúng bản trong SPEC mục 11 (hoặc bản anh Dũng đã sửa) | Đối chiếu |
 | H7 | B | Các trang mới có trong điều hướng (header không quá 6 mục; mục còn lại vào trang chủ hoặc chân trang), có trong tìm kiếm, có trong service worker để đọc offline | Mở điều hướng, tìm thử, thử offline |
+| H9 | B | Bộ đếm hiển thị lượt xem trang hiện tại, tổng người đã ghé, số đang online (có chữ "ước tính"); đếm đúng: mở trang 2 lần trong 1 phiên chỉ +1 lượt; trình duyệt mới +1 người; 2 tab mở → online ≥ 2, đóng tab sau ≤ 5 phút thì giảm; lỗi bộ đếm không làm hỏng trang (ẩn đi êm) và hoạt động offline không báo lỗi | Thử với 2 trình duyệt/2 tab, chạy wrangler dev |
+| H10 | B | Chống lạm dụng tối thiểu: chỉ nhận đường dẫn có thật trong website, giới hạn độ dài, nhịp online không dưới 60 giây/tab; không thể ghi dữ liệu tùy ý | Gửi request sai, đọc mã |
 | H8 | N | Mỗi trang dài có mục lục đầu trang với link nhảy tới từng phần | Mở trang |
 
 ## C. Độ chính xác khoa học và nguồn
@@ -100,8 +102,9 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 
 | ID | Mức | Tiêu chí | Cách kiểm tra |
 |---|---|---|---|
-| E1 | B | Nhật ký, tiến độ, flashcard, kết quả tự kiểm tra chỉ lưu trong trình duyệt, không gửi lên máy chủ | Xem tab Network khi lưu |
-| E2 | B | Không có công cụ phân tích hành vi (analytics) hoặc quảng cáo trên toàn website | Rà soát mã nguồn |
+| E1 | B | Nhật ký, tiến độ, flashcard, kết quả tự kiểm tra, hồ sơ chỉ lưu trong trình duyệt, không gửi lên máy chủ. Request duy nhất được gửi đi là của bộ đếm ẩn danh (mục E7) và diễn đàn (sau này) | Xem tab Network khi lưu |
+| E2 | B | Không có công cụ phân tích hành vi của bên thứ ba, không quảng cáo, không cookie theo dõi. Chỉ có bộ đếm ẩn danh tự xây theo SPEC mục 12 | Rà soát mã nguồn |
+| E7 | B | Bộ đếm ẩn danh: request chỉ chứa đường dẫn trang, loại sự kiện và (với online) mã tab ngẫu nhiên tạm; máy chủ không lưu IP, User-Agent, cookie, mã người dùng lâu dài; mã online bị xóa sau ≤ 5 phút | Xem Network, đọc mã Worker/Durable Object, xem dữ liệu lưu |
 | E3 | B | Không có tên thật, năm sinh, ảnh hay thông tin nhận diện của người thân trong nội dung công khai hoặc mã nguồn | Tìm từ khóa |
 | E4 | B | Có nút xuất và xóa toàn bộ dữ liệu của người dùng trong trình duyệt | Thử nút |
 | E5 | B | Diễn đàn (dữ liệu duy nhất lưu trên máy chủ) có nhắc ngay ở ô viết bài: không ghi tên, chuyện riêng của người thân | Mở ô viết bài |

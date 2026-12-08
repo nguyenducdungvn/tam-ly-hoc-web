@@ -170,4 +170,14 @@ Thứ tự hạng mục trong GĐ1 (mỗi hạng mục qua implementer → revie
   5. *Học suốt đời:* học theo nhịp của mình, không so sánh, không chạy đua.
   6. *Gần gũi:* ví dụ từ đời sống gia đình Việt Nam, ba thế hệ cùng học được.
 
-**Bộ đếm người xem:** chờ anh Dũng chọn phương án (đếm ẩn danh hiện công khai / chỉ chủ dự án xem / chưa làm). Chưa thuộc hạng mục 2b cho tới khi chốt.
+## 12. Bộ đếm ẩn danh (Hạng mục 2c, anh Dũng chọn "Đếm ẩn danh, hiện công khai" ngày 08/12/2026)
+
+- Hiển thị công khai: **lượt xem mỗi trang/bài**, **tổng số người đã ghé** (ước tính theo trình duyệt), **số người đang online** (có tab mở trong 5 phút gần nhất, ước tính).
+- Cách làm: Worker có script nhỏ + **một Durable Object lưu bằng SQLite** (gói Workers Free hỗ trợ: 100.000 request/ngày, 100.000 dòng ghi/ngày, 5 GB; nguồn: developers.cloudflare.com/durable-objects/platform/pricing, [Cao], đọc 08/12/2026). Không cần tạo cơ sở dữ liệu thủ công.
+- Nguyên tắc riêng tư:
+  - Không cookie, không lưu IP, không User-Agent, không dấu vân tay trình duyệt, không dịch vụ bên thứ ba.
+  - "Người đã ghé": trình duyệt tự nhớ một cờ "đã đếm" trong localStorage và chỉ báo "người mới" **một lần**; máy chủ chỉ cộng 1, không lưu mã nào.
+  - Lượt xem: mỗi trang chỉ đếm 1 lần mỗi phiên (sessionStorage); chỉ gửi đường dẫn trang.
+  - Online: mỗi tab tạo một mã ngẫu nhiên tạm (sessionStorage, mất khi đóng tab), gửi nhịp 2 phút/lần khi tab đang hiển thị; máy chủ xóa mã sau 5 phút.
+  - Trang /rieng-tu/ giải thích đúng những điều trên.
+- Giới hạn: số liệu là ước tính (xóa dữ liệu trình duyệt hay dùng nhiều máy sẽ đếm thành nhiều người); nếu vượt hạn mức miễn phí thì bộ đếm tạm ngừng, website vẫn chạy bình thường.

@@ -43,3 +43,6 @@ Sau khi đổi `wrangler.jsonc`, chạy lại `npx wrangler types worker/worker-
 - [Nguồn tham khảo](docs/SOURCES.md)
 - [Nhật ký kiểm duyệt](docs/REVIEW-LOG.md)
 - [Hướng dẫn triển khai lên Cloudflare](docs/HUONG-DAN-DEPLOY.md)
+
+## Xem khi không có mạng (CHAY-OFFLINE.bat)
+Thư mục `dist/` trên máy chủ dự án là bản đã dựng sẵn (được đồng bộ về mỗi lần cập nhật). Bấm đúp `CHAY-OFFLINE.bat`: chỉ cần Node.js, không cần mạng, không cần `npm install`. Trang mở tại http://localhost:4321. Bộ đếm ẩn danh không chạy ở bản này (cần máy chủ Cloudflare).

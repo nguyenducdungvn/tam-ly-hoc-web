@@ -34,3 +34,9 @@ Giao ngày 08/12/2026. Tiêu chí chấm cho hạng mục này: F1, F2, F3, F7 (
 ### Sửa nóng khi deploy thật (08/12/2026, agent chủ)
 - Worker trên Cloudflare được tạo với tên `tam-ly-hoc-web`; bản build đầu lỗi vì Workers Builds không có lệnh build (thư mục dist không tồn tại).
 - Sửa: `name` trong wrangler.jsonc đổi thành `tam-ly-hoc-web`; thêm `"build": {"command": "npm run build"}` để `wrangler deploy` tự build. Dry-run đạt (3 trang). Cập nhật tên trong HUONG-DAN-DEPLOY.md.
+
+### Kiểm tra G1, G2 trên trang thật (08/12/2026, agent chủ)
+- G1 ĐẠT: https://tamlyhoc.fyi và https://www.tamlyhoc.fyi mở được bằng HTTPS (trình duyệt trên máy chủ dự án), tiêu đề "Đang xây dựng | Tâm lý học tự học", có dòng miễn trừ, bảng 22 học phần; /gioi-thieu/ trả 200; đường dẫn lạ trả 404.
+- G2 ĐẠT: commit acb7a95 đẩy lên main tự kích hoạt Workers Builds và cập nhật website, không thao tác tay.
+- Ghi chú: tên miền mới đăng ký nên lúc đầu báo lỗi DNS vài chục phút.
+- Hạng mục 1 HOÀN TẤT. Chờ chủ dự án duyệt sang Hạng mục 2.

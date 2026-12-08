@@ -5,3 +5,6 @@ dist
 .env
 .env.*
 .dev.vars
+
+# Tệp sinh khi build
+worker/paths.json

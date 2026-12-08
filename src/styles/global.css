@@ -167,6 +167,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 footer.site { background: var(--accent-soft); border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
 footer.site .wrap { padding-top: 0.75rem; padding-bottom: 1rem; }
 footer.site p { margin: 0 0 0.5rem; }
+footer.site .counter { visibility: hidden; min-height: 3.6em; } /* chỗ dành sẵn, tránh nhảy bố cục */
+footer.site .counter[hidden] { display: none; }
 footer.site .disclaimer { color: var(--fg); font-weight: 600; }
 footer.site a { display: inline-flex; align-items: center; min-height: 44px; }
 .noscript { background: var(--badge-bg); color: var(--badge-fg); padding: 0.5rem 1rem; border-radius: 8px; }

@@ -87,3 +87,13 @@ Anh Dũng chọn "Đếm ẩn danh, hiện công khai" ngày 08/12/2026. Tiêu c
 - Reviewer: [B] 26/26, [N] 1/1; Lighthouse mobile /ung-dung/ 100/100/100/100.
 - Chỉnh nhỏ chuyển sang lượt sau: "trên 65 tuổi" (WHO có ghi, agent chủ đã đọc) cần ghi vào SOURCES; giảm giọng "khác nhau giữa các nền văn hóa"; "động lực bền hơn" → "động lực nội tại"; viết lại "Hiểu giới hạn của người học" ở tình huống 4.
 - Cần người thật xem lại: XEM-THU.bat trên Windows; hotline 113/115 theo địa phương; giọng văn tiếng Việt.
+
+### Vòng 1 (08/12/2026), implementer
+- Implementer: Worker + Durable Object SQLite (worker/index.ts), POST /api/hit, /api/ping, GET /api/stats; allowlist đường dẫn từ worker/paths.json; 415/413/400/405/503; trần 2000 tab; không đọc IP/UA/cookie. Client src/scripts/counter.ts (sessionStorage chống đếm lặp, cờ tlh:counted, mã tab ngẫu nhiên, ping 2 phút khi tab hiển thị); khối bộ đếm ở chân trang, ẩn khi lỗi/offline; SW bỏ qua /api/*; cập nhật /rieng-tu/, /huong-dan/, README.
+- Kèm 4 chỉnh nhỏ của 2b (WHO "trên 65 tuổi", văn hóa không gắn nguồn, "động lực nội tại", gợi ý cuối tình huống 4).
+- Tự kiểm: build/check/check:worker/test (4 pass)/wrangler dry-run OK; wrangler dev + Playwright đạt các phép thử chính.
+
+### Vòng 1 (08/12/2026), reviewer: PASS
+- Reviewer: [B] 10/10 (H9, H10, E1, E2, E7, F1–F4, F7), [N] 1/1 (E6); G2 đạt phần cấu hình. Lighthouse mobile trên wrangler dev "/" và "/ung-dung/": 100/100/100/100, CLS ≤ 0,013. Đã chờ 305 giây: tab quá 5 phút không còn được đếm online. 4 chỉnh nhỏ 2b đạt.
+- Điểm gần ngưỡng E7: mã tab cũ chỉ bị xóa khi có ping kế tiếp. Agent chủ đã sửa: Durable Object alarm xóa mã quá 5 phút kể cả khi không ai truy cập; /rieng-tu/ ghi "tối đa 5 phút kể từ tín hiệu cuối"; ghi câu văn hóa (tình huống 1) vào SOURCES mục "cần kiểm thêm". build, check:worker, test 4/4, thử ping/hit trên wrangler dev OK.
+- Để sau: giới hạn tốc độ bằng Cloudflare Rate Limiting (không cần lưu IP); kiểm lại H9/G2 và Lighthouse trên tamlyhoc.fyi sau khi deploy.

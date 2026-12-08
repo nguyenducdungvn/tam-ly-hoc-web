@@ -12,7 +12,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "npm run build && wrangler deploy",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "check:worker": "tsc -p worker/tsconfig.json",
+    "test": "node --test --experimental-strip-types worker/validate.test.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",

@@ -6,7 +6,7 @@ import Layout from '../layouts/Layout.astro';
   <h1>Quyền riêng tư: dữ liệu lưu ở đâu</h1>
   <p>
     Tóm tắt: những gì bạn nhập hay đánh dấu trên website này (hồ sơ, tiến độ, cỡ chữ, giao diện) chỉ nằm
-    trong trình duyệt của bạn, trên chính thiết bị bạn đang dùng. Chúng không được gửi lên máy chủ.
+    trong trình duyệt của bạn, trên chính thiết bị bạn đang dùng. Chúng không được gửi lên máy chủ. Ngoại lệ duy nhất hiện nay là bộ đếm ẩn danh, mô tả bên dưới.
   </p>
 
   <h2>Cái gì lưu ở đâu</h2>
@@ -20,6 +20,10 @@ import Layout from '../layouts/Layout.astro';
         <tr><td data-label="Dữ liệu">Cỡ chữ, sáng/tối</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (cùng khóa)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
         <tr><td data-label="Dữ liệu">Trạng thái từng học phần (Chưa học / Đang học / Đã xong)</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (cùng khóa)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
         <tr><td data-label="Dữ liệu">Các trang đã xem để đọc khi không có mạng</td><td data-label="Lưu ở đâu">Bộ nhớ đệm của trình duyệt (do service worker quản lý)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
+        <tr><td data-label="Dữ liệu">Cờ "đã được đếm" của bộ đếm (chỉ là một dấu, không phải mã của bạn)</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (localStorage, khóa "tlh:counted")</td><td data-label="Gửi lên máy chủ?">Không. Chỉ khi cờ chưa có, trình duyệt báo "người mới" một lần để máy chủ cộng 1; máy chủ không lưu gì về bạn.</td></tr>
+        <tr><td data-label="Dữ liệu">Các trang đã được đếm trong phiên này</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (sessionStorage, mất khi đóng tab)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
+        <tr><td data-label="Dữ liệu">Mã tab ngẫu nhiên tạm, để đếm số người đang online</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (sessionStorage, mất khi đóng tab) và máy chủ trong tối đa 5 phút</td><td data-label="Gửi lên máy chủ?">Có, kèm giờ nhận. Máy chủ tự xóa mã sau tối đa 5 phút kể từ tín hiệu cuối. Mã không gắn với tên, địa chỉ IP hay thông tin nào về bạn.</td></tr>
+        <tr><td data-label="Dữ liệu">Số lượt xem từng trang, tổng số người đã ghé</td><td data-label="Lưu ở đâu">Máy chủ của website (Cloudflare Durable Objects, chỉ là các con số)</td><td data-label="Gửi lên máy chủ?">Chỉ gửi đường dẫn trang đang xem</td></tr>
         <tr><td data-label="Dữ liệu">Bài viết trên diễn đàn (sẽ có ở giai đoạn sau)</td><td data-label="Lưu ở đâu">Máy chủ của website (cơ sở dữ liệu Cloudflare D1)</td><td data-label="Gửi lên máy chủ?">Có, vì người khác cần đọc được. Sẽ có nhắc: không ghi tên hay chuyện riêng của người thân.</td></tr>
       </tbody>
     </table>
@@ -30,14 +34,25 @@ import Layout from '../layouts/Layout.astro';
     <li>Đổi thiết bị hoặc trình duyệt thì dữ liệu không tự theo sang. Dùng "Xuất dữ liệu (JSON)" ở trang Hồ sơ để mang đi, rồi "Nhập dữ liệu" ở nơi mới.</li>
     <li>Xóa dữ liệu duyệt web của trình duyệt có thể làm mất dữ liệu học. Nên xuất file dự phòng thỉnh thoảng.</li>
     <li>Người dùng chung máy có thể thấy dữ liệu của bạn. Dùng nút "Xóa toàn bộ dữ liệu" nếu máy không phải của riêng bạn.</li>
-    <li>Website không dùng công cụ theo dõi hành vi (analytics), không quảng cáo, không tải phông chữ hay mã từ máy chủ ngoài.</li>
+    <li>Website không dùng công cụ theo dõi hành vi của bên thứ ba (analytics), không quảng cáo, không cookie, không tải phông chữ hay mã từ máy chủ ngoài.</li>
     <li>Website không yêu cầu tên thật. Biệt danh là tùy chọn và chỉ hiện trên máy bạn.</li>
+  </ul>
+
+  <h2 id="bo-dem">Bộ đếm lượt xem ẩn danh</h2>
+  <p>Cuối mỗi trang nội dung có ba số: lượt xem trang này, tổng số người đã ghé và số người đang online. Cách làm:</p>
+  <ul>
+    <li>Không dùng cookie, không lưu địa chỉ IP, không lưu thông tin trình duyệt (User-Agent), không lấy dấu vân tay trình duyệt, không dùng dịch vụ bên thứ ba.</li>
+    <li><strong>Lượt xem:</strong> mỗi trang chỉ được đếm một lần trong mỗi phiên (một tab). Chỉ có đường dẫn trang được gửi đi.</li>
+    <li><strong>Người đã ghé:</strong> trình duyệt tự nhớ một cờ "đã đếm" trong localStorage và chỉ báo "người mới" đúng một lần. Máy chủ chỉ cộng thêm 1 vào tổng, không lưu mã nào của bạn.</li>
+    <li><strong>Đang online:</strong> mỗi tab tạo một mã ngẫu nhiên tạm, gửi một tín hiệu khoảng 2 phút một lần khi tab đang hiển thị. Máy chủ tự xóa mã sau tối đa 5 phút kể từ tín hiệu cuối. Tab ẩn hoặc đã đóng thì không gửi nữa.</li>
+    <li>Tất cả là số ước tính: xóa dữ liệu trình duyệt hoặc dùng nhiều máy sẽ được đếm thành nhiều người.</li>
+    <li>Khi mất mạng hoặc bộ đếm tạm ngừng (ví dụ vượt hạn mức miễn phí), dòng số này tự ẩn đi và website vẫn chạy bình thường.</li>
   </ul>
 
   <h2>Quản lý dữ liệu của bạn</h2>
   <p>Xuất, nhập và xóa toàn bộ dữ liệu ở <a href="/ho-so/">trang Hồ sơ</a>.</p>
   <p class="muted">
     Lưu ý kỹ thuật: máy chủ lưu trang (Cloudflare) có thể ghi nhận lượt truy cập ở mức kỹ thuật của dịch vụ
-    mạng, như nhiều website. Website này không thêm công cụ theo dõi nào.
+    mạng, như nhiều website. Website này không thêm công cụ theo dõi nào ngoài bộ đếm ẩn danh nói trên.
   </p>
 </Layout>

@@ -7,6 +7,7 @@ interface Props {
   current?: string;
   noindex?: boolean;
   search?: boolean;
+  counter?: boolean;
 }
 
 const siteName = 'Tâm lý học tự học';
@@ -16,6 +17,7 @@ const {
   current = '',
   noindex = false,
   search = true,
+  counter = true,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 const nav = [
@@ -100,6 +102,11 @@ const footNav = [
     </main>
     <footer class="site" data-pagefind-ignore>
       <div class="wrap">
+        {counter && (
+          <p class="counter" data-counter aria-live="off">
+            Lượt xem trang này: <span data-c="views">0</span> · Người đã ghé (ước tính): <span data-c="visitors">0</span> · Đang online (ước tính): <span data-c="online">0</span>
+          </p>
+        )}
         <p class="disclaimer">Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn</p>
         <nav aria-label="Liên kết cuối trang">
           {footNav.map(([href, label]) => <p><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></p>)}
@@ -110,5 +117,8 @@ const footNav = [
     <script>
       import '../scripts/app';
     </script>
+    {counter && <script>
+      import '../scripts/counter';
+    </script>}
   </body>
 </html>

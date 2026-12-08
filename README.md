@@ -20,7 +20,20 @@ npm run deploy  # build rồi đưa lên Cloudflare (cần đăng nhập wrangle
 
 ## Xem thử trên máy (Windows)
 
-Bấm đúp `XEM-THU.bat` ở thư mục gốc để xem thử trên máy trước khi đưa lên mạng: file tự kiểm tra Node.js, cài thư viện, build rồi mở trình duyệt tại http://localhost:4321/. Đóng cửa sổ đen để tắt. Bộ đếm (nếu sau này có) không chạy ở chế độ xem thử này.
+Bấm đúp `XEM-THU.bat` ở thư mục gốc để xem thử trên máy trước khi đưa lên mạng: file tự kiểm tra Node.js, cài thư viện, build rồi mở trình duyệt tại http://localhost:4321/. Đóng cửa sổ đen để tắt. Bộ đếm ẩn danh không chạy ở chế độ xem thử này (khối bộ đếm tự ẩn).
+
+## Thử bộ đếm ẩn danh trên máy
+
+Bộ đếm (Worker và Durable Object, mã ở `worker/`) chỉ chạy khi có Worker. Để thử cục bộ:
+
+```
+npm run build        # cũng sinh worker/paths.json (danh sách trang hợp lệ)
+npx wrangler dev     # http://localhost:8787, dữ liệu bộ đếm lưu cục bộ trong .wrangler/
+npm test             # kiểm thử hàm kiểm tra đường dẫn/mã tab
+npm run check:worker # kiểm tra kiểu mã Worker
+```
+
+Sau khi đổi `wrangler.jsonc`, chạy lại `npx wrangler types worker/worker-configuration.d.ts`. Cổng 4321/4322 (xem thử, dev) cố ý không chạy bộ đếm.
 
 ## Tài liệu
 

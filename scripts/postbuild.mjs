@@ -75,3 +75,13 @@ await writeFile(
   tpl.replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('/*__PRECACHE__*/ []', JSON.stringify(list, null, 2)),
 );
 console.log(`Service worker: dist/sw.js, lưu sẵn ${list.length} tệp`);
+
+// 3. Danh sách đường dẫn hợp lệ cho Worker bộ đếm (worker/paths.json): mọi trang nội dung có thật.
+// Không đếm 404 và offline.
+const pagePaths = all
+  .filter((f) => f.endsWith('index.html') && !f.startsWith('pagefind/'))
+  .map((f) => '/' + f.replace(/index\.html$/, ''))
+  .filter((u) => u !== '/404/' && u !== '/offline/')
+  .sort();
+await writeFile(path.join(root, 'worker', 'paths.json'), JSON.stringify(pagePaths, null, 2) + '\n');
+console.log(`Worker: worker/paths.json, ${pagePaths.length} đường dẫn hợp lệ`);

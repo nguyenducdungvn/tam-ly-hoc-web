@@ -1,0 +1,20 @@
+---
+import { sources } from '../data/sources';
+interface Props { codes: string[]; title?: string }
+const { codes, title = 'Nguồn' } = Astro.props;
+const items = codes.map((c) => sources[c]).filter(Boolean);
+---
+<h2 id="nguon">{title}</h2>
+<p class="muted">
+  Nguồn có nhãn "đã đối chiếu" là nguồn dự án đã đối chiếu thông tin thư mục (DOI hoặc trang gốc) ngày 08/12/2026.
+  Sách kinh điển chưa có bản gốc để đối chiếu, và nguồn có nhãn "cần kiểm thêm" còn một phần chưa chắc.
+  Nếu bạn phát hiện liên kết hỏng hoặc thông tin chưa đúng, hãy báo cho chủ website.
+</p>
+<ul class="sources">
+  {items.map((s) => (
+    <li id={`src-${s.code}`}>
+      <strong>[{s.code}]</strong> {s.cite}{s.level && <> <em class="muted">({s.level === 'doi' ? 'đã đối chiếu' : s.level === 'kinh-dien' ? 'tài liệu kinh điển, chưa đối chiếu bản gốc' : 'cần kiểm thêm'})</em></>}
+      {s.url && <> <a href={s.url} rel="noopener noreferrer" target="_blank">{s.url}</a></>}
+    </li>
+  ))}
+</ul>

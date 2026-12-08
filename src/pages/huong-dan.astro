@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Toc from '../components/Toc.astro';
+import { totalCredits } from '../data/curriculum';
+---
+
+<Layout title="Hướng dẫn sử dụng" current="/huong-dan/" description="Hướng dẫn từng bước dùng website Tâm lý học tự học và cách học một bài, cho tầng Chuyên sâu và tầng Phổ thông.">
+  <h1>Hướng dẫn sử dụng</h1>
+  <p>
+    Trang này chỉ cho bạn cách dùng từng tính năng đang có, và gợi ý một cách học một bài cho người mới.
+    Bạn không cần nhớ hết; cứ mở trang này lên và làm theo từng bước.
+  </p>
+  <Toc
+    items={[
+      ['chon-tang', '1. Chọn tầng nội dung'],
+      ['lo-trinh', '2. Xem lộ trình và chọn trạng thái học phần'],
+      ['tien-do', '3. Đọc phần trăm tiến độ'],
+      ['ho-so', '4. Điền hồ sơ người học'],
+      ['tim-kiem', '5. Tìm kiếm có dấu và không dấu'],
+      ['co-chu', '6. Đổi cỡ chữ và sáng/tối'],
+      ['cai-dien-thoai', '7. Cài lên điện thoại'],
+      ['offline', '8. Đọc khi không có mạng'],
+      ['du-lieu', '9. Xuất, nhập, xóa dữ liệu'],
+      ['sap-co', 'Tính năng sắp có'],
+      ['cach-hoc', 'Cách học một bài (7 bước)'],
+      ['cach-hoc-chuyen-sau', 'Phiên bản Chuyên sâu'],
+      ['cach-hoc-pho-thong', 'Phiên bản Phổ thông'],
+    ]}
+  />
+  <p class="muted">
+    Mọi dữ liệu bạn nhập (hồ sơ, tiến độ, cỡ chữ, giao diện) chỉ lưu trong trình duyệt trên thiết bị bạn đang
+    dùng, không gửi lên máy chủ. Chi tiết ở <a href="/rieng-tu/">Quyền riêng tư</a>.
+  </p>
+
+  <h2 id="chon-tang">1. Chọn tầng nội dung</h2>
+  <p>Website có hai tầng: <strong>Chuyên sâu</strong> (theo khung {totalCredits} tín chỉ) và <strong>Phổ thông</strong> (bài ngắn, ít thuật ngữ, chữ to).</p>
+  <ol class="steps">
+    <li>Mở <a href="/">Trang chủ</a>.</li>
+    <li>Tìm mục "Chọn tầng nội dung".</li>
+    <li>Bấm nút "Chọn tầng Chuyên sâu" hoặc "Chọn tầng Phổ thông". Nút đang chọn sẽ đổi màu đặc.</li>
+    <li>Muốn bỏ chọn, bấm lại đúng nút đó một lần nữa.</li>
+  </ol>
+  <p>Bạn cũng có thể đổi ở trang <a href="/ho-so/">Hồ sơ</a>, ô "Tầng mặc định".</p>
+
+  <h2 id="lo-trinh">2. Xem lộ trình và chọn trạng thái học phần</h2>
+  <ol class="steps">
+    <li>Bấm "Lộ trình" trên thanh menu đầu trang.</li>
+    <li>Trang có 4 học kỳ, tổng cộng 22 học phần, mỗi học phần 3 tín chỉ.</li>
+    <li>Ở bên phải (hoặc ngay dưới) tên mỗi học phần có một ô chọn. Bấm vào và chọn một trong ba: "Chưa học", "Đang học", "Đã xong".</li>
+    <li>Ngay sau khi chọn, dòng chữ "Đã lưu trong trình duyệt này." hiện lên. Bạn không cần bấm nút lưu nào khác.</li>
+  </ol>
+  <p>Học theo nhịp riêng, không có hạn chót. Bạn có thể học học phần nào trước cũng được, nhưng thứ tự gợi ý được giải thích ở trang <a href="/chuong-trinh/">Chương trình</a>.</p>
+
+  <h2 id="tien-do">3. Đọc phần trăm tiến độ</h2>
+  <ol class="steps">
+    <li>Mở <a href="/">Trang chủ</a>, <a href="/lo-trinh/">Lộ trình</a> hoặc <a href="/ho-so/">Hồ sơ</a>.</li>
+    <li>Thanh đầu tiên cho biết tổng số tín chỉ "Đã xong" trên {totalCredits}, kèm phần trăm. Ví dụ "Đã xong: 6/{totalCredits} tín chỉ (9%)".</li>
+    <li>Các thanh tiếp theo là tiến độ riêng từng học kỳ (mỗi học kỳ gồm 15 hoặc 18 tín chỉ).</li>
+    <li>Dòng "Đang học: ... học phần" cho biết bạn đang theo học bao nhiêu học phần.</li>
+  </ol>
+  <p>Chỉ học phần chọn "Đã xong" mới được tính vào phần trăm. Học phần "Đang học" chưa tính.</p>
+
+  <h2 id="ho-so">4. Điền hồ sơ người học</h2>
+  <ol class="steps">
+    <li>Bấm "Hồ sơ" trên thanh menu.</li>
+    <li>Ô "Biệt danh": nhập tên gọi tùy ý, hoặc để trống. Không cần tên thật.</li>
+    <li>Ô "Tầng mặc định": chọn Chuyên sâu hoặc Phổ thông.</li>
+    <li>Ô "Mục tiêu học của bạn": viết một hai câu. Đừng ghi thông tin nhận diện người thân.</li>
+    <li>Chọn "Cỡ chữ" và "Giao diện" nếu muốn.</li>
+    <li>Mọi thay đổi tự lưu; dòng "Đã lưu trong trình duyệt này." xác nhận điều đó.</li>
+  </ol>
+
+  <h2 id="tim-kiem">5. Tìm kiếm có dấu và không dấu</h2>
+  <ol class="steps">
+    <li>Bấm "Tìm kiếm" trên thanh menu.</li>
+    <li>Gõ từ cần tìm vào ô "Nhập từ cần tìm". Gõ "tam ly" hay "tâm lý" đều ra cùng các trang.</li>
+    <li>Bấm vào tiêu đề một kết quả để mở trang đó. Nếu có nhiều kết quả, bấm "Xem thêm kết quả".</li>
+    <li>Muốn tìm lại, bấm nút "Xóa" cạnh ô tìm kiếm.</li>
+  </ol>
+  <p class="muted">Việc tìm chạy ngay trên máy bạn, không gửi từ khóa đi đâu. Trang Hồ sơ và trang Tìm kiếm không nằm trong kết quả tìm.</p>
+
+  <h2 id="co-chu">6. Đổi cỡ chữ và sáng/tối</h2>
+  <ol class="steps">
+    <li>Ngay dưới thanh menu có dòng "Cỡ chữ và giao diện sáng/tối". Bấm vào dòng đó để mở ra.</li>
+    <li>Mục "Giao diện": chọn "Sáng", "Tối" hoặc "Theo máy" (theo cài đặt của điện thoại hay máy tính).</li>
+    <li>Mục "Cỡ chữ": chọn "A 18" (vừa), "A 20" (lớn) hoặc "A 22" (rất lớn).</li>
+    <li>Lựa chọn được nhớ cho lần sau. Bạn cũng đổi được ở trang Hồ sơ.</li>
+  </ol>
+  <p>Nếu mắt thấy chữ nhỏ, hãy thử "A 22". Giao diện "Sáng" hay "Tối", cứ chọn kiểu nào mắt bạn thấy dễ chịu hơn.</p>
+
+  <h2 id="cai-dien-thoai">7. Cài lên điện thoại</h2>
+  <p>Cài website như một ứng dụng để mở nhanh từ màn hình chính.</p>
+  <h3>Android (Chrome)</h3>
+  <ol class="steps">
+    <li>Mở tamlyhoc.fyi trong Chrome.</li>
+    <li>Bấm nút menu ba chấm ở góc trên bên phải.</li>
+    <li>Chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng", rồi xác nhận.</li>
+  </ol>
+  <h3>iPhone (Safari)</h3>
+  <ol class="steps">
+    <li>Mở tamlyhoc.fyi trong Safari.</li>
+    <li>Bấm nút Chia sẻ (hình vuông có mũi tên chỉ lên).</li>
+    <li>Cuộn xuống, chọn "Thêm vào MH chính" (tiếng Anh: Add to Home Screen), rồi bấm "Thêm".</li>
+  </ol>
+  <p class="muted">Tên nút có thể khác tùy hãng máy, phiên bản hệ điều hành và ngôn ngữ cài đặt. Nếu không thấy, thử tìm trong menu chữ "màn hình chính" hoặc "cài đặt".</p>
+
+  <h2 id="offline">8. Đọc khi không có mạng</h2>
+  <ol class="steps">
+    <li>Mở website một lần khi còn mạng, và chờ trang tải xong. Trình duyệt sẽ tự lưu sẵn các trang vào máy.</li>
+    <li>Sau đó, khi mất mạng (hoặc bật chế độ máy bay), mở lại website (hoặc ứng dụng đã cài) như thường.</li>
+    <li>Nếu gặp trang "Đang ngoại tuyến", nghĩa là trang đó chưa được lưu. Hãy mở lại khi có mạng.</li>
+  </ol>
+  <p class="muted">Khi website có bản cập nhật, các lần mở có mạng sau đó thường sẽ làm mới phần đã lưu.</p>
+
+  <h2 id="du-lieu">9. Xuất, nhập và xóa dữ liệu</h2>
+  <p>Làm ở trang <a href="/ho-so/">Hồ sơ</a>, mục "Dữ liệu của bạn".</p>
+  <h3>Xuất dữ liệu (để dự phòng hoặc chuyển sang máy khác)</h3>
+  <ol class="steps">
+    <li>Bấm "Xuất dữ liệu (JSON)".</li>
+    <li>Trình duyệt tải về một file có tên bắt đầu bằng "tamlyhoc-du-lieu". Cất file này ở nơi bạn nhớ.</li>
+  </ol>
+  <h3>Nhập dữ liệu</h3>
+  <ol class="steps">
+    <li>Ở ô "Nhập dữ liệu từ file JSON đã xuất", bấm chọn file và chọn đúng file đã xuất trước đó.</li>
+    <li>Dữ liệu trong file sẽ thay thế dữ liệu hiện có trên trình duyệt này. Nếu file không đúng, website sẽ báo "File không đúng định dạng" và không đổi gì.</li>
+  </ol>
+  <h3>Xóa toàn bộ dữ liệu</h3>
+  <ol class="steps">
+    <li>Bấm "Xóa toàn bộ dữ liệu".</li>
+    <li>Hộp hỏi "Xóa toàn bộ dữ liệu?" hiện ra. Bấm "Có, xóa hết" để xóa, hoặc "Không, giữ lại" để hủy.</li>
+  </ol>
+  <p>Nên xuất file dự phòng trước khi xóa dữ liệu duyệt web hoặc đổi máy, vì dữ liệu chỉ nằm trong trình duyệt.</p>
+
+  <h2 id="sap-co">Tính năng sắp có</h2>
+  <p>Các tính năng này chưa dùng được; khi có, trang này sẽ được cập nhật.</p>
+  <ul>
+    <li>Câu hỏi tự kiểm tra <span class="soon">sắp có</span></li>
+    <li>Thẻ ghi nhớ (flashcard) có nhắc ôn lại <span class="soon">sắp có</span></li>
+    <li>Nhật ký học tập và phản tư <span class="soon">sắp có</span></li>
+    <li>Khu thực hành gia đình (khóa bằng email được mời) <span class="soon">sắp có</span></li>
+    <li>Diễn đàn cho người được mời <span class="soon">sắp có</span></li>
+  </ul>
+
+  <h2 id="cach-hoc">Cách học một bài (7 bước)</h2>
+  <p>
+    Đây là quy trình gợi ý cho một bài học. Hiện website chưa có bài học nào được đăng, nên bạn có thể
+    đọc trước để quen. Bước nào cần tính năng chưa có đều được ghi "sắp có"; lúc này bạn vẫn làm được bằng
+    giấy bút.
+  </p>
+
+  <section class="tier-box" aria-labelledby="cach-hoc-chuyen-sau">
+    <h3 id="cach-hoc-chuyen-sau">Phiên bản Chuyên sâu</h3>
+    <ol class="steps">
+      <li><strong>Đọc mục tiêu đầu ra.</strong> Đọc các câu "Sau khi học, người học có thể..." để biết mình cần đạt gì và dùng chúng làm thước đo khi kết thúc bài.</li>
+      <li><strong>Học bài.</strong> Đọc chủ động: dừng sau mỗi mục, tự tóm tắt bằng lời mình. Gặp thuật ngữ mới, ghi cả tiếng Việt lẫn tiếng Anh. Khối lượng học ước tính được ghi theo giờ, không ép theo tuần.</li>
+      <li><strong>Tự kiểm tra.</strong> Làm câu hỏi mà chưa nhìn đáp án; sau đó đọc giải thích, nhất là ở câu làm sai. <span class="soon">sắp có</span></li>
+      <li><strong>Ôn bằng flashcard.</strong> Ôn lại thuật ngữ và khái niệm cách quãng, thẻ sai ôn sớm hơn thẻ đúng. <span class="soon">sắp có</span></li>
+      <li><strong>Viết phản tư.</strong> Viết ngắn: điều mình hiểu mới, điều còn băn khoăn, và nơi mình có thể kiểm chứng. <span class="soon">sắp có nhật ký; hiện dùng giấy bút</span></li>
+      <li><strong>Thực hành (nếu bài có).</strong> Chỉ làm với người thân khi họ đồng ý, biết mục đích và có thể dừng bất cứ lúc nào. Không dùng để chẩn đoán hay gán nhãn ai. <span class="soon">khu thực hành sắp có</span></li>
+      <li><strong>Đánh dấu hoàn thành.</strong> Khi đã đạt tiêu chí của học phần, vào <a href="/lo-trinh/">Lộ trình</a> và đổi trạng thái học phần thành "Đã xong". Bước này dùng được ngay hôm nay.</li>
+    </ol>
+  </section>
+
+  <section class="tier-box" aria-labelledby="cach-hoc-pho-thong">
+    <h3 id="cach-hoc-pho-thong">Phiên bản Phổ thông</h3>
+    <p>Mỗi bài ngắn, đọc khoảng mười phút. Cứ thong thả, không cần vội.</p>
+    <ol class="steps big-steps">
+      <li><strong>Xem bài này nói về gì.</strong> Đọc vài dòng đầu để biết bài giúp mình hiểu điều gì.</li>
+      <li><strong>Đọc bài.</strong> Đọc từng đoạn. Mệt thì nghỉ, mai đọc tiếp.</li>
+      <li><strong>Tự hỏi mình vài câu.</strong> Xem mình nhớ được gì, không cần đúng hết. <span class="soon">sắp có</span></li>
+      <li><strong>Xem lại thẻ nhớ.</strong> Vài thẻ mỗi ngày là đủ. <span class="soon">sắp có</span></li>
+      <li><strong>Viết hoặc nói vài câu.</strong> Bài này làm mình nghĩ đến chuyện gì trong nhà? Có thể kể cho người thân nghe. <span class="soon">sắp có nhật ký</span></li>
+      <li><strong>Thử làm một việc nhỏ (nếu bài có gợi ý).</strong> Chỉ làm khi người kia đồng ý. Họ không muốn thì thôi, không sao. <span class="soon">sắp có</span></li>
+      <li><strong>Đánh dấu "Đã xong".</strong> Vào Lộ trình, chọn "Đã xong" cho phần mình đã học.</li>
+    </ol>
+    <p>Chữ nhỏ quá? Xem phần 6 ở trên, chọn "A 22".</p>
+  </section>
+
+  <p class="note">Nếu bạn hoặc người thân đang gặp khó khăn nặng nề về tinh thần, hãy gặp bác sĩ hoặc chuyên gia tâm lý. Website này chỉ để học tập.</p>
+  <p class="note">Khi có nguy hiểm đến tính mạng, gọi ngay 113 hoặc 115. Số 111 là tổng đài quốc gia bảo vệ trẻ em (miễn phí, 24/7). Xem thêm hộp <a href="/ung-dung/#chuyen-gia">Khi nào nên tìm chuyên gia</a> kèm nguồn.</p>
+  <p><a class="standalone" href="/">Về trang chủ</a></p>
+</Layout>

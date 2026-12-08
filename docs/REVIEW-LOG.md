@@ -70,3 +70,20 @@ Duyệt ngày 08/12/2026 theo yêu cầu anh Dũng. Tiêu chí chấm: H1–H8, 
 
 ## Hạng mục 2c: Bộ đếm ẩn danh (lượt xem, tổng người, đang online)
 Anh Dũng chọn "Đếm ẩn danh, hiện công khai" ngày 08/12/2026. Tiêu chí chấm: H9, H10, E1, E2, E6, E7, F1–F4, F7, G2. Làm sau Hạng mục 2b.
+
+### Vòng 1 (08/12/2026) — FAIL
+- Implementer: /huong-dan/ (9 tính năng, 7 bước học, 2 tầng), /chuong-trinh/ (lý do 22 học phần, 5 tầng, 22 thẻ "xây dựng được gì" + APA), /ung-dung/ (6 tình huống, 2 cột, nguồn), /gioi-thieu/ (Tầm nhìn, Sứ mệnh, Giá trị); header 6 mục; nguồn S-ND-01..28; XEM-THU.bat.
+- Agent chủ xác minh nguồn qua Crossref (13 DOI) và trang gốc (WHO, baochinhphu, vietnamplus); sửa DOI S-ND-16 thành 10.1080/15298860309032.
+- Reviewer: [B] 23/26, [N] 1/1. Lighthouse mobile 4 trang mới: 100/100/100/100.
+- Lỗi cần sửa:
+  1. [B6] Chữ dính link do xuống dòng trong .astro ("xemChương trình", "XemQuyền riêng tư", "tín chỉ[S-QC-02]"...).
+  2. [C2] S-QC-01/02, S-CT-01/02 thiếu nhãn mức TB trên trang; câu "chủ dự án kiểm tra" sai người kiểm; diễn đạt S-ND-04.
+  3. [C5] Cột "Cách tiếp cận sau khi học" trộn kết quả nghiên cứu với gợi ý thực hành, thiếu nhãn.
+  4. [B6] WHO, ICD-11, Erikson "toàn vẹn đối với tuyệt vọng" chưa giải nghĩa/kèm tiếng Anh lần đầu.
+- Gợi ý: thống nhất nhãn "Lưu ý trước khi đọc"; link tới #chuyen-gia; sửa câu bước 5 tìm kiếm; tăng vùng bấm mã trích dẫn; XEM-THU.bat kiểm phiên bản Node.
+
+### Vòng 2 (08/12/2026) — PASS
+- Implementer: sửa chữ dính link (grep dist = 0); nhãn mức TB cho S-QC/S-CT; tách "Điều nghiên cứu cho thấy" / "Gợi ý có thể thử" ở 6 tình huống; WHO, ICD-11, Erikson kèm giải nghĩa + tiếng Anh; link #chuyen-gia; XEM-THU.bat kiểm phiên bản Node.
+- Reviewer: [B] 26/26, [N] 1/1; Lighthouse mobile /ung-dung/ 100/100/100/100.
+- Chỉnh nhỏ chuyển sang lượt sau: "trên 65 tuổi" (WHO có ghi, agent chủ đã đọc) cần ghi vào SOURCES; giảm giọng "khác nhau giữa các nền văn hóa"; "động lực bền hơn" → "động lực nội tại"; viết lại "Hiểu giới hạn của người học" ở tình huống 4.
+- Cần người thật xem lại: XEM-THU.bat trên Windows; hotline 113/115 theo địa phương; giọng văn tiếng Việt.

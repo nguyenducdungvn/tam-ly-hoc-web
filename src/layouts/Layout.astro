@@ -20,10 +20,16 @@ const {
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 const nav = [
   ['/', 'Trang chủ'],
+  ['/chuong-trinh/', 'Chương trình'],
   ['/lo-trinh/', 'Lộ trình'],
-  ['/tim-kiem/', 'Tìm kiếm'],
+  ['/huong-dan/', 'Hướng dẫn'],
   ['/ho-so/', 'Hồ sơ'],
+  ['/tim-kiem/', 'Tìm kiếm'],
+];
+const footNav = [
   ['/gioi-thieu/', 'Giới thiệu'],
+  ['/ung-dung/', 'Ứng dụng minh họa'],
+  ['/rieng-tu/', 'Quyền riêng tư: dữ liệu lưu ở đâu'],
 ];
 ---
 
@@ -95,7 +101,9 @@ const nav = [
     <footer class="site" data-pagefind-ignore>
       <div class="wrap">
         <p class="disclaimer">Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn</p>
-        <p><a href="/rieng-tu/">Quyền riêng tư: dữ liệu lưu ở đâu</a></p>
+        <nav aria-label="Liên kết cuối trang">
+          {footNav.map(([href, label]) => <p><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></p>)}
+        </nav>
         <p>© tamlyhoc.fyi</p>
       </div>
     </footer>

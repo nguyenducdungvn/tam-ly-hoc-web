@@ -1,0 +1,5 @@
+---
+interface Props { c: string }
+const { c } = Astro.props;
+---
+<a class="cite" href={`#src-${c}`} aria-label={`Nguồn ${c}`}>[{c}]</a>

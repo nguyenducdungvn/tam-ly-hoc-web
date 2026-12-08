@@ -1,15 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Toc from '../components/Toc.astro';
 ---
 
 <Layout title="Giới thiệu và miễn trừ" current="/gioi-thieu/" description="Mục đích của website và các lưu ý khi sử dụng nội dung.">
   <h1>Giới thiệu và miễn trừ</h1>
-  <h2>Website này là gì</h2>
+  <Toc items={[['website-la-gi', 'Website này là gì'], ['tam-nhin', 'Tầm nhìn'], ['su-menh', 'Sứ mệnh'], ['gia-tri', 'Giá trị'], ['mien-tru', 'Miễn trừ'], ['rieng-tu', 'Quyền riêng tư'], ['ghi-cong', 'Ghi công']]} />
+  <h2 id="website-la-gi">Website này là gì</h2>
   <p>
     Tâm lý học tự học là website học Tâm lý học bằng tiếng Việt, theo khung 66 tín chỉ, dành cho chủ
     website, bạn bè và gia đình. Nội dung nhằm giúp hiểu biết và áp dụng trong đời sống.
   </p>
-  <h2>Miễn trừ</h2>
+  <p>
+    Muốn biết cách dùng, xem <a href="/huong-dan/">Hướng dẫn</a>; muốn biết lộ trình học, xem{' '}
+    <a href="/chuong-trinh/">Chương trình</a>; muốn thấy kiến thức dùng vào đâu, xem{' '}
+    <a href="/ung-dung/">Ứng dụng minh họa</a>.
+  </p>
+
+  <h2 id="tam-nhin">Tầm nhìn</h2>
+  <p>Mỗi gia đình Việt có ít nhất một người hiểu tâm lý học đủ vững để lắng nghe, thấu hiểu và cùng người thân lớn lên.</p>
+  <h2 id="su-menh">Sứ mệnh</h2>
+  <p>Mang kiến thức tâm lý học chuẩn mực, có nguồn rõ ràng, bằng tiếng Việt dễ hiểu và miễn phí, để mỗi người tự học theo nhịp riêng và áp dụng an toàn vào đời sống gia đình.</p>
+  <h2 id="gia-tri">Giá trị</h2>
+  <ol class="vals">
+    <li><em>Chính xác:</em> mọi khẳng định có nguồn; điều chưa chắc thì nói là chưa chắc.</li>
+    <li><em>Tôn trọng:</em> thực hành với người thân luôn tự nguyện, không chẩn đoán, không gán nhãn.</li>
+    <li><em>Riêng tư:</em> dữ liệu cá nhân ở lại trong máy người học.</li>
+    <li><em>Khiêm tốn:</em> biết giới hạn của việc tự học; khi cần thì tìm chuyên gia.</li>
+    <li><em>Học suốt đời:</em> học theo nhịp của mình, không so sánh, không chạy đua.</li>
+    <li><em>Gần gũi:</em> ví dụ từ đời sống gia đình Việt Nam, ba thế hệ cùng học được.</li>
+  </ol>
+  <p class="muted">Bản nháp, sẽ cập nhật theo góp ý.</p>
+
+  <h2 id="mien-tru">Miễn trừ</h2>
   <ul>
     <li>Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn.</li>
     <li>Website không cấp bằng hay chứng chỉ, và không tuyên bố tương đương chương trình cử nhân.</li>
@@ -19,14 +42,14 @@ import Layout from '../layouts/Layout.astro';
       hoặc cơ sở y tế.
     </li>
   </ul>
-  <h2>Quyền riêng tư</h2>
+  <h2 id="rieng-tu">Quyền riêng tư</h2>
   <p>
     Website không dùng công cụ theo dõi (analytics) và không tải phông chữ hay mã từ bên ngoài.
     Xem chi tiết ở <a href="/rieng-tu/">trang Quyền riêng tư</a>.
   </p>
-  <h2>Ghi công</h2>
+  <h2 id="ghi-cong">Ghi công</h2>
   <p>
-    Phông chữ Be Vietnam Pro, giấy phép SIL Open Font License 1.1. Dự án phông chữ:
+    Phông chữ Be Vietnam Pro, giấy phép SIL Open Font License 1.1. Dự án phông chữ:{' '}
     <a href="https://github.com/bettergui/BeVietnamPro" rel="noopener">github.com/bettergui/BeVietnamPro</a>.
   </p>
   <p><a class="standalone" href="/">Về trang chủ</a></p>

@@ -1,0 +1,340 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Toc from '../components/Toc.astro';
+import Sources from '../components/Sources.astro';
+import { allCourses } from '../data/curriculum';
+
+const courseName = (id: string) => allCourses.find((c) => c.id === id)!.name;
+
+interface Situation {
+  id: string;
+  title: string;
+  scene: string;
+  before: string[];
+  after: { found: { text: string; cites: string[] }[]; tips: string[] };
+  courses: string[];
+  concepts: { text: string; cites: string[] }[];
+  caution?: string;
+}
+
+const situations: Situation[] = [
+  {
+    id: 'vo-chong',
+    title: '1. Vợ chồng: cuối ngày mệt mà vẫn muốn nói chuyện',
+    scene:
+      'Cuối ngày, hai vợ chồng đều mệt. Một người kể chuyện ở chỗ làm, người kia vừa nghe vừa nhìn điện thoại hoặc nhắc việc nhà. Câu chuyện nhanh chóng chuyển sang tranh luận ai làm nhiều hơn ai.',
+    before: [
+      'Vội giải thích hoặc bào chữa ngay khi nghe điều khó chịu.',
+      'Đưa lời khuyên liền, trong khi người kia chỉ muốn được nghe.',
+      'Nhắc lại chuyện cũ, hoặc im lặng cho xong chuyện.',
+      'Cho rằng người kia "cố ý" thờ ơ, trong khi với chính mình thì ta thường giải thích bằng hoàn cảnh ("tại hôm nay mệt quá").',
+    ],
+    after: {
+      found: [
+        { text: 'Lắng nghe tích cực (active listening): nghe để hiểu, tóm tắt lại điều nghe được, không phán xét. Phương pháp này do Rogers và Farson mô tả từ năm 1957.', cites: ['S-ND-01'] },
+        { text: 'Giao tiếp phi bạo lực (Nonviolent Communication) của Rosenberg có cấu trúc bốn phần: quan sát, cảm xúc, nhu cầu, đề nghị. Bằng chứng nghiên cứu độc lập về hiệu quả còn hạn chế.', cites: ['S-ND-02'] },
+        { text: 'Con người có xu hướng giải thích hành vi của người khác bằng đặc điểm bên trong họ nhiều hơn mức hoàn cảnh cho phép (thiên lệch quy kết, fundamental attribution error); mức độ khác nhau giữa các nền văn hóa.', cites: ['S-ND-03', 'S-ND-04'] },
+        { text: 'Lý thuyết gắn bó (attachment theory) ban đầu nói về trẻ nhỏ, về sau được mở rộng sang quan hệ tình cảm của người lớn; cách mở rộng này vẫn được bàn luận trong ngành.', cites: ['S-ND-05', 'S-ND-06', 'S-ND-07'] },
+      ],
+      tips: [
+        'Nghe để hiểu trước, chưa vội trả lời: nhìn người nói, tóm tắt lại điều vừa nghe ("anh/chị nghe em nói là...") và hỏi xem mình hiểu đúng chưa.',
+        'Khi cần nói điều khó, thử cấu trúc bốn phần: điều mình quan sát được, cảm xúc của mình, điều mình cần, và một đề nghị cụ thể, thay vì đánh giá hay quy kết người kia. Hãy xem đây là một gợi ý để thử, không phải công thức bảo đảm.',
+        'Hỏi thêm về hoàn cảnh của người kia trước khi kết luận về tính cách của họ.',
+        'Thử để ý xem hai người có cảm thấy đủ an toàn để bày tỏ và được đáp lại hay không.',
+      ],
+    },
+    courses: ['tham-van', 'gia-dinh-hon-nhan', 'xa-hoi'],
+    concepts: [
+      { text: 'Lắng nghe tích cực (active listening): nghe để hiểu, phản hồi lại điều nghe được, không phán xét. Do Rogers và Farson mô tả từ năm 1957.', cites: ['S-ND-01'] },
+      { text: 'Giao tiếp phi bạo lực (Nonviolent Communication) của Rosenberg: quan sát, cảm xúc, nhu cầu, đề nghị. Đây là một khuôn mẫu giao tiếp được nhiều người dùng; bằng chứng nghiên cứu độc lập về hiệu quả còn hạn chế, nên hãy xem như một gợi ý để thử, không phải công thức bảo đảm.', cites: ['S-ND-02'] },
+      { text: 'Thiên lệch quy kết (fundamental attribution error): xu hướng giải thích hành vi của người khác bằng đặc điểm bên trong họ nhiều hơn bằng hoàn cảnh. Mức độ khác nhau giữa các nền văn hóa.', cites: ['S-ND-03', 'S-ND-04'] },
+      { text: 'Lý thuyết gắn bó (attachment theory) ban đầu nói về trẻ nhỏ và người chăm sóc; về sau được mở rộng sang quan hệ tình cảm của người lớn. Cách mở rộng này vẫn được bàn luận trong ngành.', cites: ['S-ND-05', 'S-ND-06', 'S-ND-07'] },
+    ],
+  },
+  {
+    id: 'thieu-nien',
+    title: '2. Con tuổi thiếu niên: con ít kể chuyện hơn trước',
+    scene:
+      'Con đang học cấp hai hoặc cấp ba. Trước đây con hay kể chuyện ở trường, nay về nhà thường vào phòng, trả lời ngắn và dễ cáu khi bị hỏi về chuyện học hay điện thoại.',
+    before: [
+      'Hỏi dồn dập hoặc kiểm tra thường xuyên hơn vì lo.',
+      'So sánh con với bạn bè hoặc với chính mình ngày xưa.',
+      'Nghĩ rằng con "thay đổi, hư đi", rồi siết quy tắc chặt hơn.',
+      'Hoặc ngược lại, buông luôn vì mệt. (Những phản ứng này đều xuất phát từ thương con và lo cho con.)',
+    ],
+    after: {
+      found: [
+        { text: 'Tổ chức Y tế Thế giới (WHO) xác định vị thành niên là độ tuổi từ 10 đến 19.', cites: ['S-ND-08'] },
+        { text: 'Nhiều nhà nghiên cứu cho rằng các vùng não liên quan đến kiểm soát xung động và cân nhắc hậu quả còn tiếp tục phát triển đến khoảng tuổi hai mươi. Đây là xu hướng ở mức nhóm, không dự đoán được từng em.', cites: ['S-ND-09'] },
+        { text: 'Theo Erik Erikson, người đề xuất các giai đoạn phát triển tâm lý xã hội, tuổi vị thành niên gắn với nhiệm vụ xác lập bản sắc đối lập với lẫn lộn vai trò (identity vs. role confusion).', cites: ['S-ND-25', 'S-ND-04'] },
+        { text: 'Thuyết tự quyết (self-determination theory): con người cần cảm giác tự chủ, năng lực và gắn kết; môi trường hỗ trợ tự chủ thường đi kèm động lực bền hơn.', cites: ['S-ND-10'] },
+      ],
+      tips: [
+        'Có thể hiểu rằng con muốn có không gian riêng nhiều hơn là điều thường gặp ở lứa tuổi này, chưa nói lên điều gì xấu.',
+        'Con cần người lớn kiên nhẫn và quy tắc rõ ràng, ổn định.',
+        'Giữ kết nối trước khi chỉnh sửa: mở lời bằng một quan sát cụ thể, không phán xét ("bố/mẹ thấy dạo này con ngủ muộn hơn"), rồi lắng nghe.',
+        'Hỗ trợ tính tự chủ của con: cho con được chọn trong những việc phù hợp, giải thích lý do của quy tắc thay vì chỉ ra lệnh.',
+        'Vẫn là chỗ dựa an toàn: con vẫn cần biết bố mẹ ở đó khi con cần. Mục đích là để hiểu con, không phải để kiểm tra hay đánh giá con.',
+      ],
+    },
+    courses: ['phat-trien', 'hoc-tap-dong-co', 'giao-duc', 'gia-dinh-hon-nhan'],
+    concepts: [
+      { text: 'Vị thành niên (adolescence) theo WHO: độ tuổi từ 10 đến 19.', cites: ['S-ND-08'] },
+      { text: 'Hình thành bản sắc (identity) ở tuổi vị thành niên theo Erikson: giai đoạn "xác lập bản sắc đối lập với lẫn lộn vai trò" (identity vs. role confusion).', cites: ['S-ND-25', 'S-ND-04'] },
+      { text: 'Phát triển não và nhận thức ở tuổi vị thành niên: tổng quan của Steinberg. Đây là xu hướng ở mức nhóm, không dự đoán được từng em.', cites: ['S-ND-09'] },
+      { text: 'Thuyết tự quyết (self-determination theory): con người cần cảm giác tự chủ, năng lực và gắn kết; môi trường hỗ trợ tự chủ thường đi kèm động lực bền hơn.', cites: ['S-ND-10'] },
+    ],
+    caution:
+      'Nếu con buồn bã hoặc thu mình kéo dài nhiều tuần, nói về việc làm đau bản thân, hoặc có dấu hiệu bị bắt nạt hay xâm hại, hãy liên hệ chuyên gia, đừng chờ.',
+  },
+  {
+    id: 'con-truong-thanh',
+    title: '3. Con đã trưởng thành: mỗi lần gọi điện lại thành "góp ý"',
+    scene:
+      'Con đã đi làm hoặc lập gia đình riêng. Con có quyết định về nghề nghiệp, tiền bạc hay nhà ở khác với kỳ vọng của bố mẹ. Mỗi lần gọi điện, câu chuyện dần thành những lời góp ý.',
+    before: [
+      'Góp ý như khi con còn nhỏ, vì thói quen chăm sóc từ lâu.',
+      'Nhắc "bố mẹ đi trước, bố mẹ biết", hoặc im lặng nhưng tỏ ra buồn.',
+      'Con thì phòng thủ, kể ít đi, hoặc gọi về ít lại. Cả hai bên đều muốn gần nhau nhưng cách nói làm xa nhau.',
+    ],
+    after: {
+      found: [
+        { text: 'Theo Arnett, quãng từ cuối tuổi thiếu niên đến hết tuổi hai mươi, ở các xã hội công nghiệp hóa, là giai đoạn "mới lớn của người trưởng thành trẻ" (emerging adulthood), khi nhiều người còn thử nghiệm các lựa chọn về nghề nghiệp, tình cảm, nơi ở. Kết luận này đến chủ yếu từ các nước công nghiệp phát triển; mức độ áp dụng cho gia đình Việt Nam cần được tìm hiểu thêm, và lý thuyết còn tranh luận về mức độ phổ quát giữa các văn hóa.', cites: ['S-ND-11'] },
+        { text: 'Nhu cầu tự chủ và hỗ trợ tự chủ trong thuyết tự quyết.', cites: ['S-ND-10'] },
+        { text: 'Lắng nghe tích cực là phương pháp nghe để hiểu, không phán xét.', cites: ['S-ND-01'] },
+      ],
+      tips: [
+        'Thử đối xử với con như người lớn ngang hàng: hỏi "con có muốn nghe ý kiến của bố mẹ không?" trước khi góp ý, và chấp nhận con có thể nói "không".',
+        'Hỏi con nghĩ gì, cân nhắc gì, trước khi nói điều mình nghĩ.',
+        'Nói ra mong muốn của mình dưới dạng cảm xúc và đề nghị ("bố/mẹ nhớ con, mình có thể gọi nhau vào cuối tuần được không?"), thay vì dưới dạng đánh giá quyết định của con.',
+      ],
+    },
+    courses: ['phat-trien', 'van-hoa-vn', 'gia-dinh-hon-nhan', 'tham-van'],
+    concepts: [
+      { text: 'Giai đoạn mới lớn của người trưởng thành trẻ (emerging adulthood) theo Arnett: lý thuyết mô tả quãng từ cuối tuổi thiếu niên đến hết tuổi hai mươi trong các xã hội công nghiệp hóa. Lý thuyết này có tranh luận về mức độ phổ quát giữa các văn hóa.', cites: ['S-ND-11'] },
+      { text: 'Nhu cầu tự chủ và hỗ trợ tự chủ trong thuyết tự quyết.', cites: ['S-ND-10'] },
+      { text: 'Lắng nghe tích cực.', cites: ['S-ND-01'] },
+    ],
+  },
+  {
+    id: 'ong-ba',
+    title: '4. Ông bà cao tuổi: hỏi lại, nói chậm, ngại công nghệ',
+    scene:
+      'Ông bà thỉnh thoảng hỏi lại một việc đã nói, nói và làm chậm hơn trước, hoặc ngại dùng điện thoại thông minh. Con cháu sốt ruột, hoặc làm thay cho nhanh.',
+    before: [
+      'Nói to hơn, nhanh hơn, hoặc nói như với trẻ nhỏ.',
+      'Làm thay để đỡ mất thời gian, vô tình lấy đi cơ hội tự làm của ông bà.',
+      'Nghĩ "già rồi thì như vậy", hoặc ngược lại lo ngay rằng có điều gì nghiêm trọng.',
+    ],
+    after: {
+      found: [
+        { text: 'Khi lão hóa bình thường, một số khả năng như tốc độ xử lý thông tin và trí nhớ làm việc có xu hướng giảm dần, trong khi vốn từ và kiến thức tích lũy thường giữ khá tốt. Ở mức nhóm, mỗi người một khác.', cites: ['S-ND-12'] },
+        { text: 'Sa sút trí tuệ (dementia) không phải là một phần bình thường của lão hóa; khi nghi ngờ nên gặp nhân viên y tế.', cites: ['S-ND-13'] },
+        { text: 'Định kiến theo tuổi (ageism) là định kiến, thành kiến và phân biệt đối xử dựa trên tuổi, hướng vào người khác hoặc vào chính mình.', cites: ['S-ND-14'] },
+        { text: 'Người cao tuổi thường ưu tiên các mối quan hệ và mục tiêu có ý nghĩa về mặt cảm xúc (thuyết chọn lọc cảm xúc xã hội, socioemotional selectivity).', cites: ['S-ND-15'] },
+        { text: 'Erikson mô tả ở tuổi già giai đoạn "toàn vẹn đối với tuyệt vọng" (ego integrity vs. despair): nhu cầu nhìn lại đời mình và thấy có ý nghĩa.', cites: ['S-ND-25', 'S-ND-04'] },
+      ],
+      tips: [
+        'Cho thêm thời gian, nói chậm và rõ, chia việc thành từng bước nhỏ, viết ghi chú lớn để nhắc việc.',
+        'Mời ông bà tham gia theo vai trò mà ông bà thấy có ý nghĩa: kể chuyện, chỉ dạy, góp ý.',
+        'Cẩn thận với định kiến theo tuổi: đừng mặc định ông bà "không học được nữa".',
+        'Hiểu giới hạn của người học: nếu việc quên làm ảnh hưởng đến sinh hoạt hằng ngày, đó là việc để bác sĩ đánh giá, không phải để người nhà tự kết luận.',
+      ],
+    },
+    courses: ['phat-trien', 'nhan-thuc', 'suc-khoe', 'tam-benh-hoc'],
+    concepts: [
+      { text: 'Lão hóa nhận thức bình thường: một số khả năng giảm, một số giữ ổn định. Tổng quan về nghiên cứu thần kinh học nhận thức.', cites: ['S-ND-12'] },
+      { text: 'Sa sút trí tuệ (dementia) phổ biến hơn ở người trên 65 tuổi nhưng không phải là hệ quả tất yếu của lão hóa; khi nghi ngờ nên gặp nhân viên y tế.', cites: ['S-ND-13'] },
+      { text: 'Định kiến theo tuổi (ageism): định kiến, thành kiến và phân biệt đối xử dựa trên tuổi, hướng vào người khác hoặc vào chính mình.', cites: ['S-ND-14'] },
+      { text: 'Thuyết chọn lọc cảm xúc xã hội (socioemotional selectivity): người cao tuổi có xu hướng ưu tiên mục tiêu có ý nghĩa về cảm xúc.', cites: ['S-ND-15'] },
+      { text: 'Giai đoạn "toàn vẹn đối với tuyệt vọng" của Erikson ở tuổi già: nhu cầu nhìn lại đời mình và thấy có ý nghĩa.', cites: ['S-ND-25', 'S-ND-04'] },
+    ],
+    caution:
+      'Nếu ông bà quên những việc quen thuộc đến mức ảnh hưởng sinh hoạt (như lạc đường quen, quên cách dùng đồ vật quen), hoặc thay đổi rõ về tính cách so với trước, hãy đưa ông bà đi khám. Đừng tự gán cho ông bà một tên bệnh.',
+  },
+  {
+    id: 'ban-than',
+    title: '5. Bản thân: thử điều mới, thấy khó rồi tự trách',
+    scene:
+      'Bạn bắt đầu học một điều mới (kể cả tự học tâm lý). Lần đầu chưa như ý, trong đầu vang lên: "chắc mình không hợp", rồi kéo theo tự trách.',
+    before: [
+      'Tự phê bình gay gắt: "mình dở quá".',
+      'Dồn nén, hoặc đổ cho hoàn cảnh để khỏi thấy khó chịu.',
+      'Bỏ cuộc sớm, hoặc ép mình chạy đua để không thua người khác.',
+    ],
+    after: {
+      found: [
+        { text: 'Tự thương mình (self-compassion) theo Neff gồm ba phần: tử tế với bản thân, nhận ra điều đó là chung của con người, và chú tâm tỉnh thức.', cites: ['S-ND-16'] },
+        { text: 'Tư duy phát triển (growth mindset) do Dweck phổ biến. Nghiên cứu quy mô lớn thấy hiệu quả tích cực nhưng nhỏ và phụ thuộc hoàn cảnh; một phân tích tổng hợp thấy tác dụng yếu. Việc này còn tranh luận trong giới nghiên cứu.', cites: ['S-ND-17', 'S-ND-18', 'S-ND-19'] },
+      ],
+      tips: [
+        'Thử đối xử với mình như với một người bạn đang gặp khó: ghi nhận khó khăn, nhớ rằng ai cũng có lúc vấp, và để ý cảm xúc mà không bị cuốn theo.',
+        'Thử coi năng lực là thứ có thể rèn dần bằng cách học và luyện tập. Hãy xem đây là một cách nhìn hữu ích để thử, không phải phép màu.',
+        'Chia mục tiêu thành bước nhỏ, ghi lại điều đã học được thay vì chỉ ghi lỗi sai.',
+      ],
+    },
+    courses: ['hoc-tap-dong-co', 'tich-cuc', 'suc-khoe', 'nhan-thuc'],
+    concepts: [
+      { text: 'Tự thương mình (self-compassion) theo Neff gồm ba phần: tử tế với bản thân, nhận ra điều đó là chung của con người, và chú tâm tỉnh thức.', cites: ['S-ND-16'] },
+      { text: 'Tư duy phát triển (growth mindset) do Dweck phổ biến. Nghiên cứu quy mô lớn thấy hiệu quả tích cực nhưng nhỏ và phụ thuộc hoàn cảnh; một phân tích tổng hợp thấy tác dụng yếu.', cites: ['S-ND-17', 'S-ND-18', 'S-ND-19'] },
+    ],
+    caution:
+      'Nếu bạn buồn bã hoặc mất hứng thú kéo dài nhiều tuần, ảnh hưởng đến ăn, ngủ, làm việc, hoặc có ý nghĩ làm hại bản thân, đó không còn là chuyện "tự học tâm lý" nữa. Hãy liên hệ chuyên gia.',
+  },
+  {
+    id: 'cong-viec',
+    title: '6. Công việc: việc nhiều, tối vẫn trả lời tin nhắn, sáng đã thấy kiệt',
+    scene:
+      'Khối lượng việc tăng dần. Buổi tối vẫn trả lời tin nhắn công việc. Sáng dậy đã thấy kiệt sức, bớt hứng thú, và đồng nghiệp ít dám nêu vấn đề khi thấy có điều chưa ổn.',
+    before: [
+      'Cố gắng hơn nữa và nghĩ mình yếu nên mới mệt.',
+      'Hoặc đổ lỗi cho sếp, đồng nghiệp, mà chưa nói thẳng điều mình cần.',
+      'Im lặng khi thấy vấn đề vì sợ bị đánh giá.',
+    ],
+    after: {
+      found: [
+        { text: 'Kiệt sức nghề nghiệp (burnout) theo WHO, trong Bảng phân loại bệnh quốc tế lần thứ 11 (International Classification of Diseases, ICD-11), là hiện tượng nghề nghiệp liên quan đến căng thẳng kéo dài ở nơi làm việc, gồm cảm giác kiệt quệ, xa cách hoặc hoài nghi với công việc, và giảm hiệu quả. WHO nhấn mạnh đây không phải một bệnh lý y khoa.', cites: ['S-ND-20'] },
+        { text: 'Theo Maslach và Leiter, nguyên nhân của burnout liên quan nhiều đến sự không khớp giữa người và môi trường làm việc, không chỉ ý chí cá nhân.', cites: ['S-ND-21'] },
+        { text: 'Mô hình yêu cầu và nguồn lực công việc (Job Demands-Resources) nhìn cả yêu cầu (khối lượng, áp lực thời gian) và nguồn lực (hỗ trợ, quyền chủ động, phản hồi); yêu cầu cao lâu mà nguồn lực ít thì nguy cơ kiệt sức tăng.', cites: ['S-ND-22'] },
+        { text: 'An toàn tâm lý trong nhóm (psychological safety) là niềm tin rằng mình có thể nói ra ý kiến hay sai sót mà không bị trừng phạt.', cites: ['S-ND-23'] },
+      ],
+      tips: [
+        'Thử nhìn cả hai phía: yêu cầu công việc và nguồn lực mình đang có, thay vì chỉ tự trách mình yếu.',
+        'Nói cụ thể với người quản lý: việc gì cần ưu tiên, cần thêm nguồn lực gì. Góp phần tạo cảm giác an toàn trong nhóm để mọi người dám nói thật.',
+        'Đặt ranh giới giờ làm việc theo khả năng của môi trường mình, và chú ý giấc ngủ, nghỉ ngơi.',
+      ],
+    },
+    courses: ['quan-ly', 'suc-khoe', 'xa-hoi'],
+    concepts: [
+      { text: 'Kiệt sức nghề nghiệp (burnout) theo WHO và ICD-11: hiện tượng nghề nghiệp, không phải bệnh. Có ba chiều: kiệt sức về năng lượng, xa cách hoặc hoài nghi với công việc, và giảm hiệu quả nghề nghiệp. Khái niệm chỉ dùng cho bối cảnh công việc.', cites: ['S-ND-20'] },
+      { text: 'Tổng quan nghiên cứu về burnout của Maslach và Leiter: vai trò của môi trường làm việc bên cạnh yếu tố cá nhân.', cites: ['S-ND-21'] },
+      { text: 'Mô hình yêu cầu và nguồn lực công việc (Job Demands-Resources).', cites: ['S-ND-22'] },
+      { text: 'An toàn tâm lý trong nhóm (psychological safety): niềm tin rằng mình có thể nói ra ý kiến hay sai sót mà không bị trừng phạt. Edmondson nghiên cứu ở các nhóm làm việc.', cites: ['S-ND-23'] },
+    ],
+    caution:
+      'Nếu cảm giác kiệt sức, mất ngủ hay buồn bã kéo dài và lan sang cuộc sống ngoài công việc, hãy gặp bác sĩ hoặc chuyên gia tâm lý để được đánh giá, đừng chỉ cố thêm.',
+  },
+];
+
+const usedCodes = [
+  ...new Set(['S-ND-24', 'S-ND-26', 'S-ND-27', 'S-ND-28', ...situations.flatMap((s) => s.concepts.flatMap((c) => c.cites))]),
+].sort();
+---
+
+<Layout title="Ứng dụng minh họa" current="/ung-dung/" description="Sáu tình huống đời sống: vợ chồng, con thiếu niên, con trưởng thành, ông bà, bản thân, công việc, và kiến thức tâm lý học có thể giúp gì.">
+  <h1>Ứng dụng minh họa</h1>
+  <p>
+    Học tâm lý học để làm gì trong đời sống hằng ngày? Dưới đây là sáu tình huống chung chung. Với mỗi tình huống,
+    bạn sẽ thấy phản ứng thường gặp khi chưa có kiến thức, điều nghiên cứu cho thấy cùng gợi ý có thể thử sau khi học, các học phần liên quan
+    và những khái niệm then chốt có nguồn.
+  </p>
+  <div class="note warn" role="note">
+    <h2 style="margin-top:0.25rem" id="luu-y">Lưu ý trước khi đọc</h2>
+    <ul>
+      <li>Đây là <strong>ví dụ minh họa</strong>, không phải mô tả một gia đình cụ thể. Mỗi gia đình mỗi khác.</li>
+      <li><strong>Không hứa kết quả.</strong> Hiểu biết tâm lý học giúp ta có thêm lựa chọn, nhưng không bảo đảm người khác sẽ phản ứng như mong muốn.</li>
+      <li>
+        <strong>Không phán xét.</strong> "Phản ứng thường gặp khi chưa có kiến thức" là những phản ứng rất con người, thường
+        xuất phát từ sự thương yêu, lo lắng hoặc mệt mỏi. Chúng không phải lỗi của ai.
+      </li>
+      <li>Hãy dùng các khái niệm để hiểu và lắng nghe, không để chẩn đoán hay gán nhãn cho người thân hoặc chính mình.</li>
+      <li>Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn.</li>
+    </ul>
+  </div>
+  <Toc
+    items={[
+      ['luu-y', 'Lưu ý trước khi đọc'],
+      ...situations.map((s) => [s.id, s.title] as [string, string]),
+      ['chuyen-gia', 'Khi nào nên tìm chuyên gia'],
+      ['nguon', 'Nguồn'],
+    ]}
+  />
+
+  {
+    situations.map((s) => (
+      <section class="situation" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <h2 id={`${s.id}-h`}>{s.title}</h2>
+        <p><strong>Tình huống.</strong> {s.scene}</p>
+        <div class="compare">
+          <div>
+            <h3 style="margin-top:0.25rem">Phản ứng thường gặp khi chưa có kiến thức</h3>
+            <ul>{s.before.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div>
+            <h3 style="margin-top:0.25rem">Cách tiếp cận sau khi học</h3>
+            <h4>Điều nghiên cứu cho thấy</h4>
+            <ul>
+              {
+                s.after.found.map((f) => (
+                  <li>
+                    {f.text}{' '}
+                    {f.cites.map((code) => (
+                      <>
+                        <a class="cite" href={`#src-${code}`} aria-label={`Nguồn ${code}`}>[{code}]</a>{' '}
+                      </>
+                    ))}
+                  </li>
+                ))
+              }
+            </ul>
+            <h4>Gợi ý có thể thử (gợi ý thực hành, không phải kết luận nghiên cứu)</h4>
+            <ul>{s.after.tips.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </div>
+        <h3>Học phần liên quan</h3>
+        <ul>
+          {s.courses.map((id) => <li>{courseName(id)}</li>)}
+        </ul>
+        <p class="muted">Xem các học phần ở trang <a href="/chuong-trinh/">Chương trình</a>.</p>
+        <h3>Khái niệm then chốt</h3>
+        <ul>
+          {
+            s.concepts.map((c) => (
+              <li>
+                {c.text}{' '}
+                {c.cites.map((code) => (
+                  <>
+                    <a class="cite" href={`#src-${code}`} aria-label={`Nguồn ${code}`}>[{code}]</a>{' '}
+                  </>
+                ))}
+              </li>
+            ))
+          }
+        </ul>
+        {s.caution && <p class="note"><strong>Lưu ý an toàn.</strong> {s.caution} Xem hộp <a href="#chuyen-gia">Khi nào nên tìm chuyên gia</a> ở cuối trang.</p>}
+      </section>
+    ))
+  }
+
+  <section class="note warn" id="chuyen-gia" aria-labelledby="chuyen-gia-h">
+    <h2 id="chuyen-gia-h" style="margin-top:0.25rem">Khi nào nên tìm chuyên gia</h2>
+    <p>
+      Website này chỉ để học tập. Nó không giúp bạn nhận ra bệnh và không thay thế bác sĩ hay nhà tâm lý. Hãy tìm giúp đỡ
+      chuyên môn khi bạn thấy một hoặc nhiều điều sau, ở bản thân hay người thân:
+    </p>
+    <ul>
+      <li>Buồn bã hoặc mất hứng thú kéo dài nhiều tuần (WHO mô tả một giai đoạn trầm cảm là có triệu chứng phần lớn thời gian trong ngày, gần như mỗi ngày, ít nhất 2 tuần) và ảnh hưởng đến ăn, ngủ, học, làm việc.</li>
+      <li>Nói hoặc làm điều cho thấy muốn làm đau bản thân hay muốn chết.</li>
+      <li>Có bạo lực, đe dọa, hoặc trẻ em, người cao tuổi bị xâm hại.</li>
+      <li>Xung đột trong gia đình ngày càng nặng, không còn kiểm soát được.</li>
+      <li>Người cao tuổi quên nhiều đến mức ảnh hưởng sinh hoạt, hoặc thay đổi rõ về tính cách so với trước.</li>
+    </ul>
+    <p>
+      <strong>Nên liên hệ:</strong> cơ sở y tế gần nhất, bác sĩ tâm thần hoặc nhà tâm lý lâm sàng gần nhất; bạn có thể bắt đầu
+      từ bác sĩ gia đình hoặc trạm y tế nơi bạn ở. Nếu có nguy hiểm ngay lập tức, hãy đưa người đó
+      đến cơ sở y tế gần nhất và không để họ ở một mình.
+    </p>
+    <p><strong>Số điện thoại cần biết ở Việt Nam:</strong></p>
+    <ul>
+      <li><strong>Khi có nguy hiểm đến tính mạng, gọi ngay 113 hoặc 115.</strong> Từ 01/11/2026, tổng đài 113 tiếp nhận và điều phối cả yêu cầu cấp cứu y tế ngoại viện <a class="cite" href="#src-S-ND-27">[S-ND-27]</a>; chưa rõ lộ trình từng địa phương <a class="cite" href="#src-S-ND-28">[S-ND-28]</a>, nên 115 (cấp cứu y tế) vẫn có thể dùng ở nơi còn sử dụng.</li>
+      <li><strong>111:</strong> tổng đài điện thoại quốc gia bảo vệ trẻ em, miễn phí, 24/7 <a class="cite" href="#src-S-ND-26">[S-ND-26]</a>.</li>
+    </ul>
+    <p>
+      Tổ chức Y tế Thế giới cũng khuyến nghị tìm giúp đỡ chuyên môn khi các dấu hiệu trầm cảm kéo dài và ảnh hưởng sinh hoạt{' '}
+      <a class="cite" href="#src-S-ND-24">[S-ND-24]</a>.
+    </p>
+  </section>
+
+  <Sources codes={usedCodes} />
+  <p><a class="standalone" href="/chuong-trinh/">Xem chương trình học</a></p>
+</Layout>

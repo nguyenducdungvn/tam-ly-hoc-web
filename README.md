@@ -18,6 +18,10 @@ npm run icons   # tạo lại PNG biểu tượng từ SVG (scripts/make-icons.m
 npm run deploy  # build rồi đưa lên Cloudflare (cần đăng nhập wrangler)
 ```
 
+## Xem thử trên máy (Windows)
+
+Bấm đúp `XEM-THU.bat` ở thư mục gốc để xem thử trên máy trước khi đưa lên mạng: file tự kiểm tra Node.js, cài thư viện, build rồi mở trình duyệt tại http://localhost:4321/. Đóng cửa sổ đen để tắt. Bộ đếm (nếu sau này có) không chạy ở chế độ xem thử này.
+
 ## Tài liệu
 
 - [Phạm vi (SPEC)](docs/SPEC.md)

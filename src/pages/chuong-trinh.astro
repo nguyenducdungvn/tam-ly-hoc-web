@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Toc from '../components/Toc.astro';
+import Cite from '../components/Cite.astro';
+import Sources from '../components/Sources.astro';
+import { semesters, layers, apaGoals, totalCredits, allCourses } from '../data/curriculum';
+
+const layerName = (id: number) => layers.find((l) => l.id === id)!.name;
+const semCredits = (s: (typeof semesters)[number]) => s.courses.reduce((a, c) => a + c.credits, 0);
+---
+
+<Layout title="Chương trình học" current="/chuong-trinh/" description="Ý nghĩa khung 66 tín chỉ, vì sao có 22 học phần và 4 học kỳ, và mỗi học phần giúp bạn xây dựng được gì.">
+  <h1>Chương trình học</h1>
+  <p>
+    Trang này giải thích bộ khung của website: học gì, theo thứ tự nào, và vì sao. Mỗi học phần có một câu
+    "học xong, bạn xây dựng được gì" để bạn biết mình đang học vì điều gì.
+  </p>
+  <Toc
+    items={[
+      ['y-nghia', 'Ý nghĩa của chương trình'],
+      ['gioi-han', 'Khung này là gì, và không là gì'],
+      ['vi-sao-22', 'Vì sao 22 học phần, 66 tín chỉ'],
+      ['thu-tu', 'Vì sao thứ tự 4 học kỳ'],
+      ['tang', 'Năm tầng kiến thức'],
+      ['hoc-phan', 'Cả 22 học phần'],
+      ['apa', 'Năm mục tiêu APA'],
+      ['nguon', 'Nguồn'],
+    ]}
+  />
+
+  <h2 id="y-nghia">Ý nghĩa của chương trình</h2>
+  <p>
+    Nhiều người học tâm lý học qua bài viết lẻ trên mạng: mỗi bài một ý, khó biết cái nào đáng tin và chúng
+    nối với nhau thế nào. Chương trình này sắp các mảng kiến thức thành một con đường có thứ tự, từ cách
+    ngành tâm lý học làm việc, đến con người ở từng lứa tuổi, đến cách áp dụng tôn trọng trong gia đình.
+  </p>
+  <p>
+    Điều cuối cùng cần đạt không phải là nhớ nhiều thuật ngữ, mà là hiểu người thân và chính mình rõ hơn, biết
+    lắng nghe, và biết khi nào cần nhờ chuyên gia.
+  </p>
+
+  <h2 id="gioi-han">Khung này là gì, và không là gì</h2>
+  <div class="note warn">
+    <p>
+      Khung {totalCredits} tín chỉ được đối chiếu với chương trình cử nhân Tâm lý học trong nước
+      (Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội) <Cite c="S-CT-01" /> và với chuẩn đầu ra quốc tế của Hiệp hội Tâm lý Hoa Kỳ (American Psychological Association, APA): APA Guidelines for the
+      Undergraduate Psychology Major 3.0 <Cite c="S-CT-02" />.
+    </p>
+    <p>
+      <strong>Website không cấp bằng và không tương đương bằng cử nhân.</strong> Khung này chỉ tương ứng phần kiến thức
+      chuyên ngành, bỏ các khối chung như lý luận chính trị, ngoại ngữ, thể chất. Nội dung học tập, không thay thế
+      tư vấn hoặc trị liệu chuyên môn.
+    </p>
+  </div>
+
+  <h2 id="vi-sao-22">Vì sao 22 học phần, 66 tín chỉ</h2>
+  <ul>
+    <li>
+      <strong>Khối lượng.</strong> Theo quy định, 1 tín chỉ tương ứng khoảng 50 giờ học tập định mức (gồm giờ học và tự học){' '}
+      <Cite c="S-QC-01" />. Mỗi học phần 3 tín chỉ là khoảng 150 giờ; 22 học phần là khoảng 3.300 giờ. Đây chỉ là
+      ước tính để bạn hình dung sức học, không phải lịch bắt buộc.
+    </li>
+    <li>
+      <strong>So với bậc cử nhân.</strong> Chương trình cử nhân chính quy cần tối thiểu 120 tín chỉ{' '}
+      <Cite c="S-QC-02" />, gồm cả các khối chung. {totalCredits} tín chỉ ở đây là phần chuyên ngành tâm lý học cốt lõi.
+    </li>
+    <li>
+      <strong>Phủ đủ các học phần bắt buộc.</strong> Chương trình đối chiếu <Cite c="S-CT-01" /> có 11 học phần bắt buộc
+      của nhóm ngành và ngành (phát triển, quản lý, sức khỏe, giải phẫu và sinh lý thần kinh, sinh lý hoạt động
+      thần kinh cấp cao, phương pháp nghiên cứu, tham vấn, nhân cách, lâm sàng đại cương, đánh giá tâm lý, tâm bệnh học
+      đại cương). Khung 22 học phần gộp hoặc tách để phủ đủ cả 11. Việc đối chiếu này do dự án tự thực hiện, nên đã
+      đánh dấu mức cần kiểm tra lại.
+    </li>
+    <li>
+      <strong>Mỗi học phần gắn với ít nhất một mục tiêu APA</strong> (xem phần dưới), để việc học có đích rõ ràng.
+    </li>
+    <li>
+      <strong>Thêm phần dành cho gia đình.</strong> Các học phần "Tâm lý học gia đình và hôn nhân" và "Thực hành gia đình có
+      phản tư" là lựa chọn của dự án, vì mục đích của website là áp dụng vào đời sống gia đình.
+    </li>
+  </ul>
+
+  <h2 id="thu-tu">Vì sao thứ tự 4 học kỳ</h2>
+  <p>
+    Thứ tự dưới đây là lựa chọn thiết kế của dự án, không phải quy định bắt buộc. Logic là đi từ nền tảng đến ứng dụng:
+    cần biết cách kiểm chứng một điều trước khi tin nó, và cần hiểu điều bình thường trước khi nói đến điều cần giúp đỡ.
+    Bạn tự do học theo nhịp riêng.
+  </p>
+  <ol>
+    {
+      [
+        ['Học kỳ 1 (15 tín chỉ): nền tảng.', 'Tâm lý học là gì, não bộ liên quan thế nào, cách làm nghiên cứu, đọc số liệu, tư duy phản biện và đạo đức. Học trước để đọc mọi thứ sau đó một cách tỉnh táo.'],
+        ['Học kỳ 2 (18 tín chỉ): quá trình tâm lý, rồi con người.', 'Trước hết là cách ta nhận biết, nhớ, học và cảm nhận; sau đó là con người qua các lứa tuổi, nhân cách, xã hội và văn hóa Việt Nam.'],
+        ['Học kỳ 3 (18 tín chỉ): sức khỏe tâm thần và đánh giá.', 'Khi đã hiểu điều bình thường, mới học cách phân biệt điều cần giúp đỡ chuyên môn, cách đánh giá có cơ sở, tham vấn nhập môn, và tâm lý học gia đình và hôn nhân.'],
+        ['Học kỳ 4 (15 tín chỉ): ứng dụng và tổng hợp.', 'Giáo dục, tổ chức, hạnh phúc, một học phần thực hành gia đình có phản tư, và tiểu luận tổng hợp thay cho khóa luận.'],
+      ].map(([h, t]) => <li><strong>{h}</strong> {t}</li>)
+    }
+  </ol>
+
+  <h2 id="tang">Năm tầng kiến thức</h2>
+  <p>
+    Các học phần được xếp vào năm tầng. Tầng không trùng hẳn với học kỳ: tầng 2 và 3 cùng nằm ở học kỳ 2, còn tầng 5
+    trải từ học kỳ 3 sang học kỳ 4.
+  </p>
+  <ol>
+    {layers.map((l) => <li><strong>{l.name}.</strong> {l.summary}</li>)}
+  </ol>
+
+  <h2 id="hoc-phan">Cả 22 học phần: học xong, bạn xây dựng được gì</h2>
+  <p>
+    Các câu dưới đây là mục tiêu học tập do dự án viết cho khung này. Mỗi học phần ghi các mục tiêu APA liên quan
+    (số 1 đến 5, xem giải nghĩa ở phần sau). Theo dõi tiến độ ở trang <a href="/lo-trinh/">Lộ trình</a>.
+  </p>
+  <p class="muted">Tổng cộng {allCourses.length} học phần, {totalCredits} tín chỉ.</p>
+  {
+    semesters.map((s) => (
+      <section aria-labelledby={`hk-${s.id}`}>
+        <h3 id={`hk-${s.id}`}>Học kỳ {s.id} ({semCredits(s)} tín chỉ)</h3>
+        <ul class="course-cards">
+          {s.courses.map((c) => (
+            <li>
+              <h4>{c.name}</h4>
+              <p>
+                <strong>Học xong, bạn xây dựng được:</strong> {c.outcome}
+              </p>
+              <p>
+                <span class="apa-tag">Mục tiêu APA: {c.apa.join(', ')}</span>
+                <span class="layer-tag">Tầng {c.layer}: {layerName(c.layer)}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <h2 id="apa">Năm mục tiêu APA</h2>
+  <p>
+    APA đưa ra năm mục tiêu cho người học ngành tâm lý bậc cử nhân <Cite c="S-CT-02" />.
+    Tên gọi tiếng Việt dưới đây dựa theo bản tóm tắt trong tài liệu dự án và cần được đối chiếu lại với bản gốc.
+  </p>
+  <ol>
+    {Object.entries(apaGoals).map(([n, name]) => <li value={n}>{name}</li>)}
+  </ol>
+  <Sources codes={['S-QC-01', 'S-QC-02', 'S-CT-01', 'S-CT-02']} />
+  <p><a class="standalone" href="/lo-trinh/">Đến Lộ trình để đánh dấu tiến độ</a></p>
+</Layout>

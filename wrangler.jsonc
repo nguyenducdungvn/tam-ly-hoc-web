@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tamlyhoc",
+  "name": "tam-ly-hoc-web",
+  "build": { "command": "npm run build" },
   "compatibility_date": "2026-12-01",
   "routes": [
     { "pattern": "tamlyhoc.fyi", "custom_domain": true },

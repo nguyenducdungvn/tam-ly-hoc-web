@@ -30,3 +30,7 @@ Giao ngày 08/12/2026. Tiêu chí chấm cho hạng mục này: F1, F2, F3, F7 (
 - Cần người thật xem lại: tên nút Cloudflare hiện tại; routes custom_domain tự gắn tên miền và HTTPS; bản ghi DNS cũ có thể xung đột; thử trên điện thoại thật.
 - G1, G2 chấm sau khi chủ dự án liên kết Cloudflare với GitHub.
 - Chờ chủ dự án duyệt trước khi sang Hạng mục 2.
+
+### Sửa nóng khi deploy thật (08/12/2026, agent chủ)
+- Worker trên Cloudflare được tạo với tên `tam-ly-hoc-web`; bản build đầu lỗi vì Workers Builds không có lệnh build (thư mục dist không tồn tại).
+- Sửa: `name` trong wrangler.jsonc đổi thành `tam-ly-hoc-web`; thêm `"build": {"command": "npm run build"}` để `wrangler deploy` tự build. Dry-run đạt (3 trang). Cập nhật tên trong HUONG-DAN-DEPLOY.md.

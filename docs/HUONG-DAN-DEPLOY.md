@@ -15,16 +15,16 @@ Trước khi làm, anh cần: tài khoản Cloudflare (tài khoản kỹ thuật
 5. Lần đầu, Cloudflare yêu cầu kết nối GitHub: bấm **Connect GitHub**, đăng nhập GitHub, cho phép cài ứng dụng "Cloudflare Workers and Pages". Khi được hỏi chọn kho, chọn **Only select repositories** rồi chọn `tam-ly-hoc-web` (không cần cấp quyền cho các kho khác).
 6. Quay lại Cloudflare, chọn kho `nguyenducdungvn/tam-ly-hoc-web`, bấm **Next**.
 7. Điền cấu hình:
-   - **Project name / Worker name:** `tamlyhoc` (**phải trùng** với `name` trong file `wrangler.jsonc`; nếu khác, bản build sẽ lỗi).
+   - **Project name / Worker name:** `tam-ly-hoc-web` (**phải trùng** với `name` trong file `wrangler.jsonc`; nếu khác, bản build sẽ lỗi).
    - **Production branch:** `main`.
    - **Build command:** `npm run build`
    - **Deploy command:** `npx wrangler deploy`
    - **Root directory:** để trống (hoặc `/`).
    - Các biến môi trường: không cần. Node mặc định của môi trường build là 24.22.1 (có sẵn 22.23.4), đã đạt yêu cầu của dự án.
 8. Bấm **Save and Deploy** (hoặc "Deploy"). Cloudflare chạy build lần đầu, mất khoảng 1 đến 3 phút.
-9. Khi xong, Cloudflare hiện địa chỉ dạng `tamlyhoc.<tên-tài-khoản>.workers.dev`. Mở thử: phải thấy trang "Tâm lý học tự học, Đang xây dựng".
+9. Khi xong, Cloudflare hiện địa chỉ dạng `tam-ly-hoc-web.<tên-tài-khoản>.workers.dev`. Mở thử: phải thấy trang "Tâm lý học tự học, Đang xây dựng".
 
-Cách khác nếu đã có Worker `tamlyhoc`: vào **Workers & Pages**, chọn Worker đó, **Settings**, mục **Builds**, bấm **Connect** để nối với kho GitHub. Sau khi nối: đẩy (push) commit lên nhánh production (`main`) thì Cloudflare tự build và deploy; đẩy lên nhánh khác thì tạo bản xem thử (preview).
+Cách khác nếu đã có Worker `tam-ly-hoc-web`: vào **Workers & Pages**, chọn Worker đó, **Settings**, mục **Builds**, bấm **Connect** để nối với kho GitHub. Sau khi nối: đẩy (push) commit lên nhánh production (`main`) thì Cloudflare tự build và deploy; đẩy lên nhánh khác thì tạo bản xem thử (preview).
 
 Trước khi sang Phần B, hãy kiểm tra web chạy được ở địa chỉ `*.workers.dev` (thấy trang "Tâm lý học tự học, Đang xây dựng"). Chỉ khi địa chỉ đó chạy tốt mới gắn tên miền.
 
@@ -38,7 +38,7 @@ Nếu tên miền đang có bản ghi DNS cũ trỏ đi nơi khác thì **có th
 
 Cách thủ công dự phòng (nếu tự động không gắn được):
 
-1. Vào **Workers & Pages**, bấm vào Worker `tamlyhoc`.
+1. Vào **Workers & Pages**, bấm vào Worker `tam-ly-hoc-web`.
 2. Chọn **Settings**, mục **Domains & Routes**.
 3. Bấm **Add**, chọn **Custom Domain**.
 4. Nhập `tamlyhoc.fyi`, bấm **Add domain**. Lặp lại với `www.tamlyhoc.fyi`.
@@ -56,7 +56,7 @@ Cách thủ công dự phòng (nếu tự động không gắn được):
 
 ## Khi build lỗi xem ở đâu
 
-1. Vào **Workers & Pages**, bấm Worker `tamlyhoc`.
+1. Vào **Workers & Pages**, bấm Worker `tam-ly-hoc-web`.
 2. Chọn tab **Deployments** (hoặc **Builds**). Bản build lỗi có dấu đỏ hoặc chữ "Failed".
 3. Bấm vào bản lỗi để xem **Build log** (nhật ký build). Kéo xuống cuối, tìm dòng có chữ `error` hoặc `Error`.
 4. Gửi ảnh chụp hoặc chép vài dòng lỗi đó cho người hỗ trợ (hoặc cho Claude) để sửa.
@@ -65,6 +65,6 @@ Cách thủ công dự phòng (nếu tự động không gắn được):
 
 ## Các lỗi thường gặp
 
-- **Lỗi về tên Worker không khớp:** đảm bảo tên Worker trên Cloudflare là `tamlyhoc`, giống `name` trong `wrangler.jsonc`.
+- **Lỗi về tên Worker không khớp:** đảm bảo tên Worker trên Cloudflare là `tam-ly-hoc-web`, giống `name` trong `wrangler.jsonc`.
 - **Lỗi phiên bản Node:** dự án cần Node 22.23.4 trở lên. Môi trường build mặc định dùng Node 24.22.1 nên thường không gặp lỗi này. Nếu cần chọn phiên bản khác, đặt biến `NODE_VERSION` hoặc tạo file `.node-version` ở gốc kho (ghi số phiên bản đầy đủ nếu cần chắc chắn).
 - **Mở tamlyhoc.fyi bị lỗi chứng chỉ:** đợi thêm vài phút sau khi gắn Custom Domain rồi thử lại.

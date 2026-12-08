@@ -1,0 +1,125 @@
+/* Hero trang chủ (SPEC 13e). Màu theo biến để đạt tương phản ở sáng/tối. */
+:root {
+  --h-sky: #e3f1ea; --h-sky2: #fbf1d9; --h-sun: #f4c566;
+  --h-hill1: #bfe0c4; --h-hill2: #a5d0ae; --h-hill3: #8fc29c;
+  --h-road: #f7e8bf; --h-road-e: #dcc27a;
+  --h-st: #ffffff; --h-st-line: #1f4e5f; --h-n: #1f4e5f; --h-st-has: #fff3d6;
+  --h-pill: #1f4e5f; --h-pill-fg: #ffffff;
+  --h-leaf: #2f7d4f; --h-trunk: #9a6b3a; --h-tree: #6fb07f; --h-cloud: #ffffff;
+  --h-ok: #14532d; --h-doing: #b45309; --h-mk-fg: #ffffff; --h-hover: rgba(31, 78, 95, 0.1);
+  --h-roof: #d98b5f; --h-wood: #b98650;
+}
+:root[data-theme='dark'] {
+  --h-sky: #15262b; --h-sky2: #1c2f2d; --h-sun: #e9c46a;
+  --h-hill1: #234536; --h-hill2: #1c382c; --h-hill3: #16302a;
+  --h-road: #55645a; --h-road-e: #7a8d80;
+  --h-st: #1b2428; --h-st-line: #8fcde0; --h-n: #e8edef; --h-st-has: #3b2d0f;
+  --h-pill: #0d1a1f; --h-pill-fg: #e8edef;
+  --h-leaf: #7fd19a; --h-trunk: #7a5a35; --h-tree: #2f5d45; --h-cloud: #31444a;
+  --h-ok: #9be3b0; --h-doing: #f2b866; --h-mk-fg: #0d1a1f; --h-hover: rgba(143, 205, 224, 0.14);
+  --h-roof: #b3714d; --h-wood: #8a6a45;
+}
+.hero-scene .hero-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.hero-scene { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+.hs-wide > svg, .hs-tall > svg { display: block; width: 100%; height: auto; }
+.hero-scene a { cursor: pointer; text-decoration: none; }
+.hero-scene a:focus-visible { outline: none; }
+.hs-tall, .hs-tiles { display: none; }
+.hs-wide svg { overflow: hidden; }
+
+/* nền cảnh */
+.sky { fill: var(--h-sky); stroke: var(--border); stroke-width: 1; }
+.sun { fill: var(--h-sun); }
+.cloud ellipse { fill: var(--h-cloud); }
+.hill1 { fill: var(--h-hill1); }
+.hill2 { fill: var(--h-hill2); }
+.hill3 { fill: var(--h-hill3); }
+.road-e { fill: none; stroke: var(--h-road-e); stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
+.road { fill: none; stroke: var(--h-road); stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
+.hs-tall .road-e { stroke-width: 28; }
+.hs-tall .road { stroke-width: 22; }
+.tree rect { fill: var(--h-trunk); }
+.tree circle { fill: var(--h-tree); }
+.i-stroke { fill: none; stroke: var(--h-st-line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.flag-c { fill: var(--h-doing); }
+
+/* viên thuốc nhãn */
+.stage rect { fill: var(--h-pill); }
+.stage text { fill: var(--h-pill-fg); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.hs-tall .stage text { text-anchor: start; }
+.hs-tall .stage text.r { text-anchor: end; font-weight: 400; font-size: 14px; }
+.pill { fill: var(--h-pill); }
+.pill-t { fill: var(--h-pill-fg); font-size: 16px; font-weight: 600; text-anchor: middle; }
+.plat { fill: var(--h-hill2); }
+
+/* biểu tượng */
+.i-card { fill: var(--h-st); } .i-line { stroke: var(--h-st-line); stroke-width: 2.5; stroke-linejoin: round; }
+.i-wood { fill: var(--h-wood); } .i-ink { fill: var(--h-st-line); } .i-sky { fill: var(--h-sky); } .i-roof { fill: var(--h-roof); }
+
+/* đồ vật và trạm */
+.hit { fill: transparent; stroke: none; }
+.obj:hover .hit { fill: var(--h-hover); }
+.obj:focus-visible .hit { stroke: var(--focus); stroke-width: 4; }
+.st { fill: var(--h-st); stroke: var(--h-st-line); stroke-width: 3; }
+.hs:not(.has) .st { stroke-dasharray: 5 4; }
+.hs.has .st { fill: var(--h-st-has); stroke-width: 4; }
+.ring { fill: none; stroke: none; }
+.hs:hover .st { stroke-width: 5; }
+.hs:focus-visible .ring { stroke: var(--focus); stroke-width: 5; }
+.hs:focus-visible .st { stroke-width: 4; }
+.n { fill: var(--h-n); font-size: 18px; font-weight: 600; text-anchor: middle; }
+.stem { fill: none; stroke: var(--h-leaf); stroke-width: 3; stroke-linecap: round; }
+.leaf { fill: var(--h-leaf); }
+.mk { display: none; }
+.mc-ok, .mc-do { stroke: var(--h-st); stroke-width: 2; }
+.mc-ok { fill: var(--h-ok); }
+.mp { fill: none; stroke: var(--h-mk-fg); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mc-do { fill: var(--h-doing); }
+.mdot { fill: var(--h-mk-fg); }
+[data-st='done'] .m-done, [data-st='doing'] .m-doing { display: inline; }
+
+/* bản dọc */
+.hs-tall .hit { stroke: none; }
+.hs-tall .hs:hover .hit { fill: var(--h-hover); }
+.hs-tall .hs:focus-visible .hit { stroke: var(--focus); stroke-width: 3; }
+.lb { fill: var(--fg); font-size: 15px; font-weight: 600; }
+.stl { font-size: 13px; font-weight: 400; fill: var(--muted); }
+.hs.has .stl { fill: var(--h-ok); font-weight: 600; }
+
+.hs-cap { margin: 0.5rem 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; min-height: 3.2em; }
+
+/* thẻ các góc (màn hẹp) */
+.hs-tiles ul { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.hs-tiles a { display: flex; align-items: center; gap: 0.5rem; min-height: 56px; padding: 0.35rem 0.6rem; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; color: var(--fg); font-weight: 600; text-decoration: none; line-height: 1.25; font-size: 0.95rem; }
+.hs-tiles a:focus-visible { outline: 3px solid var(--focus); }
+.hs-tiles svg { flex: none; width: 34px; height: 34px; }
+.hs-tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.hs-list { margin: 0.75rem 0 0; }
+.hs-list summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--accent); }
+.hs-list ol, .hs-list ul { padding-left: 1.6rem; margin: 0 0 0.5rem; }
+.hs-list li { margin-bottom: 0.1rem; }
+.hs-list a { display: inline-flex; align-items: center; min-height: 44px; }
+.hs-list h3 { margin: 0.75rem 0 0.1rem; }
+.hs-list .soon-t { color: var(--muted); font-size: 0.85rem; }
+
+/* biểu tượng cạnh thẻ liên kết ở trang chủ */
+.ic-card { display: flex; gap: 0.75rem; align-items: flex-start; }
+.ic-card svg { flex: none; margin-top: 0.4rem; }
+
+@media (max-width: 760px) {
+  .hs-wide { display: none; }
+  .hs-tall { display: block; max-width: 420px; margin: 0 auto; }
+  .hs-tiles { display: block; max-width: 420px; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp { transform-box: fill-box; transform-origin: 50% 100%; animation: hs-sway 4.5s ease-in-out infinite; }
+  @keyframes hs-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+}
+@media print { .hero-scene { display: none; } }
+.home-intro { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+.home-intro .lead { font-size: 1.05rem; }
+.hero-scene { margin-top: 0.5rem; }
+main > .hero-scene { margin-bottom: 0.5rem; }

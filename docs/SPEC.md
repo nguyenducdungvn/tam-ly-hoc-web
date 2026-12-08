@@ -226,3 +226,11 @@ Tối thiểu: (1) dòng thời gian lịch sử tương tác (bài 2–6); (2) 
 - **Cấu hình:** một tệp dữ liệu danh sách tài khoản nhận (ngân hàng, BIN, số TK, tên). Danh sách rỗng thì toàn bộ tính năng tắt. Tài khoản do anh Dũng quyết (đề xuất mở tài khoản riêng, không dùng tài khoản lương, vì repo công khai).
 - **Không làm:** nút mở thẳng ứng dụng ngân hàng (chưa có chuẩn deeplink chính thức xác minh được; phụ thuộc dịch vụ bên thứ ba).
 - Cập nhật /rieng-tu/ cho các khóa lưu mới.
+
+### 13e. Trang chủ có hình lộ trình và nút về đầu trang (anh Dũng yêu cầu ngày 08/12/2026)
+Anh Dũng: trang chủ "toàn chữ, hơi chán"; muốn hình phù hợp, đặt lộ trình lên hình để bấm xem; nút về đầu trang luôn hiện; tham khảo phong cách trang chủ gieomamsuckhoe.com (trang của anh: cảnh minh họa phẳng, màu dịu, các đồ vật trong cảnh bấm được để mở từng góc của web, nhãn chữ nhỏ dưới mỗi đồ vật).
+- **Hero minh họa SVG tự vẽ** (không chép hình của trang tham khảo, chỉ học phong cách): một cảnh "con đường lên đồi" hoặc tương đương mang ý học dần lên; 4 chặng = 4 học kỳ, 22 viên đá/trạm = 22 học phần, mỗi trạm là liên kết tới trang học phần nếu đã có bài, hoặc tới mục tương ứng trên /lo-trinh/; trạm đã có bài nổi bật (ví dụ mầm lá), trạm chưa có ghi rõ "sắp có" bằng chữ khi chạm/di chuột; trạm học phần người học đánh dấu "Đã xong"/"Đang học" (dữ liệu tiến độ hiện có trong trình duyệt) hiện dấu ✓/● tương ứng.
+- Thêm vài đồ vật bấm được trong cảnh dẫn tới các góc chính: Hướng dẫn, Bài cho cả nhà (tầng phổ thông), Ứng dụng, Thuật ngữ, Giới thiệu; mỗi đồ vật có nhãn chữ.
+- Màn hình hẹp (360px): bố cục dọc, nhãn đọc được, vùng bấm ≥44px; có danh sách liên kết văn bản thay thế (cho trình đọc màn hình và khi không có JS). Sáng/tối, tương phản ≥4.5:1 cho chữ, reduced-motion. Không tải tài nguyên ngoài; SVG nhẹ (≤ 40 KB chưa nén).
+- Sửa tiêu đề trang chủ: bỏ "Đang xây dựng", giữ giới thiệu ngắn hai tầng, nút bắt đầu học.
+- **Nút về đầu trang** trên mọi trang: cố định góc dưới phải, luôn hiện, ≥44px, có nhãn cho trình đọc màn hình, không che nội dung quan trọng hay hộp mời cà phê, bàn phím dùng được, cuộn mượt trừ khi reduced-motion; đưa focus về đầu trang.

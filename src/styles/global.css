@@ -209,3 +209,17 @@ h2[id], h3[id], section[id] { scroll-margin-top: 1rem; }
 .compare h4 { margin: 0.25rem 0 0.5rem; font-size: 1.05rem; }
 .compare ul { padding-left: 1.2rem; }
 .vals li { margin-bottom: 0.4rem; }
+
+/* Nút về đầu trang (SPEC 13e): cố định góc dưới phải, luôn hiện */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.to-top {
+  position: fixed; z-index: 5; width: 52px; height: 52px; border-radius: 50%;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: center;
+  background: var(--btn-bg); color: var(--btn-fg); border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); text-decoration: none;
+}
+.to-top:hover { filter: brightness(1.1); }
+.to-top:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media print { .to-top { display: none; } }
+footer.site .wrap { padding-bottom: calc(1rem + 52px + 1rem); }

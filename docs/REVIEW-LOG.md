@@ -133,3 +133,10 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Cần người thật: quét QR bằng app ngân hàng thật khi có tài khoản nhận; xem hộp mời bằng mắt ở 360px.
 ### Vòng 2: PASS (sau khi agent chủ sửa lỗi duy nhất, kiểm lại bằng grep và npm test).
 - 08/12/2026: anh Dũng gửi tài khoản riêng SHB (thay tài khoản BIDV, không dùng tài khoản lương). Đã điền vào src/data/moi-cafe.ts, thêm BIN SHB 970443; buildVietQR không số tiền ra trùng khớp từng ký tự với mã QR tĩnh do SHB cấp. build/check/test 8/8 OK.
+
+---
+
+## Hạng mục 3e: Trang chủ có hình lộ trình + nút về đầu trang (SPEC §13e)
+### Vòng 1 (08/12/2026), implementer
+- Hero SVG "con đường lên đồi" (22 trạm, 4 HK, 5 đồ vật có nhãn), bản dọc ≤760px, danh sách thay thế; dấu tiến độ ✓/●; bỏ "Đang xây dựng"; nút về đầu trang 52px mọi trang. Tự kiểm: build/check/test, Playwright 360/768/1280 sáng/tối, Lighthouse mobile 100/100/96/100. Agent chủ đã xem ảnh 1280 sáng và 360 tối.
+### Vòng 1 (08/12/2026), reviewer: PASS ([B] 9/9; 22 trạm khớp curriculum; tương phản SVG ≥6,57; Lighthouse 100/100/96/100). Agent chủ sửa gợi ý [N] WCAG 2.5.3: aria-label trạm bắt đầu bằng chữ hiển thị (số + tên).

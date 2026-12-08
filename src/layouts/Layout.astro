@@ -62,7 +62,7 @@ const footNav = [
       })();
     </script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
     <header class="site">
       <div class="wrap">
@@ -98,6 +98,7 @@ const footNav = [
       </div>
     </details>
     <main id="noi-dung" data-pagefind-body={search ? "" : undefined}>
+      <slot name="hero" />
       <div class="wrap">
         <slot />
       </div>
@@ -116,8 +117,13 @@ const footNav = [
         <p>© tamlyhoc.fyi</p>
       </div>
     </footer>
+    <a class="to-top" href="#top" data-to-top title="Về đầu trang">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M5.5 12.5L12 6l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="vh">Về đầu trang</span>
+    </a>
     <script>
       import '../scripts/app';
+      import '../scripts/to-top';
     </script>
     {counter && <script>
       import '../scripts/counter';

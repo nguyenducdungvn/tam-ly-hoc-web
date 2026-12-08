@@ -1,61 +1,61 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
 import Progress from '../components/Progress.astro';
-import { semesters, totalCredits } from '../data/curriculum';
+import { totalCredits } from '../data/curriculum';
+
+const more = [
+  ['/chuong-trinh/', 'Chương trình học', 'Vì sao có 22 học phần, và mỗi học phần giúp bạn làm được gì.', 'plan'],
+  ['/lo-trinh/', 'Lộ trình và tiến độ', 'Đánh dấu học phần chưa học, đang học hoặc đã xong.', 'plan'],
+  ['/ung-dung/', 'Ứng dụng minh họa', '13 tình huống đời sống và công việc.', 'app'],
+  ['/rieng-tu/', 'Quyền riêng tư', 'Dữ liệu của bạn lưu ở đâu.', 'lock'],
+];
 ---
 
-<Layout title="Đang xây dựng" current="/">
-  <p><span class="badge">Đang xây dựng</span></p>
-  <h1>Tâm lý học tự học</h1>
-  <p>
-    Đây là website tự học Tâm lý học bằng tiếng Việt, làm cho bản thân, bạn bè và gia đình. Mục đích
-    là hiểu biết và áp dụng vào đời sống gia đình. Website không cấp bằng và không thay thế tư vấn
-    hoặc trị liệu.
-  </p>
-  <p>
-    Website đang được xây dựng từng học phần. <strong>Học phần 1, Nhập môn Tâm lý học và lịch sử ngành, đã có bài</strong>:
-    sáu bài giảng chuyên sâu, ba bài ngắn cho cả nhà, câu tự kiểm tra, thẻ ghi nhớ và bảng thuật ngữ.
-  </p>
-  <p>
-    <a class="btn" href="/hoc-phan/nhap-mon/">Học phần 1 (tầng Chuyên sâu)</a>
-    <a class="btn secondary" href="/pho-thong/">Bài cho cả nhà (tầng Phổ thông)</a>
-  </p>
+<Layout current="/">
+  <Fragment slot="hero">
+    <div class="home-intro">
+      <h1>Tâm lý học tự học</h1>
+      <p class="lead">
+        Website tự học Tâm lý học bằng tiếng Việt, làm cho bản thân, bạn bè và gia đình. Hai tầng nội dung:
+        {" "}<strong>Chuyên sâu</strong> (theo khung {totalCredits} tín chỉ) và <strong>Phổ thông</strong> (bài ngắn cho cả nhà).
+      </p>
+      <p class="btn-row">
+        <a class="btn" href="/hoc-phan/nhap-mon/">Bắt đầu Học phần 1</a>
+        <a class="btn secondary" href="/pho-thong/">Bài cho cả nhà</a>
+      </p>
+    </div>
+    <Hero />
+  </Fragment>
 
   <h2>Chọn tầng nội dung</h2>
-  <p class="muted">Bấm nút để chọn tầng mặc định cho bạn (lưu trong trình duyệt này; bấm lần nữa để bỏ chọn).</p>
+  <p class="muted">Bấm nút để chọn tầng mặc định (lưu trong trình duyệt này; bấm lần nữa để bỏ chọn).</p>
   <div class="tiers">
     <section class="card">
       <h3>Chuyên sâu</h3>
-      <p>
-        Theo khung {totalCredits} tín chỉ, có đối chiếu chương trình cử nhân Tâm lý học trong nước và
-        chuẩn đầu ra quốc tế. Không cấp bằng.
-      </p>
+      <p>Theo khung {totalCredits} tín chỉ, đối chiếu chương trình cử nhân trong nước và chuẩn quốc tế. Không cấp bằng.</p>
       <button type="button" class="btn secondary" data-tier-set="chuyen-sau" aria-pressed="false">Chọn tầng Chuyên sâu</button>
     </section>
     <section class="card">
       <h3>Phổ thông</h3>
-      <p>
-        Dành cho cả gia đình nhiều thế hệ: bài ngắn, ít thuật ngữ, ví dụ đời sống Việt Nam, chữ to,
-        dễ thao tác.
-      </p>
+      <p>Cho cả gia đình nhiều thế hệ: bài ngắn, ít thuật ngữ, ví dụ đời sống Việt Nam, chữ to.</p>
       <button type="button" class="btn secondary" data-tier-set="pho-thong" aria-pressed="false">Chọn tầng Phổ thông</button>
     </section>
   </div>
 
-  <h2>Tiến độ của bạn ({totalCredits} tín chỉ)</h2>
+  <h2>Tiến độ của bạn</h2>
   <Progress />
   <p class="muted" data-pagefind-ignore data-doing></p>
-  {semesters.map((s) => <Progress sem={s.id} />)}
-  <p><a class="btn" href="/lo-trinh/">Xem lộ trình 4 học kỳ và đánh dấu tiến độ</a></p>
+  <p><a class="btn secondary" href="/lo-trinh/">Xem lộ trình và đánh dấu tiến độ</a></p>
   <p class="muted">Tiến độ chỉ lưu trong trình duyệt của bạn, không gửi lên máy chủ.</p>
 
   <h2>Khám phá thêm</h2>
   <ul class="link-cards">
-    <li><a href="/thuat-ngu/">Thuật ngữ Anh–Việt</a><p>Các thuật ngữ của học phần đã có bài, kèm định nghĩa ngắn.</p></li>
-    <li><a href="/chuong-trinh/">Chương trình học</a><p>Vì sao có 22 học phần, thứ tự 4 học kỳ, và mỗi học phần giúp bạn làm được gì.</p></li>
-    <li><a href="/huong-dan/">Hướng dẫn sử dụng</a><p>Từng bước dùng website, và cách học một bài.</p></li>
-    <li><a href="/ung-dung/">Ứng dụng minh họa</a><p>13 tình huống (6 đời sống, 7 công việc) và mục nghề nghiệp dùng chuyên môn tâm lý học: kiến thức có thể giúp gì.</p></li>
-    <li><a href="/gioi-thieu/">Giới thiệu và miễn trừ</a><p>Tầm nhìn, sứ mệnh, giá trị và những lưu ý khi dùng nội dung.</p></li>
-    <li><a href="/rieng-tu/">Quyền riêng tư</a><p>Dữ liệu của bạn lưu ở đâu.</p></li>
+    {more.map(([href, t, d, ic]) => (
+      <li class="ic-card">
+        <svg width="44" height="44" aria-hidden="true" focusable="false"><use href={`#ic-${ic}`} /></svg>
+        <div><a href={href}>{t}</a><p>{d}</p></div>
+      </li>
+    ))}
   </ul>
 </Layout>

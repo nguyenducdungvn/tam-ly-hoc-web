@@ -14,11 +14,11 @@ Website tự học Tâm lý học bằng tiếng Việt cho anh Dũng, bạn bè
 | Tầng | Ai | Đặc điểm nội dung |
 |---|---|---|
 | **Chuyên sâu** | Anh Dũng và một số bạn bè | Khung 66 tín chỉ, đủ nội dung các học phần cốt lõi của chương trình cử nhân Tâm lý học; thuật ngữ kèm tiếng Anh |
-| **Phổ thông** | Gia đình ba thế hệ: vợ chồng (khoảng 46 tuổi), các con (khoảng 20, 18, 12 tuổi), ông bà (khoảng 75, 72 tuổi) | Bài ngắn, ít thuật ngữ, ví dụ đời sống Việt Nam, chữ to, thao tác đơn giản |
+| **Phổ thông** | Gia đình ba thế hệ: vợ chồng, các con (cả tuổi thiếu niên và người trưởng thành), ông bà cao tuổi | Bài ngắn, ít thuật ngữ, ví dụ đời sống Việt Nam, chữ to, thao tác đơn giản |
 
 - **Nhịp học:** tự do, không ép lịch theo tuần. Kế hoạch học trong mỗi học phần ghi "khối lượng ước tính" (giờ) thay cho "tuần thứ mấy".
 - **Tiếng Anh:** người học hầu như không đọc tiếng Anh. Vì vậy website phải **tự viết bài giảng tiếng Việt đầy đủ**, không chỉ tóm tắt rồi trỏ sang sách ngoại. Nguồn tiếng Anh chỉ dùng để dẫn chứng; ưu tiên giới thiệu tài liệu tiếng Việt khi có.
-- **Thông tin gia đình** ở trên chỉ dùng để chọn hoạt động phù hợp; **không** đưa tên, năm sinh hay chi tiết nhận diện lên website hoặc mã nguồn.
+- **Thông tin gia đình** chỉ dùng để chọn hoạt động phù hợp; **không** đưa tên, năm sinh hay chi tiết nhận diện lên website hoặc mã nguồn.
 
 ## 3. "Chuẩn" của khung 66 tín chỉ nghĩa là gì
 

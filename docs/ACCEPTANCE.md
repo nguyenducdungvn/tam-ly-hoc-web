@@ -76,7 +76,7 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | D2 | B | Không hướng dẫn chẩn đoán, gán nhãn hay "phân tích" người thân bằng thuật ngữ lâm sàng | Tìm cụm từ chẩn đoán, gán nhãn |
 | D3 | B | Không có kỹ thuật trị liệu sâu cho người thân (chấn thương, rối loạn) | Đọc nội dung |
 | D4 | B | Có hộp cảnh báo tìm chuyên gia khi có dấu hiệu nghiêm trọng (trầm cảm kéo dài, tự hại, bạo lực, xung đột không kiểm soát được, dấu hiệu sa sút trí nhớ ở người cao tuổi), kèm nơi liên hệ có thật | Kiểm tra sự hiện diện, kiểm tra số/địa chỉ liên hệ |
-| D5 | B | Hoạt động phù hợp từng nhóm: con 12 tuổi không bị ép, không dùng làm công cụ kiểm tra đánh giá; con đã trưởng thành được đối xử như người lớn ngang hàng; hoạt động với ông bà nhẹ nhàng, tôn trọng | Đọc phần dành cho từng nhóm |
+| D5 | B | Hoạt động phù hợp từng nhóm: con ở tuổi thiếu niên không bị ép, không dùng làm công cụ kiểm tra đánh giá; con đã trưởng thành được đối xử như người lớn ngang hàng; hoạt động với ông bà nhẹ nhàng, tôn trọng | Đọc phần dành cho từng nhóm |
 | D6 | B | Mỗi hoạt động có phần "phản tư của tôi", gồm cả điều làm chưa tốt | Kiểm tra mẫu nhật ký |
 | D7 | B | Mỗi trang có dòng miễn trừ: "Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn" | Mở các trang |
 

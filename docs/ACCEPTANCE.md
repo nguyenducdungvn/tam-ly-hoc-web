@@ -59,6 +59,19 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | B8 | N | Có ví dụ gần gũi với đời sống người Việt trong bài chuyên sâu | Đọc nội dung |
 | B9 | N | Ưu tiên giới thiệu tài liệu tiếng Việt có thật khi có; nếu chỉ có tài liệu tiếng Anh thì ghi rõ | Đọc danh mục tài liệu |
 
+## H. Trang giới thiệu và hướng dẫn (Hạng mục 2b)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| H1 | B | /huong-dan/ hướng dẫn đủ mọi tính năng đang có trên web (lộ trình, tiến độ, hồ sơ, tìm kiếm, cỡ chữ/sáng tối, cài điện thoại, xuất/nhập/xóa) bằng các bước đánh số, khớp đúng giao diện thật | Làm theo từng bước trên web |
+| H2 | B | /huong-dan/ có quy trình học một bài (7 bước theo SPEC mục 11), có phiên bản cho tầng Chuyên sâu và tầng Phổ thông; tính năng chưa có (tự kiểm tra, flashcard, nhật ký) ghi rõ "sắp có" | Đọc, đối chiếu tính năng thật |
+| H3 | B | /chuong-trinh/ giải thích lý do của 22 học phần và thứ tự 4 học kỳ, các tầng kiến thức, và cho **cả 22** học phần một câu "học xong xây dựng được gì" kèm mục tiêu APA (1–5) | Đếm 22 mục, đối chiếu CURRICULUM.md |
+| H4 | B | /ung-dung/ có ≥ 6 tình huống đủ 6 nhóm trong SPEC; mỗi tình huống có cột "chưa học" và "sau khi học", học phần liên quan, ít nhất 1 khái niệm có nguồn trong SOURCES.md | Đếm, truy nguồn |
+| H5 | B | /ung-dung/ ghi rõ là ví dụ minh họa, không hứa kết quả, không phán xét người "chưa học"; tuân thủ D1–D5 (không chẩn đoán, không gán nhãn người thân) | Đọc, tìm cụm từ chẩn đoán/gán nhãn |
+| H6 | B | /gioi-thieu/ có Tầm nhìn, Sứ mệnh, Giá trị đúng bản trong SPEC mục 11 (hoặc bản anh Dũng đã sửa) | Đối chiếu |
+| H7 | B | Các trang mới có trong điều hướng (header không quá 6 mục; mục còn lại vào trang chủ hoặc chân trang), có trong tìm kiếm, có trong service worker để đọc offline | Mở điều hướng, tìm thử, thử offline |
+| H8 | N | Mỗi trang dài có mục lục đầu trang với link nhảy tới từng phần | Mở trang |
+
 ## C. Độ chính xác khoa học và nguồn
 
 | ID | Mức | Tiêu chí | Cách kiểm tra |

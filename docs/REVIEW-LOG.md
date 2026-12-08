@@ -62,3 +62,8 @@ Duyệt ngày 08/12/2026 (anh Dũng bổ sung logo, font tiếng Việt, hồ s�
 - Reviewer: [B] 16/16, [N] 7/7. Mọi link/nút đứng riêng ≥ 44px; tương phản /rieng-tu/ thấp nhất 7,33:1; font trang đầu 65,3 KB; Lighthouse mobile "/" và "/rieng-tu/": 100/100/100/100, LCP 0,8 s (server tĩnh).
 - Agent chủ kiểm link github.com/bettergui/BeVietnamPro: kho có thật, đúng dự án font, giấy phép OFL-1.1.
 - Cần người thật xem lại: cài PWA thật trên Android/iPhone; cảm quan logo; trình đọc màn hình thật; Lighthouse trên tamlyhoc.fyi.
+
+---
+
+## Hạng mục 2b: Trang giới thiệu và hướng dẫn (hướng dẫn sử dụng, cách học, tổng quan chương trình, ứng dụng minh họa, tầm nhìn/sứ mệnh/giá trị)
+Duyệt ngày 08/12/2026 theo yêu cầu anh Dũng. Tiêu chí chấm: H1–H8, B5, B6, C1–C5, C7, D1, D2, D5, D7, E2, F1, F2, F3, F4, F7.

@@ -114,6 +114,7 @@ Tổng: HK1 15 + HK2 18 + HK3 18 + HK4 15 = **66 tín chỉ**. Phủ đủ 11/11
 Thứ tự hạng mục trong GĐ1 (mỗi hạng mục qua implementer → reviewer, tối đa 3 vòng):
 1. GĐ0 hạ tầng và triển khai
 2. Khung web, giao diện, **logo**, **font tiếng Việt tự lưu trữ**, cỡ chữ, sáng/tối, PWA (cài lên điện thoại), tìm kiếm, **hồ sơ người học** và **theo dõi tiến độ theo học phần** (bổ sung theo yêu cầu anh Dũng 08/12/2026)
+2b. **Trang giới thiệu và hướng dẫn** (bổ sung theo yêu cầu anh Dũng 08/12/2026, xem mục 11)
 3. Tiến độ chi tiết theo bài, tự kiểm tra, nhật ký, flashcard (phần lưu trong trình duyệt)
 4. Học phần mẫu 1: Nhập môn và lịch sử ngành (cả hai tầng)
 5. Học phần mẫu 2: Phát triển suốt đời (cả hai tầng) và 6 hoạt động gia đình
@@ -148,3 +149,25 @@ Thứ tự hạng mục trong GĐ1 (mỗi hạng mục qua implementer → revie
 1. Anh đã có danh sách khung 66 tín chỉ riêng chưa, hay dùng bảng đề xuất ở mục 3.1?
 2. Anh đồng ý để bài viết diễn đàn lưu trên máy chủ (mục 5) không?
 3. Danh sách email được vào khu gia đình và diễn đàn: anh sẽ tự thêm trong Cloudflare hay gửi em để em ghi vào hướng dẫn?
+
+## 11. Trang giới thiệu và hướng dẫn (Hạng mục 2b, duyệt 08/12/2026)
+
+| Trang | Nội dung |
+|---|---|
+| /huong-dan/ | Hướng dẫn sử dụng website (từng tính năng: lộ trình, tiến độ, hồ sơ, tìm kiếm, cỡ chữ, cài lên điện thoại, xuất/xóa dữ liệu) và **cách học một bài** theo quy trình: đọc mục tiêu → học bài → tự kiểm tra → ôn flashcard → viết phản tư → thực hành (nếu có) → đánh dấu hoàn thành. Có hướng dẫn riêng cho tầng Chuyên sâu và tầng Phổ thông. |
+| /chuong-trinh/ | Tổng quan chương trình: ý nghĩa; vì sao có 22 học phần và thứ tự 4 học kỳ; các **tầng kiến thức** (nền tảng khoa học và phương pháp → các quá trình tâm lý → con người phát triển, nhân cách, xã hội → sức khỏe tâm thần và đánh giá → ứng dụng gia đình, giáo dục, tổ chức); với **mỗi học phần**: "học xong, anh/chị xây dựng được gì" (1–2 câu) và mục tiêu APA liên quan. |
+| /ung-dung/ | Ứng dụng minh họa: ít nhất 6 tình huống đời sống (vợ chồng; con tuổi thiếu niên; con đã trưởng thành; ông bà cao tuổi; bản thân; công việc). Mỗi tình huống so sánh "Cách phản ứng thường gặp khi chưa có kiến thức" với "Cách tiếp cận sau khi học", nêu học phần liên quan và khái niệm có nguồn. Ghi rõ đây là ví dụ minh họa, không hứa kết quả. |
+| /gioi-thieu/ | Thêm **Tầm nhìn, Sứ mệnh, Giá trị** (bản nháp dưới, chủ dự án có thể sửa). |
+
+**Bản nháp Tầm nhìn, Sứ mệnh, Giá trị** (agent chủ viết, chờ anh Dũng góp ý):
+- **Tầm nhìn:** Mỗi gia đình Việt có ít nhất một người hiểu tâm lý học đủ vững để lắng nghe, thấu hiểu và cùng người thân lớn lên.
+- **Sứ mệnh:** Mang kiến thức tâm lý học chuẩn mực, có nguồn rõ ràng, bằng tiếng Việt dễ hiểu và miễn phí, để mỗi người tự học theo nhịp riêng và áp dụng an toàn vào đời sống gia đình.
+- **Giá trị:**
+  1. *Chính xác:* mọi khẳng định có nguồn; điều chưa chắc thì nói là chưa chắc.
+  2. *Tôn trọng:* thực hành với người thân luôn tự nguyện, không chẩn đoán, không gán nhãn.
+  3. *Riêng tư:* dữ liệu cá nhân ở lại trong máy người học.
+  4. *Khiêm tốn:* biết giới hạn của việc tự học; khi cần thì tìm chuyên gia.
+  5. *Học suốt đời:* học theo nhịp của mình, không so sánh, không chạy đua.
+  6. *Gần gũi:* ví dụ từ đời sống gia đình Việt Nam, ba thế hệ cùng học được.
+
+**Bộ đếm người xem:** chờ anh Dũng chọn phương án (đếm ẩn danh hiện công khai / chỉ chủ dự án xem / chưa làm). Chưa thuộc hạng mục 2b cho tới khi chốt.

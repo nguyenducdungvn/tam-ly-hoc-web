@@ -132,3 +132,4 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Lỗi [B]: tệp test chứa số tài khoản thật (do agent chủ giao test theo mã tĩnh thật). Agent chủ đã sửa: dùng số giả 1234567890, CRC tính độc lập; grep số thật trong repo = 0; npm test 8/8. Chưa commit trước đó nên không lọt vào lịch sử git.
 - Cần người thật: quét QR bằng app ngân hàng thật khi có tài khoản nhận; xem hộp mời bằng mắt ở 360px.
 ### Vòng 2: PASS (sau khi agent chủ sửa lỗi duy nhất, kiểm lại bằng grep và npm test).
+- 08/12/2026: anh Dũng gửi tài khoản riêng SHB (thay tài khoản BIDV, không dùng tài khoản lương). Đã điền vào src/data/moi-cafe.ts, thêm BIN SHB 970443; buildVietQR không số tiền ra trùng khớp từng ký tự với mã QR tĩnh do SHB cấp. build/check/test 8/8 OK.

@@ -1,5 +1,5 @@
 // Cấu hình "Mời cà phê" (docs/SPEC.md mục 13d).
-// Danh sách tài khoản nhận để RỖNG cho tới khi chủ dự án quyết định: rỗng thì hộp mời không hiện
+// Danh sách tài khoản nhận rỗng thì hộp mời không hiện (phần chấm sao vẫn chạy).
 // (phần chấm sao vẫn chạy). Repo công khai: KHÔNG ghi số tài khoản/tên thật vào đây nếu chưa chắc chắn muốn công khai.
 // Cách thêm: điền một phần tử {nganHang, bin, soTaiKhoan, chuTaiKhoan}; bin lấy từ bảng dưới (không dấu, IN HOA cho tên chủ TK).
 
@@ -24,6 +24,7 @@ export const binNganHang: Record<string, string> = {
   Sacombank: '970403',
   VIB: '970441',
   HDBank: '970437',
+  SHB: '970443', // đối chiếu bằng mã QR tĩnh do SHB cấp (08/12/2026)
 };
 
 // Chỉ để kiểm thử: build với PUBLIC_CAFE_TEST=1 nạp một tài khoản giả. Bản build thường không chứa nó.
@@ -32,7 +33,12 @@ const thu: TaiKhoan[] =
     ? [{ nganHang: 'Vietcombank', bin: binNganHang.Vietcombank, soTaiKhoan: '0000000000', chuTaiKhoan: 'TEN THU' }]
     : [];
 
-export const taiKhoan: TaiKhoan[] = [...thu];
+// Tài khoản nhận do chủ dự án cung cấp ngày 08/12/2026 (tài khoản riêng cho mời cà phê, đồng ý công khai).
+const that: TaiKhoan[] = [
+  { nganHang: 'SHB', bin: binNganHang.SHB, soTaiKhoan: '0983041223', chuTaiKhoan: 'NGUYEN DUC DUNG' },
+];
+
+export const taiKhoan: TaiKhoan[] = thu.length ? thu : that;
 
 export const noiDungCK = 'Moi cafe tamlyhoc';
 export const mucTien = [20000, 50000, 100000, 200000];

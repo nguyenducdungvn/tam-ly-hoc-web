@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Tìm kiếm" current="/tim-kiem/" search={false} description="Tìm trong website, gõ có dấu hoặc không dấu đều được.">
+  <h1>Tìm kiếm</h1>
+  <p>Gõ có dấu hoặc không dấu đều được, ví dụ "tam ly" sẽ ra "tâm lý". Việc tìm chạy ngay trên máy bạn.</p>
+  <div id="tim-kiem" data-pagefind-ignore>
+    <p class="muted" id="tk-loading">Đang tải ô tìm kiếm...</p>
+    <noscript><p class="noscript">Tìm kiếm cần bật JavaScript.</p></noscript>
+  </div>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" onerror="this.remove()" />
+  <script is:inline>
+    (function () {
+      var s = document.createElement('script');
+      s.src = '/pagefind/pagefind-ui.js';
+      s.onload = function () {
+        document.getElementById('tk-loading').remove();
+        new PagefindUI({
+          element: '#tim-kiem',
+          showImages: false,
+          showSubResults: true,
+          pageSize: 8,
+          // Cắt phần chữ ẩn (dạng không dấu của từ có "đ", thêm lúc build) khỏi đoạn trích.
+          processResult: function (r) {
+            function cut(t) {
+              var i = t ? t.indexOf('~~') : -1;
+              if (i < 0) return t;
+              var head = t.slice(0, i).replace(/\s+$/, '');
+              return head.replace(/<mark>\s*$/, '') || 'Khớp từ khóa trong trang này';
+            }
+            r.excerpt = cut(r.excerpt);
+            (r.sub_results || []).forEach(function (x) { x.excerpt = cut(x.excerpt); });
+            return r;
+          },
+          resetStyles: false,
+          translations: {
+            placeholder: 'Nhập từ cần tìm',
+            clear_search: 'Xóa',
+            load_more: 'Xem thêm kết quả',
+            search_label: 'Tìm trong website',
+            filters_label: 'Bộ lọc',
+            zero_results: 'Không có kết quả cho [SEARCH_TERM]',
+            many_results: '[COUNT] kết quả cho [SEARCH_TERM]',
+            one_result: '[COUNT] kết quả cho [SEARCH_TERM]',
+            alt_search: 'Không có kết quả cho [SEARCH_TERM]. Hiện kết quả cho [DIFFERENT_TERM]',
+            search_suggestion: 'Không có kết quả cho [SEARCH_TERM]. Thử một trong các từ sau:',
+            searching: 'Đang tìm [SEARCH_TERM]...',
+          },
+        });
+      };
+      s.onerror = function () {
+        document.getElementById('tk-loading').textContent =
+          'Chưa có chỉ mục tìm kiếm (chỉ tạo khi chạy npm run build).';
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</Layout>

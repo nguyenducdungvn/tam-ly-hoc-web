@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Progress from '../components/Progress.astro';
 import { semesters, totalCredits } from '../data/curriculum';
 ---
 
-<Layout title="Đang xây dựng">
+<Layout title="Đang xây dựng" current="/">
   <p><span class="badge">Đang xây dựng</span></p>
   <h1>Tâm lý học tự học</h1>
   <p>
@@ -13,7 +14,8 @@ import { semesters, totalCredits } from '../data/curriculum';
   </p>
   <p>Hiện website đang được xây dựng; chưa có bài học nào được đăng.</p>
 
-  <h2>Hai tầng nội dung</h2>
+  <h2>Chọn tầng nội dung</h2>
+  <p class="muted">Bấm nút để chọn tầng mặc định cho bạn (lưu trong trình duyệt này; bấm lần nữa để bỏ chọn).</p>
   <div class="tiers">
     <section class="card">
       <h3>Chuyên sâu</h3>
@@ -21,6 +23,7 @@ import { semesters, totalCredits } from '../data/curriculum';
         Theo khung {totalCredits} tín chỉ, có đối chiếu chương trình cử nhân Tâm lý học trong nước và
         chuẩn đầu ra quốc tế. Không cấp bằng.
       </p>
+      <button type="button" class="btn secondary" data-tier-set="chuyen-sau" aria-pressed="false">Chọn tầng Chuyên sâu</button>
     </section>
     <section class="card">
       <h3>Phổ thông</h3>
@@ -28,35 +31,15 @@ import { semesters, totalCredits } from '../data/curriculum';
         Dành cho cả gia đình nhiều thế hệ: bài ngắn, ít thuật ngữ, ví dụ đời sống Việt Nam, chữ to,
         dễ thao tác.
       </p>
+      <button type="button" class="btn secondary" data-tier-set="pho-thong" aria-pressed="false">Chọn tầng Phổ thông</button>
     </section>
   </div>
 
-  <h2>Lộ trình 4 học kỳ ({totalCredits} tín chỉ)</h2>
-  <p>Mỗi học phần 3 tín chỉ, học theo nhịp tự do.</p>
-  {
-    semesters.map((s) => (
-      <section class="semester">
-        <h3>Học kỳ {s.id}</h3>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Học phần</th>
-                <th scope="col">Tín chỉ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s.courses.map((c) => (
-                <tr>
-                  <td>{c.name}</td>
-                  <td class="num">{c.credits}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    ))
-  }
+  <h2>Tiến độ của bạn ({totalCredits} tín chỉ)</h2>
+  <Progress />
+  <p class="muted" data-pagefind-ignore data-doing></p>
+  {semesters.map((s) => <Progress sem={s.id} />)}
+  <p><a class="btn" href="/lo-trinh/">Xem lộ trình 4 học kỳ và đánh dấu tiến độ</a></p>
+  <p class="muted">Tiến độ chỉ lưu trong trình duyệt của bạn, không gửi lên máy chủ.</p>
   <p><a class="standalone" href="/gioi-thieu/">Giới thiệu và miễn trừ</a></p>
 </Layout>

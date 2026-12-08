@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Biểu tượng Tâm lý học tự học: chữ Psi ôm một mầm lá">
+  <rect width="512" height="512" rx="112" fill="#fbfaf7"/>
+  <path d="M152 188v78a104 104 0 0 0 208 0v-78M256 232v184" fill="none" stroke="#1f4e5f" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 238c-62-30-62-104 0-138 62 34 62 108 0 138z" fill="#e8a33d"/>
+  <path d="M256 238v-110" fill="none" stroke="#9a5b0c" stroke-width="10" stroke-linecap="round"/>
+</svg>

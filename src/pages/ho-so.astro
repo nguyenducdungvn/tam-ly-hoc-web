@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Progress from '../components/Progress.astro';
+import { semesters, totalCredits } from '../data/curriculum';
+---
+
+<Layout title="Hồ sơ người học" current="/ho-so/" search={false} description="Hồ sơ người học, tiến độ, xuất và xóa dữ liệu. Tất cả chỉ lưu trong trình duyệt.">
+  <h1>Hồ sơ người học</h1>
+  <p>
+    Mọi thông tin dưới đây chỉ lưu trong trình duyệt của bạn, không gửi lên máy chủ. Xem
+    <a href="/rieng-tu/">Quyền riêng tư</a>.
+  </p>
+  <noscript><p class="noscript">Hồ sơ và tiến độ cần bật JavaScript để lưu trong trình duyệt.</p></noscript>
+
+  <form id="form-ho-so" autocomplete="off">
+    <div class="field">
+      <label for="nickname">Biệt danh (không bắt buộc)</label>
+      <input type="text" id="nickname" name="nickname" maxlength="40" aria-describedby="nickname-hint" />
+      <p class="hint" id="nickname-hint">Không cần tên thật. Bạn có thể để trống.</p>
+    </div>
+    <div class="field">
+      <label for="tier">Tầng mặc định</label>
+      <select id="tier" name="tier">
+        <option value="">Chưa chọn</option>
+        <option value="chuyen-sau">Chuyên sâu</option>
+        <option value="pho-thong">Phổ thông</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="goal">Mục tiêu học của bạn</label>
+      <textarea id="goal" name="goal" maxlength="500" rows="3" aria-describedby="goal-hint"></textarea>
+      <p class="hint" id="goal-hint">Một hai câu ngắn, tối đa 500 ký tự. Đừng ghi thông tin nhận diện người thân.</p>
+    </div>
+    <div class="field">
+      <label for="fontSize">Cỡ chữ</label>
+      <select id="fontSize" name="fontSize">
+        <option value="18">18 (vừa)</option>
+        <option value="20">20 (lớn)</option>
+        <option value="22">22 (rất lớn)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="theme">Giao diện</label>
+      <select id="theme" name="theme">
+        <option value="system">Theo máy</option>
+        <option value="light">Sáng</option>
+        <option value="dark">Tối</option>
+      </select>
+    </div>
+    <p class="status" data-status role="status" aria-live="polite">Thay đổi được lưu tự động trong trình duyệt này.</p>
+  </form>
+
+  <h2>Tiến độ học</h2>
+  <Progress />
+  <p class="muted" data-pagefind-ignore data-doing></p>
+  {semesters.map((s) => <Progress sem={s.id} />)}
+  <p><a class="standalone" href="/lo-trinh/">Đổi trạng thái học phần ở trang Lộ trình ({totalCredits} tín chỉ)</a></p>
+
+  <h2>Dữ liệu của bạn</h2>
+  <p>Xuất ra file JSON để lưu dự phòng hoặc mang sang thiết bị khác; nhập lại từ file đã xuất; hoặc xóa sạch.</p>
+  <div class="btn-row">
+    <button type="button" class="btn" id="btn-export">Xuất dữ liệu (JSON)</button>
+    <button type="button" class="btn danger" id="btn-clear">Xóa toàn bộ dữ liệu</button>
+  </div>
+  <div class="field">
+    <label for="file-import">Nhập dữ liệu từ file JSON đã xuất</label>
+    <input type="file" id="file-import" accept="application/json,.json" aria-describedby="import-hint" />
+    <p class="hint" id="import-hint">Dữ liệu nhập vào sẽ thay thế dữ liệu hiện có trên trình duyệt này.</p>
+  </div>
+
+  <dialog id="dlg-clear" aria-labelledby="dlg-title">
+    <h2 id="dlg-title" style="margin-top:0">Xóa toàn bộ dữ liệu?</h2>
+    <p>Hồ sơ, tiến độ, cỡ chữ và giao diện đã lưu trong trình duyệt này sẽ bị xóa và không khôi phục được (trừ khi bạn đã xuất file). Bạn chắc chắn chứ?</p>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="btn-clear-no">Không, giữ lại</button>
+      <button type="button" class="btn danger" id="btn-clear-yes">Có, xóa hết</button>
+    </div>
+  </dialog>
+
+  <h2>Cài lên điện thoại để học offline</h2>
+  <p>Cài website như một ứng dụng; các trang bạn đã mở trước đó đọc được khi không có mạng.</p>
+  <h3>Android (Chrome)</h3>
+  <ol class="steps">
+    <li>Mở tamlyhoc.fyi trong Chrome.</li>
+    <li>Bấm nút menu ba chấm ở góc trên.</li>
+    <li>Chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng", rồi xác nhận.</li>
+  </ol>
+  <h3>iPhone (Safari)</h3>
+  <ol class="steps">
+    <li>Mở tamlyhoc.fyi trong Safari.</li>
+    <li>Bấm nút Chia sẻ (hình vuông có mũi tên lên).</li>
+    <li>Chọn "Thêm vào MH chính", rồi bấm "Thêm".</li>
+  </ol>
+  <p class="muted">Tên nút có thể khác tùy máy và phiên bản hệ điều hành.</p>
+</Layout>

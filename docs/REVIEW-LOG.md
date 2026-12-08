@@ -45,3 +45,20 @@ Giao ngày 08/12/2026. Tiêu chí chấm cho hạng mục này: F1, F2, F3, F7 (
 
 ## Hạng mục 2: Khung web, logo, font, cỡ chữ, sáng/tối, PWA, tìm kiếm, hồ sơ người học, tiến độ theo học phần
 Duyệt ngày 08/12/2026 (anh Dũng bổ sung logo, font tiếng Việt, hồ sơ người học, tiến độ). Tiêu chí chấm: A1, A3 (mức học phần), A8, A9, A10, A14, A15, A16, D7, E1, E2, E3, E4, E6, F1, F2, F3, F4, F5, F6, F7, F8, G4.
+
+### Vòng 1 (08/12/2026) — FAIL
+- Implementer: logo SVG (Ψ ôm mầm lá) + icon PNG 192/512/maskable/apple; font Be Vietnam Pro tự lưu trữ (66,9 KB trang đầu); header 5 mục; trang /lo-trinh/, /tim-kiem/, /ho-so/, /rieng-tu/, /offline/; sáng/tối/theo máy + 3 cỡ chữ không nháy; manifest + service worker tự viết; Pagefind (xử lý "đ" bằng chữ ẩn); hồ sơ + tiến độ trong localStorage "tlh:v1", xuất/nhập/xóa.
+- Reviewer: [B] 15/16, [N] 7/7. Lighthouse mobile trang chủ và /lo-trinh/: Hiệu năng 100, Truy cập 100, Thực hành tốt 100, SEO 100, LCP 0,8 s (server tĩnh). Không request ra ngoài, không POST; nhập JSON chống prototype pollution, không XSS.
+- Lỗi cần sửa:
+  1. [F7] Link kết quả tìm kiếm cao ~25px (cần ≥ 44px).
+  2. [F7] Link "Bỏ qua, đến nội dung" cao 31px khi focus.
+  3. [Không bắt buộc] Bảng /rieng-tu/ thiếu style, cột hẹp ở 360px.
+  4. [Không bắt buộc] Thiếu 600 italic (trình duyệt giả đậm nghiêng).
+  5. [Không bắt buộc] Ghi công giấy phép font OFL trên trang Giới thiệu.
+- Cần người thật xem lại: cài PWA thật trên Android/iPhone; cảm quan logo; Lighthouse trên tamlyhoc.fyi sau deploy.
+
+### Vòng 2 (08/12/2026) — PASS
+- Implementer: link kết quả tìm kiếm ≥ 44px; .skip khi focus 46,6px; bảng /rieng-tu/ có style, ≤ 480px thành thẻ; thêm 600 italic; ghi công font OFL trên /gioi-thieu/.
+- Reviewer: [B] 16/16, [N] 7/7. Mọi link/nút đứng riêng ≥ 44px; tương phản /rieng-tu/ thấp nhất 7,33:1; font trang đầu 65,3 KB; Lighthouse mobile "/" và "/rieng-tu/": 100/100/100/100, LCP 0,8 s (server tĩnh).
+- Agent chủ kiểm link github.com/bettergui/BeVietnamPro: kho có thật, đúng dự án font, giấy phép OFL-1.1.
+- Cần người thật xem lại: cài PWA thật trên Android/iPhone; cảm quan logo; trình đọc màn hình thật; Lighthouse trên tamlyhoc.fyi.

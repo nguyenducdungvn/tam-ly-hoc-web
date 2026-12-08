@@ -1,0 +1,12 @@
+---
+import { semesters, totalCredits } from '../data/curriculum';
+interface Props { sem?: number }
+const { sem } = Astro.props;
+const s = sem ? semesters.find((x) => x.id === sem)! : null;
+const total = s ? s.courses.reduce((a, c) => a + c.credits, 0) : totalCredits;
+const label = s ? `Học kỳ ${s.id}` : 'Đã xong';
+---
+<div data-pagefind-ignore class:list={['prog', { 'prog-total': !s }]} data-prog={s ? String(s.id) : 'all'}>
+  <p data-prog-text>{label}: 0/{total} tín chỉ (0%)</p>
+  <progress max={total} value="0" aria-label={s ? `Tiến độ học kỳ ${s.id}` : `Tiến độ trên tổng ${totalCredits} tín chỉ`}></progress>
+</div>

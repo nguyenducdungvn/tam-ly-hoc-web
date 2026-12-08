@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Progress from '../components/Progress.astro';
+import { semesters, totalCredits } from '../data/curriculum';
+---
+
+<Layout title="Lộ trình 4 học kỳ" current="/lo-trinh/" description="Khung 66 tín chỉ chia 4 học kỳ; đánh dấu học phần chưa học, đang học hoặc đã xong.">
+  <h1>Lộ trình 4 học kỳ</h1>
+  <p>
+    Khung {totalCredits} tín chỉ, 22 học phần, mỗi học phần 3 tín chỉ (khoảng 150 giờ học). Học theo nhịp tự do.
+    Chọn trạng thái cho từng học phần; trình duyệt sẽ nhớ cho bạn.
+  </p>
+  <h2>Tiến độ tổng</h2>
+  <Progress />
+  <p class="muted" data-pagefind-ignore data-doing></p>
+  <p class="hint" data-status role="status" aria-live="polite"></p>
+  {
+    semesters.map((s) => (
+      <section class="semester" aria-labelledby={`hk${s.id}`}>
+        <h2 id={`hk${s.id}`}>Học kỳ {s.id}</h2>
+        <Progress sem={s.id} />
+        <ul class="course-list">
+          {s.courses.map((c) => (
+            <li class="course">
+              <span class="name" id={`n-${c.id}`}>
+                {c.name} <span class="cr">({c.credits} tín chỉ)</span>
+              </span>
+              <select data-pagefind-ignore data-course={c.id} aria-labelledby={`n-${c.id}`}>
+                <option value="todo">Chưa học</option>
+                <option value="doing">Đang học</option>
+                <option value="done">Đã xong</option>
+              </select>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="muted">Trạng thái chỉ lưu trong trình duyệt của bạn. Xem thêm ở <a href="/rieng-tu/">trang Quyền riêng tư</a>.</p>
+</Layout>

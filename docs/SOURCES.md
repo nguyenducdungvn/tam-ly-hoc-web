@@ -17,6 +17,11 @@ Mức chắc chắn: [Cao] đã đọc bản gốc; [TB] đọc qua trang thứ 
 |---|---|---|---|
 | S-KT-01 | Cloudflare, trang gói Zero Trust: gói Free giới hạn 50 người dùng. https://www.cloudflare.com/plans/sase-zero-trust.md | Khóa khu gia đình | TB (giá có thể đổi) |
 | S-KT-02 | Cloudflare D1 pricing: Free 5 GB, 5 triệu dòng đọc/ngày, 100.000 dòng ghi/ngày. https://developers.cloudflare.com/d1/platform/pricing/ | Diễn đàn | Cao |
+| S-KT-03 | Be Vietnam Pro (Bê Việt Nam Pro), gói npm @fontsource/be-vietnam-pro 5.3.1, giấy phép SIL Open Font License 1.1 (trường license trong package.json của gói: OFL-1.1). https://www.npmjs.com/package/@fontsource/be-vietnam-pro. Tự lưu trữ, chỉ nạp subset vietnamese + latin, woff2, các kiểu 400, 600, 400 nghiêng, 600 nghiêng. Nguồn gốc font theo siêu dữ liệu gói (metadata.json): Be Vietnam Pro Project Authors, https://github.com/bettergui/BeVietnamPro (chưa kiểm trực tiếp trên mạng). Văn bản giấy phép đầy đủ nằm trong node_modules/@fontsource/be-vietnam-pro/LICENSE | Font F8/F14 | Cao (đọc package.json); nguồn gốc tác giả font: cần xác minh |
+| S-KT-04 | Pagefind 1.6.0 (CloudCannon), công cụ tìm kiếm tĩnh. Giấy phép theo trường license trong package.json: MIT. https://pagefind.app/ | Tìm kiếm A8 | TB. Kiểm thử thực tế: Pagefind tự bỏ dấu thanh và dấu mũ/móc nhưng không đổi "đ" thành "d" (đã xử lý trong scripts/postbuild.mjs) |
+| S-KT-05 | sharp (devDependency, chỉ dùng tạo PNG biểu tượng lúc phát triển), giấy phép theo package.json: Apache-2.0. https://sharp.pixelplumbing.com/ | Logo, biểu tượng PWA | TB |
+| S-KT-06 | Web app manifest và service worker: MDN Web Docs, "Web app manifest" và "Service Worker API". https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps | PWA A9 | TB. Cài đặt trên iPhone chưa kiểm thử trên máy thật: cần xác minh |
+| S-KT-07 | Logo: hình vẽ riêng của dự án (chữ Psi ôm mầm lá), không sao chép logo có bản quyền. Chữ Psi là ký hiệu chung của ngành tâm lý học | Logo A14 | Cao (tự thiết kế) |
 
 ## Nội dung học phần
 

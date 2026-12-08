@@ -4,14 +4,27 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  current?: string;
+  noindex?: boolean;
+  search?: boolean;
 }
 
 const siteName = 'Tâm lý học tự học';
 const {
   title,
   description = 'Website tự học Tâm lý học bằng tiếng Việt cho cá nhân, bạn bè và gia đình. Nội dung học tập, không cấp bằng.',
+  current = '',
+  noindex = false,
+  search = true,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const nav = [
+  ['/', 'Trang chủ'],
+  ['/lo-trinh/', 'Lộ trình'],
+  ['/tim-kiem/', 'Tìm kiếm'],
+  ['/ho-so/', 'Hồ sơ'],
+  ['/gioi-thieu/', 'Giới thiệu'],
+];
 ---
 
 <!doctype html>
@@ -21,29 +34,73 @@ const fullTitle = title ? `${title} | ${siteName}` : siteName;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#1f4e5f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Áp dụng giao diện và cỡ chữ đã lưu trước khi vẽ trang, để không bị nháy. -->
+    <script is:inline>
+      (function () {
+        try {
+          var p = (JSON.parse(localStorage.getItem('tlh:v1') || '{}') || {}).prefs || {};
+          var r = document.documentElement;
+          if (p.fontSize === 20 || p.fontSize === 22) r.setAttribute('data-fs', String(p.fontSize));
+          var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/">{siteName}</a>
+        <a class="brand" href="/">
+          <img src="/logo.svg" width="36" height="36" alt="" />
+          <span>{siteName}</span>
+        </a>
         <nav aria-label="Menu chính">
-          <a href="/">Trang chủ</a>
-          <a href="/gioi-thieu/">Giới thiệu và miễn trừ</a>
+          {nav.map(([href, label]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
         </nav>
       </div>
     </header>
-    <main id="noi-dung">
+    <details class="prefs">
+      <summary class="wrap">Cỡ chữ và giao diện sáng/tối</summary>
+      <div class="wrap groups">
+        <fieldset>
+          <legend>Giao diện</legend>
+          <div class="seg">
+            <button type="button" class="btn secondary" data-theme-set="light" aria-pressed="false">Sáng</button>
+            <button type="button" class="btn secondary" data-theme-set="dark" aria-pressed="false">Tối</button>
+            <button type="button" class="btn secondary" data-theme-set="system" aria-pressed="true">Theo máy</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Cỡ chữ</legend>
+          <div class="seg">
+            <button type="button" class="btn secondary" data-fs-set="18" aria-pressed="true" aria-label="Cỡ chữ 18, vừa">A 18</button>
+            <button type="button" class="btn secondary" data-fs-set="20" aria-pressed="false" aria-label="Cỡ chữ 20, lớn">A 20</button>
+            <button type="button" class="btn secondary" data-fs-set="22" aria-pressed="false" aria-label="Cỡ chữ 22, rất lớn">A 22</button>
+          </div>
+        </fieldset>
+        <p class="hint" data-status role="status" aria-live="polite"></p>
+      </div>
+    </details>
+    <main id="noi-dung" data-pagefind-body={search ? "" : undefined}>
       <div class="wrap">
         <slot />
       </div>
     </main>
-    <footer class="site">
+    <footer class="site" data-pagefind-ignore>
       <div class="wrap">
         <p class="disclaimer">Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn</p>
+        <p><a href="/rieng-tu/">Quyền riêng tư: dữ liệu lưu ở đâu</a></p>
         <p>© tamlyhoc.fyi</p>
       </div>
     </footer>
+    <script>
+      import '../scripts/app';
+    </script>
   </body>
 </html>

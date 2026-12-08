@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Tâm lý học tự học",
+  "short_name": "Tâm lý học",
+  "description": "Website tự học Tâm lý học bằng tiếng Việt. Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1f4e5f",
+  "background_color": "#fbfaf7",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

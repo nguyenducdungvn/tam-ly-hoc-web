@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { terms } from '../data/thuat-ngu';
+import '../styles/hoc-phan.css';
+const lessons = await getCollection('nhapMon');
+const sorted = [...terms].sort((a, b) => a.vi.localeCompare(b.vi, 'vi'));
+const info = (slug: string) => lessons.find((l) => l.id === slug)!;
+---
+
+<Layout title="Thuật ngữ Anh–Việt" current="/thuat-ngu/" description="Bảng thuật ngữ tâm lý học Anh–Việt, mỗi mục có định nghĩa ngắn và link về bài có thuật ngữ.">
+  <h1>Thuật ngữ Anh–Việt</h1>
+  <p>
+    Bảng này tự sinh từ dữ liệu của các học phần. Hiện có {terms.length} thuật ngữ của Học phần 1.
+    Mỗi mục có định nghĩa ngắn và link về bài có thuật ngữ đó.
+  </p>
+  <p class="muted">Định nghĩa viết ngắn để dễ nhớ; để hiểu đầy đủ, hãy đọc bài giảng tương ứng.</p>
+  <dl class="glossary">
+    {sorted.map((t) => {
+      const l = info(t.bai);
+      return (
+        <>
+          <dt id={`tn-${t.en.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{t.vi} <span class="en">({t.en})</span></dt>
+          <dd>{t.def}</dd>
+          <dd class="where">Xem trong bài: <a href={`/hoc-phan/nhap-mon/${t.bai}/`}>Bài {l.data.order}. {l.data.title}</a></dd>
+        </>
+      );
+    })}
+  </dl>
+</Layout>

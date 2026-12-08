@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Toc from '../components/Toc.astro';
 import Cite from '../components/Cite.astro';
 import Sources from '../components/Sources.astro';
-import { semesters, layers, apaGoals, totalCredits, allCourses } from '../data/curriculum';
+import { semesters, layers, apaGoals, totalCredits, allCourses, courseLinks } from '../data/curriculum';
 
 const layerName = (id: number) => layers.find((l) => l.id === id)!.name;
 const semCredits = (s: (typeof semesters)[number]) => s.courses.reduce((a, c) => a + c.credits, 0);
@@ -119,7 +119,7 @@ const semCredits = (s: (typeof semesters)[number]) => s.courses.reduce((a, c) =>
         <ul class="course-cards">
           {s.courses.map((c) => (
             <li>
-              <h4>{c.name}</h4>
+              <h4>{courseLinks[c.id] ? <a href={courseLinks[c.id]}>{c.name}</a> : c.name}</h4>
               <p>
                 <strong>Học xong, bạn xây dựng được:</strong> {c.outcome}
               </p>

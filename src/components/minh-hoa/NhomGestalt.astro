@@ -1,0 +1,32 @@
+---
+const COLS = 8, ROWS = 6;
+const cells = Array.from({ length: COLS * ROWS }, (_, i) => ({ c: i % COLS, r: Math.floor(i / COLS) }));
+const x0 = 130 - ((COLS - 1) * 26) / 2, y0 = 95 - ((ROWS - 1) * 26) / 2;
+const modes = [
+  ['deu', 'Đều nhau'],
+  ['gan-cot', 'Gần nhau: sát theo cột'],
+  ['gan-hang', 'Gần nhau: sát theo hàng'],
+  ['giong-hang', 'Giống nhau: theo hàng'],
+  ['giong-cot', 'Giống nhau: theo cột'],
+];
+---
+<figure class="mh mh-gs" data-mh-gs data-cols={COLS} data-rows={ROWS}>
+  <p class="mh-title">Gần nhau, giống nhau: não tự gom nhóm</p>
+  <p class="mh-lead">Lưới 48 chấm bên dưới luôn có cùng số hàng, số cột. Bấm các nút và để ý: bạn thấy "các cột", "các hàng" hay chỉ thấy từng chấm riêng lẻ?</p>
+  <svg class="gs-svg" viewBox="0 0 260 190" role="img" aria-label="Lưới chấm gồm 8 cột và 6 hàng. Cách sắp xếp thay đổi theo nút bạn chọn." data-svg>
+    {cells.map(({ c, r }) => (
+      <circle class="gs-dot" cx="0" cy="0" r="6.5" data-c={c} data-r={r} style={`transform:translate(${x0 + c * 26}px,${y0 + r * 26}px)`} />
+    ))}
+  </svg>
+  <p class="gs-say" role="status" data-say>Đang xếp đều: khoảng cách các chấm bằng nhau và cùng một kiểu. Thường không có nhóm nào nổi lên.</p>
+  <div class="btn-row" role="group" aria-label="Chọn cách sắp xếp">
+    {modes.map(([k, t], i) => <button type="button" class="btn secondary" data-mode={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+  </div>
+  <figcaption>
+    Nguyên tắc "gần nhau" (proximity): những thứ nằm gần nhau được nhìn như một nhóm. Nguyên tắc "giống nhau" (similarity): những thứ giống nhau được nhìn như một nhóm. Ở đây "giống nhau" thể hiện bằng chấm đặc so với vòng rỗng, không dựa vào màu.
+    Tên và danh sách nguyên tắc có thể khác nhau tùy giáo trình (mức "nhận định chung"); mô tả theo bài, nguồn tổng quát [<a class="cite" href="#src-S-NM-16">S-NM-16</a>].
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/gestalt';
+</script>

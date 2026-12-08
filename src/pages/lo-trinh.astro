@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Progress from '../components/Progress.astro';
-import { semesters, totalCredits } from '../data/curriculum';
+import { semesters, totalCredits, courseLinks } from '../data/curriculum';
 ---
 
 <Layout title="Lộ trình 4 học kỳ" current="/lo-trinh/" description="Khung 66 tín chỉ chia 4 học kỳ; đánh dấu học phần chưa học, đang học hoặc đã xong.">
@@ -23,7 +23,8 @@ import { semesters, totalCredits } from '../data/curriculum';
           {s.courses.map((c) => (
             <li class="course">
               <span class="name" id={`n-${c.id}`}>
-                {c.name} <span class="cr">({c.credits} tín chỉ)</span>
+                {courseLinks[c.id] ? <a href={courseLinks[c.id]}>{c.name}</a> : c.name} <span class="cr">({c.credits} tín chỉ)</span>
+                {courseLinks[c.id] && <> <span class="badge">Đã có bài giảng</span></>}
               </span>
               <select data-pagefind-ignore data-course={c.id} aria-labelledby={`n-${c.id}`}>
                 <option value="todo">Chưa học</option>

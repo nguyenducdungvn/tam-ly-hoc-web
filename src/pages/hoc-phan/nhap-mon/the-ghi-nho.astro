@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { cites, codesIn } from '../../../lib/cite';
+import Sources from '../../../components/Sources.astro';
+import { cards } from '../../../data/nhap-mon-the';
+import '../../../styles/hoc-phan.css';
+const lessons = (await getCollection('nhapMon')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Thẻ ghi nhớ: Nhập môn Tâm lý học" current="/lo-trinh/" description="48 thẻ ghi nhớ cho Học phần 1, lật thẻ để tự kiểm tra trí nhớ.">
+  <h1>Thẻ ghi nhớ: Nhập môn Tâm lý học</h1>
+  <p>Có {cards.length} thẻ. Hãy nghĩ câu trả lời trước, rồi mới bấm "Lật thẻ". Kết quả không được lưu và không gửi đi đâu. Lịch ôn lại theo ngày sẽ có ở bản sau.</p>
+  <p><a class="standalone" href="/hoc-phan/nhap-mon/">← Trang học phần</a></p>
+
+  <div data-deck-controls hidden>
+    <div class="deck-controls">
+      <label for="deck-topic" style="margin:0">Chủ đề:</label>
+      <select id="deck-topic" data-deck-topic>
+        <option value="">Tất cả ({cards.length} thẻ)</option>
+        {lessons.map((l) => <option value={l.id}>Bài {l.data.order}. {l.data.title}</option>)}
+      </select>
+      <button type="button" class="btn secondary" data-act="shuffle">Xáo trộn</button>
+    </div>
+    <p class="deck-info" data-deck-info role="status" aria-live="polite"></p>
+    <div class="deck-controls">
+      <button type="button" class="btn secondary" data-act="prev">Thẻ trước</button>
+      <button type="button" class="btn" data-act="flip">Lật thẻ</button>
+      <button type="button" class="btn secondary" data-act="next">Thẻ sau</button>
+    </div>
+  </div>
+
+  <div data-deck>
+    {cards.map((c) => (
+      <div data-card data-topic={c.topic} class="fc">
+        <details>
+          <summary>{c.front}</summary>
+          <div class="back"><Fragment set:html={cites(c.back)} /></div>
+        </details>
+      </div>
+    ))}
+  </div>
+  <Sources codes={codesIn(cards.map((c) => c.back))} />
+  <noscript><p class="noscript">Không bật JavaScript thì mỗi thẻ vẫn bấm để mở được, nhưng không có nút xáo trộn và lọc theo chủ đề.</p></noscript>
+  <script>
+    import '../../../scripts/flashcards';
+  </script>
+</Layout>

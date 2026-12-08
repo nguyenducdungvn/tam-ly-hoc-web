@@ -1,0 +1,53 @@
+---
+const drops = [0, 1, 2, 3, 4];
+---
+<figure class="mh mh-pv" data-mh-pv>
+  <p class="mh-title">Mô phỏng: tiếng chuông và nước bọt</p>
+  <p class="mh-note"><strong>Đây là mô phỏng minh họa, không phải số liệu thật.</strong> Mức liên kết tăng, giảm theo một quy tắc đơn giản do người viết đặt ra để bạn thấy ý tưởng.</p>
+  <svg class="pv-svg" viewBox="0 0 320 170" role="img" aria-label="Sơ đồ: Tiếng chuông nối với nước bọt bằng một đường mà độ đậm thay đổi theo mức liên kết. Thức ăn nối với nước bọt bằng một đường đậm cố định.">
+    <g transform="translate(46,40)"><g class="pv-bell" data-bell>
+      <path d="M-18,14 C-18,-6 -10,-20 0,-20 C10,-20 18,-6 18,14 Z" class="pv-fill" />
+      <line x1="-22" y1="14" x2="22" y2="14" class="pv-line" />
+      <circle cx="0" cy="20" r="4" class="pv-fill" />
+      <circle cx="0" cy="-24" r="3" class="pv-fill" />
+    </g></g>
+    <text x="46" y="78" text-anchor="middle" class="pv-t">Chuông</text>
+    <g transform="translate(46,122)">
+      <path d="M-22,0 A22,22 0 0 0 22,0 Z" class="pv-fill" />
+      <path d="M-14,-2 C-10,-14 10,-14 14,-2 Z" class="pv-food" />
+    </g>
+    <text x="46" y="158" text-anchor="middle" class="pv-t">Thức ăn</text>
+    <line x1="84" y1="40" x2="214" y2="84" class="pv-link" data-link />
+    <line x1="84" y1="122" x2="214" y2="94" class="pv-link strong" />
+    <text x="150" y="53" class="pv-t small" text-anchor="middle" transform="rotate(18.7 150 53)">liên kết học được</text>
+    <text x="150" y="124" class="pv-t small" text-anchor="middle" transform="rotate(-12 150 124)">phản xạ tự nhiên</text>
+    <rect x="214" y="58" width="92" height="62" rx="10" class="pv-box" />
+    <text x="260" y="76" text-anchor="middle" class="pv-t">Nước bọt</text>
+    <g>
+      {drops.map((i) => (
+        <path d="M0,-8 C5,-1 6,2 6,4 A6,6 0 0 1 -6,4 C-6,2 -5,-1 0,-8 Z" class="pv-drop" data-drop={i} transform={`translate(${228 + i * 16},102)`} />
+      ))}
+    </g>
+  </svg>
+  <div class="pv-meter">
+    <p id="pv-lbl" class="pv-lbl">Mức liên kết "chuông gây nước bọt" (mô phỏng): <strong data-level>chưa có</strong></p>
+    <div class="meter" role="meter" aria-labelledby="pv-lbl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Chưa có liên kết" data-meter>
+      <div class="meter-fill" data-fill></div>
+    </div>
+    <p class="hint">Số lần ghép cặp (chuông rồi thức ăn): <strong data-pairs>0</strong>. Số lần chỉ rung chuông: <strong data-bells>0</strong>.</p>
+  </div>
+  <p class="pv-say" role="status" data-say>Ban đầu tiếng chuông chưa gây phản ứng gì. Hãy thử "Rung chuông", rồi "Rung chuông rồi cho ăn" vài lần.</p>
+  <div class="btn-row">
+    <button type="button" class="btn secondary" data-act="bell">Rung chuông</button>
+    <button type="button" class="btn secondary" data-act="food">Cho ăn</button>
+    <button type="button" class="btn" data-act="pair">Rung chuông rồi cho ăn</button>
+    <button type="button" class="btn secondary" data-act="reset">Làm lại từ đầu</button>
+  </div>
+  <figcaption>
+    Điều kiện hóa cổ điển (classical conditioning): tiếng chuông vốn không gây nước bọt; nếu nhiều lần được ghép cùng thức ăn thì dần dần chỉ tiếng chuông cũng gây phản ứng. Khi chuông cứ vang mà không còn thức ăn, phản ứng giảm dần (giáo trình gọi là "dập tắt").
+    Cách trình bày theo giáo trình (mức "nhận định chung"); mốc: Pavlov, bản tiếng Anh năm 1927 [<a class="cite" href="#src-S-NM-16">S-NM-16</a>]. Các nấc mức liên kết trong hình là minh họa, không đo từ thí nghiệm thật.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/pavlov';
+</script>

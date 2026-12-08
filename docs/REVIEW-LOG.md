@@ -97,3 +97,27 @@ Anh Dũng chọn "Đếm ẩn danh, hiện công khai" ngày 08/12/2026. Tiêu c
 - Reviewer: [B] 10/10 (H9, H10, E1, E2, E7, F1–F4, F7), [N] 1/1 (E6); G2 đạt phần cấu hình. Lighthouse mobile trên wrangler dev "/" và "/ung-dung/": 100/100/100/100, CLS ≤ 0,013. Đã chờ 305 giây: tab quá 5 phút không còn được đếm online. 4 chỉnh nhỏ 2b đạt.
 - Điểm gần ngưỡng E7: mã tab cũ chỉ bị xóa khi có ping kế tiếp. Agent chủ đã sửa: Durable Object alarm xóa mã quá 5 phút kể cả khi không ai truy cập; /rieng-tu/ ghi "tối đa 5 phút kể từ tín hiệu cuối"; ghi câu văn hóa (tình huống 1) vào SOURCES mục "cần kiểm thêm". build, check:worker, test 4/4, thử ping/hit trên wrangler dev OK.
 - Để sau: giới hạn tốc độ bằng Cloudflare Rate Limiting (không cần lưu IP); kiểm lại H9/G2 và Lighthouse trên tamlyhoc.fyi sau khi deploy.
+
+---
+
+## Hạng mục 3: Học phần 1, Nhập môn Tâm lý học và lịch sử ngành (cả hai tầng)
+Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13). Tiêu chí chấm: B1–B9, C1–C7, D1, D2, D7, A2, A4 (bản tĩnh), A7, A13, F1–F4, F7. Nguồn S-NM-01..16 do agent chủ xác minh trước khi giao việc.
+
+### Vòng 1 (08/12/2026), implementer
+- Học phần 1 (content collections .md): 6 bài chuyên sâu (2.696–3.497 chữ), 3 bài phổ thông (721–830 chữ), trang học phần (5 mục tiêu APA, kế hoạch 150 giờ, tài liệu, 38 câu tự kiểm tra trong đó 17 câu tình huống, phản tư, tiêu chí đạt), 48 flashcard (lật thẻ, chưa Leitner), /thuat-ngu/ 48 mục.
+- §13b: /ung-dung/ thêm 7 tình huống công việc (7–13) và mục "Nghề nghiệp" (S-UD-01..06).
+- §13c: 14 minh họa SVG/TS tự viết (dòng thời gian 16 mốc, phi, hình–nền, Gestalt nhóm, Pavlov mô phỏng, Maslow có lưu ý, nhiều góc nhìn, sinh–tâm–xã, trò chơi "biết rồi mà", bốn việc, cách học, 4 hình phổ thông); JS tổng < 6 KB gzip.
+- Tự kiểm: build, check 0 lỗi, test 4/4; Playwright 360/1280, sáng/tối, reduced-motion, bàn phím.
+
+### Vòng 1 (08/12/2026), reviewer: FAIL (2 lỗi nhỏ)
+- Đạt toàn bộ trừ B6, C1. Số liệu: 38 câu (45% tình huống), 48 thẻ, 150 giờ, 5 mục tiêu; Lighthouse mobile 5 trang: 100/100/96/100 (96 do 501 /api ở server thử); 360px, cỡ chữ lớn nhất, sáng/tối, reduced-motion đạt; JS minh họa ≤4,5 KB gzip.
+- Lỗi: [B6] WEIRD chưa giải nghĩa (bài 6, thuat-ngu.ts). [C1] minh họa "biết rồi mà" khẳng định "nhớ lại dự đoán lệch về phía kết quả" vượt S-NM-12.
+- Gợi ý chọn làm ở vòng 2: bỏ "Đại học" trước Leipzig hoặc ghi nguồn; sửa câu Rogers & Farson; thêm S-ND-12 bài phổ thông 2; nhãn mức TB cho xếp hạng Dunlosky/Pashler; quyền dừng (D1) ở bài 1; mốc 1874 thêm S-NM-03; "hiện nay" cho câu quét não; thêm thuật ngữ còn thiếu; xáo vị trí đáp án đúng.
+
+### Vòng 2 (08/12/2026), implementer
+- Sửa B6 (WEIRD giải nghĩa ở bài 6 + thuật ngữ), C1 (minh họa biết rồi mà khớp S-NM-12) và 11 gợi ý (Leipzig, Rogers & Farson, S-ND-12, nhãn Dunlosky, D1 bài 1, lưu ý ông Tư, 'hiện nay', mốc 1874, 4 thuật ngữ mới (52), xáo đáp án A9/B10/C10/D9, độ dài bài).
+
+### Vòng 2 (08/12/2026), reviewer: PASS
+- Hai lỗi [B] đã sửa đúng; các gợi ý không gây lỗi mới; 38 câu quiz đọc lại, đáp án xáo 9/10/10/9 vẫn đúng nghĩa. 13 trang 360px sáng/tối/cỡ chữ lớn nhất không cuộn ngang; 0 link chết. Lighthouse mobile: trang học phần 90/100/96/100, phổ thông 1 và 3: 100/100/96/100 (96 do 404 /api ở server thử).
+- Để sau: đáp án đúng hay là phương án dài nhất (dễ đoán); bài 1 dòng 89 đổi "ai cũng nói" thành "có thể sẽ thấy"; hiệu năng trang học phần 90.
+- Cần người thật xem lại: tiếng Việt toàn bộ 6 bài; dấu hiệu nên đi khám (bài phổ thông 2) nhờ người có chuyên môn y tế; nguồn mức TB (S-ND-01, S-NM-16, xếp hạng Dunlosky).

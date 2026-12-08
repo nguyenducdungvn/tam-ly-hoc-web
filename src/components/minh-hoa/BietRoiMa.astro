@@ -1,0 +1,19 @@
+---
+import { tinhHuongDoan } from '../../data/minh-hoa';
+---
+<figure class="mh mh-br" data-mh-br data-items={JSON.stringify(tinhHuongDoan)}>
+  <p class="mh-title">Trò chơi nhỏ: đoán trước, rồi "biết rồi mà"</p>
+  <p class="mh-lead">
+    Ba tình huống hư cấu. Mỗi lần: (1) bạn đoán khả năng xảy ra; (2) bạn được cho biết kết quả; (3) bạn nhớ lại mình đã đoán bao nhiêu và thấy kết quả "dễ đoán" đến đâu.
+    Không ai chấm điểm, và mọi thứ chỉ nằm trên trình duyệt của bạn.
+  </p>
+  <div class="br-game" data-game aria-live="polite"></div>
+  <noscript><p class="noscript">Trò chơi này cần JavaScript. Ý chính: sau khi biết kết quả, người ta hay đánh giá sự việc là dễ đoán hơn so với lúc chưa biết. Phần so sánh dự đoán trong trò chơi là cách minh họa của trang, không phải thí nghiệm hay kết luận nghiên cứu.</p></noscript>
+  <figcaption>
+    Thiên lệch "biết rồi mà" (hindsight bias): nghiên cứu của Fischhoff năm 1975 cho thấy khi người ta được cho biết kết quả, họ đánh giá sự việc là dễ đoán hơn so với người không được cho biết [<a class="cite" href="#src-S-NM-12">S-NM-12</a>] (chỉ dựa vào ý chính trong thông tin thư mục, dự án chưa đọc bản gốc).
+    Trò chơi này chỉ là minh họa cho ý tưởng, không phải thí nghiệm: kết quả của một lần chơi không chứng minh được điều gì về bạn, vì còn có thể do nhớ nhầm hoặc do ngẫu nhiên. Các tình huống đều do người viết bịa ra.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/hindsight';
+</script>

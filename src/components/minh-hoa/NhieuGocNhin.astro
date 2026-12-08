@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { gocMai, gocNa, gocOng } from '../../data/minh-hoa';
+import { cites } from '../../lib/cite';
+interface Props { kieu: 'mai' | 'na' | 'ong' }
+const { kieu } = Astro.props;
+const cfg = {
+  mai: {
+    goc: gocMai, pho: false,
+    title: 'Một hành vi, nhiều góc nhìn',
+    tam: 'Mai (nhân vật hư cấu) hay ngủ gật trong giờ học buổi sáng, điểm hai bài kiểm tra tụt xuống.',
+    lead: 'Bấm từng góc để xem góc ấy sẽ hỏi gì về cùng một chuyện. Kết quả của việc nhìn nhiều góc là câu hỏi hay hơn, không phải chẩn đoán.',
+    cap: 'Bảy góc nhìn tóm tắt từ bài này; cách chia góc không thống nhất giữa các giáo trình. Mô hình gộp ba nhóm yếu tố: Engel (1977) [S-NM-09]; góc tiến hóa và tâm động học: giáo trình [S-NM-01]. Mai là nhân vật hư cấu, hình không nhằm chẩn đoán ai.',
+  },
+  na: {
+    goc: gocNa, pho: true,
+    title: 'Chuyện bé Na: năm góc nhìn',
+    tam: 'Bé Na (ví dụ, không phải người thật) hay cầm điện thoại cả buổi tối, mẹ gọi ăn cơm hai lần mới ra.',
+    lead: 'Chạm vào từng góc để đọc những câu hỏi của góc ấy.',
+    cap: 'Nhìn nhiều góc không để tìm "lý do thật" của một người, chỉ để có thêm những câu hỏi hay hơn. Không dùng để chẩn đoán hay gán nhãn.',
+  },
+  ong: {
+    goc: gocOng, pho: true,
+    title: 'Chuyện ông và chiếc chìa khóa: năm góc nhìn',
+    tam: 'Ông nội (ví dụ, không phải người thật) hay tìm chìa khóa, sáng nay lại hỏi cả nhà chìa khóa ở đâu.',
+    lead: 'Chạm vào từng góc để đọc những câu hỏi của góc ấy.',
+    cap: 'Nhìn nhiều góc không để tìm "lý do thật", chỉ để có thêm câu hỏi hay hơn. Nếu thấy quên nhiều, lạc đường nơi quen, hay ngày càng nặng thêm, hãy nhờ bác sĩ xem. Không tự kết luận.',
+  },
+}[kieu];
+const iconOf: Record<string, string> = { 'co-the': 'co-the', 'thoi-quen': 'thoi-quen', 'suy-nghi': 'suy-nghi', 'gia-dinh': 'gia-dinh', 'xa-hoi': 'xa-hoi' };
+const uid = `gn-${kieu}`;
+---
+<figure class:list={['mh', 'mh-gn', { big: cfg.pho }]} data-mh-gn>
+  <p class="mh-title">{cfg.title}</p>
+  <p class="mh-lead">{cfg.lead}</p>
+  <div class="gn-center"><span class="gn-tag">Một chuyện</span> {cfg.tam}</div>
+  <div class="gn-tabs" role="tablist" aria-label="Các góc nhìn" hidden data-tabs>
+    {cfg.goc.map((g, i) => (
+      <button type="button" role="tab" class="gn-tab" id={`${uid}-t-${g.key}`} aria-controls={`${uid}-p-${g.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        {cfg.pho && <Icon name={iconOf[g.key] ?? 'suy-nghi'} size={cfg.pho ? 34 : 26} />}
+        <span>{g.ten}</span>
+      </button>
+    ))}
+  </div>
+  <div class="gn-panels">
+    {cfg.goc.map((g) => (
+      <div role="tabpanel" class="gn-panel" id={`${uid}-p-${g.key}`} aria-labelledby={`${uid}-t-${g.key}`} tabindex="0" data-panel>
+        <p><strong>Góc {g.ten.toLowerCase()}.</strong> {g.text} {g.nguon && <a class="cite" href={`#src-${g.nguon}`} aria-label={`Nguồn ${g.nguon}`}>[{g.nguon}]</a>}</p>
+      </div>
+    ))}
+  </div>
+  <figcaption set:html={cites(cfg.cap.replace(/\[(S-[A-Z]{2}-\d{2})\]/g, '[[$1]]'))} />
+</figure>
+<script>
+  import '../../scripts/minh-hoa/tabs';
+</script>

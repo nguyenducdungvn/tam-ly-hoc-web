@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Sources from '../../components/Sources.astro';
+import { prepare, cites } from '../../lib/cite';
+import { splitMh } from '../../lib/minh-hoa';
+import MinhHoa from '../../components/minh-hoa/MinhHoa.astro';
+import '../../styles/hoc-phan.css';
+import '../../styles/minh-hoa.css';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
+  const deep = await getCollection('nhapMon');
+  return all.map((e, i) => ({
+    params: { slug: e.id },
+    props: { e, prev: all[i - 1], next: all[i + 1], deep: deep.find((d) => d.id === e.data.hocSauHon) },
+  }));
+}
+const { e, prev, next, deep } = Astro.props;
+await render(e);
+const parts = splitMh(prepare(e.rendered?.html ?? ''));
+---
+
+<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/">
+  <article class="lesson pho-thong">
+    <p class="lesson-meta"><span class="badge">Tầng Phổ thông</span> <span class="muted">Nhập môn Tâm lý học, bài {e.data.order}/3</span></p>
+    <h1>{e.data.title}</h1>
+    <div>
+      {parts.map((p) => (p.mh ? <MinhHoa name={p.mh} bai={e.data.order} /> : <Fragment set:html={p.html} />))}
+    </div>
+
+    <section class="note" aria-labelledby="dcn-h">
+      <h2 id="dcn-h" style="margin-top:0.5rem">Điều cần nhớ</h2>
+      <ul>
+        {e.data.dieuCanNho.map((t) => <li set:html={cites(t)} />)}
+      </ul>
+    </section>
+
+    {deep && (
+      <p class="deeper">
+        <a class="btn" href={`/hoc-phan/nhap-mon/${deep.id}/`}>Học sâu hơn: {deep.data.title}</a>
+      </p>
+    )}
+
+    <nav class="pager" aria-label="Chuyển bài" data-pagefind-ignore>
+      {prev ? <a href={`/pho-thong/${prev.id}/`}>← {prev.data.title}</a> : <a href="/pho-thong/">← Tất cả bài cho cả nhà</a>}
+      {next ? <a href={`/pho-thong/${next.id}/`}>{next.data.title} →</a> : <a href="/pho-thong/">Tất cả bài cho cả nhà →</a>}
+    </nav>
+
+    <Sources codes={e.data.sources} />
+  </article>
+</Layout>

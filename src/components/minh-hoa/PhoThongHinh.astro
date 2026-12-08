@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+interface Props { kieu: 'nghi-cam-lam' | 'khong-phai' | 'nam-cau' }
+const { kieu } = Astro.props;
+const nghi = [
+  { ic: 'suy-nghi', t: 'Nghĩ', d: 'Vì sao ta quên tên người mới gặp?' },
+  { ic: 'co-the', t: 'Cảm', d: 'Vì sao bé khóc khi mẹ đi làm?' },
+  { ic: 'hanh-dong', t: 'Hành động', d: 'Vì sao cụ già thích kể chuyện cũ?' },
+];
+const khong = [
+  { ic: 'doc-y-nghi', t: 'Không phải đọc ý nghĩ', d: 'Biết cách người ta thường nghĩ, không biết từng người nghĩ gì.' },
+  { ic: 'boi', t: 'Không phải bói tính cách', d: 'Xem nhóm máu, chữ viết, dáng đi rồi kết luận: không phải tâm lý học.' },
+  { ic: 'tri-lieu', t: 'Không phải trị liệu', d: 'Chữa cho người đang khó khăn nặng là việc của chuyên gia.' },
+  { ic: 'gan-nhan', t: 'Không phải gán nhãn', d: '"Mẹ bị thế này, con bị thế kia": dễ sai, dễ làm người thân buồn.' },
+];
+const cau = [
+  { ic: 'nguoi-noi', t: 'Ai nói, và dựa vào đâu?', d: 'Có tên, có nơi làm việc, có cách tìm nguồn không?' },
+  { ic: 'bang-chung', t: 'Bằng chứng gì, nói về ai?', d: 'Một câu chuyện chưa phải bằng chứng cho mọi người.' },
+  { ic: 'a-b', t: '"A đi cùng B" có phải "A gây ra B"?', d: 'Hai điều cùng xuất hiện chưa chắc cái này gây ra cái kia.' },
+  { ic: 'ban-hang', t: 'Có ai đang bán gì không?', d: 'Khóa học, thực phẩm chức năng, sách "đổi đời trong bảy ngày".' },
+  { ic: 'nhieu-noi', t: 'Nhiều nơi độc lập cùng thấy không?', d: 'Một nghiên cứu mới chỉ là bước đầu.' },
+];
+const cfg = {
+  'nghi-cam-lam': { title: 'Tâm lý học nghiên cứu ba điều', items: nghi, num: false, neg: false, cap: 'Tâm lý học là môn học về cách ta nghĩ, cảm và hành động, và nó là một khoa học [S-NM-02]. Các câu hỏi ví dụ lấy từ bài.' },
+  'khong-phai': { title: 'Bốn điều tâm lý học không phải', items: khong, num: false, neg: true, cap: 'Học tâm lý ở nhà giúp hiểu và lắng nghe nhau tốt hơn, không biến ta thành người chữa bệnh cho người thân. Việc gọi tên người thân bằng nhãn thì nên tránh.' },
+  'nam-cau': { title: 'Năm câu tự hỏi trước khi tin hoặc chia sẻ', items: cau, num: true, neg: false, cap: 'Các câu hỏi dựa trên [S-NM-11] (mẫu nghiên cứu phần lớn ở phương Tây), [S-NM-13] (ngộ nhận dễ bán hy vọng) và [S-NM-10] (kết quả nhiều khi không lặp lại như bản gốc).' },
+}[kieu];
+import { cites } from '../../lib/cite';
+const cap = cites(cfg.cap.replace(/\[(S-[A-Z]{2}-\d{2})\]/g, '[[$1]]'));
+---
+<figure class:list={['mh', 'mh-pt', `pt-${kieu}`]}>
+  <p class="mh-title">{cfg.title}</p>
+  <ul class="pt-cards" role="list">
+    {cfg.items.map((c, i) => (
+      <li class="pt-card">
+        <span class="pt-ic">
+          <Icon name={c.ic} size={52} />
+          {cfg.neg && <svg class="pt-slash" viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" focusable="false"><path d="M6 42L42 6" /></svg>}
+        </span>
+        <div>
+          <p class="pt-t">{cfg.num && <span class="pt-n">{i + 1}</span>} {c.t}</p>
+          <p class="pt-d">{c.d}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <figcaption set:html={cap} />
+</figure>

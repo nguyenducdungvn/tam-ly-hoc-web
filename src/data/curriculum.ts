@@ -100,3 +100,8 @@ export const totalCredits = semesters.reduce(
 );
 
 export const allCourses: Course[] = semesters.flatMap((s) => s.courses);
+
+/** Học phần đã có trang nội dung: id -> đường dẫn. Học phần chưa có thì không có mục ở đây. */
+export const courseLinks: Record<string, string> = {
+  'nhap-mon': '/hoc-phan/nhap-mon/',
+};

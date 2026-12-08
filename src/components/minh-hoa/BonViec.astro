@@ -1,0 +1,24 @@
+---
+// Bốn việc tâm lý học cố làm (bài 1), minh họa bằng ví dụ thức khuya trong bài. Bậc thang: càng lên càng cần nhiều bằng chứng và cẩn trọng về đạo đức.
+const steps = [
+  { n: 1, ten: 'Mô tả', vd: 'Bao nhiêu phần học sinh ngủ dưới bảy tiếng?' },
+  { n: 2, ten: 'Giải thích', vd: 'Vì sao các em không ngủ sớm hơn: bài vở, điện thoại, thói quen cả nhà?' },
+  { n: 3, ten: 'Dự đoán', vd: 'Nếu ngủ ít kéo dài thì khả năng tập trung thay đổi ra sao?' },
+  { n: 4, ten: 'Tác động', vd: 'Cách nào giúp các em ngủ đủ mà không bị ép?' },
+];
+---
+<figure class="mh mh-bv">
+  <p class="mh-title">Bốn việc tâm lý học cố làm: ví dụ chuyện thức khuya</p>
+  <ol class="bv-list">
+    {steps.map((s) => (
+      <li class="bv-step" style={`--i:${s.n}`}>
+        <svg class="bv-ic" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" class="bv-c" /><text x="20" y="26" text-anchor="middle" class="bv-n">{s.n}</text></svg>
+        <div><strong>{s.ten}</strong><p>{s.vd}</p></div>
+      </li>
+    ))}
+  </ol>
+  <p class="bv-arrow" aria-hidden="true">↓ Càng đi xuống, càng cần nhiều bằng chứng và càng phải cẩn thận về đạo đức.</p>
+  <figcaption>
+    Bốn mục tiêu theo cách nhiều giáo trình mô tả [<a class="cite" href="#src-S-NM-01">S-NM-01</a>]; đây chỉ là cách chia cho dễ nhớ, có sách chia ba hoặc năm việc. Ví dụ dùng đúng ví dụ trong bài, không phải số liệu thật.
+  </figcaption>
+</figure>

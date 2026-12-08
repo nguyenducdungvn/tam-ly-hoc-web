@@ -1,0 +1,39 @@
+---
+import { moc, lessonSlug } from '../../data/minh-hoa';
+interface Props { bai: number }
+const { bai } = Astro.props;
+const href = (code: string, b: number) => (b === bai ? `#src-${code}` : `/hoc-phan/nhap-mon/${lessonSlug[b]}/#src-${code}`);
+---
+<figure class="mh mh-tl">
+  <p class="mh-title">Dòng thời gian: các mốc trong lịch sử tâm lý học</p>
+  <p class="mh-lead">
+    Bấm (hoặc chạm) một mốc để đọc 1 đến 2 câu về mốc ấy. Các mốc có nhãn "Bài này" là mốc được kể trong bài đang đọc.
+    Đây là những mốc giáo trình thường nhắc, không phải "ngày khai sinh" của từng trường phái.
+  </p>
+  <ol class="tl">
+    {moc.map((m) => (
+      <li class:list={['tl-item', { here: m.bai === bai }]}>
+        <details name="mh-tl">
+          <summary>
+            <span class="tl-year">{m.nam}</span>
+            <span class="tl-t">{m.tieuDe}</span>
+            {m.bai === bai && <span class="tl-here">Bài này</span>}
+          </summary>
+          <div class="tl-body">
+            <p>{m.text}</p>
+            {m.luuY && <p class="tl-warn"><strong>Lưu ý:</strong> {m.luuY}</p>}
+            <p class="tl-links">
+              <a class="cite" href={href(m.nguon, m.bai)} aria-label={`Nguồn ${m.nguon}`}>[{m.nguon}]</a>
+              {m.nguonThem && <a class="cite" href={href(m.nguonThem, m.bai)} aria-label={`Nguồn ${m.nguonThem}`}>[{m.nguonThem}]</a>}
+              {m.bai !== bai && <a class="standalone" href={`/hoc-phan/nhap-mon/${lessonSlug[m.bai]}/`}>Đọc trong bài {m.bai}</a>}
+            </p>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    Dòng thời gian gồm 16 mốc từ 1874 đến 2015, xếp theo năm từ trên xuống. Nguồn từng mốc ghi bằng mã [S-NM-xx], bấm để xem mục nguồn.
+    Năm xuất bản của sách kinh điển (mã S-NM-16) chưa đối chiếu với bản gốc.
+  </figcaption>
+</figure>

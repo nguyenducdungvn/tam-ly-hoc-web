@@ -218,15 +218,263 @@ const situations: Situation[] = [
   },
 ];
 
+// Tình huống trong công việc (SPEC 13b). Cùng khuôn dữ liệu với các tình huống ở trên.
+const workSituations: Situation[] = [
+  {
+    id: 'muc-tieu-nhom',
+    title: '7. Đặt mục tiêu cho nhóm: "cố gắng hết sức nhé"',
+    scene:
+      'Đầu quý, trưởng nhóm nói với mọi người: "Quý này cố gắng hết sức, làm tốt hơn quý trước". Cuối quý, mỗi người hiểu "tốt hơn" một kiểu, và không ai chắc mình đã đạt hay chưa.',
+    before: [
+      'Giao mục tiêu chung chung vì nghĩ mọi người tự hiểu.',
+      'Đặt mục tiêu quá cao để "kéo" mọi người, hoặc quá thấp cho an toàn.',
+      'Chỉ nói chuyện kết quả vào cuối kỳ, khi đã khó sửa.',
+    ],
+    after: {
+      found: [
+        { text: 'Qua khoảng 35 năm nghiên cứu, Locke và Latham tổng hợp rằng mục tiêu cụ thể và đủ thách thức, đi kèm phản hồi, thường giúp hiệu suất tốt hơn mục tiêu mơ hồ kiểu "cố hết sức" (goal-setting theory).', cites: ['S-UD-01'] },
+        { text: 'Thuyết tự quyết (self-determination theory) cho rằng con người cần cảm giác tự chủ, năng lực và gắn kết. Môi trường hỗ trợ tự chủ thường hỗ trợ động lực nội tại (intrinsic motivation).', cites: ['S-ND-10'] },
+      ],
+      tips: [
+        'Thử viết mục tiêu thành câu cụ thể: việc gì, mức nào, đến khi nào, đo bằng cách nào.',
+        'Chọn mức đủ thách thức nhưng còn với tới được, và hẹn các mốc xem lại ngắn để phản hồi kịp thời.',
+        'Mời người trong nhóm cùng bàn cách đạt mục tiêu và cách chia việc, để họ có phần quyết định.',
+        'Hãy xem đây là gợi ý để thử. Mỗi nhóm, mỗi loại việc mỗi khác.',
+      ],
+    },
+    courses: ['quan-ly', 'hoc-tap-dong-co'],
+    concepts: [
+      { text: 'Thuyết đặt mục tiêu (goal-setting theory) của Locke và Latham: mục tiêu cụ thể, đủ thách thức, kèm phản hồi thường gắn với hiệu suất tốt hơn mục tiêu mơ hồ.', cites: ['S-UD-01'] },
+      { text: 'Động lực nội tại (intrinsic motivation) và nhu cầu tự chủ theo thuyết tự quyết.', cites: ['S-ND-10'] },
+    ],
+  },
+  {
+    id: 'gop-y-dong-nghiep',
+    title: '8. Góp ý và nhận góp ý với đồng nghiệp',
+    scene:
+      'Bạn thấy bản báo cáo của đồng nghiệp có chỗ chưa ổn, hoặc chính bạn vừa bị góp ý về bài làm của mình. Hai bên đều căng, và câu chuyện dễ chuyển từ "việc này" sang "con người này".',
+    before: [
+      'Nói thẳng điều mình thấy, quên hỏi xem người kia đã làm trong hoàn cảnh nào.',
+      'Nghĩ "bạn ấy cẩu thả" thay vì tìm hiểu bạn ấy thiếu gì.',
+      'Khi nhận góp ý thì vội bào chữa, hoặc im lặng rồi giữ trong lòng.',
+      'Tránh góp ý để khỏi mất lòng, và vấn đề tích lại.',
+    ],
+    after: {
+      found: [
+        { text: 'Lắng nghe tích cực (active listening) là nghe để hiểu, tóm tắt lại điều nghe được, không phán xét. Rogers và Farson mô tả phương pháp này từ năm 1957, trong tài liệu do Trung tâm Quan hệ Lao động (Industrial Relations Center), Đại học Chicago xuất bản.', cites: ['S-ND-01'] },
+        { text: 'Con người có xu hướng giải thích hành vi của người khác bằng đặc điểm bên trong họ nhiều hơn mức hoàn cảnh cho phép (thiên lệch quy kết, fundamental attribution error).', cites: ['S-ND-03', 'S-ND-04'] },
+        { text: 'An toàn tâm lý (psychological safety) là niềm tin rằng mình có thể nói ra ý kiến hay sai sót mà không bị trừng phạt. Edmondson nghiên cứu khái niệm này ở các nhóm làm việc.', cites: ['S-ND-23'] },
+      ],
+      tips: [
+        'Khi góp ý, bắt đầu từ việc cụ thể quan sát được ("trang 3 chưa có số liệu") thay vì nhận xét về con người ("bạn cẩu thả").',
+        'Hỏi trước: "bạn làm phần này trong hoàn cảnh nào?" rồi mới đề xuất.',
+        'Khi nhận góp ý, thử tóm tắt lại điều mình nghe được và hỏi thêm một ví dụ cụ thể trước khi trả lời.',
+        'Đừng dùng khái niệm để gán nhãn đồng nghiệp. Mục đích chỉ là hiểu và làm việc tốt hơn cùng nhau.',
+      ],
+    },
+    courses: ['tham-van', 'xa-hoi', 'quan-ly'],
+    concepts: [
+      { text: 'Lắng nghe tích cực (active listening): nghe để hiểu, phản hồi lại điều nghe được, không phán xét.', cites: ['S-ND-01'] },
+      { text: 'Thiên lệch quy kết (fundamental attribution error): xu hướng giải thích hành vi của người khác bằng đặc điểm bên trong họ nhiều hơn bằng hoàn cảnh.', cites: ['S-ND-03', 'S-ND-04'] },
+      { text: 'An toàn tâm lý trong nhóm (psychological safety): niềm tin rằng mình có thể nói ra ý kiến hay sai sót mà không bị trừng phạt.', cites: ['S-ND-23'] },
+    ],
+  },
+  {
+    id: 'hop-ai-cung-gat',
+    title: '9. Cuộc họp ai cũng gật đầu',
+    scene:
+      'Trong cuộc họp, sếp nêu phương án. Mọi người lần lượt gật đầu, không ai hỏi lại. Sau họp, vài người nói riêng rằng họ thấy còn lo ngại.',
+    before: [
+      'Coi việc không ai phản đối là đã đồng thuận.',
+      'Người có băn khoăn tự nhủ "chắc mình nghĩ nhiều" và im lặng.',
+      'Người dẫn họp vội chốt cho đỡ mất thời gian.',
+    ],
+    after: {
+      found: [
+        { text: 'Janis dùng khái niệm tư duy nhóm (groupthink) để mô tả nhóm gắn kết cao nhưng ưu tiên sự đồng thuận hơn việc cân nhắc kỹ các phương án. Khái niệm vẫn được dùng rộng rãi.', cites: ['S-UD-06'] },
+        { text: 'Cần phân biệt: ý tưởng chung này là mức tài liệu kinh điển. Bằng chứng thực nghiệm cho mô hình đầy đủ của Janis còn tranh cãi, nên đừng xem đây là quy luật chắc chắn.', cites: ['S-UD-06'] },
+        { text: 'Trong nhóm có an toàn tâm lý, người ta dễ nói ra ý kiến khác hay sai sót hơn.', cites: ['S-ND-23'] },
+      ],
+      tips: [
+        'Thử mời nêu băn khoăn một cách chính thức: "ai thấy rủi ro nào, nói giúp mình", và để người có chức vụ cao nói sau cùng.',
+        'Cho vài phút viết ý kiến riêng trước khi bàn chung, rồi mới đọc lên.',
+        'Giao cho một người đóng vai phản biện trong lượt họp, luân phiên, để không ai bị coi là "người hay cãi".',
+        'Hãy xem đây là gợi ý thực hành để thử, không phải công thức đã được chứng minh.',
+      ],
+    },
+    courses: ['xa-hoi', 'quan-ly', 'tu-duy-dao-duc'],
+    concepts: [
+      { text: 'Tư duy nhóm (groupthink) theo Janis: xu hướng ở nhóm gắn kết cao ưu tiên đồng thuận hơn cân nhắc kỹ. Khái niệm kinh điển, nhưng bằng chứng cho mô hình đầy đủ còn tranh cãi.', cites: ['S-UD-06'] },
+      { text: 'An toàn tâm lý trong nhóm (psychological safety): niềm tin rằng mình có thể nói ra ý kiến hay sai sót mà không bị trừng phạt.', cites: ['S-ND-23'] },
+    ],
+  },
+  {
+    id: 'tuyen-nguoi',
+    title: '10. Tuyển người: "cứ trò chuyện thoải mái rồi cảm nhận"',
+    scene:
+      'Bạn là người phỏng vấn ứng viên. Cuộc trò chuyện diễn ra dễ chịu, mỗi ứng viên được hỏi một kiểu, và cuối cùng bạn chọn người bạn thấy "hợp" nhất.',
+    before: [
+      'Tin vào ấn tượng đầu tiên và cảm giác "hợp mắt".',
+      'Hỏi mỗi người một câu khác nhau, nên khó so sánh.',
+      'Bị ảnh hưởng bởi con số hoặc thông tin nghe đầu tiên, như mức lương mong muốn.',
+    ],
+    after: {
+      found: [
+        { text: 'Schmidt và Hunter tổng hợp nhiều phương pháp tuyển chọn. Xu hướng chung: phỏng vấn có cấu trúc (structured interview) dự báo hiệu quả công việc tốt hơn phỏng vấn tự do. Các phân tích tổng hợp sau này đã điều chỉnh một số con số, nên ở đây chỉ nêu xu hướng.', cites: ['S-UD-02'] },
+        { text: 'Khi phán đoán trong điều kiện không chắc chắn, con người dùng các lối tắt như neo (anchoring) vào con số đã nghe, và những lối tắt này có thể gây sai lệch có hệ thống.', cites: ['S-UD-03'] },
+      ],
+      tips: [
+        'Chuẩn bị trước bộ câu hỏi gắn với yêu cầu công việc, và hỏi mọi ứng viên cùng bộ câu hỏi đó.',
+        'Chấm từng câu theo tiêu chí viết sẵn, trước khi bàn tổng thể.',
+        'Ghi lại điều ứng viên nói, thay vì chỉ ghi cảm giác.',
+        'Nếu có người phỏng vấn cùng, chấm riêng rồi mới so với nhau.',
+      ],
+    },
+    courses: ['quan-ly', 'danh-gia', 'nhan-thuc'],
+    concepts: [
+      { text: 'Phỏng vấn có cấu trúc (structured interview): cùng bộ câu hỏi gắn với công việc, chấm theo tiêu chí thống nhất. Xu hướng nghiên cứu cho thấy dự báo tốt hơn phỏng vấn tự do.', cites: ['S-UD-02'] },
+      { text: 'Neo (anchoring) và các lối tắt phán đoán (heuristics) theo Tversky và Kahneman.', cites: ['S-UD-03'] },
+    ],
+  },
+  {
+    id: 'khach-hang-gian',
+    title: '11. Khách hàng đang giận',
+    scene:
+      'Một khách hàng gọi điện, giọng gay gắt vì dịch vụ chậm. Bạn là người nghe máy và biết lỗi có thể không nằm ở mình.',
+    before: [
+      'Giải thích nguyên nhân ngay, hoặc đưa chính sách ra để tự vệ.',
+      'Nghĩ "khách này khó tính" và đáp lại bằng giọng lạnh.',
+      'Hứa quá nhiều cho xong cuộc gọi.',
+    ],
+    after: {
+      found: [
+        { text: 'Lắng nghe tích cực (active listening): nghe để hiểu, tóm tắt lại điều nghe được và không phán xét. Rogers và Farson mô tả từ năm 1957.', cites: ['S-ND-01'] },
+        { text: 'Ta thường giải thích hành vi người khác bằng tính cách của họ nhiều hơn bằng hoàn cảnh (fundamental attribution error). Nhận ra xu hướng này giúp ta không vội quy kết.', cites: ['S-ND-03', 'S-ND-04'] },
+        { text: 'Giao tiếp phi bạo lực (Nonviolent Communication) của Rosenberg: quan sát, cảm xúc, nhu cầu, đề nghị. Bằng chứng độc lập về hiệu quả còn hạn chế.', cites: ['S-ND-02'] },
+      ],
+      tips: [
+        'Để khách nói hết. Sau đó tóm tắt: "anh/chị chờ lâu và chưa ai báo lại, đúng không ạ?".',
+        'Gọi tên điều khách đang gặp (chờ lâu, mất thời gian) thay vì gọi tên khách ("khó tính").',
+        'Nói rõ điều mình làm được ngay và mốc thời gian cụ thể, thay vì hứa chung chung.',
+        'Sau cuộc gọi khó, dành vài phút để thở và ghi lại việc cần làm. Chăm sóc bản thân cũng là một phần của công việc.',
+      ],
+    },
+    courses: ['tham-van', 'xa-hoi', 'hoc-tap-dong-co'],
+    concepts: [
+      { text: 'Lắng nghe tích cực (active listening): nghe để hiểu, phản hồi lại, không phán xét.', cites: ['S-ND-01'] },
+      { text: 'Thiên lệch quy kết (fundamental attribution error).', cites: ['S-ND-03', 'S-ND-04'] },
+      { text: 'Giao tiếp phi bạo lực (Nonviolent Communication): khuôn mẫu bốn phần, nên xem là gợi ý để thử vì bằng chứng độc lập còn hạn chế.', cites: ['S-ND-02'] },
+    ],
+  },
+  {
+    id: 'uoc-luong-thoi-gian',
+    title: '12. Ra quyết định và ước lượng: con số đầu tiên cứ bám lấy mình',
+    scene:
+      'Trong cuộc họp, ai đó nói "việc này chắc làm trong hai tuần". Bạn được hỏi lại và thấy mình cũng ước lượng quanh con số đó. Hoặc bạn vừa ra quyết định dựa vào ví dụ gần nhất mà mình nhớ.',
+    before: [
+      'Tin rằng mình ước lượng độc lập và khách quan.',
+      'Dựa vào ví dụ dễ nhớ gần đây thay vì số liệu đầy đủ.',
+      'Chốt nhanh vì sợ bị coi là thiếu quyết đoán.',
+    ],
+    after: {
+      found: [
+        { text: 'Tversky và Kahneman mô tả các lối tắt phán đoán (heuristics) như neo (anchoring: ước lượng bị kéo về con số đã nghe) và dễ nhớ (availability: coi điều dễ nhớ là điều hay xảy ra). Các lối tắt này thường hữu ích nhưng có thể gây sai lệch có hệ thống.', cites: ['S-UD-03'] },
+      ],
+      tips: [
+        'Trước khi nghe con số của người khác, thử ghi ước lượng riêng của mình, hoặc để mỗi người ghi riêng rồi mới so.',
+        'Tìm một trường hợp tương tự đã làm xong và xem thực tế mất bao lâu, thay vì chỉ dựa vào cảm giác.',
+        'Với quyết định quan trọng, hỏi: "mình đang dựa vào ví dụ nào, và ví dụ đó có đại diện không?".',
+        'Hiểu về thiên lệch không làm ta hết thiên lệch. Quy trình chung (ghi riêng, đối chiếu số liệu) thường đáng tin hơn quyết tâm cá nhân. Đây là gợi ý thực hành, không phải kết luận nghiên cứu.',
+      ],
+    },
+    courses: ['nhan-thuc', 'thong-ke', 'tu-duy-dao-duc'],
+    concepts: [
+      { text: 'Lối tắt phán đoán (heuristics) và thiên lệch (biases) khi quyết định trong điều kiện không chắc chắn.', cites: ['S-UD-03'] },
+      { text: 'Neo (anchoring): ước lượng bị kéo về một con số đã nghe trước đó.', cites: ['S-UD-03'] },
+      { text: 'Dễ nhớ (availability): đánh giá khả năng xảy ra theo mức dễ nhớ ví dụ.', cites: ['S-UD-03'] },
+    ],
+  },
+  {
+    id: 'quan-ly-kiet-suc',
+    title: '13. Quản lý một nhóm đang mệt: nhìn từ góc người quản lý',
+    scene:
+      'Bạn là trưởng nhóm. Dạo này vài thành viên trả lời ngắn hơn, trễ hạn nhiều hơn, ít đề xuất ý mới. Bạn đang phân vân: nhắc nhở, hay hỏi thăm.',
+    before: [
+      'Cho rằng người đó "thiếu trách nhiệm" hoặc "hết động lực".',
+      'Dồn thêm việc vì thấy nhóm còn "chịu được".',
+      'Né nói chuyện vì sợ chạm vào chuyện riêng.',
+    ],
+    after: {
+      found: [
+        { text: 'WHO, trong ICD-11, xếp kiệt sức nghề nghiệp (burnout) là hiện tượng nghề nghiệp liên quan đến căng thẳng kéo dài ở nơi làm việc, không phải bệnh y khoa.', cites: ['S-ND-20'] },
+        { text: 'Maslach và Leiter cho rằng nguyên nhân liên quan nhiều đến sự không khớp giữa người và môi trường làm việc, không chỉ do cá nhân.', cites: ['S-ND-21'] },
+        { text: 'Mô hình yêu cầu và nguồn lực công việc (Job Demands-Resources): yêu cầu cao kéo dài mà nguồn lực ít thì nguy cơ kiệt sức tăng. Nguồn lực gồm hỗ trợ, quyền chủ động, phản hồi.', cites: ['S-ND-22'] },
+        { text: 'An toàn tâm lý giúp người ta dám nói khi quá tải hoặc gặp vấn đề.', cites: ['S-ND-23'] },
+      ],
+      tips: [
+        'Thử nhìn khối lượng, thứ tự ưu tiên và nguồn lực của nhóm trước khi nghĩ đến thái độ của từng người.',
+        'Hỏi thăm riêng, tôn trọng và tự nguyện: "dạo này công việc thế nào với bạn? mình có thể bớt hay đổi việc gì không?". Không ép kể chuyện riêng.',
+        'Không gán nhãn ai là "kiệt sức" hay "trầm cảm". Bạn là người quản lý, không phải người chẩn đoán.',
+        'Nếu bạn thấy ai đó có dấu hiệu nặng, nhẹ nhàng gợi ý họ gặp bác sĩ hoặc chuyên gia, và xem thêm hộp tìm chuyên gia bên dưới.',
+      ],
+    },
+    courses: ['quan-ly', 'suc-khoe', 'tam-benh-hoc'],
+    concepts: [
+      { text: 'Kiệt sức nghề nghiệp (burnout) theo WHO và ICD-11: hiện tượng nghề nghiệp, không phải bệnh. Chỉ dùng cho bối cảnh công việc.', cites: ['S-ND-20'] },
+      { text: 'Vai trò của môi trường làm việc trong burnout theo Maslach và Leiter.', cites: ['S-ND-21'] },
+      { text: 'Mô hình yêu cầu và nguồn lực công việc (Job Demands-Resources).', cites: ['S-ND-22'] },
+      { text: 'An toàn tâm lý (psychological safety) trong nhóm.', cites: ['S-ND-23'] },
+    ],
+    caution:
+      'Quản lý không thay thế chuyên gia. Nếu ai đó nói về việc làm đau bản thân, hoặc buồn bã, mất ngủ kéo dài ảnh hưởng sinh hoạt, hãy khuyến khích người đó gặp bác sĩ hoặc chuyên gia tâm lý, đừng chỉ đổi lịch làm việc.',
+  },
+];
+
+interface Career { name: string; text: string; courses: string[]; cites?: string[] }
+const careersLicensed: Career[] = [
+  {
+    name: 'Tâm lý lâm sàng',
+    text: 'Dùng kiến thức về đánh giá và can thiệp tâm lý, làm việc với người có vấn đề sức khỏe tâm thần trong cơ sở khám bệnh, chữa bệnh. Ở Việt Nam, "tâm lý lâm sàng" là chức danh chuyên môn phải có giấy phép hành nghề theo Luật Khám bệnh, chữa bệnh 2023. Điều kiện cấp phép cụ thể cần đối chiếu văn bản hiện hành.',
+    courses: ['lam-sang', 'tam-benh-hoc', 'danh-gia'],
+    cites: ['S-UD-04'],
+  },
+  {
+    name: 'Tư vấn học đường',
+    text: 'Dùng kiến thức về phát triển học sinh, tham vấn và giáo dục để hỗ trợ học sinh trong trường. Thông tư 18/2025/TT-BGDĐT hướng dẫn hoạt động tư vấn học đường và công tác xã hội trong trường học. Điều kiện và vị trí cụ thể do quy định và nhà trường, cần đối chiếu văn bản.',
+    courses: ['giao-duc', 'tham-van', 'phat-trien'],
+    cites: ['S-UD-05'],
+  },
+  {
+    name: 'Nghiên cứu và giảng dạy',
+    text: 'Dùng kiến thức về phương pháp nghiên cứu, thống kê và các mảng nội dung của ngành để thiết kế nghiên cứu hoặc giảng dạy. Con đường vào nghề thường đi qua đào tạo chính quy và sau đại học; quy định cụ thể cần xác minh ở từng cơ sở.',
+    courses: ['pp-nghien-cuu', 'thong-ke', 'tu-duy-dao-duc'],
+  },
+];
+const careersAdvantage: Career[] = [
+  { name: 'Nhân sự', text: 'Hiểu động lực, tuyển chọn, đánh giá và gắn kết người lao động. Kiến thức giúp thiết kế phỏng vấn có cấu trúc, phản hồi công bằng và môi trường làm việc an toàn tâm lý.', courses: ['quan-ly', 'danh-gia', 'hoc-tap-dong-co'], cites: ['S-UD-02', 'S-ND-23'] },
+  { name: 'Đào tạo', text: 'Hiểu cách người lớn học, ghi nhớ và có động lực. Dùng để thiết kế bài học có mục tiêu rõ và phản hồi kịp thời.', courses: ['hoc-tap-dong-co', 'nhan-thuc', 'giao-duc'], cites: ['S-UD-01'] },
+  { name: 'Quản lý', text: 'Dùng kiến thức về động lực, ra quyết định nhóm, giao tiếp và phòng kiệt sức để dẫn dắt người khác. Xem các tình huống 7, 9, 12, 13 ở trên.', courses: ['quan-ly', 'xa-hoi', 'suc-khoe'], cites: ['S-UD-01', 'S-UD-06', 'S-ND-22'] },
+  { name: 'Bán hàng và chăm sóc khách hàng', text: 'Dùng kỹ năng lắng nghe, nhận biết thiên lệch của chính mình khi nghe khách, và giữ ổn định cảm xúc khi làm việc với khách đang giận (tình huống 11).', courses: ['tham-van', 'xa-hoi', 'hoc-tap-dong-co'], cites: ['S-ND-01'] },
+  { name: 'Marketing và nghiên cứu người dùng (UX)', text: 'Dùng hiểu biết về chú ý, trí nhớ, ra quyết định và phương pháp nghiên cứu, thống kê để hỏi người dùng đúng cách và đọc dữ liệu thận trọng.', courses: ['nhan-thuc', 'pp-nghien-cuu', 'thong-ke'], cites: ['S-UD-03'] },
+  { name: 'Giáo viên', text: 'Dùng kiến thức về phát triển lứa tuổi, động lực và học tập để hiểu học sinh và tổ chức lớp học. Giáo viên có thể phối hợp với tư vấn học đường nhưng vai trò khác nhau.', courses: ['giao-duc', 'phat-trien', 'hoc-tap-dong-co'], cites: ['S-ND-10'] },
+  { name: 'Điều dưỡng và y tế', text: 'Dùng kiến thức về tâm lý học sức khỏe, giao tiếp với người bệnh và gia đình, và nhận biết lúc cần chuyển người bệnh sang chuyên gia.', courses: ['suc-khoe', 'tham-van', 'tam-benh-hoc'] },
+  { name: 'Công tác xã hội', text: 'Dùng kiến thức về phát triển, gia đình và văn hóa để hiểu hoàn cảnh của thân chủ và lắng nghe không phán xét.', courses: ['gia-dinh-hon-nhan', 'van-hoa-vn', 'tham-van'], cites: ['S-ND-01'] },
+  { name: 'Truyền thông', text: 'Dùng hiểu biết về nhận thức, thái độ và ảnh hưởng xã hội để truyền đạt rõ ràng và có trách nhiệm, tránh thổi phồng kết quả nghiên cứu.', courses: ['nhan-thuc', 'xa-hoi', 'tu-duy-dao-duc'] },
+];
+
 const usedCodes = [
-  ...new Set(['S-ND-24', 'S-ND-26', 'S-ND-27', 'S-ND-28', ...situations.flatMap((s) => s.concepts.flatMap((c) => c.cites))]),
+  ...new Set([
+    'S-ND-24', 'S-ND-26', 'S-ND-27', 'S-ND-28', 'S-CT-01', 'S-NM-01',
+    ...[...situations, ...workSituations].flatMap((s) => s.concepts.flatMap((c) => c.cites)),
+    ...[...careersLicensed, ...careersAdvantage].flatMap((c) => c.cites ?? []),
+  ]),
 ].sort();
 ---
 
-<Layout title="Ứng dụng minh họa" current="/ung-dung/" description="Sáu tình huống đời sống: vợ chồng, con thiếu niên, con trưởng thành, ông bà, bản thân, công việc, và kiến thức tâm lý học có thể giúp gì.">
+<Layout title="Ứng dụng minh họa" current="/ung-dung/" description="Mười ba tình huống đời sống và công việc, các hướng nghề dùng tâm lý học, và kiến thức có thể giúp gì.">
   <h1>Ứng dụng minh họa</h1>
   <p>
-    Học tâm lý học để làm gì trong đời sống hằng ngày? Dưới đây là sáu tình huống chung chung. Với mỗi tình huống,
+    Học tâm lý học để làm gì trong đời sống hằng ngày? Dưới đây là mười ba tình huống chung chung (sáu ở đời sống, bảy ở nơi làm việc), kèm các hướng nghề dùng chuyên môn tâm lý học. Với mỗi tình huống,
     bạn sẽ thấy phản ứng thường gặp khi chưa có kiến thức, điều nghiên cứu cho thấy cùng gợi ý có thể thử sau khi học, các học phần liên quan
     và những khái niệm then chốt có nguồn.
   </p>
@@ -247,13 +495,27 @@ const usedCodes = [
     items={[
       ['luu-y', 'Lưu ý trước khi đọc'],
       ...situations.map((s) => [s.id, s.title] as [string, string]),
+      ['trong-cong-viec', 'Trong công việc'],
+      ...workSituations.map((s) => [s.id, s.title] as [string, string]),
+      ['nghe-nghiep', 'Nghề nghiệp dùng chuyên môn tâm lý học'],
       ['chuyen-gia', 'Khi nào nên tìm chuyên gia'],
       ['nguon', 'Nguồn'],
     ]}
   />
 
   {
-    situations.map((s) => (
+    [...situations, ...workSituations].map((s) => (
+      <>
+      {s.id === workSituations[0].id && (
+        <section id="trong-cong-viec" aria-labelledby="trong-cong-viec-h" style="margin-top:3rem">
+          <h2 id="trong-cong-viec-h">Trong công việc</h2>
+          <p>
+            Bảy tình huống tiếp theo diễn ra ở nơi làm việc. Cũng như trên, đây là ví dụ minh họa, không hứa kết quả,
+            và không dùng để gán nhãn đồng nghiệp hay khách hàng. Với mỗi điều nghiên cứu cho thấy, chỗ nào còn tranh cãi
+            hoặc chỉ là xu hướng thì trang nói rõ.
+          </p>
+        </section>
+      )}
       <section class="situation" id={s.id} aria-labelledby={`${s.id}-h`}>
         <h2 id={`${s.id}-h`}>{s.title}</h2>
         <p><strong>Tình huống.</strong> {s.scene}</p>
@@ -305,8 +567,61 @@ const usedCodes = [
         </ul>
         {s.caution && <p class="note"><strong>Lưu ý an toàn.</strong> {s.caution} Xem hộp <a href="#chuyen-gia">Khi nào nên tìm chuyên gia</a> ở cuối trang.</p>}
       </section>
+      </>
     ))
   }
+
+  <section id="nghe-nghiep" aria-labelledby="nghe-nghiep-h">
+    <h2 id="nghe-nghiep-h">Nghề nghiệp dùng chuyên môn tâm lý học</h2>
+    <p>
+      Phần này chỉ giới thiệu hướng nghề và học phần liên quan, không nêu số liệu thị trường lao động hay mức thu nhập.
+      Các hướng nghề trong ngành được mô tả ở chương 1 của giáo trình mở <a class="cite" href="#src-S-NM-01">[S-NM-01]</a>
+      và có thể đối chiếu với một chương trình đào tạo cử nhân Tâm lý học trong nước <a class="cite" href="#src-S-CT-01">[S-CT-01]</a>.
+    </p>
+    <div class="note warn" role="note">
+      <p style="margin:0.25rem 0">
+        <strong>Quan trọng.</strong> Tự học trên tamlyhoc.fyi không cấp bằng và không đủ điều kiện hành nghề tâm lý lâm sàng
+        hay tư vấn. Muốn hành nghề, bạn cần con đường đào tạo và giấy phép riêng theo quy định.
+      </p>
+    </div>
+
+    <h3 id="nghe-co-bang">Nhóm 1. Nghề cần bằng cấp hoặc giấy phép riêng</h3>
+    <ul class="course-cards">
+      {careersLicensed.map((c) => (
+        <li>
+          <h4>{c.name}</h4>
+          <p>
+            {c.text}{' '}
+            {(c.cites ?? []).map((code) => (
+              <><a class="cite" href={`#src-${code}`} aria-label={`Nguồn ${code}`}>[{code}]</a>{' '}</>
+            ))}
+          </p>
+          <p class="muted">Học phần liên quan: {c.courses.map(courseName).join('; ')}.</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 id="nghe-loi-the">Nhóm 2. Nghề dùng kiến thức tâm lý như một lợi thế</h3>
+    <p>
+      Ở các nghề này, bạn không cần giấy phép tâm lý để làm công việc của mình, nhưng hiểu biết tâm lý học có thể giúp bạn
+      làm việc với con người tốt hơn. Đây là gợi ý về chỗ kiến thức có thể hữu ích, không phải danh sách việc làm.
+    </p>
+    <ul class="course-cards">
+      {careersAdvantage.map((c) => (
+        <li>
+          <h4>{c.name}</h4>
+          <p>
+            {c.text}{' '}
+            {(c.cites ?? []).map((code) => (
+              <><a class="cite" href={`#src-${code}`} aria-label={`Nguồn ${code}`}>[{code}]</a>{' '}</>
+            ))}
+          </p>
+          <p class="muted">Học phần liên quan: {c.courses.map(courseName).join('; ')}.</p>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">Xem lộ trình các học phần ở trang <a href="/chuong-trinh/">Chương trình</a>.</p>
+  </section>
 
   <section class="note warn" id="chuyen-gia" aria-labelledby="chuyen-gia-h">
     <h2 id="chuyen-gia-h" style="margin-top:0.25rem">Khi nào nên tìm chuyên gia</h2>

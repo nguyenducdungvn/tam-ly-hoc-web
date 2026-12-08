@@ -115,8 +115,8 @@ Thứ tự hạng mục trong GĐ1 (mỗi hạng mục qua implementer → revie
 1. GĐ0 hạ tầng và triển khai
 2. Khung web, giao diện, **logo**, **font tiếng Việt tự lưu trữ**, cỡ chữ, sáng/tối, PWA (cài lên điện thoại), tìm kiếm, **hồ sơ người học** và **theo dõi tiến độ theo học phần** (bổ sung theo yêu cầu anh Dũng 08/12/2026)
 2b. **Trang giới thiệu và hướng dẫn** (bổ sung theo yêu cầu anh Dũng 08/12/2026, xem mục 11)
-3. Tiến độ chi tiết theo bài, tự kiểm tra, nhật ký, flashcard (phần lưu trong trình duyệt)
-4. Học phần mẫu 1: Nhập môn và lịch sử ngành (cả hai tầng)
+3. Học phần mẫu 1: Nhập môn và lịch sử ngành (cả hai tầng). **Anh Dũng chọn làm trước công cụ học ngày 08/12/2026**, xem mục 13
+4. Tiến độ chi tiết theo bài, tự kiểm tra tương tác, nhật ký, flashcard có lịch ôn (phần lưu trong trình duyệt), gắn vào nội dung Học phần 1
 5. Học phần mẫu 2: Phát triển suốt đời (cả hai tầng) và 6 hoạt động gia đình
 6. Khóa Access và diễn đàn
 
@@ -181,3 +181,42 @@ Thứ tự hạng mục trong GĐ1 (mỗi hạng mục qua implementer → revie
   - Online: mỗi tab tạo một mã ngẫu nhiên tạm (sessionStorage, mất khi đóng tab), gửi nhịp 2 phút/lần khi tab đang hiển thị; máy chủ xóa mã sau 5 phút.
   - Trang /rieng-tu/ giải thích đúng những điều trên.
 - Giới hạn: số liệu là ước tính (xóa dữ liệu trình duyệt hay dùng nhiều máy sẽ đếm thành nhiều người); nếu vượt hạn mức miễn phí thì bộ đếm tạm ngừng, website vẫn chạy bình thường.
+
+## 13. Học phần 1: Nhập môn Tâm lý học và lịch sử ngành (Hạng mục 3, anh Dũng chọn ngày 08/12/2026)
+
+Tiêu chí chấm: B1–B9, C1–C7, D1, D2, D4 (nếu có phần gia đình), D7, A2, A4 (bản tĩnh), A7 (phần thuật ngữ của học phần), A13, F1–F4, F7.
+Nguồn: docs/SOURCES.md mục S-NM-01..16 (agent chủ đã xác minh) và các S-ND đã có. Không thêm nguồn mới khi chưa qua agent chủ.
+
+**Nội dung soạn bằng Markdown/MDX** (F1) trong thư mục nội dung riêng để anh tự sửa được; mỗi chủ đề một tệp.
+
+**Tầng chuyên sâu: 6 chủ đề** (mỗi chủ đề là một bài giảng tiếng Việt đầy đủ, khoảng 2.500–4.000 chữ, có ví dụ đời sống Việt Nam, hộp "Điều cần nhớ", nhãn mức chắc chắn khi cần):
+1. Tâm lý học là gì: đối tượng, khoa học khác "lẽ thường" ở đâu, thiên lệch "biết rồi mà", ngộ nhận phổ biến.
+2. Khởi đầu khoa học: gốc triết học và sinh lý học, Wundt và phòng thí nghiệm Leipzig (kể cả tranh luận "đầu tiên"), cấu trúc luận, James và chức năng luận, APA 1892, Calkins.
+3. Phân tâm học và Gestalt: Freud và những gì còn đứng vững hoặc không, các hướng tâm động học hiện đại; Gestalt và tri giác toàn thể.
+4. Hành vi chủ nghĩa và tâm lý học nhân văn: Pavlov, Watson, Skinner; Maslow, Rogers; điểm mạnh và giới hạn.
+5. Các góc nhìn hiện đại: cách mạng nhận thức, sinh học thần kinh, tiến hóa, văn hóa – xã hội, mô hình sinh học – tâm lý – xã hội; một hành vi nhìn qua nhiều góc.
+6. Tâm lý học hôm nay: các chuyên ngành và nghề nghiệp, tâm lý học tích cực, khủng hoảng tái lặp và khoa học mở, giới hạn mẫu WEIRD, cách học môn này hiệu quả (tự kiểm tra, học giãn cách; "phong cách học" là ngộ nhận).
+
+**Trang học phần** (A2): 3–6 mục tiêu đầu ra "Sau khi học, người học có thể..." gắn APA 3.0; kế hoạch học theo giờ (tổng ≈150 giờ ±20%, gồm đọc bài, đọc thêm, câu hỏi, phản tư, ôn tập); tài liệu chính và phụ (ưu tiên tiếng Việt S-NM-02; OpenStax chỉ là đọc thêm tiếng Anh); ≥30 câu tự kiểm tra (mỗi chủ đề ≥5, ≥30% câu tình huống), đáp án và giải thích chỉ hiện sau khi chọn (bản này dùng cơ chế đơn giản; hạng mục sau nâng cấp tương tác và lưu kết quả); bài tập phản tư; tiêu chí đạt (≥80% câu đúng và nộp phản tư); ≥40 thẻ flashcard dạng dữ liệu (giao diện ôn theo lịch làm ở hạng mục sau, bản này hiện được dạng lật thẻ đơn giản); thuật ngữ Anh–Việt của học phần (A7).
+
+**Tầng phổ thông: 3 bài** (B7: ≤1.500 chữ, câu ngắn, chữ to, ví dụ gia đình Việt, link "học sâu hơn"):
+1. Tâm lý học là gì và không phải là gì (không phải đọc ý nghĩ, không phải bói tính cách; vài ngộ nhận thường gặp).
+2. Một chuyện, nhiều góc nhìn (ví dụ: con mải điện thoại, ông bà hay quên chìa khóa, nhìn qua các góc sinh học, học tập, suy nghĩ, gia đình – xã hội; không chẩn đoán, không gán nhãn).
+3. Tin gì về tâm lý trên mạng: 5 câu tự hỏi trước khi tin hoặc chia sẻ.
+
+Không có hoạt động thực hành với người thân trong học phần này (6 hoạt động gia đình thuộc Học phần 2). Nếu bài phổ thông có gợi ý trò chuyện trong nhà thì phải đạt D1, D2.
+
+### 13b. Bổ sung trang Ứng dụng: tâm lý học trong công việc và nghề nghiệp (anh Dũng yêu cầu ngày 08/12/2026, làm cùng Hạng mục 3)
+
+Tiêu chí chấm: H5 (cấu trúc 2 cột như các tình huống hiện có), C1–C5, B6, D7, F1–F4, F7. Nguồn: S-UD-01..06 và các S-ND, S-NM đã có.
+- **Tối thiểu 6 tình huống công việc mới**, cùng khuôn với các tình huống hiện có trên /ung-dung/ (bối cảnh; cách xử lý khi chưa học; khi đã học, tách "Điều nghiên cứu cho thấy" (có nguồn) và "Gợi ý có thể thử"; khái niệm liên quan; học phần liên quan). Gợi ý chủ đề: đặt mục tiêu cho nhóm; góp ý và nhận góp ý với đồng nghiệp; cuộc họp ai cũng gật (tư duy nhóm); tuyển người (phỏng vấn có cấu trúc); khách hàng đang giận (lắng nghe, không quy kết); ra quyết định và ước lượng thời gian (thiên lệch); quản lý người kiệt sức (không trùng với tình huống kiệt sức đã có, có thể mở rộng từ góc người quản lý).
+- **Mục "Nghề nghiệp dùng chuyên môn tâm lý học"**: chia hai nhóm. (a) Nghề cần bằng cấp hoặc giấy phép riêng: tâm lý lâm sàng (cần giấy phép hành nghề, S-UD-04), tư vấn học đường (S-UD-05), nghiên cứu và giảng dạy. (b) Nghề dùng kiến thức tâm lý như một lợi thế: nhân sự, đào tạo, quản lý, bán hàng và chăm sóc khách hàng, marketing và nghiên cứu người dùng (UX), giáo viên, điều dưỡng và y tế, công tác xã hội, truyền thông. Mỗi nghề 2–3 câu: dùng kiến thức gì, gắn học phần nào trong 22 học phần. Ghi rõ: tự học trên tamlyhoc.fyi không cấp bằng và không đủ điều kiện hành nghề tâm lý lâm sàng hay tư vấn.
+- Không bịa số liệu thị trường lao động hay mức lương.
+
+### 13c. Minh họa tương tác cho Học phần 1 (anh Dũng yêu cầu ngày 08/12/2026)
+
+Anh Dũng: "chỗ nào làm được các minh hoạ tương tác 2D, 3D hay vẽ hình minh hoạ thì hãy làm đầy đủ". Nguyên tắc: hình phải giúp hiểu bài, không trang trí; tự vẽ SVG/Canvas, không thư viện nặng (mỗi minh họa JS ≤ 15 KB gzip, không tải từ máy chủ ngoài); có chữ thay thế và mô tả cho trình đọc màn hình; dùng được bằng bàn phím và chạm (vùng bấm ≥44px); tôn trọng prefers-reduced-motion; chạy offline; đẹp ở 360px và cả sáng/tối. Hình 3D chỉ dùng khi giúp hiểu hơn 2D.
+Tối thiểu: (1) dòng thời gian lịch sử tương tác (bài 2–6); (2) chuyển động biểu kiến (phi) và hình–nền Gestalt (bài 3); (3) mô phỏng phản xạ có điều kiện cổ điển (bài 4); (4) sơ đồ tháp Maslow có ghi chú "hình tháp do người sau vẽ" (bài 4); (5) sơ đồ "một hành vi, nhiều góc nhìn" bấm từng góc (bài 5, và bản đơn giản cho bài phổ thông 2); (6) sơ đồ sinh học – tâm lý – xã hội (bài 5); (7) minh họa thiên lệch "biết rồi mà" hoặc ngộ nhận (bài 1); (8) hình vẽ minh họa tĩnh SVG cho các bài phổ thông còn lại. Nội dung trong hình chỉ dùng nguồn đã có ở SOURCES.md.
+
+### 13d. Nút mời cà phê (anh Dũng gợi ý ngày 08/12/2026, chờ anh chọn kênh nhận)
+Chỉ hiện sau khi người học đánh dấu xong ≥3 bài VÀ tự chấm chương trình 4–5 sao (chấm sao chỉ lưu trong trình duyệt, không gửi đi); nút nhỏ, có "Ẩn đi", không làm phiền lại; không bao giờ hiện ở tầng phổ thông khi đang đọc bài. Kênh nhận: chờ anh Dũng quyết.

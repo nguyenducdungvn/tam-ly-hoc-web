@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Toc from '../../../components/Toc.astro';
+import Sources from '../../../components/Sources.astro';
+import { prepare, cites } from '../../../lib/cite';
+import { splitMh } from '../../../lib/minh-hoa';
+import MinhHoa from '../../../components/minh-hoa/MinhHoa.astro';
+import { courseName } from '../../../data/nhap-mon';
+import '../../../styles/hoc-phan.css';
+import '../../../styles/minh-hoa.css';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('nhapMon')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((e, i) => ({ params: { slug: e.id }, props: { e, prev: all[i - 1], next: all[i + 1], n: all.length } }));
+}
+const { e, prev, next, n } = Astro.props;
+const { headings } = await render(e);
+const parts = splitMh(prepare(e.rendered?.html ?? ''));
+const toc: [string, string][] = headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text]);
+toc.push(['dieu-can-nho', 'Điều cần nhớ'], ['nguon', 'Nguồn']);
+const pho = (await getCollection('phoThong')).filter((p) => p.data.hocSauHon === e.id);
+---
+
+<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/">
+  <article class="lesson">
+    <p class="lesson-meta">
+      <span class="badge">Tầng Chuyên sâu</span>
+      <span class="muted">{courseName}, bài {e.data.order}/{n}</span>
+    </p>
+    <h1>{e.data.title}</h1>
+    <p class="muted">{e.data.description}</p>
+    <Toc items={toc} />
+    <div>
+      {parts.map((p) => (p.mh ? <MinhHoa name={p.mh} bai={e.data.order} /> : <Fragment set:html={p.html} />))}
+    </div>
+
+    <section class="note" id="dieu-can-nho" aria-labelledby="dcn-h">
+      <h2 id="dcn-h" style="margin-top:0.5rem">Điều cần nhớ</h2>
+      <ul>
+        {e.data.dieuCanNho.map((t) => <li set:html={cites(t)} />)}
+      </ul>
+    </section>
+
+    <h2>Làm gì tiếp theo</h2>
+    <ul>
+      <li><a class="standalone" href={`/hoc-phan/nhap-mon/#cau-hoi-${e.id}`}>Làm câu tự kiểm tra của chủ đề này</a></li>
+      <li><a class="standalone" href="/hoc-phan/nhap-mon/the-ghi-nho/">Ôn thẻ ghi nhớ (flashcard)</a></li>
+      <li><a class="standalone" href="/thuat-ngu/">Xem bảng thuật ngữ Anh–Việt</a></li>
+      {pho.map((p) => <li><a class="standalone" href={`/pho-thong/${p.id}/`}>Bản ngắn cho cả nhà: {p.data.title}</a></li>)}
+    </ul>
+
+    <nav class="pager" aria-label="Chuyển bài" data-pagefind-ignore>
+      {prev ? <a href={`/hoc-phan/nhap-mon/${prev.id}/`}>← Bài {prev.data.order}: {prev.data.title}</a> : <a href="/hoc-phan/nhap-mon/">← Trang học phần</a>}
+      {next ? <a href={`/hoc-phan/nhap-mon/${next.id}/`}>Bài {next.data.order}: {next.data.title} →</a> : <a href="/hoc-phan/nhap-mon/#phan-tu">Bài tập phản tư →</a>}
+    </nav>
+
+    <Sources codes={e.data.sources} />
+  </article>
+</Layout>

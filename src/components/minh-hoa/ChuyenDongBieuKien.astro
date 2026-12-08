@@ -1,0 +1,35 @@
+---
+const labels = ['Không nghỉ', 'Cực ngắn', 'Rất ngắn', 'Ngắn', 'Vừa', 'Khá dài', 'Dài', 'Rất dài', 'Quá dài'];
+---
+<figure class="mh mh-phi" data-mh-phi data-labels={JSON.stringify(labels)}>
+  <p class="mh-title">Thử tự thấy "chuyển động biểu kiến"</p>
+  <p class="mh-lead">
+    Hai chấm sáng lần lượt bật tắt, mỗi chấm đứng yên tại chỗ. Hãy chỉnh khoảng nghỉ giữa hai lần sáng và tự quan sát:
+    lúc nào bạn thấy "một chấm đang chạy qua lại", lúc nào chỉ thấy hai chấm nhấp nháy riêng?
+  </p>
+  <svg class="phi-stage" viewBox="0 0 300 110" role="img" aria-label="Sân khấu tối có hai chấm tròn, một bên trái và một bên phải. Chấm đang sáng được tô vàng, chấm tắt chỉ còn viền.">
+    <rect x="0" y="0" width="300" height="110" rx="10" class="stage" />
+    <circle cx="80" cy="55" r="20" class="dot" data-dot="a" />
+    <circle cx="220" cy="55" r="20" class="dot" data-dot="b" />
+  </svg>
+  <p class="phi-state" data-state>Chưa chấm nào sáng.</p>
+  <div class="field phi-range">
+    <label for="phi-gap">Khoảng nghỉ giữa hai lần sáng: <output data-out>Ngắn</output></label>
+    <input id="phi-gap" type="range" min="0" max="8" step="1" value="3" aria-valuetext="Ngắn" />
+    <p class="hint"><span>Ngắn hơn</span> ← kéo → <span>dài hơn</span>. Dùng phím mũi tên trái, phải để chỉnh từng bước.</p>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn" data-run aria-pressed="false">Chạy liên tục</button>
+    <button type="button" class="btn secondary" data-once>Chạy một lượt</button>
+    <button type="button" class="btn secondary" data-step>Bước tiếp (chấm trái, rồi phải)</button>
+  </div>
+  <p class="hint" data-rm hidden>Máy bạn đang bật "giảm chuyển động", nên không có chế độ chạy liên tục. Vẫn có "Chạy một lượt" và "Bước tiếp".</p>
+  <p class="hint" role="status" data-say></p>
+  <figcaption>
+    Hình minh họa hiện tượng Wertheimer công bố năm 1912 [<a class="cite" href="#src-S-NM-16">S-NM-16</a>]. Đây là mô phỏng trên màn hình của bạn: cảm nhận có thể khác nhau giữa người với người và giữa các thiết bị.
+    Bài không nêu ngưỡng thời gian cụ thể nào vì dự án chưa có nguồn cho con số đó. Ví dụ ngoài đời: dây đèn nháy ngày Tết, chữ chạy trên bảng điện tử.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/phi';
+</script>

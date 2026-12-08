@@ -1,0 +1,33 @@
+---
+// Bộ chọn: tên trong thẻ [[MH:...]] của Markdown -> component minh họa.
+import DongThoiGian from './DongThoiGian.astro';
+import ChuyenDongBieuKien from './ChuyenDongBieuKien.astro';
+import HinhNen from './HinhNen.astro';
+import NhomGestalt from './NhomGestalt.astro';
+import PhanXaCoDieuKien from './PhanXaCoDieuKien.astro';
+import ThapMaslow from './ThapMaslow.astro';
+import NhieuGocNhin from './NhieuGocNhin.astro';
+import SinhTamXaHoi from './SinhTamXaHoi.astro';
+import BietRoiMa from './BietRoiMa.astro';
+import BonViec from './BonViec.astro';
+import CachHoc from './CachHoc.astro';
+import PhoThongHinh from './PhoThongHinh.astro';
+interface Props { name: string; bai?: number }
+const { name, bai = 0 } = Astro.props;
+---
+{name === 'dong-thoi-gian' && <DongThoiGian bai={bai} />}
+{name === 'phi' && <ChuyenDongBieuKien />}
+{name === 'hinh-nen' && <HinhNen />}
+{name === 'gestalt-nhom' && <NhomGestalt />}
+{name === 'pavlov' && <PhanXaCoDieuKien />}
+{name === 'maslow' && <ThapMaslow />}
+{name === 'goc-mai' && <NhieuGocNhin kieu="mai" />}
+{name === 'goc-na' && <NhieuGocNhin kieu="na" />}
+{name === 'goc-ong' && <NhieuGocNhin kieu="ong" />}
+{name === 'sinh-tam-xa-hoi' && <SinhTamXaHoi />}
+{name === 'biet-roi-ma' && <BietRoiMa />}
+{name === 'bon-viec' && <BonViec />}
+{name === 'cach-hoc' && <CachHoc />}
+{name === 'pt-nghi-cam-lam' && <PhoThongHinh kieu="nghi-cam-lam" />}
+{name === 'pt-khong-phai' && <PhoThongHinh kieu="khong-phai" />}
+{name === 'pt-nam-cau' && <PhoThongHinh kieu="nam-cau" />}

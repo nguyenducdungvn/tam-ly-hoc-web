@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/hoc-phan.css';
+const all = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Bài cho cả nhà (tầng Phổ thông)" current="/lo-trinh/" description="Các bài ngắn, chữ to, ví dụ gia đình Việt, cho người học theo tầng Phổ thông.">
+  <div class="pho-thong">
+    <h1>Bài cho cả nhà</h1>
+    <p>Đây là các bài ngắn, ít thuật ngữ, có ví dụ đời sống gia đình Việt Nam. Mỗi bài đọc dưới mười phút. Bạn có thể bấm nút chỉnh cỡ chữ ở đầu trang để chữ to hơn.</p>
+    <h2>Học phần 1: Nhập môn Tâm lý học</h2>
+    <ul class="lesson-list">
+      {all.map((p) => (
+        <li>
+          <a class="t" href={`/pho-thong/${p.id}/`}>Bài {p.data.order}. {p.data.title}</a>
+          <p>{p.data.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p>Muốn học sâu hơn: xem <a href="/hoc-phan/nhap-mon/">trang học phần Chuyên sâu</a>.</p>
+  </div>
+</Layout>

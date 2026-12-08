@@ -1,0 +1,51 @@
+---
+import { vungBPS } from '../../data/minh-hoa';
+const C = { sinh: { x: 124, y: 104, ten: 'Sinh học', tx: 84, ty: 100 }, tam: { x: 196, y: 104, ten: 'Tâm lý', tx: 240, ty: 100 }, xa: { x: 160, y: 166, ten: 'Xã hội', tx: 160, ty: 220 } } as const;
+const R = 78;
+type K = keyof typeof C;
+const regions: { key: string; inn: K[]; out: K[] }[] = [
+  { key: 'sinh', inn: ['sinh'], out: ['tam', 'xa'] },
+  { key: 'tam', inn: ['tam'], out: ['sinh', 'xa'] },
+  { key: 'xa', inn: ['xa'], out: ['sinh', 'tam'] },
+  { key: 'sinh-tam', inn: ['sinh', 'tam'], out: ['xa'] },
+  { key: 'sinh-xa', inn: ['sinh', 'xa'], out: ['tam'] },
+  { key: 'tam-xa', inn: ['tam', 'xa'], out: ['sinh'] },
+  { key: 'ca-ba', inn: ['sinh', 'tam', 'xa'], out: [] },
+];
+const keys = Object.keys(C) as K[];
+---
+<figure class="mh mh-bps" data-mh-bps data-vung-data={JSON.stringify(vungBPS)} data-circles={JSON.stringify(Object.fromEntries(keys.map((k) => [k, [C[k].x, C[k].y, R]])))}>
+  <p class="mh-title">Sinh học, tâm lý, xã hội: ba nhóm yếu tố giao nhau</p>
+  <p class="mh-lead">Chạm vào một vùng của sơ đồ (hoặc chọn nút bên dưới) để xem ví dụ với Mai, nhân vật hư cấu ở bài này. Các câu chỉ là câu hỏi gợi ý, không khẳng định nguyên nhân.</p>
+  <svg class="bps-svg" viewBox="0 0 320 250" aria-hidden="true" data-svg>
+    <defs>
+      {keys.map((k) => <clipPath id={`bps-c-${k}`}><circle cx={C[k].x} cy={C[k].y} r={R} /></clipPath>)}
+      {regions.map((r) => (
+        <mask id={`bps-m-${r.key}`} maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="250">
+          <rect width="320" height="250" fill="#000" />
+          {r.inn.length === 1 && <rect width="320" height="250" fill="#fff" clip-path={`url(#bps-c-${r.inn[0]})`} />}
+          {r.inn.length === 2 && <g clip-path={`url(#bps-c-${r.inn[0]})`}><rect width="320" height="250" fill="#fff" clip-path={`url(#bps-c-${r.inn[1]})`} /></g>}
+          {r.inn.length === 3 && <g clip-path={`url(#bps-c-${r.inn[0]})`}><g clip-path={`url(#bps-c-${r.inn[1]})`}><rect width="320" height="250" fill="#fff" clip-path={`url(#bps-c-${r.inn[2]})`} /></g></g>}
+          {r.out.map((k) => <circle cx={C[k].x} cy={C[k].y} r={R} fill="#000" />)}
+        </mask>
+      ))}
+    </defs>
+    {keys.map((k) => <circle class={`bps-c bps-${k}`} cx={C[k].x} cy={C[k].y} r={R} />)}
+    {regions.map((r) => <rect class="bps-hl" width="320" height="250" mask={`url(#bps-m-${r.key})`} data-hl={r.key} />)}
+    {keys.map((k) => <circle class={`bps-o bps-${k}`} cx={C[k].x} cy={C[k].y} r={R} />)}
+    {keys.map((k) => <text class="bps-t" x={C[k].tx} y={C[k].ty} text-anchor="middle">{C[k].ten}</text>)}
+  </svg>
+  <div class="btn-row bps-btns" role="group" aria-label="Chọn vùng của sơ đồ">
+    {vungBPS.map((v, i) => <button type="button" class="btn secondary" data-vung={v.key} aria-pressed={i === 6 ? 'true' : 'false'}>{v.ngan}</button>)}
+  </div>
+  <div class="bps-detail" role="status" aria-live="polite" data-detail>
+    <p><strong>{vungBPS[6].ten}.</strong> {vungBPS[6].text}</p>
+  </div>
+  <figcaption>
+    Sơ đồ ba vòng giao nhau của mô hình sinh học, tâm lý, xã hội. Bài báo của Engel (1977) viết cho y học và là nguồn gốc quen thuộc của mô hình [<a class="cite" href="#src-S-NM-09">S-NM-09</a>]. Ý chính mô tả ba nhóm yếu tố là cách trình bày chung (mức "nhận định chung").
+    Dự án chưa có nguồn về mức độ bằng chứng khi dùng mô hình này ở tâm lý học: hãy xem nó như khung suy nghĩ, không phải lý thuyết đã kiểm chứng đầy đủ.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/bps';
+</script>

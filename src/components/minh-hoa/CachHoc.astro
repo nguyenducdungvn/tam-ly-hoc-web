@@ -1,0 +1,48 @@
+---
+// Hai so sánh bằng hình, KHÔNG có số liệu: học giãn cách so với học dồn; tự kiểm tra so với đọc lại.
+const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const spaced = [1, 0, 1, 0, 0, 1, 0]; // minh họa: buổi học ngắn cách nhau
+const crammed = [0, 0, 0, 0, 0, 0, 1]; // minh họa: học dồn một lần
+---
+<figure class="mh mh-ch">
+  <p class="mh-title">Hai cách học, hai so sánh (minh họa, không có số liệu)</p>
+
+  <div class="ch-block">
+    <p class="ch-h">1. Học dồn một lần và học giãn cách</p>
+    <div class="ch-row">
+      <p class="ch-lbl"><strong>Học dồn:</strong> một buổi dài sát ngày kiểm tra. <span class="ch-mark low">Không phải cách được xếp hạng cao</span></p>
+      <svg class="ch-svg" viewBox="0 0 280 54" role="img" aria-label="Một tuần bảy ngày; chỉ ngày cuối có một khối học dài.">
+        {days.map((d, i) => <text x={20 + i * 40} y="50" text-anchor="middle" class="ch-d">{d}</text>)}
+        {crammed.map((v, i) => v ? <rect x={20 + i * 40 - 18} y="6" width="36" height="32" rx="4" class="ch-block-on" /> : <rect x={20 + i * 40 - 18} y="28" width="36" height="10" rx="3" class="ch-block-off" />)}
+      </svg>
+    </div>
+    <div class="ch-row">
+      <p class="ch-lbl"><strong>Học giãn cách:</strong> nhiều buổi ngắn, cách nhau vài ngày, quay lại ôn. <span class="ch-mark high">Mức hữu ích: cao</span></p>
+      <svg class="ch-svg" viewBox="0 0 280 54" role="img" aria-label="Một tuần bảy ngày; ngày thứ hai, thứ tư và thứ bảy có các khối học ngắn.">
+        {days.map((d, i) => <text x={20 + i * 40} y="50" text-anchor="middle" class="ch-d">{d}</text>)}
+        {spaced.map((v, i) => v ? <rect x={20 + i * 40 - 18} y="14" width="36" height="24" rx="4" class="ch-block-on" /> : <rect x={20 + i * 40 - 18} y="28" width="36" height="10" rx="3" class="ch-block-off" />)}
+      </svg>
+    </div>
+  </div>
+
+  <div class="ch-block">
+    <p class="ch-h">2. Đọc lại và tự kiểm tra</p>
+    <div class="ch-row">
+      <p class="ch-lbl"><strong>Đọc lại, tô đậm:</strong> <span class="ch-mark low">Mức hữu ích: thấp</span></p>
+      <ol class="ch-flow" aria-label="Vòng đọc lại">
+        <li>Đọc bài</li><li>Đọc lại lần nữa</li><li>Cảm giác "quen mắt", dễ tưởng là đã hiểu</li>
+      </ol>
+    </div>
+    <div class="ch-row">
+      <p class="ch-lbl"><strong>Tự kiểm tra:</strong> <span class="ch-mark high">Mức hữu ích: cao</span></p>
+      <ol class="ch-flow loop" aria-label="Vòng tự kiểm tra">
+        <li>Đọc bài</li><li>Gấp lại, tự nhớ và nói bằng lời mình</li><li>Đối chiếu, sửa chỗ sai</li><li>Quay lại ôn sau vài ngày</li>
+      </ol>
+    </div>
+  </div>
+
+  <figcaption>
+    Xếp hạng "hữu ích cao" cho tự kiểm tra (practice testing) và học giãn cách (distributed practice), "thấp" cho đọc lại và tô đậm, theo tóm tắt bài tổng quan của Dunlosky và cộng sự (2013) [<a class="cite" href="#src-S-NM-15">S-NM-15</a>]. Dự án chưa đọc toàn văn, nên mức chi tiết cần đọc bản gốc.
+    Các khối học và số buổi trong hình chỉ để minh họa, không phải số liệu hay lịch học khuyến nghị. Chữ "cao" và "thấp" luôn viết bằng lời, không chỉ dựa vào màu.
+  </figcaption>
+</figure>

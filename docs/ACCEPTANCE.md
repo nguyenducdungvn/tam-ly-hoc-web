@@ -41,6 +41,9 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | A11 | B | Khu gia đình và diễn đàn yêu cầu đăng nhập bằng email được cho phép; email lạ không vào được | Thử một email được phép và một email không được phép |
 | A12 | B | Diễn đàn: người đăng nhập viết, sửa, xóa bài của mình; không sửa xóa được bài người khác; chủ dự án xóa được mọi bài | Thử với 2 tài khoản |
 | A13 | N | Hộp tóm tắt "điều cần nhớ" cuối mỗi bài | Mở bài |
+| A14 | B | Logo riêng (SVG, không sao chép logo/biểu tượng có bản quyền), rõ ở cỡ 32px (favicon) và 512px (biểu tượng cài đặt), có bản nền đặc cho biểu tượng "maskable"; dùng trong header | Mở favicon, manifest, xem ở 2 cỡ |
+| A15 | B | Hồ sơ người học: nhập biệt danh (không bắt buộc), chọn tầng mặc định (Chuyên sâu/Phổ thông), mục tiêu học, cỡ chữ, sáng/tối; lưu trong trình duyệt, còn nguyên sau khi tải lại; có xuất và xóa (cùng nút E4) | Nhập, tải lại, xuất, xóa |
+| A16 | B | Theo dõi tiến độ theo học phần: mỗi học phần chọn được "Chưa học / Đang học / Đã xong"; trang chủ và trang hồ sơ hiện % tín chỉ đã xong trên 66 và theo từng học kỳ | Đổi trạng thái 3 học phần, tải lại, đối chiếu % |
 
 ## B. Nội dung học phần mẫu
 
@@ -101,6 +104,7 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | F4 | B | Lighthouse chế độ mobile trên trang chủ, một trang học phần, một bài phổ thông: Truy cập ≥ 95, Thực hành tốt ≥ 95 | Chạy Lighthouse |
 | F5 | N | Lighthouse mobile: Hiệu năng ≥ 90, SEO ≥ 90 | Chạy Lighthouse |
 | F6 | N | LCP ≤ 2,5 giây trên mạng di động mô phỏng | Lighthouse mobile |
+| F8 | B | Font tiếng Việt tự lưu trữ (không gọi máy chủ font ngoài), có đủ ký tự tiếng Việt; chuỗi kiểm thử "Ẩm ướt, ngỗ nghịch, lững thững, Ỷ lại, Đường" hiển thị đúng dấu ở chữ thường, đậm, nghiêng; có font dự phòng hệ thống; font-display: swap; tổng dung lượng font tải ở trang đầu ≤ 150 KB | Kiểm tab Network, chụp màn hình chuỗi kiểm thử |
 | F7 | B | Chữ thân bài tối thiểu 18px ở tầng phổ thông (16px ở tầng chuyên sâu), độ tương phản đạt WCAG AA, thao tác được bằng bàn phím, nút bấm đủ lớn cho người cao tuổi | Kiểm tra thủ công và công cụ tương phản |
 
 ## G. Triển khai

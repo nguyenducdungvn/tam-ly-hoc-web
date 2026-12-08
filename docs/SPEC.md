@@ -80,6 +80,9 @@ Tổng: HK1 15 + HK2 18 + HK3 18 + HK4 15 = **66 tín chỉ**. Phủ đủ 11/11
 | F10 | Diễn đàn/bình luận cho người được mời | GĐ1 | Xem mục 5 |
 | F11 | Sáng/tối, chỉnh cỡ chữ | GĐ1 | Cỡ chữ mặc định lớn ở tầng phổ thông |
 | F12 | Đọc thành tiếng | **GĐ sau** | |
+| F13 | Logo riêng của website | GĐ1 | SVG tự vẽ, dùng cho header, favicon, biểu tượng khi cài lên điện thoại |
+| F14 | Font tiếng Việt hiển thị chuẩn | GĐ1 | Tự lưu trữ font có đủ dấu tiếng Việt (đề xuất Be Vietnam Pro, giấy phép SIL OFL 1.1, gói npm @fontsource/be-vietnam-pro [Cao: kiểm bằng npm ngày 08/12/2026]); không tải font từ máy chủ ngoài |
+| F15 | Hồ sơ người học | GĐ1 | Biệt danh (tùy chọn), tầng mặc định, mục tiêu học, cỡ chữ/giao diện; chỉ lưu trong trình duyệt |
 
 ## 5. Đăng nhập và riêng tư (đã chốt phương án B)
 
@@ -110,8 +113,8 @@ Tổng: HK1 15 + HK2 18 + HK3 18 + HK4 15 = **66 tín chỉ**. Phủ đủ 11/11
 
 Thứ tự hạng mục trong GĐ1 (mỗi hạng mục qua implementer → reviewer, tối đa 3 vòng):
 1. GĐ0 hạ tầng và triển khai
-2. Khung web, giao diện, cỡ chữ, sáng/tối, PWA, tìm kiếm
-3. Tiến độ, tự kiểm tra, nhật ký, flashcard (phần lưu trong trình duyệt)
+2. Khung web, giao diện, **logo**, **font tiếng Việt tự lưu trữ**, cỡ chữ, sáng/tối, PWA (cài lên điện thoại), tìm kiếm, **hồ sơ người học** và **theo dõi tiến độ theo học phần** (bổ sung theo yêu cầu anh Dũng 08/12/2026)
+3. Tiến độ chi tiết theo bài, tự kiểm tra, nhật ký, flashcard (phần lưu trong trình duyệt)
 4. Học phần mẫu 1: Nhập môn và lịch sử ngành (cả hai tầng)
 5. Học phần mẫu 2: Phát triển suốt đời (cả hai tầng) và 6 hoạt động gia đình
 6. Khóa Access và diễn đàn

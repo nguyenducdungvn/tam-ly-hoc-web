@@ -40,3 +40,8 @@ Giao ngày 08/12/2026. Tiêu chí chấm cho hạng mục này: F1, F2, F3, F7 (
 - G2 ĐẠT: commit acb7a95 đẩy lên main tự kích hoạt Workers Builds và cập nhật website, không thao tác tay.
 - Ghi chú: tên miền mới đăng ký nên lúc đầu báo lỗi DNS vài chục phút.
 - Hạng mục 1 HOÀN TẤT. Chờ chủ dự án duyệt sang Hạng mục 2.
+
+---
+
+## Hạng mục 2: Khung web, logo, font, cỡ chữ, sáng/tối, PWA, tìm kiếm, hồ sơ người học, tiến độ theo học phần
+Duyệt ngày 08/12/2026 (anh Dũng bổ sung logo, font tiếng Việt, hồ sơ người học, tiến độ). Tiêu chí chấm: A1, A3 (mức học phần), A8, A9, A10, A14, A15, A16, D7, E1, E2, E3, E4, E6, F1, F2, F3, F4, F5, F6, F7, F8, G4.

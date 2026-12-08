@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteName = 'Tâm lý học tự học';
+const {
+  title,
+  description = 'Website tự học Tâm lý học bằng tiếng Việt cho cá nhân, bạn bè và gia đình. Nội dung học tập, không cấp bằng.',
+} = Astro.props;
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">{siteName}</a>
+        <nav aria-label="Menu chính">
+          <a href="/">Trang chủ</a>
+          <a href="/gioi-thieu/">Giới thiệu và miễn trừ</a>
+        </nav>
+      </div>
+    </header>
+    <main id="noi-dung">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <p class="disclaimer">Nội dung học tập, không thay thế tư vấn hoặc trị liệu chuyên môn</p>
+        <p>© tamlyhoc.fyi</p>
+      </div>
+    </footer>
+  </body>
+</html>

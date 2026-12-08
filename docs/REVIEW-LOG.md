@@ -1,0 +1,32 @@
+# REVIEW-LOG.md
+
+Ghi kết quả mỗi vòng implementer → reviewer. Tối đa 3 vòng mỗi hạng mục.
+
+---
+
+## Hạng mục 1: Hạ tầng (GĐ0) — khởi tạo Astro, cấu hình deploy Cloudflare
+Giao ngày 08/12/2026. Tiêu chí chấm cho hạng mục này: F1, F2, F3, F7 (phần áp dụng), D7, E2, E3, G3 (phần hướng dẫn deploy), G4. G1 và G2 chấm sau khi chủ dự án liên kết Cloudflare với GitHub.
+
+### Vòng 1 (08/12/2026) — FAIL
+- Implementer: dựng Astro 7.4.14, wrangler.jsonc (Workers static assets), layout, trang chủ, 404, giới thiệu, HUONG-DAN-DEPLOY.md, README. build/check 0 lỗi; `wrangler deploy --dry-run` đạt.
+- Reviewer: [B] đạt 6/8. Đạt F1 (360px/1280px không cuộn ngang, đo Playwright), F2, F3, D7, E2, E3, G4; khớp CURRICULUM 22/22, 66 TC.
+- Lỗi cần sửa:
+  1. [F7] Viền focus trên nền header chỉ 1,81:1 (cần ≥ 3:1).
+  2. [F7] Vùng bấm link nav/"Về trang chủ" cao ~21px (cần ≥ 24px, mục tiêu ~44px cho người cao tuổi).
+  3. [Nội dung] Thẻ "Chuyên sâu" ghi "đủ nội dung … chương trình cử nhân" lệch với tuyên bố không tương đương cử nhân.
+  4. [G3] HUONG-DAN-DEPLOY.md nói mã đã đẩy lên GitHub khi chưa đẩy.
+- Chưa kiểm tra được: G3 đối chiếu tài liệu Cloudflare (proxy chặn reviewer), phiên bản Node của Workers Builds.
+
+### Vòng 2 (08/12/2026) — FAIL
+- Implementer: viền focus header trắng (9,08:1); vùng bấm header và "Về trang chủ" 44px; sửa thẻ "Chuyên sâu"; thêm routes custom_domain vào wrangler.jsonc; cập nhật hướng dẫn theo tài liệu Cloudflare (Node mặc định 24.22.1, Settings → Builds → Connect, Domains & Routes).
+- Reviewer: [B] đạt 7/8. Lỗi vòng 1 số 1, 3, 4 đã sửa; số 2 sửa một phần.
+- Lỗi cần sửa:
+  1. [F7] Link đứng riêng "Giới thiệu và miễn trừ" cuối trang chủ cao 21px, thiếu class standalone.
+- Gợi ý không bắt buộc cho hướng dẫn deploy: chuyển đoạn "Cách khác nếu đã có Worker" xuống cuối Phần A; ghi rõ kiểm tra qua địa chỉ workers.dev trước Phần B.
+
+### Vòng 3 (08/12/2026) — PASS
+- Implementer: thêm class standalone cho link cuối trang chủ (44px); chuyển đoạn "Cách khác nếu đã có Worker" xuống cuối Phần A, thêm bước kiểm tra workers.dev.
+- Reviewer: [B] đạt 8/8, [N] đạt 1/1. Mọi link 44px ở 360px và 1280px; tương phản và focus đạt; build/check/dry-run đạt; khớp CURRICULUM 66 TC.
+- Cần người thật xem lại: tên nút Cloudflare hiện tại; routes custom_domain tự gắn tên miền và HTTPS; bản ghi DNS cũ có thể xung đột; thử trên điện thoại thật.
+- G1, G2 chấm sau khi chủ dự án liên kết Cloudflare với GitHub.
+- Chờ chủ dự án duyệt trước khi sang Hạng mục 2.

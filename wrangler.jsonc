@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tamlyhoc",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "tamlyhoc.fyi", "custom_domain": true },
+    { "pattern": "www.tamlyhoc.fyi", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

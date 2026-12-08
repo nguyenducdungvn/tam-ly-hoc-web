@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { semesters, totalCredits } from '../data/curriculum';
+---
+
+<Layout title="Đang xây dựng">
+  <p><span class="badge">Đang xây dựng</span></p>
+  <h1>Tâm lý học tự học</h1>
+  <p>
+    Đây là website tự học Tâm lý học bằng tiếng Việt, làm cho bản thân, bạn bè và gia đình. Mục đích
+    là hiểu biết và áp dụng vào đời sống gia đình. Website không cấp bằng và không thay thế tư vấn
+    hoặc trị liệu.
+  </p>
+  <p>Hiện website đang được xây dựng; chưa có bài học nào được đăng.</p>
+
+  <h2>Hai tầng nội dung</h2>
+  <div class="tiers">
+    <section class="card">
+      <h3>Chuyên sâu</h3>
+      <p>
+        Theo khung {totalCredits} tín chỉ, có đối chiếu chương trình cử nhân Tâm lý học trong nước và
+        chuẩn đầu ra quốc tế. Không cấp bằng.
+      </p>
+    </section>
+    <section class="card">
+      <h3>Phổ thông</h3>
+      <p>
+        Dành cho cả gia đình nhiều thế hệ: bài ngắn, ít thuật ngữ, ví dụ đời sống Việt Nam, chữ to,
+        dễ thao tác.
+      </p>
+    </section>
+  </div>
+
+  <h2>Lộ trình 4 học kỳ ({totalCredits} tín chỉ)</h2>
+  <p>Mỗi học phần 3 tín chỉ, học theo nhịp tự do.</p>
+  {
+    semesters.map((s) => (
+      <section class="semester">
+        <h3>Học kỳ {s.id}</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Học phần</th>
+                <th scope="col">Tín chỉ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.courses.map((c) => (
+                <tr>
+                  <td>{c.name}</td>
+                  <td class="num">{c.credits}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+  <p><a class="standalone" href="/gioi-thieu/">Giới thiệu và miễn trừ</a></p>
+</Layout>

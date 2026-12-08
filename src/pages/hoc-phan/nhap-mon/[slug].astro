@@ -7,6 +7,7 @@ import { prepare, cites } from '../../../lib/cite';
 import { splitMh } from '../../../lib/minh-hoa';
 import MinhHoa from '../../../components/minh-hoa/MinhHoa.astro';
 import { courseName } from '../../../data/nhap-mon';
+import Cafe from '../../../components/Cafe.astro';
 import '../../../styles/hoc-phan.css';
 import '../../../styles/minh-hoa.css';
 
@@ -49,6 +50,8 @@ const pho = (await getCollection('phoThong')).filter((p) => p.data.hocSauHon ===
       <li><a class="standalone" href="/thuat-ngu/">Xem bảng thuật ngữ Anh–Việt</a></li>
       {pho.map((p) => <li><a class="standalone" href={`/pho-thong/${p.id}/`}>Bản ngắn cho cả nhà: {p.data.title}</a></li>)}
     </ul>
+
+    <Cafe bai={`nm/${e.id}`} />
 
     <nav class="pager" aria-label="Chuyển bài" data-pagefind-ignore>
       {prev ? <a href={`/hoc-phan/nhap-mon/${prev.id}/`}>← Bài {prev.data.order}: {prev.data.title}</a> : <a href="/hoc-phan/nhap-mon/">← Trang học phần</a>}

@@ -121,3 +121,14 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Hai lỗi [B] đã sửa đúng; các gợi ý không gây lỗi mới; 38 câu quiz đọc lại, đáp án xáo 9/10/10/9 vẫn đúng nghĩa. 13 trang 360px sáng/tối/cỡ chữ lớn nhất không cuộn ngang; 0 link chết. Lighthouse mobile: trang học phần 90/100/96/100, phổ thông 1 và 3: 100/100/96/100 (96 do 404 /api ở server thử).
 - Để sau: đáp án đúng hay là phương án dài nhất (dễ đoán); bài 1 dòng 89 đổi "ai cũng nói" thành "có thể sẽ thấy"; hiệu năng trang học phần 90.
 - Cần người thật xem lại: tiếng Việt toàn bộ 6 bài; dấu hiệu nên đi khám (bài phổ thông 2) nhờ người có chuyên môn y tế; nguồn mức TB (S-ND-01, S-NM-16, xếp hạng Dunlosky).
+
+---
+
+## Hạng mục 3d: Nút mời cà phê (SPEC §13d)
+### Vòng 1 (08/12/2026), implementer
+- Nút "Đã học xong bài này" (tlh:bai), chấm sao (tlh:cafe), hộp mời 4–5 sao với mức 20k/50k/100k/200k hoặc tự nhập; buildVietQR + crc16 thuần TS có test (khớp chính xác mã tĩnh do ngân hàng cấp); qrcode-generator 2.0.4 (MIT) tải chậm 7,6 KB gzip; cấu hình tài khoản rỗng (chờ anh Dũng). Playwright với tài khoản giả: luồng đầy đủ đạt, QR giải mã khớp payload.
+### Vòng 1 (08/12/2026), reviewer: FAIL (1 lỗi)
+- Đạt toàn bộ (chuẩn mã, 8/8 test, QR giải mã khớp ở sáng/tối và ảnh tải về, điều kiện hiện, Để sau/Không hiện nữa, nhập sai có thông báo, 360px, ≥44px, Lighthouse Truy cập 100, không request ngoài, Xóa dữ liệu xóa tlh:bai/tlh:cafe).
+- Lỗi [B]: tệp test chứa số tài khoản thật (do agent chủ giao test theo mã tĩnh thật). Agent chủ đã sửa: dùng số giả 1234567890, CRC tính độc lập; grep số thật trong repo = 0; npm test 8/8. Chưa commit trước đó nên không lọt vào lịch sử git.
+- Cần người thật: quét QR bằng app ngân hàng thật khi có tài khoản nhận; xem hộp mời bằng mắt ở 360px.
+### Vòng 2: PASS (sau khi agent chủ sửa lỗi duy nhất, kiểm lại bằng grep và npm test).

@@ -76,6 +76,7 @@ const toc: [string, string][] = [
     {lessons.map((l) => (
       <li>
         <a class="t" href={`/hoc-phan/nhap-mon/${l.id}/`}>Bài {l.data.order}. {l.data.title}</a>
+        <p class="bai-tick" data-tick={`nm/${l.id}`} hidden data-pagefind-ignore>✓ Bạn đã đánh dấu học xong bài này</p>
         <p>{l.data.description}</p>
         <p><a class="standalone" href={`#cau-hoi-${l.id}`}>Câu tự kiểm tra của bài này</a></p>
       </li>
@@ -193,3 +194,7 @@ const toc: [string, string][] = [
     import '../../../scripts/quiz';
   </script>
 </Layout>
+
+<script>
+  import '../../../scripts/bai-tick';
+</script>

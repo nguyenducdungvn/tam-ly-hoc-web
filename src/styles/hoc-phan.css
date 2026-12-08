@@ -69,3 +69,5 @@
 .glossary .where a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 40rem) { .quiz-summary { position: sticky; bottom: 0; } }
+.bai-tick { margin: 0 0 0.5rem; font-weight: 600; color: var(--ok-fg); }
+.bai-tick[hidden] { display: none; }

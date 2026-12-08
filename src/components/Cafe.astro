@@ -1,0 +1,83 @@
+---
+// Cuối bài: nút "Đã học xong", ô chấm sao (sau ≥3 bài), hộp mời cà phê (4–5 sao, nếu có cấu hình). Xem docs/SPEC.md 13d.
+import { taiKhoan, mucTien, noiDungCK, tienToiThieu, tienToiDa } from '../data/moi-cafe';
+import '../styles/cafe.css';
+interface Props { bai: string }
+const { bai } = Astro.props;
+const vnd = (n: number) => n.toLocaleString('vi-VN');
+const cfg = JSON.stringify({ taiKhoan, noiDungCK, tienToiThieu, tienToiDa }).replace(/</g, '\\u003c');
+---
+
+<section class="cafe" data-cafe data-bai={bai} aria-labelledby="cafe-h" data-pagefind-ignore hidden>
+  <h2 id="cafe-h">Học xong bài này?</h2>
+  <p>
+    <button type="button" class="btn secondary cafe-done" data-bai-btn aria-pressed="false">
+      <span aria-hidden="true" data-mark>○</span> Đã học xong bài này
+    </button>
+  </p>
+  <p class="hint" role="status" aria-live="polite" data-cafe-status></p>
+
+  <div class="cafe-rate" data-rate hidden>
+    <fieldset>
+      <legend>Bạn thấy chương trình thế nào? (1 sao: chưa hay, 5 sao: rất hay)</legend>
+      <div class="stars">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <label class="star">
+            <input type="radio" name="cafe-sao" value={String(n)} />
+            <span><span aria-hidden="true">★</span> {n}<span class="sr"> sao</span></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <p class="muted small">Điểm chấm chỉ lưu trong trình duyệt của bạn, không gửi đi đâu.</p>
+  </div>
+
+  <div class="cafe-invite" data-invite hidden>
+    <h3>Mời tác giả một ly cà phê</h3>
+    <p>
+      Cảm ơn bạn đã học cùng. Nếu thấy chương trình có ích, bạn có thể mời một ly cà phê. Việc này hoàn toàn tự nguyện
+      và không mở khóa nội dung nào: không mời, bạn vẫn học đầy đủ.
+    </p>
+    <fieldset>
+      <legend>Chọn mức (đồng)</legend>
+      <div class="amounts">
+        {mucTien.map((m) => (
+          <label class="amt"><input type="radio" name="cafe-tien" value={String(m)} /><span>{vnd(m)}</span></label>
+        ))}
+        <label class="amt"><input type="radio" name="cafe-tien" value="khac" /><span>Số khác</span></label>
+      </div>
+    </fieldset>
+    <div class="custom" data-custom hidden>
+      <label for="cafe-khac">Số tiền (đồng, từ {vnd(tienToiThieu)} đến {vnd(tienToiDa)})</label>
+      <input id="cafe-khac" type="text" inputmode="numeric" autocomplete="off" aria-describedby="cafe-err" data-khac />
+    </div>
+    <p class="cafe-err" id="cafe-err" role="alert" data-err></p>
+    <div class="acc-pick" data-acc-pick hidden>
+      <label for="cafe-tk">Chuyển đến tài khoản</label>
+      <select id="cafe-tk" data-acc></select>
+    </div>
+
+    <div class="qr-wrap" data-qr-wrap hidden>
+      <div class="qr" data-qr role="img" aria-label="Mã QR chuyển khoản"></div>
+      <dl class="qr-info">
+        <dt>Chủ tài khoản</dt><dd data-i="chu"></dd>
+        <dt>Ngân hàng</dt><dd data-i="bank"></dd>
+        <dt>Số tài khoản</dt><dd><span data-i="so"></span> <button type="button" class="btn secondary sm" data-copy="so">Sao chép số TK</button></dd>
+        <dt>Số tiền</dt><dd data-i="tien"></dd>
+        <dt>Nội dung</dt><dd><span data-i="nd"></span> <button type="button" class="btn secondary sm" data-copy="nd">Sao chép nội dung</button></dd>
+      </dl>
+      <p><button type="button" class="btn secondary" data-dl>Tải ảnh QR</button></p>
+      <p class="muted small">Mở ứng dụng ngân hàng, chọn quét mã QR (hoặc chọn ảnh vừa tải). Kiểm tra lại tên người nhận và số tiền trước khi xác nhận.</p>
+    </div>
+
+    <p class="cafe-actions">
+      <button type="button" class="btn secondary" data-later>Để sau (ẩn 30 ngày)</button>
+      <button type="button" class="btn secondary" data-never>Không hiện nữa</button>
+    </p>
+  </div>
+  <script type="application/json" data-cafe-cfg set:html={cfg} />
+</section>
+
+<script>
+  import '../scripts/cafe';
+</script>

@@ -5,6 +5,7 @@ import Sources from '../../components/Sources.astro';
 import { prepare, cites } from '../../lib/cite';
 import { splitMh } from '../../lib/minh-hoa';
 import MinhHoa from '../../components/minh-hoa/MinhHoa.astro';
+import Cafe from '../../components/Cafe.astro';
 import '../../styles/hoc-phan.css';
 import '../../styles/minh-hoa.css';
 
@@ -41,6 +42,8 @@ const parts = splitMh(prepare(e.rendered?.html ?? ''));
         <a class="btn" href={`/hoc-phan/nhap-mon/${deep.id}/`}>Học sâu hơn: {deep.data.title}</a>
       </p>
     )}
+
+    <Cafe bai={`pt/${e.id}`} />
 
     <nav class="pager" aria-label="Chuyển bài" data-pagefind-ignore>
       {prev ? <a href={`/pho-thong/${prev.id}/`}>← {prev.data.title}</a> : <a href="/pho-thong/">← Tất cả bài cho cả nhà</a>}

@@ -1,6 +1,6 @@
 ---
 title: "Tâm lý học hôm nay"
-description: "Các chuyên ngành và nghề nghiệp, tâm lý học tích cực, khủng hoảng tái lặp và khoa học mở, giới hạn mẫu nghiên cứu lệch về xã hội phương Tây, cách học môn này hiệu quả."
+description: "Các chuyên ngành và nghề nghiệp, tâm lý học tích cực, khủng hoảng tái lặp, khoa học mở, giới hạn mẫu nghiên cứu phương Tây và cách học môn này."
 order: 6
 sources: [S-NM-01, S-NM-02, S-NM-08, S-NM-10, S-NM-11, S-NM-14, S-NM-15, S-CT-01, S-UD-04, S-UD-05, S-ND-17, S-ND-18, S-ND-19]
 dieuCanNho:

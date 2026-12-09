@@ -132,6 +132,20 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | G3 | B | Có hướng dẫn tiếng Việt từng bước để chủ dự án tự sửa nội dung, thêm email được phép vào khu gia đình, và kiểm tra lỗi build | Làm thử theo hướng dẫn |
 | G4 | N | Mã nguồn lưu trên GitHub, nội dung tách riêng khỏi mã giao diện | Kiểm tra cấu trúc repo |
 
+## I. SEO và lập chỉ mục (Hạng mục 3f, 09/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| I1 | B | dist/robots.txt cho phép lập chỉ mục, chặn /api/, có dòng Sitemap tuyệt đối | Đọc file |
+| I2 | B | dist/sitemap.xml hợp lệ XML, đủ mọi trang được phép index, không có trang noindex/404/offline/ho-so/tim-kiem; URL tuyệt đối https://tamlyhoc.fyi, mọi URL trả 200 trên bản build | Script kiểm tra so với dist |
+| I3 | B | Không trang nội dung nào (trang chủ, chương trình, lộ trình, bài học, phổ thông, thuật ngữ, ứng dụng…) có meta robots noindex; các trang ho-so, tim-kiem, offline, 404 có noindex | grep dist |
+| I4 | B | Mỗi trang index có canonical tuyệt đối đúng URL của chính nó, og:title/description/url/image, twitter:card | Script kiểm tra |
+| I5 | B | og.png 1200×630, < 150 KB, chữ tiếng Việt đúng dấu | Mở ảnh, đo kích thước |
+| I6 | B | JSON-LD hợp lệ JSON, không bịa tác giả/ngày | Parse JSON |
+| I7 | N | Tiêu đề và mô tả các trang không trùng nhau | Script đếm trùng |
+| I8 | B | Build 0 lỗi, astro check 0 lỗi, test qua; Lighthouse SEO trang chủ và một bài học = 100; không giảm điểm các mục khác | Chạy |
+| I9 | B | Không thêm thư viện, không gửi dữ liệu ra bên thứ ba, không đổi URL, không có thông tin cá nhân/gia đình | Đọc diff |
+
 ---
 
 ## Mẫu báo cáo của reviewer

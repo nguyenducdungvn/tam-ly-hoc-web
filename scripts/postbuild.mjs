@@ -57,7 +57,7 @@ const all = (await walk(dist)).map(rel);
 const precache = new Set(['/']);
 for (const f of all) {
   if (f.endsWith('index.html')) precache.add('/' + f.replace(/index\.html$/, ''));
-  else if (f === '404.html' || f === 'sw.js' || f === '_headers') continue;
+  else if (f === '404.html' || f === 'sw.js' || f === '_headers' || f === 'og.png') continue;
   else if (f.startsWith('pagefind/')) precache.add('/' + f); // cả chỉ mục, để tìm kiếm chạy được khi offline
   else if (/\.(css|js|woff2|svg|png|webmanifest)$/.test(f)) precache.add('/' + f);
 }
@@ -85,3 +85,20 @@ const pagePaths = all
   .sort();
 await writeFile(path.join(root, 'worker', 'paths.json'), JSON.stringify(pagePaths, null, 2) + '\n');
 console.log(`Worker: worker/paths.json, ${pagePaths.length} đường dẫn hợp lệ`);
+
+// 4. sitemap.xml: mọi trang HTML được phép lập chỉ mục (bỏ 404, offline, trang có meta robots noindex).
+const today = new Date().toISOString().slice(0, 10);
+const urls = [];
+for (const f of all.filter((x) => x.endsWith('.html') && !x.startsWith('pagefind/'))) {
+  if (f === '404.html' || f.startsWith('offline/')) continue;
+  const html = await readFile(path.join(dist, f), 'utf8');
+  if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) continue;
+  urls.push('https://tamlyhoc.fyi/' + f.replace(/(^|\/)index\.html$/, '$1'));
+}
+urls.sort();
+const xml =
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  '\n</urlset>\n';
+await writeFile(path.join(dist, 'sitemap.xml'), xml);
+console.log(`Sitemap: dist/sitemap.xml, ${urls.length} URL`);

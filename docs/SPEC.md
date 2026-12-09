@@ -234,3 +234,14 @@ Anh Dũng: trang chủ "toàn chữ, hơi chán"; muốn hình phù hợp, đặ
 - Màn hình hẹp (360px): bố cục dọc, nhãn đọc được, vùng bấm ≥44px; có danh sách liên kết văn bản thay thế (cho trình đọc màn hình và khi không có JS). Sáng/tối, tương phản ≥4.5:1 cho chữ, reduced-motion. Không tải tài nguyên ngoài; SVG nhẹ (≤ 40 KB chưa nén).
 - Sửa tiêu đề trang chủ: bỏ "Đang xây dựng", giữ giới thiệu ngắn hai tầng, nút bắt đầu học.
 - **Nút về đầu trang** trên mọi trang: cố định góc dưới phải, luôn hiện, ≥44px, có nhãn cho trình đọc màn hình, không che nội dung quan trọng hay hộp mời cà phê, bàn phím dùng được, cuộn mượt trừ khi reduced-motion; đưa focus về đầu trang.
+
+### 13f. SEO và cho phép công cụ tìm kiếm lập chỉ mục (anh Dũng yêu cầu ngày 09/12/2026)
+Anh Dũng: "bật chức năng seo và index trang". Hiện chưa có robots.txt, sitemap, canonical, thẻ chia sẻ mạng xã hội.
+- `robots.txt` (dist gốc): cho phép mọi bot, chỉ chặn `/api/`; dòng `Sitemap: https://tamlyhoc.fyi/sitemap.xml`. Ghi chú trong mã: khi có khu gia đình/diễn đàn (khóa Cloudflare Access) thì thêm Disallow cho các đường dẫn đó.
+- `sitemap.xml` tạo tự động sau build (trong scripts/postbuild.mjs, không thêm thư viện): liệt kê mọi trang .html trong dist trừ trang có `noindex`, 404 và /offline/; URL tuyệt đối dạng `https://tamlyhoc.fyi/.../` (có dấu / cuối, khớp URL thật); `lastmod` theo ngày build. Hợp lệ theo sitemaps.org 0.9.
+- `noindex` thêm cho: /ho-so/ (trang hồ sơ cá nhân trong trình duyệt), /tim-kiem/, /offline/ (đã có), 404.
+- Layout: `<link rel="canonical">` tuyệt đối theo `Astro.site`; Open Graph (og:type, og:site_name, og:title, og:description, og:url, og:image, og:locale vi_VN) và twitter:card summary_large_image; ảnh chia sẻ `public/og.png` 1200×630 tự vẽ (logo + tên site + câu ngắn, tạo bằng sharp như make-icons), < 150 KB.
+- JSON-LD `WebSite` (name, url, inLanguage vi) ở trang chủ; trang bài học có `Article` hoặc `LearningResource` tối giản (headline, inLanguage, isPartOf). Không bịa tác giả/ngày.
+- Mỗi trang có `<title>` và `description` riêng (không trùng mô tả mặc định) cho các trang chính và bài học; tối đa ~160 ký tự.
+- Không đổi URL hiện có. Không thêm theo dõi/analytics của bên thứ ba.
+- Việc chủ dự án tự làm (Claude hướng dẫn, không đăng nhập thay): thêm tamlyhoc.fyi vào Google Search Console (xác minh qua DNS trên Cloudflare), gửi sitemap; tùy chọn Bing Webmaster Tools (nhập từ Search Console) và bật Crawler Hints trên Cloudflare.

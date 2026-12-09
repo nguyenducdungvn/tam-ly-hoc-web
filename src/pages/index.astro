@@ -12,7 +12,17 @@ const more = [
 ];
 ---
 
-<Layout current="/">
+<Layout
+  current="/"
+  description="Tự học Tâm lý học bằng tiếng Việt theo khung 66 tín chỉ: bài giảng, câu tự kiểm tra, thẻ ghi nhớ và bài phản tư. Dùng miễn phí, không cấp bằng."
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Tâm lý học tự học',
+    url: 'https://tamlyhoc.fyi/',
+    inLanguage: 'vi',
+  }}
+>
   <Fragment slot="hero">
     <div class="home-intro">
       <h1>Tâm lý học tự học</h1>

@@ -20,9 +20,17 @@ export async function getStaticPaths() {
 const { e, prev, next, deep } = Astro.props;
 await render(e);
 const parts = splitMh(prepare(e.rendered?.html ?? ''));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  headline: e.data.title,
+  description: e.data.description,
+  inLanguage: 'vi',
+  isPartOf: { '@type': 'WebSite', name: 'Tâm lý học tự học', url: 'https://tamlyhoc.fyi/' },
+};
 ---
 
-<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/">
+<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/" jsonLd={jsonLd}>
   <article class="lesson pho-thong">
     <p class="lesson-meta"><span class="badge">Tầng Phổ thông</span> <span class="muted">Nhập môn Tâm lý học, bài {e.data.order}/3</span></p>
     <h1>{e.data.title}</h1>

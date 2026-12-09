@@ -1,6 +1,6 @@
 ---
 title: "Khởi đầu khoa học"
-description: "Gốc triết học và sinh lý học, Wundt và phòng thí nghiệm Leipzig (kể cả tranh luận về chữ \"đầu tiên\"), cấu trúc luận, James và chức năng luận, APA 1892 và Calkins."
+description: "Gốc triết học và sinh lý học, Wundt và phòng thí nghiệm Leipzig, cấu trúc luận, James và chức năng luận, APA 1892 và Calkins."
 order: 2
 sources: [S-NM-01, S-NM-02, S-NM-03, S-NM-04, S-NM-05, S-NM-16, S-CT-01, S-CT-02]
 dieuCanNho:

@@ -140,3 +140,8 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 ### Vòng 1 (08/12/2026), implementer
 - Hero SVG "con đường lên đồi" (22 trạm, 4 HK, 5 đồ vật có nhãn), bản dọc ≤760px, danh sách thay thế; dấu tiến độ ✓/●; bỏ "Đang xây dựng"; nút về đầu trang 52px mọi trang. Tự kiểm: build/check/test, Playwright 360/768/1280 sáng/tối, Lighthouse mobile 100/100/96/100. Agent chủ đã xem ảnh 1280 sáng và 360 tối.
 ### Vòng 1 (08/12/2026), reviewer: PASS ([B] 9/9; 22 trạm khớp curriculum; tương phản SVG ≥6,57; Lighthouse 100/100/96/100). Agent chủ sửa gợi ý [N] WCAG 2.5.3: aria-label trạm bắt đầu bằng chữ hiển thị (số + tên).
+
+## Hạng mục 3f: SEO và lập chỉ mục (09/12/2026)
+- Vòng 1: FAIL. I5: og.png ra 1600×840 (sharp density 96) thay vì 1200×630. Gợi ý: bỏ canonical ở trang noindex, check-seo kiểm kích thước og.png, kiểm Content-Type sitemap sau deploy.
+- Sửa: density 72, tạo lại og.png (1200×630, 18 KB); check-seo kiểm og.png; trang noindex không có canonical.
+- Vòng 2: PASS. I1–I9 đạt; build 0 lỗi, astro check 0, test 8/8; sitemap 20 URL; Lighthouse SEO 100 (trang chủ, một bài học).

@@ -21,9 +21,17 @@ const parts = splitMh(prepare(e.rendered?.html ?? ''));
 const toc: [string, string][] = headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text]);
 toc.push(['dieu-can-nho', 'Điều cần nhớ'], ['nguon', 'Nguồn']);
 const pho = (await getCollection('phoThong')).filter((p) => p.data.hocSauHon === e.id);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  headline: e.data.title,
+  description: e.data.description,
+  inLanguage: 'vi',
+  isPartOf: { '@type': 'WebSite', name: 'Tâm lý học tự học', url: 'https://tamlyhoc.fyi/' },
+};
 ---
 
-<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/">
+<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/" jsonLd={jsonLd}>
   <article class="lesson">
     <p class="lesson-meta">
       <span class="badge">Tầng Chuyên sâu</span>

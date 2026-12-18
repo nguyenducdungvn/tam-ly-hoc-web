@@ -1,5 +1,5 @@
 ---
-// Khu thực hành gia đình: các hoạt động đi kèm Học phần 2 (6, hai cho mỗi nhóm) và Học phần 3 (2), xếp theo nhóm. Công khai nhưng noindex (không đưa lên công cụ tìm kiếm bên ngoài,
+// Khu thực hành gia đình: các hoạt động đi kèm Học phần 2 (6, hai cho mỗi nhóm), Học phần 3 (2) và Học phần 4 (2), xếp theo nhóm. Công khai nhưng noindex (không đưa lên công cụ tìm kiếm bên ngoài,
 // không có trong sitemap; ô tìm kiếm của chính website vẫn tìm được). robots.txt KHÔNG chặn (SPEC §15).
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -15,7 +15,7 @@ const hpOf = (d: { hocPhan?: string }) => hocPhanTheoId(hocPhanHoatDong(d))!;
 <Layout title="Thực hành gia đình" current="/gia-dinh/" noindex description={`${soChu(all.length).replace(/^./, (c) => c.toUpperCase())} hoạt động nhỏ để làm cùng người thân: vợ chồng, cha mẹ và con, con cháu và ông bà. Tự nguyện, không chẩn đoán.`}>
   <h1>Thực hành gia đình</h1>
   <p>
-    Đây là {soChu(all.length)} hoạt động nhỏ để làm cùng người thân, đi kèm
+    Đây là {soChu(all.length)} hoạt động nhỏ để làm cùng người thân, đi kèm{' '}
     {hpCo.map((h, i) => <>{i > 0 && (i === hpCo.length - 1 ? ' và ' : ', ')}<a href={`/hoc-phan/${h.courseId}/`}>Học phần {h.so}: {h.courseName}</a> ({soChu(all.filter((a) => hocPhanHoatDong(a.data) === h.courseId).length)} hoạt động)</>)}.
     Hoạt động xếp theo ba nhóm người làm cùng. Mỗi hoạt động mất khoảng 10 đến 30 phút, có các bước, câu mở lời mẫu, điều không nên làm, và khi nào nên dừng.
   </p>

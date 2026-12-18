@@ -1,0 +1,45 @@
+---
+// Bài 2, Học phần 4: độ tin cậy và độ hiệu lực qua hình bia bắn (bốn trường hợp). Bấm một tấm bia hoặc nút tên trường hợp
+// để xem giải thích (cơ chế bấm-chọn dùng chung ở scripts/minh-hoa/chon.ts). Không có chuyển động.
+import { truongHopBia, loiNhacBia } from '../../data/minh-hoa-pp-nghien-cuu';
+const R = 76;
+// Vị trí tâm bia của bốn ô (lưới 2 × 2).
+const o = truongHopBia.map((t, i) => ({ t, cx: 100 + (i % 2) * 200, cy: 90 + Math.floor(i / 2) * 210 }));
+---
+<figure class="mh mh-bia" data-mh-chon data-mac-dinh="ca-hai">
+  <p class="mh-title">Bia bắn: tin cậy và hiệu lực khác nhau thế nào</p>
+  <p class="mh-lead">Mỗi tấm bia là một thước đo được dùng sáu lần; tâm bia là giá trị thật cần đo. Bấm (hoặc chạm) vào một tấm bia hay nút tên trường hợp để xem giải thích.</p>
+  <svg class="bia-svg" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+    {o.map(({ t, cx, cy }) => (
+      <g class="bia-o" data-hl={t.key}>
+        <rect class="bia-nen" x={cx - 96} y={cy - 84} width="192" height="200" rx="12" />
+        <circle class="bia-v1" cx={cx} cy={cy} r={R} />
+        <circle class="bia-v2" cx={cx} cy={cy} r={R * 0.66} />
+        <circle class="bia-v3" cx={cx} cy={cy} r={R * 0.33} />
+        <circle class="bia-tam" cx={cx} cy={cy} r="5" />
+        {t.cham.map(([x, y]) => <circle class="bia-cham" cx={(cx + x * R).toFixed(1)} cy={(cy + y * R).toFixed(1)} r="7" />)}
+        <text class="bia-t" x={cx} y={cy + R + 30} text-anchor="middle">{t.hinh}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="btn-row bia-btns" role="group" aria-label="Chọn trường hợp" hidden data-chi-js>
+    {truongHopBia.map((t) => <button type="button" class="btn secondary" data-chon={t.key} aria-pressed="false">{t.ten}</button>)}
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {truongHopBia.map((t) => (
+      <div class="mh-panel" data-o={t.key}>
+        <p><strong>{t.hinh.replace(/^\d+\.\s*/, '')}: {t.ten.toLowerCase()}.</strong> {t.y}</p>
+        <p>{t.viDu}</p>
+      </div>
+    ))}
+  </div>
+  <p class="mh-note">{loiNhacBia}</p>
+  <figcaption>
+    Hình vẽ bốn tấm bia: (1) các phát bắn chụm và trúng tâm; (2) chụm nhưng lệch tâm; (3) tản ra quanh tâm; (4) tản ra và lệch tâm.
+    Hình bia bắn là cách ví von quen thuộc trong giáo trình phương pháp <a class="cite" href="#src-S-NM-02" aria-label="Nguồn S-NM-02">[S-NM-02]</a>; ý "hiệu lực là đo đúng điều mình định đo" theo Cronbach và Meehl <a class="cite" href="#src-S-PP-03" aria-label="Nguồn S-PP-03">[S-PP-03]</a>.
+    Vị trí các chấm là hình vẽ minh họa, không phải số đo thật.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

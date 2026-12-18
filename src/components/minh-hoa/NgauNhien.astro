@@ -1,0 +1,63 @@
+---
+// Bài 4, Học phần 4: phân nhóm ngẫu nhiên. 20 em học sinh, 10 em có đặc điểm ẩn "vốn chăm chỉ" (hình người tô đậm).
+// Chế độ "Tự chọn nhóm" (em vốn chăm chỉ thường xin vào nhóm chạy bộ) và "Bốc thăm"; nút "Bốc lại" chia lại và đếm.
+// Mô phỏng dùng số ngẫu nhiên trong trình duyệt. Chuyển chỗ có hiệu ứng trượt ngắn, tắt khi người dùng bật giảm chuyển động.
+import { ngauNhien as t } from '../../data/minh-hoa-pp-nghien-cuu';
+const N = 20;
+const coDacDiem = (i: number) => i % 2 === 0; // 10 người có đặc điểm, xen kẽ trong danh sách.
+// Ô chỗ đứng: nhóm 0 (tập) bên trái, nhóm 1 (đối chứng) bên phải; mỗi nhóm 5 cột × 2 hàng.
+const cho = (nhom: number, k: number) => [nhom * 200 + 28 + (k % 5) * 36, 98 + Math.floor(k / 5) * 88];
+// Sắp xếp ban đầu khi chưa chạy JS: một lần "tự chọn" tiêu biểu (8 em có đặc điểm vào nhóm chạy bộ).
+const tap = [0, 2, 4, 6, 8, 10, 12, 14, 1, 3];
+const dau = Array.from({ length: N }, (_, i) => {
+  const nhom = tap.includes(i) ? 0 : 1;
+  const k = (nhom === 0 ? tap : Array.from({ length: N }, (_, j) => j).filter((j) => !tap.includes(j))).indexOf(i);
+  return cho(nhom, k);
+});
+---
+<figure class="mh mh-nn" data-mh-nn data-dac-diem={t.dacDiem}>
+  <p class="mh-title">Tự chọn nhóm hay bốc thăm?</p>
+  <p class="mh-warn"><strong>Mô phỏng bằng số ngẫu nhiên</strong> trong trình duyệt, không phải số liệu nghiên cứu thật.</p>
+  <p class="mh-lead">
+    {t.moDau}{' '}
+    Mười em có một đặc điểm mà người nghiên cứu không thấy: <strong>{t.dacDiem}</strong> (trên hình được tô đậm để bạn thấy).
+    So hai cách chia, và bấm "{t.lamLai}" nhiều lần.
+  </p>
+  <svg class="nn-svg" viewBox="0 0 400 250" aria-hidden="true" focusable="false">
+    <rect class="nn-hop" x="4" y="40" width="192" height="206" rx="12" />
+    <rect class="nn-hop" x="204" y="40" width="192" height="206" rx="12" />
+    <text class="nn-t" x="100" y="28" text-anchor="middle">{t.nhomA}</text>
+    <text class="nn-t" x="300" y="28" text-anchor="middle">{t.nhomB}</text>
+    {dau.map(([x, y], i) => (
+      <g class={`nn-ng${coDacDiem(i) ? ' co' : ''}`} data-ng={i} style={`transform: translate(${x}px, ${y}px)`}>
+        <circle cx="0" cy="-26" r="9" />
+        <path d="M-12 22 L-12 -6 Q-12 -14 -4 -14 L4 -14 Q12 -14 12 -6 L12 22 Z" />
+      </g>
+    ))}
+  </svg>
+  <ul class="nn-chu-giai">
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><g class="nn-ng co" transform="translate(14 17)"><circle cx="0" cy="-10" r="4" /><path d="M-6 10 L-6 -2 Q-6 -5 -2 -5 L2 -5 Q6 -5 6 -2 L6 10 Z" /></g></svg> Em {t.dacDiem}</li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><g class="nn-ng" transform="translate(14 17)"><circle cx="0" cy="-10" r="4" /><path d="M-6 10 L-6 -2 Q-6 -5 -2 -5 L2 -5 Q6 -5 6 -2 L6 10 Z" /></g></svg> Em không có đặc điểm này</li>
+  </ul>
+  <div hidden data-chi-js>
+    <div class="btn-row nn-btns" role="group" aria-label="Chọn cách chia nhóm">
+      <button type="button" class="btn secondary" data-nn-che="tu-chon" aria-pressed="true">{t.tuChon}</button>
+      <button type="button" class="btn secondary" data-nn-che="boc-tham" aria-pressed="false">{t.bocTham}</button>
+    </div>
+    <p class="btn-row"><button type="button" class="btn" data-nn-lai data-boc={t.lamLai} data-chon={t.chonLai}>{t.chonLai}</button></p>
+  </div>
+  <p class="nn-dem" role="status" data-nn-dem>Em {t.dacDiem}: {t.nhomA.toLowerCase()} 8 em, {t.nhomB.toLowerCase()} 2 em.</p>
+  <p class="nn-lich-su" data-nn-ls hidden></p>
+  <div class="mh-o">
+    <div class="mh-panel" data-nn-o="tu-chon"><p><strong>{t.tuChon}.</strong> {t.yTuChon}</p></div>
+    <div class="mh-panel" data-nn-o="boc-tham"><p><strong>{t.bocTham}.</strong> {t.yBocTham}</p></div>
+  </div>
+  <figcaption>
+    Hình 20 em chia vào hai ô: {t.nhomA.toLowerCase()} bên trái, {t.nhomB.toLowerCase()} bên phải, em {t.dacDiem} được tô đậm.
+    Ở chế độ tự chọn, mỗi em {t.dacDiem} có khả năng 8 trên 10 xin vào nhóm chạy bộ, em khác 2 trên 10 (con số đặt ra cho mô phỏng); ở chế độ bốc thăm, máy xáo ngẫu nhiên rồi chia đôi.
+    Thử nghiệm đi bộ ở người lớn tuổi của Erickson và cộng sự là một ví dụ thật có chia nhóm ngẫu nhiên và nhóm đối chứng <a class="cite" href="#src-S-SH-32" aria-label="Nguồn S-SH-32">[S-SH-32]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/ngau-nhien';
+</script>

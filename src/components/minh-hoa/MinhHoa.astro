@@ -2,6 +2,7 @@
 // Bộ chọn: tên trong thẻ [[MH:...]] của Markdown -> component minh họa.
 // Học phần 2: sinh-thai (bài 1), niem-tin-sai (bài 3), dong-doi (bài 4), linh-hoat-ket-tinh (bài 5). `bai` là số thứ tự bài trong học phần.
 // Học phần 3: no-ron (bài 1), ban-do-nao (bài 2), truc-hpa (bài 4), nhip-ngu (bài 5).
+// Học phần 4: tin-cay-hieu-luc (bài 2), tuong-quan (bài 3), ngau-nhien (bài 4), nhieu-loi-re (bài 6).
 import DongThoiGian from './DongThoiGian.astro';
 import ChuyenDongBieuKien from './ChuyenDongBieuKien.astro';
 import HinhNen from './HinhNen.astro';
@@ -22,6 +23,10 @@ import NoRon from './NoRon.astro';
 import BanDoNao from './BanDoNao.astro';
 import TrucHpa from './TrucHpa.astro';
 import NhipNgu from './NhipNgu.astro';
+import TinCayHieuLuc from './TinCayHieuLuc.astro';
+import TuongQuan from './TuongQuan.astro';
+import NgauNhien from './NgauNhien.astro';
+import NhieuLoiRe from './NhieuLoiRe.astro';
 interface Props { name: string; bai?: number }
 const { name, bai = 0 } = Astro.props;
 ---
@@ -49,3 +54,7 @@ const { name, bai = 0 } = Astro.props;
 {name === 'ban-do-nao' && <BanDoNao />}
 {name === 'truc-hpa' && <TrucHpa />}
 {name === 'nhip-ngu' && <NhipNgu />}
+{name === 'tin-cay-hieu-luc' && <TinCayHieuLuc />}
+{name === 'tuong-quan' && <TuongQuan />}
+{name === 'ngau-nhien' && <NgauNhien />}
+{name === 'nhieu-loi-re' && <NhieuLoiRe />}

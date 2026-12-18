@@ -2,7 +2,9 @@
 // Mỗi học phần: thông tin chung (src/data/<học phần>.ts), câu hỏi, thẻ, tên content collection.
 //
 // KHI THÊM HỌC PHẦN MỚI: viết dữ liệu theo khuôn src/data/nhap-mon.ts, thêm một mục vào `hocPhanTrang` dưới đây,
-// thêm collection ở src/content.config.ts, thêm courseLinks ở src/data/curriculum.ts và hocPhanCoCongCu ở src/data/cong-cu-hoc.ts.
+// thêm collection ở src/content.config.ts, thêm courseLinks ở src/data/curriculum.ts và hocPhanCoCongCu ở src/data/cong-cu-hoc.ts,
+// thuật ngữ ở src/data/thuat-ngu.ts, nguồn ở src/data/sources.ts, nguồn minh họa ở src/pages/hoc-phan/[hp]/[slug].astro,
+// enum hocPhan (bài phổ thông, hoạt động gia đình) ở src/content.config.ts, và các link ví dụ ở src/pages/huong-dan.astro.
 import * as nhapMon from './nhap-mon';
 import { questions as cauNhapMon } from './nhap-mon-cau-hoi';
 import { cards as theNhapMon } from './nhap-mon-the';
@@ -10,19 +12,21 @@ import * as phatTrien from './phat-trien/hoc-phan';
 import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/index';
 import * as sinhHoc from './sinh-hoc/hoc-phan';
 import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
+import * as ppNghienCuu from './pp-nghien-cuu/hoc-phan';
+import { questions as cauPPNC, cards as thePPNC } from './pp-nghien-cuu/index';
 import type { PlanBlock, Material } from './nhap-mon';
 
 export interface CauHoi { id: string; topic: string; kind: 'kt' | 'th'; q: string; options: string[]; answer: number; explain: string }
 export interface The { id: string; topic: string; front: string; back: string }
 
 export interface HocPhanTrang {
-  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc';
+  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu';
   /** Số thứ tự hiển thị ("Học phần 1"). */
   so: number;
   hocKy: number;
   courseName: string;
   /** Tên content collection chứa bài chuyên sâu. */
-  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc';
+  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc' | 'ppNghienCuu';
   /** Tiền tố khóa tlh:bai của bài chuyên sâu ("nm" cho Học phần 1 vì lý do lịch sử; học phần sau dùng chính courseId). */
   baiPrefix: string;
   /** Mô tả trang (thẻ meta, ≤ 160 ký tự) và mô tả trang thẻ ghi nhớ. */
@@ -111,6 +115,28 @@ export const hocPhanTrang: HocPhanTrang[] = [
     questions: cauSinhHoc,
     cards: theSinhHoc,
     nguonGoc: ['S-NM-02', 'S-NM-09', 'S-ND-04', 'S-SH-01', 'S-SH-02', 'S-SH-16', 'S-SH-22', 'S-SH-29', 'S-CT-02'],
+    giaDinh: true,
+  },
+  {
+    courseId: 'pp-nghien-cuu',
+    so: 4,
+    hocKy: 1,
+    courseName: ppNghienCuu.courseName,
+    collection: 'ppNghienCuu',
+    baiPrefix: 'pp-nghien-cuu',
+    moTa: 'Học phần 4 (3 tín chỉ, khoảng 150 giờ): đọc hiểu nghiên cứu tâm lý, đo lường, tương quan, thực nghiệm, đạo đức, tái lặp. Sáu bài giảng, câu tự kiểm tra, thẻ.',
+    gioiThieu: 'Học phần này giúp đọc hiểu nghiên cứu tâm lý: khoa học biết điều gì bằng cách nào, đo lường, nghiên cứu mô tả và tương quan, thực nghiệm, đạo đức nghiên cứu với con người, tái lặp và cách đọc tin "nghiên cứu cho thấy". Học phần dành cho người tự học muốn đọc nghiên cứu cho tỉnh táo, không phải giáo trình làm luận văn. Kèm hai hoạt động gia đình tự nguyện.',
+    doDai: '3.300 đến 4.000',
+    outcomes: ppNghienCuu.outcomes,
+    plan: ppNghienCuu.plan,
+    totalHours: ppNghienCuu.totalHours,
+    blockHours: ppNghienCuu.blockHours,
+    materials: ppNghienCuu.materials,
+    reflection: ppNghienCuu.reflection,
+    passCriteria: ppNghienCuu.passCriteria,
+    questions: cauPPNC,
+    cards: thePPNC,
+    nguonGoc: ['S-NM-02', 'S-ND-04', 'S-PP-01', 'S-PP-03', 'S-PP-10', 'S-PP-16', 'S-PP-19', 'S-CT-02'],
     giaDinh: true,
   },
 ];

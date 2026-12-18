@@ -1,0 +1,30 @@
+---
+// Bài 6, Học phần 4: "khu vườn nhiều lối rẽ". Thử 20 thước đo trên dữ liệu thuần may rủi: mỗi thước đo có xác suất 1/20
+// bị đánh dấu "có vẻ có ý nghĩa". Đếm qua nhiều lần thử. Mô phỏng bằng số ngẫu nhiên trong trình duyệt, không phải số liệu thật.
+import { thuocDo, nhieuLoiRe as t } from '../../data/minh-hoa-pp-nghien-cuu';
+---
+<figure class="mh mh-lr" data-mh-lr>
+  <p class="mh-title">Thử 20 thước đo trên dữ liệu may rủi</p>
+  <p class="mh-warn"><strong>Mô phỏng bằng số ngẫu nhiên</strong> trong trình duyệt, không phải số liệu nghiên cứu thật.</p>
+  <p class="mh-lead">{t.tinhHuong} Bấm "{t.nut}" vài lần và xem bảng đếm.</p>
+  <ol class="lr-luoi" aria-label="20 thước đo">
+    {thuocDo.map((d) => <li data-lr-o><span class="lr-ten">{d}</span><span class="lr-co">{t.nhanCo}</span></li>)}
+  </ol>
+  <p class="btn-row" hidden data-chi-js><button type="button" class="btn" data-lr-nut>{t.nut}</button></p>
+  <p role="status" data-lr-noi></p>
+  <dl class="lr-dem" hidden data-chi-js>
+    <div><dt>Số lần thử</dt><dd data-lr-lan>0</dd></div>
+    <div><dt>Tổng số thước đo "{t.nhanCo}"</dt><dd data-lr-tong>0</dd></div>
+    <div><dt>Số lần thử có ít nhất một thước đo "{t.nhanCo}"</dt><dd data-lr-it>0</dd></div>
+  </dl>
+  <div class="mh-panel"><p>{t.y} <a class="cite" href="#src-S-PP-15" aria-label="Nguồn S-PP-15">[S-PP-15]</a></p></div>
+  <p class="mh-note">{t.tienDangKy} <a class="cite" href="#src-S-PP-16" aria-label="Nguồn S-PP-16">[S-PP-16]</a></p>
+  <figcaption>
+    Lưới 20 ô, mỗi ô là một thước đo. Mỗi lần bấm, máy cho mỗi ô một cơ hội 1 trên 20 được đánh dấu "{t.nhanCo}", hoàn toàn do may rủi; bảng đếm cộng dồn qua các lần thử.
+    Tên thước đo chỉ để dễ hình dung. Ý tưởng theo Simmons, Nelson và Simonsohn <a class="cite" href="#src-S-PP-15" aria-label="Nguồn S-PP-15">[S-PP-15]</a> và Nosek cùng cộng sự <a class="cite" href="#src-S-PP-16" aria-label="Nguồn S-PP-16">[S-PP-16]</a>.
+    Khi máy bạn bật chế độ giảm chuyển động, kết quả hiện ngay, không lật từng ô.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/nhieu-loi-re';
+</script>

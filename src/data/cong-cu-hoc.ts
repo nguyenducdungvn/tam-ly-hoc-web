@@ -8,6 +8,7 @@ import { questions as cauNhapMon } from './nhap-mon-cau-hoi';
 import { cards as theNhapMon } from './nhap-mon-the';
 import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/index';
 import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
+import { questions as cauPPNC, cards as thePPNC } from './pp-nghien-cuu/index';
 
 export interface HocPhanCongCu {
   /** courseId trong src/data/curriculum.ts. */
@@ -56,5 +57,15 @@ export const hocPhanCoCongCu: HocPhanCongCu[] = [
     collection: 'sinhHoc',
     cardIds: theSinhHoc.map((c) => c.id),
     questionIds: cauSinhHoc.map((q) => q.id),
+  },
+  {
+    courseId: 'pp-nghien-cuu',
+    ten: 'Học phần 4: Phương pháp nghiên cứu tâm lý học',
+    url: '/hoc-phan/pp-nghien-cuu/',
+    theUrl: '/hoc-phan/pp-nghien-cuu/the-ghi-nho/',
+    baiPrefix: 'pp-nghien-cuu',
+    collection: 'ppNghienCuu',
+    cardIds: thePPNC.map((c) => c.id),
+    questionIds: cauPPNC.map((q) => q.id),
   },
 ];

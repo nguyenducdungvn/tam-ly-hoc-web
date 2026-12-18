@@ -157,3 +157,15 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 ### Vòng 1 (18/12/2026), reviewer: FAIL (19/20 [B]; F4 không kiểm được do thiếu Lighthouse)
 - Lỗi: (1) J8 tên nút "Viết vào Nhật ký" trong /huong-dan/, /rieng-tu/ không khớp nút thật; (2) bài 6 HP1 vẫn nói flashcard theo lịch "ở các phiên bản sau"; (3) lưu thất bại (bộ nhớ đầy) ở nhật ký và thẻ không báo người dùng, thông báo bị ghi đè/ẩn.
 - Gợi ý [N]: nút Nhớ/Chưa nhớ đặt ngay dưới mặt sau thẻ; link "Ôn thẻ" ở Hồ sơ ≥44px; phương án sai kéo dài bằng từ tuyệt đối tạo manh mối mới.
+
+### HM4 vòng 2 (18/12/2026), reviewer kỹ thuật: PASS
+- Ba lỗi vòng 1 đã sửa đúng (tên nút khớp; câu "phiên bản sau" đã bỏ; lưu thất bại báo tại chỗ + dải role=alert, phân biệt "đầy"/"chặn", nhật ký giữ chữ, không thêm mục ảo; thử 16 trường hợp ở HP1 và HP2). J1–J8, A3–A6, E1, E4 không hồi quy. F4 không kiểm được (không có Lighthouse).
+
+## Hạng mục 5: Học phần 2 và 6 hoạt động gia đình (SPEC §15)
+### Vòng 1 (18/12/2026), implementer
+- 3 tác giả viết song song (bài 1–3; bài 4–6; phổ thông 04–06 + 6 hoạt động + trang học phần), 1 kỹ sư nối trang: khuôn /hoc-phan/[hp]/ dùng chung (URL HP1 giữ nguyên), /gia-dinh/ noindex có trong SW và Pagefind, 4 minh họa (sinh thái, niềm tin sai, dòng đời, linh hoạt/kết tinh), 103 thuật ngữ, S-PD-01..30 vào sources.ts. 36 câu (53% tình huống), 54 thẻ, 147 giờ. Commit 9eb8799.
+### Vòng 1 (18/12/2026), reviewer kỹ thuật: PASS (30/30 [B] chấm được; F4 không kiểm được). Gợi ý: 4 mô tả /gia-dinh/ >160 ký tự; chữ thuật ngữ khớp nguyên văn; chữ SVG nhỏ ở 360px; nhãn Su đè mép cửa; nút về đầu trang che panel minh họa.
+### Vòng 1 (18/12/2026), reviewer nội dung: FAIL (25/27 [B])
+- Lỗi C1/K4: bảng "thường gặp / nên đi khám" ở phổ thông 06 xếp "hỏi lại chuyện vừa nói" là thường gặp, mâu thuẫn bài 6 (nên đi khám), không nhãn, không ghi SOURCES.
+- Lỗi D1: gợi ý trò chuyện phổ thông 05, 06 thiếu ý nói rõ mục đích với người thân.
+- Gợi ý [N]: nhân vật không nhất quán giữa các bài (tuổi, quan hệ, tên trùng); từ tuyệt đối ở 38/108 phương án sai; nhãn "Kết quả vững" hơi mạnh (bài 2 Mozart, bài 5 Horn & Cattell, bài 6:73); bài 6:55 vượt phạm vi S-ND-13; pq1-1 "phát hiện" → "nhận định"; bài 2:139 thiếu nhãn.

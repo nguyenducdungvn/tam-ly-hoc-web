@@ -1,0 +1,72 @@
+---
+// Bài 1, Học phần 3: nơ-ron và xi-náp. Bấm từng phần để xem giải thích; nút "Xem tín hiệu đi" cho xung chạy dọc nơ-ron
+// (khi người dùng bật giảm chuyển động: hiện bản tĩnh có đánh số các bước, không có chuyển động).
+import { phanNoRon, buocTinHieu } from '../../data/minh-hoa-sinh-hoc';
+import PhanGiaiThich from './PhanGiaiThich.astro';
+// Bao myelin: các đoạn bọc quanh sợi trục (x bắt đầu), giữa các đoạn là khe hở nhỏ.
+const myelin = [106, 152, 198, 244];
+// Vị trí xung qua từng bước (đuôi gai, thân, các khe giữa bao myelin, cúc tận cùng).
+const duong = [[24, 56], [72, 100], [149, 100], [195, 100], [241, 100], [287, 100], [330, 100], [352, 100]];
+// Số bước đánh trên bản tĩnh, đặt cạnh phần tương ứng.
+const so = [[30, 30], [72, 146], [196, 68], [346, 160], [372, 32]];
+---
+<figure class="mh mh-nr" data-mh-chon data-mac-dinh="duoi-gai" data-mh-nr>
+  <p class="mh-title">Nơ-ron và xi-náp: bấm từng phần</p>
+  <p class="mh-lead">Bấm (hoặc chạm) vào một phần trên hình hay vào nút tên phần để xem phần ấy làm gì. Bấm "Xem tín hiệu đi" để thấy tín hiệu đi từ đuôi gai tới nơ-ron kế tiếp.</p>
+  <svg class="nr-svg" viewBox="0 0 410 200" aria-hidden="true" focusable="false">
+    <g class="nr-p nr-dg" data-hl="duoi-gai">
+      <path class="nr-cham" d="M52 86 L24 56 M24 56 L8 50 M24 56 L22 34 M48 118 L22 146 M22 146 L6 150 M22 146 L26 170 M46 100 L10 100" />
+      <path class="nr-ve" d="M52 86 L24 56 M24 56 L8 50 M24 56 L22 34 M48 118 L22 146 M22 146 L6 150 M22 146 L26 170 M46 100 L10 100" />
+    </g>
+    <g class="nr-p nr-sa" data-hl="soi-truc">
+      <path class="nr-cham" d="M96 100 L330 100 M330 100 L346 72 M330 100 L350 100 M330 100 L346 128" />
+      <path class="nr-ve" d="M96 100 L330 100 M330 100 L346 72 M330 100 L350 100 M330 100 L346 128" />
+    </g>
+    <g class="nr-p nr-my" data-hl="myelin">
+      {myelin.map((x) => <rect x={x} y="89" width="40" height="22" rx="11" />)}
+    </g>
+    <g class="nr-p nr-th" data-hl="than">
+      <circle cx="72" cy="100" r="27" />
+      <circle class="nr-nhan" cx="70" cy="98" r="9" />
+    </g>
+    <g class="nr-p nr-ctc" data-hl="cuc-tan-cung">
+      <circle cx="350" cy="68" r="10" /><circle cx="355" cy="100" r="10" /><circle cx="350" cy="132" r="10" />
+    </g>
+    <g class="nr-p nr-khe" data-hl="khe-xi-nap">
+      <rect class="nr-khe-nen" x="363" y="52" width="20" height="96" />
+      <g class="nr-cdt">
+        <circle cx="370" cy="74" r="3" /><circle cx="374" cy="94" r="3" /><circle cx="368" cy="108" r="3" /><circle cx="375" cy="126" r="3" />
+      </g>
+    </g>
+    <rect class="nr-sau" x="384" y="44" width="24" height="112" rx="10" />
+    <circle class="nr-xung" r="7" cx="0" cy="0" style={`transform: translate(${duong[0][0]}px, ${duong[0][1]}px)`} data-duong={JSON.stringify(duong)} />
+    <g class="nr-so">
+      {so.map(([x, y], i) => <g><circle cx={x} cy={y} r="10" /><text x={x} y={y + 5} text-anchor="middle">{i + 1}</text></g>)}
+    </g>
+    <text class="nr-t" x="2" y="194">Nơ-ron gửi tín hiệu</text>
+    <text class="nr-t" x="408" y="194" text-anchor="end">Nơ-ron sau</text>
+  </svg>
+  <div class="btn-row nr-btns" role="group" aria-label="Chọn phần của nơ-ron" hidden data-chi-js>
+    {phanNoRon.map((p) => <button type="button" class="btn secondary" data-chon={p.key} aria-pressed="false">{p.ten}</button>)}
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {phanNoRon.map((p) => <PhanGiaiThich p={p} />)}
+  </div>
+  <div class="nr-chay">
+    <p class="btn-row" hidden data-chi-js><button type="button" class="btn" data-nr-chay>Xem tín hiệu đi</button></p>
+    <p class="nr-buoc-h">Tín hiệu đi theo thứ tự:</p>
+    <ol class="nr-buoc">
+      {buocTinHieu.map((b) => <li data-buoc={b.hl}>{b.text}</li>)}
+    </ol>
+    <p class="nr-trang-thai" role="status" data-nr-noi></p>
+  </div>
+  <figcaption>
+    Hình vẽ giản lược một nơ-ron (đuôi gai, thân tế bào, sợi trục có bao myelin, cúc tận cùng) và khe xi-náp với nơ-ron sau; tỉ lệ không đúng thật.
+    Cấu tạo theo giáo trình đại cương <a class="cite" href="#src-S-NM-02" aria-label="Nguồn S-NM-02">[S-NM-02]</a>; điện thế hoạt động và nguyên tắc tất cả hoặc không theo Hodgkin và Huxley <a class="cite" href="#src-S-SH-01" aria-label="Nguồn S-SH-01">[S-SH-01]</a>.
+    Khi máy bạn bật chế độ giảm chuyển động, nút "Xem tín hiệu đi" hiện các bước đánh số trên hình thay cho chuyển động.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+  import '../../scripts/minh-hoa/no-ron';
+</script>

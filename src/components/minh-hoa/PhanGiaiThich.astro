@@ -1,0 +1,10 @@
+---
+// Khung giải thích một phần của hình (dùng chung cho các minh họa Học phần 3; cơ chế bấm-chọn ở scripts/minh-hoa/chon.ts).
+import type { PhanHinh } from '../../data/minh-hoa-sinh-hoc';
+interface Props { p: PhanHinh }
+const { p } = Astro.props;
+---
+<div class="mh-panel" data-o={p.key}>
+  <p><strong>{p.ten}</strong> ({p.en}). {p.y}{p.nguon && p.nguon.map((c) => <> <a class="cite" href={`#src-${c}`} aria-label={`Nguồn ${c}`}>[{c}]</a></>)}</p>
+  {p.them && <p>{p.them}</p>}
+</div>

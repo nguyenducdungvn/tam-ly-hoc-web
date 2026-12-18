@@ -1,0 +1,60 @@
+---
+// Bài 4, Học phần 3: trục dưới đồi – tuyến yên – tuyến thượng thận (HPA). Bấm từng bước, hoặc "Bước tiếp" để đi lần lượt.
+import { buocHPA } from '../../data/minh-hoa-sinh-hoc';
+import PhanGiaiThich from './PhanGiaiThich.astro';
+const hop = [
+  { key: 'b1', y: 12, t: 'Vùng dưới đồi', n: 'trong não' },
+  { key: 'b2', y: 102, t: 'Tuyến yên', n: 'ngay dưới não' },
+  { key: 'b3', y: 192, t: 'Tuyến thượng thận', n: 'trên hai quả thận' },
+  { key: 'b4', y: 282, t: 'Cortisol', n: 'trong máu' },
+];
+const muiTen = [
+  { y1: 64, y2: 100, t: 'CRH' },
+  { y1: 154, y2: 190, t: 'ACTH' },
+  { y1: 244, y2: 280, t: 'tiết' },
+];
+---
+<figure class="mh mh-hpa" data-mh-chon data-mac-dinh="b1">
+  <p class="mh-title">Trục HPA: đi từng bước</p>
+  <p class="mh-lead">Bấm (hoặc chạm) vào một ô trên hình, vào nút số bước, hoặc bấm "Bước tiếp" để đi lần lượt từ não xuống tuyến thượng thận rồi vòng phản hồi quay ngược lên.</p>
+  <svg class="hpa-svg" viewBox="0 0 340 346" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="hpa-mui" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="hpa-mui" /></marker>
+    </defs>
+    {muiTen.map((m) => (
+      <g class="hpa-di">
+        <line x1="130" y1={m.y1} x2="130" y2={m.y2 - 4} marker-end="url(#hpa-mui)" />
+        <text x="142" y={(m.y1 + m.y2) / 2 + 5}>{m.t}</text>
+      </g>
+    ))}
+    <g class="hpa-p hpa-ph" data-hl="b5">
+      <path class="hpa-cham" d="M240 308 L300 308 L300 38 L244 38 M300 128 L244 128" />
+      <path class="hpa-ve" d="M240 308 L300 308 L300 38 L248 38" marker-end="url(#hpa-mui)" />
+      <path class="hpa-ve" d="M300 128 L248 128" marker-end="url(#hpa-mui)" />
+      <circle cx="280" cy="38" r="11" /><text x="280" y="43" text-anchor="middle">−</text>
+      <circle cx="280" cy="128" r="11" /><text x="280" y="133" text-anchor="middle">−</text>
+      <text class="hpa-ph-t" x="318" y="190" text-anchor="middle" transform="rotate(90 318 190)">phản hồi âm</text>
+    </g>
+    {hop.map((h, i) => (
+      <g class="hpa-p" data-hl={h.key}>
+        <rect x="20" y={h.y} width="220" height="52" rx="10" />
+        <text class="hpa-t" x="130" y={h.y + 24} text-anchor="middle">{i + 1}. {h.t}</text>
+        <text class="hpa-n" x="130" y={h.y + 43} text-anchor="middle">{h.n}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="btn-row hpa-btns" role="group" aria-label="Chọn bước của trục HPA" hidden data-chi-js>
+    {buocHPA.map((b) => <button type="button" class="btn secondary" data-chon={b.key} aria-pressed="false">{b.ten}</button>)}
+  </div>
+  <p class="btn-row" hidden data-chi-js><button type="button" class="btn" data-chon-tiep>Bước tiếp →</button></p>
+  <div class="mh-o" aria-live="polite">
+    {buocHPA.map((p) => <PhanGiaiThich p={p} />)}
+  </div>
+  <figcaption>
+    Sơ đồ trục dưới đồi – tuyến yên – tuyến thượng thận: vùng dưới đồi tiết CRH, tuyến yên tiết ACTH, vỏ tuyến thượng thận tiết cortisol; cortisol báo ngược (phản hồi âm, dấu trừ trên hình) về vùng dưới đồi và tuyến yên.
+    Theo McEwen <a class="cite" href="#src-S-SH-16" aria-label="Nguồn S-SH-16">[S-SH-16]</a> và Dickerson và Kemeny <a class="cite" href="#src-S-SH-18" aria-label="Nguồn S-SH-18">[S-SH-18]</a>. Sơ đồ chỉ vẽ đường chậm (nội tiết); đường nhanh qua hệ giao cảm và adrenaline có trong bài.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

@@ -1,0 +1,57 @@
+---
+// Bài 2, Học phần 3: não nhìn nghiêng (mặt hướng sang trái). Bấm bốn thùy, tiểu não, thân não để xem vai trò nổi bật;
+// hồi hải mã và hạch hạnh nhân nằm sâu nên chỉ vẽ nét đứt, có nhóm nút riêng (danh sách thay thế).
+import { vungNao, vungSau, loiNhacMang } from '../../data/minh-hoa-sinh-hoc';
+import PhanGiaiThich from './PhanGiaiThich.astro';
+// Hình vẽ tay, giản lược; ranh giới các thùy chỉ gần đúng.
+const hinh: Record<string, string> = {
+  'than-nao': 'M214 206 C226 214 244 216 256 210 L250 288 L226 288 Z',
+  'tieu-nao': 'M258 204 C282 192 318 190 338 200 C354 214 348 246 318 254 C292 258 266 248 258 230 Z',
+  'thuy-tran': 'M95 168 C70 170 50 150 48 115 C48 74 84 42 134 34 C160 30 184 30 204 32 L180 150 Q140 154 95 168 Z',
+  'thuy-dinh': 'M204 32 C244 32 280 38 300 50 L300 148 L250 140 L180 150 Z',
+  'thuy-cham': 'M300 50 C330 62 352 86 356 116 C358 150 346 174 322 192 L300 190 L300 148 Z',
+  'thuy-thai-duong': 'M95 168 Q140 154 180 150 L250 140 L300 148 L300 190 C270 206 230 222 180 226 C140 228 106 212 96 192 C90 182 90 172 95 168 Z',
+};
+// Vị trí nhãn trong hình.
+const nhan: Record<string, [number, number]> = {
+  'thuy-tran': [118, 108], 'thuy-dinh': [250, 96], 'thuy-cham': [328, 130], 'thuy-thai-duong': [196, 212], 'tieu-nao': [304, 232], 'than-nao': [238, 276],
+};
+const ngan: Record<string, string> = {
+  'thuy-tran': 'Trán', 'thuy-dinh': 'Đỉnh', 'thuy-cham': 'Chẩm', 'thuy-thai-duong': 'Thái dương', 'tieu-nao': 'Tiểu não', 'than-nao': 'Thân não',
+};
+const thuTu = ['than-nao', 'tieu-nao', 'thuy-tran', 'thuy-dinh', 'thuy-cham', 'thuy-thai-duong'];
+---
+<figure class="mh mh-nao" data-mh-chon data-mac-dinh="thuy-tran">
+  <p class="mh-title">Bản đồ não nhìn nghiêng: bấm từng vùng</p>
+  <p class="mh-lead">Bấm (hoặc chạm) vào một vùng trên hình hay vào nút tên vùng để xem vai trò nổi bật của vùng ấy. Hai cấu trúc nằm sâu bên trong có nhóm nút riêng.</p>
+  <p class="mh-note">{loiNhacMang}</p>
+  <svg class="nao-svg" viewBox="0 0 400 296" aria-hidden="true" focusable="false">
+    {thuTu.map((k) => <path class:list={['nao-v', `nao-${k}`]} d={hinh[k]} data-hl={k} />)}
+    <g class="nao-sau" data-hl="hoi-hai-ma"><path class="nao-cham" d="M190 176 C210 168 236 168 256 178" /><path d="M190 176 C210 168 236 168 256 178" /></g>
+    <g class="nao-sau" data-hl="hach-hanh-nhan"><ellipse cx="174" cy="180" rx="10" ry="8" /></g>
+    {thuTu.map((k) => <text class="nao-t" x={nhan[k][0]} y={nhan[k][1]} text-anchor="middle">{ngan[k]}</text>)}
+    <text class="nao-t nao-nho" x="40" y="24">Phía trước (mặt)</text>
+  </svg>
+  <div hidden data-chi-js>
+    <p class="nao-nhom">Bên ngoài nhìn thấy được:</p>
+    <div class="btn-row nao-btns" role="group" aria-label="Chọn vùng não nhìn thấy từ bên ngoài">
+      {vungNao.map((p) => <button type="button" class="btn secondary" data-chon={p.key} aria-pressed="false">{p.ten}</button>)}
+    </div>
+    <p class="nao-nhom">Nằm sâu bên trong (trên hình là nét đứt):</p>
+    <div class="btn-row nao-btns" role="group" aria-label="Chọn cấu trúc nằm sâu bên trong não">
+      {vungSau.map((p) => <button type="button" class="btn secondary" data-chon={p.key} aria-pressed="false">{p.ten}</button>)}
+    </div>
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {[...vungNao, ...vungSau].map((p) => <PhanGiaiThich p={p} />)}
+  </div>
+  <figcaption>
+    Hình vẽ tay giản lược não người nhìn từ bên trái, mặt hướng sang trái: bốn thùy của vỏ não (trán, đỉnh, chẩm, thái dương), tiểu não, thân não;
+    hồi hải mã và hạch hạnh nhân nằm sâu trong thùy thái dương nên chỉ vẽ nét đứt. Ranh giới các thùy chỉ gần đúng.
+    Vai trò các vùng theo giáo trình đại cương <a class="cite" href="#src-S-NM-02" aria-label="Nguồn S-NM-02">[S-NM-02]</a>;
+    không có "người não trái, người não phải" <a class="cite" href="#src-S-SH-05" aria-label="Nguồn S-SH-05">[S-SH-05]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

@@ -6,3 +6,5 @@ export const nhomGiaDinh = [
 ] as const;
 export type NhomGiaDinh = (typeof nhomGiaDinh)[number]['key'];
 export const tenNhom = (k: string) => nhomGiaDinh.find((g) => g.key === k)?.ten ?? k;
+/** Học phần đi kèm một hoạt động (trường hocPhan trong frontmatter; bỏ trống = Học phần 2 'phat-trien'). */
+export const hocPhanHoatDong = (d: { hocPhan?: string }) => d.hocPhan ?? 'phat-trien';

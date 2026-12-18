@@ -296,3 +296,108 @@
 .nt-cau { margin: 0 0 0.25rem; }
 .nt-phan-hoi { font-weight: 600; min-height: 1.6em; margin: 0.25rem 0; }
 .nt-phan-hoi:empty { display: none; }
+
+/* ===== Học phần 3 ===== */
+/* ---- Nơ-ron và xi-náp ---- */
+.nr-svg { width: min(100%, 34rem); margin: 0 auto; }
+.nr-p { cursor: pointer; }
+.nr-cham { fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+.nr-ve { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
+.nr-sa .nr-ve { stroke-width: 6; }
+.nr-my rect { fill: var(--warm); stroke: var(--border-strong); stroke-width: 2; transition: fill 0.2s; }
+.nr-th > circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; transition: fill 0.2s; }
+.nr-th .nr-nhan { fill: var(--accent); stroke: none; }
+.nr-ctc circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; transition: fill 0.2s; }
+.nr-khe-nen { fill: var(--accent-soft); stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.nr-cdt circle { fill: var(--mh-hl); opacity: 0; }
+.nr-sau { fill: var(--accent-soft); stroke: var(--border-strong); stroke-width: 3; pointer-events: none; }
+.nr-t { font-size: 15px; fill: var(--muted) !important; pointer-events: none; }
+.nr-p.on .nr-ve, .nr-p.chay .nr-ve { stroke: var(--mh-hl); }
+.nr-my.on rect, .nr-my.chay rect, .nr-ctc.on circle, .nr-ctc.chay circle { fill: var(--mh-hl); }
+.nr-th.on > circle, .nr-th.chay > circle { fill: var(--mh-hl); }
+.nr-khe.on .nr-khe-nen, .nr-khe.chay .nr-khe-nen { fill: var(--mh-hl); fill-opacity: 0.35; stroke: var(--mh-hl); }
+.nr-khe.on .nr-cdt circle { opacity: 1; }
+.nr-xung { fill: var(--mh-hl); stroke: var(--surface); stroke-width: 2; opacity: 0; pointer-events: none; transition: transform 0.4s ease-in-out, opacity 0.2s; }
+.nr-xung.hien { opacity: 1; }
+.mh-nr.qua-khe .nr-cdt circle { opacity: 1; animation: nr-qua 1.6s ease-in-out both; }
+@keyframes nr-qua { from { transform: translateX(-10px); opacity: 0.2; } to { transform: translateX(6px); opacity: 1; } }
+.nr-so { display: none; pointer-events: none; }
+.nr-so circle { fill: var(--btn-bg); }
+.nr-so text { fill: var(--btn-fg) !important; font-size: 13px; font-weight: 700; }
+.mh-nr.tinh .nr-so { display: inline; }
+.mh-nr.tinh .nr-cdt circle { opacity: 1; }
+.nr-btns .btn { flex: 1 1 8.5rem; }
+.nr-chay { margin-top: 0.6rem; }
+.nr-buoc-h { margin: 0.3rem 0 0.2rem; font-weight: 600; }
+.nr-buoc { margin: 0 0 0.3rem; padding-left: 1.6rem; }
+.nr-buoc li { padding: 0.1rem 0.3rem; border-radius: 6px; }
+.nr-buoc li.dang { background: var(--badge-bg); color: var(--badge-fg); font-weight: 600; }
+.nr-trang-thai:empty { display: none; }
+
+/* ---- Bản đồ não ---- */
+.nao-svg { width: min(100%, 30rem); margin: 0 auto; }
+.nao-v { stroke: var(--border-strong); stroke-width: 2.5; stroke-linejoin: round; cursor: pointer; fill-opacity: 0.45; transition: fill-opacity 0.2s; }
+.nao-thuy-tran { fill: var(--accent); }
+.nao-thuy-dinh { fill: var(--warm); }
+.nao-thuy-cham { fill: var(--accent); fill-opacity: 0.25; }
+.nao-thuy-thai-duong { fill: var(--warm); fill-opacity: 0.25; }
+.nao-tieu-nao { fill: var(--border-strong); fill-opacity: 0.35; }
+.nao-than-nao { fill: var(--border-strong); fill-opacity: 0.55; }
+.nao-v.on { fill: var(--mh-hl); fill-opacity: 0.75; stroke: var(--mh-hl); stroke-width: 4; }
+.nao-sau { cursor: pointer; }
+.nao-sau path, .nao-sau ellipse { fill: var(--surface); fill-opacity: 0.6; stroke: var(--fg); stroke-width: 3; stroke-dasharray: 5 4; }
+.nao-sau path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.nao-sau .nao-cham { stroke: transparent; stroke-width: 18; stroke-dasharray: none; pointer-events: stroke; }
+.nao-sau.on path:not(.nao-cham), .nao-sau.on ellipse { stroke: var(--mh-hl); stroke-width: 5; fill-opacity: 1; }
+.nao-t { font-size: 18px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.nao-nho { font-size: 13px; font-weight: 400; fill: var(--muted) !important; }
+.nao-nhom { margin: 0.5rem 0 0; font-weight: 600; }
+.nao-btns .btn { flex: 1 1 8.5rem; }
+
+/* ---- Trục HPA ---- */
+.hpa-svg { width: min(100%, 24rem); margin: 0 auto; }
+.hpa-p { cursor: pointer; }
+.hpa-p rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; transition: fill 0.2s; }
+.hpa-t { font-size: 17px; font-weight: 700; pointer-events: none; }
+.hpa-n { font-size: 13px; fill: var(--muted) !important; pointer-events: none; }
+.hpa-di line { stroke: var(--fg); stroke-width: 3; }
+.hpa-di text { font-size: 15px; font-weight: 700; }
+.hpa-mui { fill: var(--fg); }
+.hpa-cham { fill: none; stroke: transparent; stroke-width: 24; pointer-events: stroke; }
+.hpa-ph .hpa-ve { fill: none; stroke: var(--fg); stroke-width: 3; stroke-dasharray: 8 5; }
+.hpa-ph circle { fill: var(--surface); stroke: var(--fg); stroke-width: 2.5; }
+.hpa-ph text { font-size: 20px; font-weight: 700; pointer-events: none; }
+.hpa-ph .hpa-ph-t { font-size: 14px; font-weight: 600; }
+.hpa-p.on rect { fill: var(--mh-hl); fill-opacity: 0.45; stroke: var(--mh-hl); stroke-width: 4; }
+.hpa-ph.on .hpa-ve { stroke: var(--mh-hl); stroke-width: 4; }
+.hpa-ph.on circle { stroke: var(--mh-hl); }
+.hpa-btns .btn { flex: 1 1 9rem; }
+
+/* ---- Nhịp ngủ ---- */
+.ngu-svg { width: min(100%, 34rem); margin: 0 auto; }
+.ngu-hang { cursor: pointer; }
+.ngu-nen { fill: transparent; transition: fill 0.2s; }
+.ngu-ten { font-size: 16px; font-weight: 700; }
+.ngu-doan { fill: var(--accent); fill-opacity: 0.35; }
+.ngu-hang[data-hl='nrem-sau'] .ngu-doan { fill: var(--accent); fill-opacity: 0.8; }
+.ngu-hang[data-hl='rem'] .ngu-doan { fill: var(--warm); fill-opacity: 0.9; }
+.ngu-hang[data-hl='thuc'] .ngu-doan { fill: var(--border-strong); fill-opacity: 0.6; }
+.ngu-hang.on .ngu-nen { fill: var(--mh-hl); fill-opacity: 0.18; }
+.ngu-hang.on .ngu-doan { stroke: var(--mh-hl); stroke-width: 3; }
+.ngu-duong { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+.ngu-truc, .ngu-ck line { stroke: var(--border-strong); stroke-width: 2; }
+.ngu-ck { cursor: pointer; }
+.ngu-ck text { font-size: 16px; font-weight: 700; }
+.ngu-cot { fill: transparent; pointer-events: none; }
+.ngu-ck-nen { fill: transparent; }
+.ngu-ck.on .ngu-cot { fill: var(--mh-hl); fill-opacity: 0.16; stroke: var(--mh-hl); stroke-width: 2; stroke-dasharray: 5 4; }
+.ngu-ck.on .ngu-ck-nen { fill: var(--mh-hl); fill-opacity: 0.35; }
+.ngu-ck-btns .btn { flex: 1 1 6.5rem; }
+.ngu-nho { font-size: 15px; fill: var(--muted) !important; }
+.ngu-btns .btn { flex: 1 1 8rem; }
+.ngu-xu-huong { margin: 0.5rem 0 0; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nr-xung, .nr-ve, .nr-my rect, .nr-th > circle, .nr-ctc circle, .nao-v, .hpa-p rect, .ngu-nen { transition: none; }
+  .mh-nr.qua-khe .nr-cdt circle { animation: none; }
+}

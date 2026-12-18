@@ -6,13 +6,15 @@ import { prepare, cites } from '../../lib/cite';
 import { splitMh } from '../../lib/minh-hoa';
 import MinhHoa from '../../components/minh-hoa/MinhHoa.astro';
 import BaiXong from '../../components/BaiXong.astro';
-import { hocPhanTheoId } from '../../data/hoc-phan';
+import { hocPhanTheoId, hocPhanTrang } from '../../data/hoc-phan';
 import '../../styles/hoc-phan.css';
 import '../../styles/minh-hoa.css';
 
 export async function getStaticPaths() {
   const all = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
-  const deep = [...(await getCollection('nhapMon')), ...(await getCollection('phatTrien'))];
+  // Bài chuyên sâu của mọi học phần đã có trang, theo courseId.
+  const deep = new Map<string, { id: string; data: { title: string } }[]>();
+  for (const h of hocPhanTrang) deep.set(h.courseId, await getCollection(h.collection));
   return all.map((e, i) => {
     const hp = e.data.hocPhan ?? 'nhap-mon';
     const cung = all.filter((x) => (x.data.hocPhan ?? 'nhap-mon') === hp);
@@ -22,7 +24,7 @@ export async function getStaticPaths() {
         e, prev: all[i - 1], next: all[i + 1], hp,
         // Thứ tự của bài trong nhóm bài phổ thông cùng học phần (ví dụ "bài 1/3").
         thuTu: cung.indexOf(e) + 1, soBai: cung.length,
-        deep: deep.find((d) => d.id === e.data.hocSauHon && d.collection === (hp === 'nhap-mon' ? 'nhapMon' : 'phatTrien')),
+        deep: deep.get(hp)?.find((d) => d.id === e.data.hocSauHon),
       },
     };
   });

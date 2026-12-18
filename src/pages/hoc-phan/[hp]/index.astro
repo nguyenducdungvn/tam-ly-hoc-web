@@ -9,7 +9,7 @@ import { codesIn } from '../../../lib/cite';
 import { apaGoals } from '../../../data/curriculum';
 import { hocPhanTrang, type HocPhanTrang } from '../../../data/hoc-phan';
 import { soThuatNgu } from '../../../data/thuat-ngu';
-import { nhomGiaDinh } from '../../../data/gia-dinh';
+import { nhomGiaDinh, hocPhanHoatDong } from '../../../data/gia-dinh';
 import Quiz from '../../../components/hoc/Quiz.astro';
 import NhatKyNut from '../../../components/hoc/NhatKyNut.astro';
 import '../../../styles/hoc-phan.css';
@@ -25,7 +25,16 @@ const lessons = ((await getCollection(cfg.collection)) as Bai[]).sort((a, b) => 
 const pho = ((await getCollection('phoThong')) as Bai[])
   .filter((p) => (p.data.hocPhan ?? 'nhap-mon') === courseId)
   .sort((a, b) => a.data.order - b.data.order);
-const giaDinh = cfg.giaDinh ? ((await getCollection('giaDinh')) as (Bai & { data: { nhom: string; thoiGian: string } })[]).sort((a, b) => a.data.order - b.data.order) : [];
+const giaDinh = cfg.giaDinh
+  ? ((await getCollection('giaDinh')) as (Bai & { data: { nhom: string; thoiGian: string } })[])
+      .filter((a) => hocPhanHoatDong(a.data) === courseId)
+      .sort((a, b) => a.data.order - b.data.order)
+  : [];
+const nhomCo = nhomGiaDinh.filter((g) => giaDinh.some((a) => a.data.nhom === g.key));
+const tenNhomCo = nhomCo.map((g) => g.ten.toLowerCase()).join('; ');
+// Số hoạt động mỗi nhóm nếu các nhóm bằng nhau (để viết "hai hoạt động cho mỗi nhóm"), không thì 0.
+const soMoiNhom = [...new Set(nhomCo.map((g) => giaDinh.filter((a) => a.data.nhom === g.key).length))];
+const moiNhom = soMoiNhom.length === 1 ? soMoiNhom[0] : 0;
 const topics = lessons.map((l) => ({ id: l.id, title: l.data.title, order: l.data.order }));
 const nTh = questions.filter((q) => q.kind === 'th').length;
 const pctTh = Math.round((nTh / questions.length) * 100);
@@ -118,11 +127,11 @@ const toc: [string, string][] = [
     <>
       <h2 id="gia-dinh">Hoạt động gia đình</h2>
       <p>
-        Học phần này có {soChu(giaDinh.length)} hoạt động nhỏ để làm cùng người thân, hai hoạt động cho mỗi nhóm: vợ chồng; cha mẹ và con; con cháu và ông bà.
+        Học phần này có {soChu(giaDinh.length)} hoạt động nhỏ để làm cùng người thân{moiNhom > 0 ? `, ${soChu(moiNhom)} hoạt động cho mỗi nhóm` : ''}: {tenNhomCo}.
         Mọi hoạt động đều <strong>tự nguyện</strong>: chỉ làm khi người thân đồng ý, biết mục đích và có thể dừng bất cứ lúc nào.
         Hoạt động không dùng để chẩn đoán hay gán nhãn ai, và không thay thế tư vấn hay trị liệu. Phản tư sau mỗi hoạt động chỉ lưu trong trình duyệt trên máy bạn.
       </p>
-      {nhomGiaDinh.map((g) => (
+      {nhomCo.map((g) => (
         <>
           <h3>{g.ten}</h3>
           <ul class="lesson-list">

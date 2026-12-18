@@ -1,10 +1,13 @@
 // Thuật ngữ Anh–Việt. Trang /thuat-ngu/ tự sinh từ đây. Mỗi mục: định nghĩa ngắn và bài có thuật ngữ
 // (slug trong src/content/<học phần>/). Thuật ngữ phải xuất hiện (kèm tiếng Anh) trong bài tương ứng.
-// Học phần 1 viết ngay trong tệp này; Học phần 2 ở src/data/phat-trien/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts.
+// Học phần 1 viết ngay trong tệp này; Học phần 2 ở src/data/phat-trien/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts;
+// Học phần 3 ở src/data/sinh-hoc/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts.
 import { terms as pt13 } from './phat-trien/thuat-ngu-1-3';
 import { terms as pt46 } from './phat-trien/thuat-ngu-4-6';
+import { terms as sh13 } from './sinh-hoc/thuat-ngu-1-3';
+import { terms as sh46 } from './sinh-hoc/thuat-ngu-4-6';
 
-export type TermCourse = 'nhap-mon' | 'phat-trien';
+export type TermCourse = 'nhap-mon' | 'phat-trien' | 'sinh-hoc';
 export interface Term {
   vi: string;
   en: string;
@@ -83,7 +86,7 @@ const termsNhapMon: Term[] = [
 ];
 
 /** Mọi thuật ngữ, theo thứ tự: Học phần 1 rồi Học phần 2. Một thuật ngữ có thể xuất hiện ở nhiều bài (nhiều mục). */
-export const terms: Term[] = [...termsNhapMon, ...pt13, ...pt46];
+export const terms: Term[] = [...termsNhapMon, ...pt13, ...pt46, ...sh13, ...sh46];
 
 /** Khóa gộp: cùng tên tiếng Việt và tiếng Anh (không phân biệt hoa thường) coi là một thuật ngữ. */
 export const khoaThuatNgu = (t: Pick<Term, 'vi' | 'en'>) => `${t.vi.toLowerCase().trim()}|${t.en.toLowerCase().trim()}`;

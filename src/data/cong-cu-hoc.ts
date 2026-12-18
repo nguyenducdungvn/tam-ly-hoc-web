@@ -7,6 +7,7 @@ import type { CollectionKey } from 'astro:content';
 import { questions as cauNhapMon } from './nhap-mon-cau-hoi';
 import { cards as theNhapMon } from './nhap-mon-the';
 import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/index';
+import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
 
 export interface HocPhanCongCu {
   /** courseId trong src/data/curriculum.ts. */
@@ -45,5 +46,15 @@ export const hocPhanCoCongCu: HocPhanCongCu[] = [
     collection: 'phatTrien',
     cardIds: thePhatTrien.map((c) => c.id),
     questionIds: cauPhatTrien.map((q) => q.id),
+  },
+  {
+    courseId: 'sinh-hoc',
+    ten: 'Học phần 3: Tâm lý học sinh học',
+    url: '/hoc-phan/sinh-hoc/',
+    theUrl: '/hoc-phan/sinh-hoc/the-ghi-nho/',
+    baiPrefix: 'sinh-hoc',
+    collection: 'sinhHoc',
+    cardIds: theSinhHoc.map((c) => c.id),
+    questionIds: cauSinhHoc.map((q) => q.id),
   },
 ];

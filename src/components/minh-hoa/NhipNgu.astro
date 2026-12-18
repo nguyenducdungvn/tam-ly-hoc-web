@@ -1,0 +1,63 @@
+---
+// Bài 5, Học phần 3: nhịp ngủ một đêm (hình xu hướng, không phải số đo). Bấm từng giai đoạn, hoặc từng chu kỳ, để xem mô tả.
+import { giaiDoanNgu, chuKyNgu, demNgu } from '../../data/minh-hoa-sinh-hoc';
+import PhanGiaiThich from './PhanGiaiThich.astro';
+// Hàng của từng giai đoạn (trên xuống): thức, REM, NREM nông, NREM sâu (cách vẽ quen thuộc của biểu đồ giấc ngủ).
+const hang: Record<string, number> = { thuc: 34, rem: 82, 'nrem-nong': 130, 'nrem-sau': 178 };
+const X0 = 104, X1 = 396;
+const tong = demNgu.reduce((a, [, d]) => a + d, 0);
+const dv = (X1 - X0) / tong;
+let x = X0;
+const doan = demNgu.map(([k, d]) => { const o = { k, x, w: d * dv, y: hang[k] }; x += d * dv; return o; });
+// Đường bậc thang nối các đoạn.
+const duong = doan.map((o, i) => `${i === 0 ? 'M' : 'L'}${o.x.toFixed(1)} ${o.y} L${(o.x + o.w).toFixed(1)} ${o.y}`).join(' ');
+// Ranh giới chu kỳ: sau đoạn thức đầu tiên, mỗi chu kỳ 9 đơn vị (khoảng 90 phút).
+const chuKy = chuKyNgu.map((c, i) => ({ key: c.key, x: X0 + (1 + 9 * i) * dv, w: 9 * dv }));
+---
+<figure class="mh mh-ngu" data-mh-chon data-mac-dinh="nrem-sau">
+  <p class="mh-title">Một đêm ngủ: các chu kỳ khoảng 90 phút</p>
+  <p class="mh-lead">Hình vẽ xu hướng một đêm ngủ của người lớn khỏe mạnh. Bấm (hoặc chạm) vào một hàng trên hình hay nút tên giai đoạn để xem mô tả giai đoạn; bấm số chu kỳ dưới hình hay nút chu kỳ để xem giai đoạn nào chiếm ưu thế.</p>
+  <svg class="ngu-svg" viewBox="0 0 400 262" aria-hidden="true" focusable="false">
+    {giaiDoanNgu.map((g) => (
+      <g class="ngu-hang" data-hl={g.key}>
+        <rect class="ngu-nen" x="0" y={hang[g.key] - 24} width={X1} height="48" />
+        <text class="ngu-ten" x="2" y={hang[g.key] + 6}>{g.key === 'thuc' ? 'Thức' : g.key === 'rem' ? 'REM' : g.key === 'nrem-nong' ? 'NREM nông' : 'NREM sâu'}</text>
+        {doan.filter((o) => o.k === g.key).map((o) => <rect class="ngu-doan" x={o.x} y={o.y - 8} width={o.w} height="16" rx="3" />)}
+      </g>
+    ))}
+    <path class="ngu-duong" d={duong} />
+    {chuKy.map((c, i) => (
+      <g class="ngu-ck" data-hl={c.key}>
+        <rect class="ngu-cot" x={c.x} y="10" width={c.w} height="194" />
+        <rect class="ngu-ck-nen" x={c.x} y="208" width={c.w} height="26" />
+        <line x1={c.x} y1="208" x2={c.x} y2="218" />
+        <text x={c.x + c.w / 2} y="228" text-anchor="middle">{i + 1}</text>
+      </g>
+    ))}
+    <line class="ngu-truc" x1={X0} y1="208" x2={X1} y2="208" />
+    <text class="ngu-nho" x={X0} y="254">Đi ngủ</text>
+    <text class="ngu-nho" x={(X0 + X1) / 2} y="254" text-anchor="middle">chu kỳ 1 → 5</text>
+    <text class="ngu-nho" x={X1} y="254" text-anchor="end">Gần sáng</text>
+  </svg>
+  <div hidden data-chi-js>
+    <p class="nao-nhom">Giai đoạn ngủ:</p>
+    <div class="btn-row ngu-btns" role="group" aria-label="Chọn giai đoạn ngủ">
+      {giaiDoanNgu.map((g) => <button type="button" class="btn secondary" data-chon={g.key} aria-pressed="false">{g.ten}</button>)}
+    </div>
+    <p class="nao-nhom">Chu kỳ trong đêm:</p>
+    <div class="btn-row ngu-btns ngu-ck-btns" role="group" aria-label="Chọn chu kỳ ngủ">
+      {chuKyNgu.map((g) => <button type="button" class="btn secondary" data-chon={g.key} aria-pressed="false">{g.ten}</button>)}
+    </div>
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {[...giaiDoanNgu, ...chuKyNgu].map((p) => <PhanGiaiThich p={p} />)}
+  </div>
+  <p class="ngu-xu-huong">Xu hướng cần nhìn ra: ngủ sâu (NREM sâu) nhiều ở nửa đầu đêm rồi ít dần; các đoạn REM ngắn ở đầu đêm và dài dần về sáng.</p>
+  <figcaption>
+    Hình vẽ bậc thang một đêm ngủ gồm khoảng năm chu kỳ, mỗi chu kỳ khoảng 90 phút, đi qua NREM nông, NREM sâu và REM.
+    Đây là hình xu hướng theo tổng quan của Rasch và Born <a class="cite" href="#src-S-SH-22" aria-label="Nguồn S-SH-22">[S-SH-22]</a>; độ dài từng đoạn trên hình KHÔNG phải số đo, và đêm ngủ của mỗi người, mỗi tuổi một khác.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

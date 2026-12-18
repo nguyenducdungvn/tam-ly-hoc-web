@@ -105,4 +105,5 @@ export const allCourses: Course[] = semesters.flatMap((s) => s.courses);
 export const courseLinks: Record<string, string> = {
   'nhap-mon': '/hoc-phan/nhap-mon/',
   'phat-trien': '/hoc-phan/phat-trien/',
+  'sinh-hoc': '/hoc-phan/sinh-hoc/',
 };

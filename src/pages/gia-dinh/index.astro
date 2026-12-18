@@ -1,18 +1,23 @@
 ---
-// Khu thực hành gia đình: 6 hoạt động (2 cho mỗi nhóm). Công khai nhưng noindex (không đưa lên công cụ tìm kiếm bên ngoài,
+// Khu thực hành gia đình: các hoạt động đi kèm Học phần 2 (6, hai cho mỗi nhóm) và Học phần 3 (2), xếp theo nhóm. Công khai nhưng noindex (không đưa lên công cụ tìm kiếm bên ngoài,
 // không có trong sitemap; ô tìm kiếm của chính website vẫn tìm được). robots.txt KHÔNG chặn (SPEC §15).
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { nhomGiaDinh } from '../../data/gia-dinh';
+import { nhomGiaDinh, hocPhanHoatDong } from '../../data/gia-dinh';
+import { hocPhanTheoId, hocPhanTrang } from '../../data/hoc-phan';
 import '../../styles/hoc-phan.css';
 const all = (await getCollection('giaDinh')).sort((a, b) => a.data.order - b.data.order);
+const soChu = (n: number) => ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'][n] ?? String(n);
+const hpCo = hocPhanTrang.filter((h) => all.some((a) => hocPhanHoatDong(a.data) === h.courseId));
+const hpOf = (d: { hocPhan?: string }) => hocPhanTheoId(hocPhanHoatDong(d))!;
 ---
 
-<Layout title="Thực hành gia đình" current="/gia-dinh/" noindex description="Sáu hoạt động nhỏ để làm cùng người thân: vợ chồng, cha mẹ và con, con cháu và ông bà. Tự nguyện, không chẩn đoán.">
+<Layout title="Thực hành gia đình" current="/gia-dinh/" noindex description={`${soChu(all.length).replace(/^./, (c) => c.toUpperCase())} hoạt động nhỏ để làm cùng người thân: vợ chồng, cha mẹ và con, con cháu và ông bà. Tự nguyện, không chẩn đoán.`}>
   <h1>Thực hành gia đình</h1>
   <p>
-    Đây là sáu hoạt động nhỏ để làm cùng người thân, đi kèm <a href="/hoc-phan/phat-trien/">Học phần 2: Tâm lý học phát triển suốt đời</a>.
-    Mỗi nhóm có hai hoạt động. Mỗi hoạt động mất khoảng 10 đến 30 phút, có các bước, câu mở lời mẫu, điều không nên làm, và khi nào nên dừng.
+    Đây là {soChu(all.length)} hoạt động nhỏ để làm cùng người thân, đi kèm
+    {hpCo.map((h, i) => <>{i > 0 && (i === hpCo.length - 1 ? ' và ' : ', ')}<a href={`/hoc-phan/${h.courseId}/`}>Học phần {h.so}: {h.courseName}</a> ({soChu(all.filter((a) => hocPhanHoatDong(a.data) === h.courseId).length)} hoạt động)</>)}.
+    Hoạt động xếp theo ba nhóm người làm cùng. Mỗi hoạt động mất khoảng 10 đến 30 phút, có các bước, câu mở lời mẫu, điều không nên làm, và khi nào nên dừng.
   </p>
   <section class="note" aria-labelledby="gd-nguyen-tac">
     <h2 id="gd-nguyen-tac" style="margin-top:0.5rem">Trước khi bắt đầu</h2>
@@ -31,7 +36,7 @@ const all = (await getCollection('giaDinh')).sort((a, b) => a.data.order - b.dat
         {all.filter((a) => a.data.nhom === g.key).map((a) => (
           <li>
             <a class="t" href={`/gia-dinh/${a.id}/`}>{a.data.title}</a>
-            <p class="muted">Thời gian: {a.data.thoiGian}</p>
+            <p class="muted">Thời gian: {a.data.thoiGian} · Đi kèm Học phần {hpOf(a.data).so}</p>
             <p>{a.data.description}</p>
           </li>
         ))}

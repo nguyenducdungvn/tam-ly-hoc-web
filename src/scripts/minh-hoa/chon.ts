@@ -5,6 +5,7 @@ import { $$ } from './util';
 // hình SVG [data-hl="<khóa>"] (thêm lớp "on" khi được chọn, bấm/chạm vào hình cũng chọn được).
 // Không có JS: mọi khung chữ hiện đầy đủ, nút ẩn. Có JS: chỉ hiện khung chữ đang chọn.
 // Phím: Tab tới nút, Enter/Space để chọn; mũi tên trái/phải (lên/xuống) chuyển nút kế tiếp.
+// Tùy chọn: nút [data-chon-tiep] chọn mục kế tiếp theo thứ tự các nút (quay vòng), dùng cho sơ đồ đi từng bước.
 $$<HTMLElement>(document, '[data-mh-chon]').forEach((root) => {
   const btns = $$<HTMLButtonElement>(root, '[data-chon]');
   const panels = $$<HTMLElement>(root, '[data-o]');
@@ -36,5 +37,9 @@ $$<HTMLElement>(document, '[data-mh-chon]').forEach((root) => {
     });
   });
   hls.forEach((h) => h.addEventListener('click', () => chon(h.dataset.hl!, true)));
+  root.querySelector<HTMLButtonElement>('[data-chon-tiep]')?.addEventListener('click', () => {
+    const i = btns.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+    chon(btns[(i + 1) % btns.length].dataset.chon!, true);
+  });
   chon(root.dataset.macDinh || btns[0]?.dataset.chon || '');
 });

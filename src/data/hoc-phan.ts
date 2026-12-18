@@ -8,19 +8,21 @@ import { questions as cauNhapMon } from './nhap-mon-cau-hoi';
 import { cards as theNhapMon } from './nhap-mon-the';
 import * as phatTrien from './phat-trien/hoc-phan';
 import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/index';
+import * as sinhHoc from './sinh-hoc/hoc-phan';
+import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
 import type { PlanBlock, Material } from './nhap-mon';
 
 export interface CauHoi { id: string; topic: string; kind: 'kt' | 'th'; q: string; options: string[]; answer: number; explain: string }
 export interface The { id: string; topic: string; front: string; back: string }
 
 export interface HocPhanTrang {
-  courseId: 'nhap-mon' | 'phat-trien';
+  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc';
   /** Số thứ tự hiển thị ("Học phần 1"). */
   so: number;
   hocKy: number;
   courseName: string;
   /** Tên content collection chứa bài chuyên sâu. */
-  collection: 'nhapMon' | 'phatTrien';
+  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc';
   /** Tiền tố khóa tlh:bai của bài chuyên sâu ("nm" cho Học phần 1 vì lý do lịch sử; học phần sau dùng chính courseId). */
   baiPrefix: string;
   /** Mô tả trang (thẻ meta, ≤ 160 ký tự) và mô tả trang thẻ ghi nhớ. */
@@ -87,6 +89,28 @@ export const hocPhanTrang: HocPhanTrang[] = [
     questions: cauPhatTrien,
     cards: thePhatTrien,
     nguonGoc: ['S-PD-01', 'S-PD-02', 'S-PD-04', 'S-PD-05', 'S-PD-06', 'S-ND-04', 'S-ND-05', 'S-ND-25', 'S-CT-02'],
+    giaDinh: true,
+  },
+  {
+    courseId: 'sinh-hoc',
+    so: 3,
+    hocKy: 1,
+    courseName: sinhHoc.courseName,
+    collection: 'sinhHoc',
+    baiPrefix: 'sinh-hoc',
+    moTa: 'Học phần 3 (3 tín chỉ, khoảng 150 giờ): não, hệ thần kinh, hormone, giấc ngủ và hành vi. Sáu bài giảng, câu tự kiểm tra, thẻ ghi nhớ, phản tư.',
+    gioiThieu: 'Học phần này đi qua nền tảng sinh học của tâm lý: nơ-ron và xi-náp, tổ chức hệ thần kinh và các vùng não, cách nghiên cứu não cùng tính dẻo, gen và môi trường, hệ nội tiết và căng thẳng, giấc ngủ và nhịp sinh học, hoạt động thần kinh cấp cao theo Pavlov. Não là một tầng giải thích bên cạnh tâm lý và xã hội, không phải lời giải thích duy nhất. Kèm hai hoạt động gia đình tự nguyện.',
+    doDai: '3.200 đến 4.000',
+    outcomes: sinhHoc.outcomes,
+    plan: sinhHoc.plan,
+    totalHours: sinhHoc.totalHours,
+    blockHours: sinhHoc.blockHours,
+    materials: sinhHoc.materials,
+    reflection: sinhHoc.reflection,
+    passCriteria: sinhHoc.passCriteria,
+    questions: cauSinhHoc,
+    cards: theSinhHoc,
+    nguonGoc: ['S-NM-02', 'S-NM-09', 'S-ND-04', 'S-SH-01', 'S-SH-02', 'S-SH-16', 'S-SH-22', 'S-SH-29', 'S-CT-02'],
     giaDinh: true,
   },
 ];

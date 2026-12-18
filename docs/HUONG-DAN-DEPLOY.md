@@ -118,14 +118,14 @@ Lưu ý: giao diện Cloudflare hay đổi. Tên nút, tên menu dưới đây *
 
 ### C6. Nhập ba biến vào Worker
 
-22. Ở dash.cloudflare.com (thoát khỏi Zero Trust), vào **Workers & Pages** → bấm Worker `tam-ly-hoc-web` → **Settings** → **Variables and Secrets** (hoặc "Variables").
+22. Ở dash.cloudflare.com (thoát khỏi Zero Trust), vào **Workers & Pages** → bấm Worker `tam-ly-hoc-web` → **Settings** → **Variables and Secrets** (hoặc "Variables"). **Lưu ý:** nhập ở mục **Variables and Secrets** này (biến dùng lúc chạy), **không** nhập ở "Build variables" trong phần **Build** (biến chỉ dùng lúc build, Worker không đọc được).
 23. Bấm **Add** và thêm lần lượt ba biến. Về loại biến: `TEAM_DOMAIN` và `POLICY_AUD` **nên chọn Text** (không chọn Secret), vì biến loại Text xem lại được trong bảng điều khiển khi cần dò lỗi, còn Secret thì sau khi lưu không xem lại được. Hai giá trị này không phải mật khẩu. `ADMIN_EMAILS` chọn **Text** hay **Secret** đều được (chọn Secret nếu không muốn email hiện trên màn hình cài đặt).
     - `TEAM_DOMAIN` = `https://<tên-nhóm>.cloudflareaccess.com` (có `https://`, không có dấu `/` ở cuối)
     - `POLICY_AUD` = chuỗi AUD đã sao chép ở bước 20
     - `ADMIN_EMAILS` = email của anh (người có quyền xóa mọi bài). Nhiều người thì cách nhau dấu phẩy.
 24. Bấm **Deploy** (hoặc "Save and deploy" / "Save").
     Từ nay, mỗi lần website tự build lại, ba biến này vẫn được giữ (file `wrangler.jsonc` đã có `"keep_vars": true`).
-24a. Việc tắt ghi nhật ký (Workers Logs) đã được đặt sẵn trong cấu hình (`"observability": { "enabled": false }` trong `wrangler.jsonc`), anh không cần làm gì. Nếu sau này thấy mục **Workers Logs** đang bật trên bảng điều khiển thì báo em kiểm tra.
+24a. Việc tắt ghi nhật ký (Workers Logs) đã được đặt sẵn trong cấu hình (`"observability": { "enabled": false }` trong `wrangler.jsonc`), anh không cần làm gì. Nếu sau này thấy mục **Workers Logs** đang bật trên bảng điều khiển thì nhắn Claude trong dự án này để kiểm tra.
 
 ### C7. Thử
 
@@ -133,6 +133,8 @@ Lưu ý: giao diện Cloudflare hay đổi. Tên nút, tên menu dưới đây *
 26. **Email được phép:** nhập email đã có trong policy, bấm gửi; mở hộp thư (xem cả thư rác), nhập mã. Phải vào được trang Diễn đàn. Đặt biệt danh, viết thử một chủ đề, trả lời thử, sửa thử, rồi xóa thử (hộp hỏi lại hiện ra, bấm "Có, xóa hẳn").
 27. **Email không được phép:** mở một cửa sổ ẩn danh khác, nhập một email không có trong danh sách. Trang đăng nhập **vẫn có thể báo đã gửi mã** (hoặc hiện ô nhập mã) như với email được mời, nhưng email đó **sẽ không nhận được mã nào**, nên không vào được. Đây là hành vi bình thường, không phải lỗi. Nếu Cloudflare báo thẳng là không có quyền thì cũng đúng.
 28. (Nên làm) Thử với hai người: người thứ hai không thấy nút "Sửa", "Xóa" ở bài của anh; anh (có trong `ADMIN_EMAILS`) thấy nút "Xóa (quản trị)" ở bài của người khác.
+
+28a. (Nên làm) Thử nút **"Xóa hồ sơ của tôi khỏi diễn đàn"** bằng một email phụ: sau khi xóa, biệt danh đó đặt lại được và bài của email ấy không còn.
 
 ### C8. Thêm hoặc bớt người
 

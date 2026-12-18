@@ -180,3 +180,9 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Lỗi: (1) /rieng-tu/ nói bảng nhịp tự xóa sau 10 phút nhưng mã chỉ xóa ở lần viết kế; (2) biệt danh chứa ký tự vô hình (U+2060, U+3164…) vượt kiểm trùng → mạo danh/biệt danh vô hình.
 - Gợi ý: frame-ancestors 'none' cho /dien-dan/; chờ sau khi tải certs lỗi, dùng khóa cũ khi làm mới lỗi; nói rõ cách xóa hồ sơ; hướng dẫn: email lạ vẫn thấy "đã gửi mã", để TEAM_DOMAIN/POLICY_AUD dạng Text.
 - A11 chỉ kiểm được sau khi chủ dự án bật Access.
+### Vòng 2 (18/12/2026), implementer: lọc ký tự vô hình + so trùng biệt danh theo NFKC, dọn bảng nhịp bằng alarm DO, DELETE /api/dien-dan/toi (tự xóa hồ sơ, ?xoaBai=1), frame-ancestors 'none' + X-Frame-Options DENY, dùng tạm khóa cũ ≤24 giờ và chờ 30 giây sau khi tải certs lỗi, observability tắt trong wrangler.jsonc. npm test 47/47. Commit 664ff22, 28a05c2.
+### Vòng 2 (18/12/2026), reviewer: PASS (L1–L8, A12, E1, E5, D7, F1–F3, F7 đạt; A11 chỉ kiểm được khi có Access thật)
+- Thử thật trên wrangler dev: alarm dọn sạch bảng nhịp sau 10,5 phút; 15 loại ký tự vô hình bị lọc; DELETE /toi chỉ xóa dữ liệu của người gọi; access.ts không có đường nào cho JWT sai đi qua.
+- Gợi ý [N] agent chủ đã làm: /rieng-tu/ nói rõ nhật ký đăng nhập của Cloudflare Access và bản sao lưu tự động (khoảng 30 ngày); hướng dẫn: nhập biến ở Variables and Secrets (không phải Build variables), thêm bước thử xóa hồ sơ, bỏ chữ "báo em".
+- Gợi ý [N] để sau: emoji ghép bị tách (bỏ ZWJ/VS16), chữ khoanh tròn bị từ chối, tham số xoaBai lặp, giới hạn dấu tổ hợp chồng tầng.
+- Cần người thật xem sau khi bật Access: A11/A12 với email thật, www, header trên trang thật, Workers Logs tắt, biến còn sau khi build lại.

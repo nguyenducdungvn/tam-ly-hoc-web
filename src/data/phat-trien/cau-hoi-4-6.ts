@@ -109,7 +109,7 @@ export const questions: Question[] = [
     options: [
       'Nhân cách cố định hẳn sau tuổi 30.',
       'Nhân cách thay đổi ở tuổi vị thành niên, sau đó gần như đứng yên suốt đời.',
-      'Các cá nhân thay đổi theo tuổi theo cùng một kiểu, không khác nhau.',
+      'Các cá nhân thay đổi theo tuổi giống nhau, không ai khác ai.',
       'Trung bình vẫn thay đổi ở tuổi trưởng thành, theo hướng chín chắn hơn.',
     ],
     answer: 3,

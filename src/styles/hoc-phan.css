@@ -10,6 +10,8 @@
 .md-table table { border-collapse: collapse; min-width: 34rem; font-size: 0.95rem; }
 .md-table th, .md-table td { border: 1px solid var(--border-strong); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
 .md-table th { background: var(--accent-soft); }
+/* Màn hẹp: bảng không bị ép rộng, chữ tự xuống dòng để thấy đủ các cột (quan trọng với bảng "nên đi khám"). */
+@media (max-width: 600px) { .md-table table { min-width: 0; width: 100%; font-size: 0.9rem; } .md-table th, .md-table td { padding: 0.4rem 0.45rem; overflow-wrap: anywhere; } }
 
 .lesson h2 { margin-top: 2.25rem; }
 .lesson h3 { margin-top: 1.5rem; }

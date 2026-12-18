@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: ba thế hệ dưới một mái nhà
 
-Tối chủ nhật, nhà chị Lan (một gia đình hư cấu, chỉ để làm ví dụ) đông đủ. Bà nội ngồi gọt hoa quả, vừa gọt vừa kể chuyện hồi còn đi làm ở hợp tác xã. Anh Toàn, chồng chị Lan, loay hoay cài lại điện thoại cho bà vì bà vừa bấm nhầm. Bé Na sáu tuổi đang tập đọc to từng chữ trong quyển truyện tranh. Anh họ của Na là Tí, chín tuổi, con nhà chú ở ngay cạnh, đang nằm bò ra sàn làm nốt bài tập, thỉnh thoảng ngẩng lên chêm một câu rồi lại cúi xuống.
+Tối chủ nhật, nhà chị Lan (một gia đình hư cấu, chỉ để làm ví dụ) đông đủ. Bà nội ngồi gọt hoa quả, vừa gọt vừa kể chuyện hồi còn đi làm ở hợp tác xã. Anh Toàn, chồng chị Lan, loay hoay cài lại điện thoại cho bà vì bà vừa bấm nhầm. Bé Na sáu tuổi đang tập đọc to từng chữ trong quyển truyện tranh. Anh họ của Na là Tí, chín tuổi, con nhà bác ở ngay cạnh, đang nằm bò ra sàn làm nốt bài tập, thỉnh thoảng ngẩng lên chêm một câu rồi lại cúi xuống.
 
 Nhiều người sẽ nói: bé Na và anh Tí "đang lớn", còn ba người lớn thì "đã lớn xong rồi". Bài học đầu tiên của học phần này hỏi ngược lại: nếu ai trong căn phòng ấy cũng đang thay đổi thì sao? Bà nội vẫn đang học dùng điện thoại. Anh Toàn và chị Lan đang học làm cha mẹ của một đứa trẻ vào lớp 1, việc họ chưa từng làm. Mỗi người ở một chặng, nhưng không ai đứng yên.
 

@@ -30,7 +30,7 @@ export const questions: Question[] = [
     q: 'Câu nào sau đây có thể trở thành một giả thuyết khoa học trong tâm lý học?',
     options: [
       'Học sinh ngủ đủ giấc nhớ bài tốt hơn học sinh ngủ thiếu, khi đo bằng cùng một bài kiểm tra.',
-      'Con người sinh ra vốn thiện, có điều chưa gặp hoàn cảnh phù hợp để bộc lộ, và không có cách nào kiểm tra điều đó.',
+      'Con người sinh ra vốn thiện, có điều chưa gặp hoàn cảnh phù hợp để bộc lộ.',
       'Mỗi người có một số phận định sẵn mà không thể kiểm tra.',
       'Tâm hồn con người là điều không thể đo lường.',
     ],
@@ -249,7 +249,7 @@ export const questions: Question[] = [
       'Cổ điển áp dụng cho người vì cần đến lời nói, còn thao tác dành cho động vật như chuột và chim bồ câu trong phòng thí nghiệm của Skinner.',
       'Cổ điển liên kết hai kích thích với nhau (ví dụ tiếng chuông và thức ăn); thao tác nhấn mạnh hậu quả của hành vi (củng cố, trừng phạt).',
       'Cổ điển nói về suy nghĩ, thao tác nói về cảm xúc.',
-      'Hai khái niệm này là một, khác nhau ở tên gọi.',
+      'Hai khái niệm này là một, chỉ khác nhau ở tên gọi.',
     ],
     answer: 1,
     explain: 'Pavlov (1927) gắn với điều kiện hóa cổ điển, Skinner (1938) gắn với điều kiện hóa thao tác [[S-NM-16]]. Cách phân biệt trên là cách trình bày chung của giáo trình.',
@@ -340,7 +340,7 @@ export const questions: Question[] = [
       'Cho rằng não không liên quan gì đến hành vi.',
     ],
     answer: 0,
-    explain: 'Đây là nhận định chung của giáo trình. Điều quan trọng là giữ câu hỏi về bằng chứng khi gặp hình ảnh khoa học hấp dẫn. Bác bỏ mọi nghiên cứu về não cũng quá đà.',
+    explain: 'Đây là nhận định chung của giáo trình. Điều quan trọng là giữ câu hỏi về bằng chứng khi gặp hình ảnh khoa học hấp dẫn. Ngược lại, bác bỏ nghiên cứu về não chỉ vì máy móc có thể sai cũng quá đà.',
   },
   {
     id: 'q5-4', topic: '05-cac-goc-nhin-hien-dai', kind: 'th',

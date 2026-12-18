@@ -169,3 +169,6 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Lỗi C1/K4: bảng "thường gặp / nên đi khám" ở phổ thông 06 xếp "hỏi lại chuyện vừa nói" là thường gặp, mâu thuẫn bài 6 (nên đi khám), không nhãn, không ghi SOURCES.
 - Lỗi D1: gợi ý trò chuyện phổ thông 05, 06 thiếu ý nói rõ mục đích với người thân.
 - Gợi ý [N]: nhân vật không nhất quán giữa các bài (tuổi, quan hệ, tên trùng); từ tuyệt đối ở 38/108 phương án sai; nhãn "Kết quả vững" hơi mạnh (bài 2 Mozart, bài 5 Horn & Cattell, bài 6:73); bài 6:55 vượt phạm vi S-ND-13; pq1-1 "phát hiện" → "nhận định"; bài 2:139 thiếu nhãn.
+### Vòng 2 (18/12/2026), implementer: sửa 2 lỗi [B] và 6 gợi ý [N] (nhân vật nhất quán, từ tuyệt đối ở phương án sai HP1+HP2 về ~0, nhãn C5, mô tả ≤160 và check-seo kiểm mọi trang, thuật ngữ khớp nguyên văn, chữ SVG ≥13px ở 360px). Commit f781ba2.
+### Vòng 2 (18/12/2026), reviewer nội dung: PASS (27/27 [B]; F4 không kiểm được). Gợi ý [N] agent chủ đã làm luôn: bảng "nên đi khám" không còn bị khuất cột ở 360px (bỏ min-width trên màn hẹp); xưng hô Na–Tí (Tí con nhà bác, gọi chị Lan là thím); sửa 4 chỗ câu chữ trong câu hỏi.
+- Cần người thật xem lại: hai bảng dấu hiệu nên đi khám (bác sĩ lão khoa/thần kinh), phần thai kỳ bài 2, mô tả Gable 2004 và Driver & Gottman 2004, Horn & Cattell, Lighthouse F4 trên trang thật.

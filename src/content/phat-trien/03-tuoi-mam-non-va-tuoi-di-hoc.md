@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: hai cốc nước ở bàn ăn
 
-Bữa sáng, chị Lan (gia đình hư cấu ở bài 1) rót cho bé Na (6 tuổi, vừa vào lớp 1) và anh họ Tí (9 tuổi, con nhà chú ở ngay cạnh, hay sang ăn sáng cùng) hai cốc sữa bằng nhau, trong hai cái cốc giống hệt nhau. Na hài lòng. Rồi chị rót cốc của Tí sang một cái cốc cao và hẹp hơn cho Tí dễ cầm. Na lập tức phụng phịu: "Anh Tí được nhiều hơn!" Tí cười phá lên: "Vẫn thế mà, bác chỉ đổ sang cốc khác thôi." Na nhất định không chịu.
+Bữa sáng, chị Lan (gia đình hư cấu ở bài 1) rót cho bé Na (6 tuổi, vừa vào lớp 1) và anh họ Tí (9 tuổi, con nhà bác ở ngay cạnh, hay sang ăn sáng cùng) hai cốc sữa bằng nhau, trong hai cái cốc giống hệt nhau. Na hài lòng. Rồi chị rót cốc của Tí sang một cái cốc cao và hẹp hơn cho Tí dễ cầm. Na lập tức phụng phịu: "Anh Tí được nhiều hơn!" Tí cười phá lên: "Vẫn thế mà, thím chỉ đổ sang cốc khác thôi." Na nhất định không chịu.
 
 Đây là phiên bản đời thường của một bài tập nổi tiếng. Na không "vô lý", cũng không "tham". Theo cách nhìn của Jean Piaget, Na vẫn đang suy nghĩ theo kiểu của giai đoạn tiền thao tác (khoảng 2–7 tuổi), còn Tí đã chuyển sang một cách suy nghĩ khác [[S-PD-05]].
 
@@ -154,7 +154,7 @@ Tiếp nối bài 2, hai giai đoạn tâm lý xã hội của Erikson rơi vào
 Tối thứ ba, Tí làm bài toán có lời văn, Na đòi "làm bài" theo anh. Thử nhìn qua những gì vừa học, chỉ để luyện cách nghĩ:
 
 - Tí giải được bài cộng trừ khi có que tính nhưng lúng túng khi chỉ có lời văn: phù hợp với cách Piaget mô tả tư duy thao tác cụ thể [[S-PD-05]]. Có thể thử để Tí vẽ sơ đồ hoặc dùng đồ vật.
-- Bài toán nằm trong vùng Tí "sắp làm được": người lớn ngồi cạnh (bác Lan hay bố Tí) gợi ý từng bước rồi bớt dần, thay vì làm hộ hay bỏ mặc [[S-PD-06]].
+- Bài toán nằm trong vùng Tí "sắp làm được": người lớn ngồi cạnh (thím Lan hay bố Tí) gợi ý từng bước rồi bớt dần, thay vì làm hộ hay bỏ mặc [[S-PD-06]].
 - Na chơi "cô giáo", lấy gấu bông làm học sinh: chơi giả vờ, dùng biểu tượng [[S-PD-05]]. Chơi giả vờ cũng là một cách học của tuổi này, không cần bắt Na ngồi "học thật" như anh.
 - Tí nản, nói "con dốt lắm": nhớ tới giai đoạn siêng năng hay tự ti [[S-ND-25]], tìm việc Tí thấy mình làm được.
 

@@ -9,7 +9,9 @@
     "noEmit": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["index.ts", "validate.ts", "worker-configuration.d.ts", "paths.json"]
+  "include": ["*.ts", "paths.json"],
+  "exclude": ["*.test.ts"]
 }

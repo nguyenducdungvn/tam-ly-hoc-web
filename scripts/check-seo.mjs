@@ -22,10 +22,20 @@ const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
 if (!/Disallow: \/api\//.test(robots) || !/Sitemap: https:\/\/tamlyhoc\.fyi\/sitemap\.xml/.test(robots)) bad('robots.txt');
 // Không chặn /gia-dinh/ trong robots.txt (tránh lộ đường dẫn; dùng noindex thay thế).
 if (/Disallow:\s*\/gia-dinh/i.test(robots)) bad('robots.txt không được chặn /gia-dinh/');
+// Diễn đàn (SPEC §16, ACCEPTANCE L5): robots chặn, không trong service worker, không trong worker/paths.json.
+if (!/^Disallow: \/dien-dan\/$/m.test(robots)) bad('robots.txt thiếu Disallow: /dien-dan/');
 // Khu gia đình phải có trong service worker để đọc offline.
 {
   const sw = await readFile(path.join(dist, 'sw.js'), 'utf8');
   for (const u of ['"/gia-dinh/"']) if (!sw.includes(u)) bad('sw.js thiếu ' + u);
+  if (sw.includes('"/dien-dan/"')) bad('sw.js không được lưu sẵn /dien-dan/');
+  if (!sw.includes("url.pathname.startsWith('/dien-dan/')")) bad('sw.js thiếu nhánh bỏ qua bộ nhớ đệm cho /dien-dan/');
+  const paths = JSON.parse(await readFile(path.join(dist, '..', 'worker', 'paths.json'), 'utf8'));
+  if (paths.includes('/dien-dan/')) bad('worker/paths.json không được có /dien-dan/');
+  const dd = await readFile(path.join(dist, 'dien-dan', 'index.html'), 'utf8');
+  if (/data-pagefind-body/.test(dd)) bad('/dien-dan/ không được có data-pagefind-body');
+  if (!dd.includes('data-pagefind-ignore="all"')) bad('/dien-dan/ thiếu data-pagefind-ignore="all"');
+  if (!dd.includes('Không ghi tên thật, chuyện riêng của người thân')) bad('/dien-dan/ thiếu lời nhắc E5 ở ô viết');
 }
 
 const xml = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
@@ -54,7 +64,7 @@ for (const f of (await walk(dist)).map(rel).filter((x) => x.endsWith('.html') &&
     else if ([...dd].length > 160) bad(`description ${[...dd].length} ký tự (> 160): ${f}`);
   }
   // Khu thực hành gia đình (/gia-dinh/ và mọi hoạt động) công khai nhưng noindex, không vào sitemap (SPEC §15).
-  const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html', 'nhat-ky/index.html'].includes(f) || f.startsWith('gia-dinh/');
+  const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html', 'nhat-ky/index.html', 'dien-dan/index.html'].includes(f) || f.startsWith('gia-dinh/');
   if (ni !== shouldNoindex) bad(`noindex sai: ${f} (noindex=${ni})`);
   if (ni) { if (inMap.has(url)) bad('noindex nhưng có trong sitemap ' + f); continue; }
   pages++;

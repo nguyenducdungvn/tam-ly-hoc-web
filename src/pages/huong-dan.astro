@@ -26,7 +26,7 @@ import { totalCredits } from '../data/curriculum';
       ['the-ghi-nho', '12. Ôn thẻ ghi nhớ theo lịch'],
       ['nhat-ky', '13. Viết nhật ký học tập'],
       ['gia-dinh', '14. Thực hành gia đình'],
-      ['sap-co', 'Tính năng sắp có'],
+      ['dien-dan', '15. Diễn đàn cho người được mời'],
       ['cach-hoc', 'Cách học một bài (7 bước)'],
       ['cach-hoc-chuyen-sau', 'Phiên bản Chuyên sâu'],
       ['cach-hoc-pho-thong', 'Phiên bản Phổ thông'],
@@ -34,7 +34,7 @@ import { totalCredits } from '../data/curriculum';
   />
   <p class="muted">
     Mọi dữ liệu bạn nhập (hồ sơ, tiến độ, cỡ chữ, giao diện, kết quả tự kiểm tra, lịch ôn thẻ, nhật ký) chỉ lưu trong trình duyệt trên thiết bị bạn đang
-    dùng, không gửi lên máy chủ. Chi tiết ở <a href="/rieng-tu/">Quyền riêng tư</a>.
+    dùng, không gửi lên máy chủ. Riêng bài viết trên diễn đàn (<a href="#dien-dan">phần 15</a>) được lưu trên máy chủ để người khác đọc. Chi tiết ở <a href="/rieng-tu/">Quyền riêng tư</a>.
   </p>
 
   <h2 id="chon-tang">1. Chọn tầng nội dung</h2>
@@ -192,11 +192,22 @@ import { totalCredits } from '../data/curriculum';
   </ol>
   <p class="note">Phản tư chỉ lưu trong trình duyệt trên máy này. Đừng ghi tên thật, tuổi, năm sinh hay chuyện riêng của người thân.</p>
 
-  <h2 id="sap-co">Tính năng sắp có</h2>
-  <p>Tính năng này chưa dùng được; khi có, trang này sẽ được cập nhật.</p>
-  <ul>
-    <li>Diễn đàn cho người được mời <span class="soon">sắp có</span></li>
-  </ul>
+  <h2 id="dien-dan">15. Diễn đàn cho người được mời</h2>
+  <p>
+    <a href="/dien-dan/">Diễn đàn</a> là nơi những người được mời hỏi đáp về bài học. Diễn đàn <strong>mở khi chủ dự án bật đăng nhập</strong>;
+    trước đó trang diễn đàn hiện dòng "Diễn đàn chưa mở". Chỉ email được chủ dự án mời mới vào được.
+  </p>
+  <ol class="steps">
+    <li>Mở <a href="/dien-dan/">Diễn đàn</a> (có link ở chân mọi trang). Trang đăng nhập của Cloudflare hiện ra.</li>
+    <li>Nhập email đã được mời, bấm gửi. Cloudflare gửi một <strong>mã dùng một lần</strong> vào email đó (xem cả hộp thư rác nếu chưa thấy).</li>
+    <li>Nhập mã vào trang đăng nhập. Không cần mật khẩu. Trình duyệt nhớ phiên đăng nhập một thời gian, hết phiên thì nhập mã mới.</li>
+    <li>Lần đầu vào, đặt một <strong>biệt danh</strong> (tối đa 40 ký tự, không dùng email). Người khác chỉ thấy biệt danh, không thấy email của bạn. Đổi biệt danh bằng nút "Đổi biệt danh".</li>
+    <li>Bấm "Viết chủ đề mới", nhập tiêu đề (tối đa 120 ký tự) và nội dung (tối đa 5.000 ký tự), bấm "Đăng chủ đề". Bấm vào một chủ đề để đọc và viết trả lời.</li>
+    <li>Ở bài của mình có nút "Sửa" và "Xóa". Bấm "Xóa" thì hộp hỏi lại hiện ra; bấm "Có, xóa hẳn" để xóa. Bài bị xóa hẳn khỏi máy chủ, không khôi phục được.</li>
+    <li>Mỗi người viết tối đa 10 bài (kể cả sửa bài) trong 10 phút. Diễn đàn cần mạng; khi ngoại tuyến không đọc được.</li>
+  </ol>
+  <p class="note">Không ghi tên thật, chuyện riêng của người thân. Bài viết lưu trên máy chủ để người khác đọc. Bạn tự xóa được bài của mình. Chi tiết ở <a href="/rieng-tu/#dien-dan">Quyền riêng tư</a>.</p>
+  <p>Nếu trang báo "Bạn chưa đăng nhập": có thể email của bạn chưa được mời, hoặc phiên đăng nhập đã hết hạn (bấm "Tải lại trang để đăng nhập"). Muốn được mời, hãy nhắn chủ dự án.</p>
 
   <h2 id="cach-hoc">Cách học một bài (7 bước)</h2>
   <p>

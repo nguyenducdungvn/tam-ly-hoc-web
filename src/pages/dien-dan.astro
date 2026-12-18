@@ -1,0 +1,149 @@
+---
+// Diễn đàn cho người được mời (SPEC §16). Trang tĩnh; dữ liệu lấy từ /api/dien-dan/* sau khi Cloudflare Access cho vào.
+// noindex, không vào sitemap, không vào Pagefind (search={false} + data-pagefind-ignore, postbuild bỏ qua),
+// service worker không lưu trang này (scripts/sw-template.js), không có bộ đếm.
+// Mọi nội dung người dùng được hiển thị bằng textContent (src/scripts/dien-dan.ts), không chèn HTML.
+import Layout from '../layouts/Layout.astro';
+import '../styles/dien-dan.css';
+
+const GH = { tieuDe: 120, noiDung: 5000, bietDanh: 40 };
+const fmt = (n: number) => n.toLocaleString('vi-VN');
+const NHAC = 'Không ghi tên thật, chuyện riêng của người thân. Bài viết lưu trên máy chủ để người khác đọc. Bạn tự xóa được bài của mình.';
+---
+
+<Layout title="Diễn đàn" current="/dien-dan/" search={false} counter={false} noindex description="Diễn đàn trao đổi bài học dành cho người được mời, đăng nhập bằng email.">
+  <div data-pagefind-ignore="all">
+    <h1>Diễn đàn</h1>
+    <p>
+      Nơi những người được mời hỏi đáp và trao đổi về bài học. Bạn đăng nhập bằng email đã được mời và mã một lần gửi qua email,
+      rồi viết dưới một biệt danh. Người khác chỉ thấy biệt danh, không thấy email của bạn.
+    </p>
+    <section class="note warn" aria-labelledby="dd-rieng-tu">
+      <h2 id="dd-rieng-tu" class="dd-h-nho">Trước khi viết</h2>
+      <ul>
+        <li><strong>{NHAC}</strong></li>
+        <li>Diễn đàn là nơi học cùng nhau, không phải nơi tư vấn hay trị liệu. Nếu bạn hoặc người thân đang gặp khó khăn nghiêm trọng, hãy tìm đến chuyên gia hoặc cơ sở y tế.</li>
+        <li>Máy chủ lưu email của bạn (chỉ để nhận ra bài nào là của bạn), biệt danh, nội dung và thời điểm viết. Không lưu địa chỉ IP. Chi tiết ở <a href="/rieng-tu/#dien-dan">Quyền riêng tư</a>.</li>
+      </ul>
+    </section>
+    <noscript><p class="noscript">Diễn đàn cần bật JavaScript.</p></noscript>
+
+    <div data-dd data-cfg={JSON.stringify({ ...GH, nhac: NHAC })} hidden>
+      <section data-dd-tt="dang-tai" class="dd-tt">
+        <p>Đang tải diễn đàn…</p>
+      </section>
+      <section data-dd-tt="chua-mo" class="dd-tt note" hidden aria-labelledby="dd-chua-mo-h">
+        <h2 id="dd-chua-mo-h" tabindex="-1">Diễn đàn chưa mở</h2>
+        <p>Chủ dự án chưa bật đăng nhập cho diễn đàn, nên hiện chưa ai đọc hay viết được. Khi diễn đàn mở, trang này sẽ tự dùng được; bạn không cần làm gì thêm.</p>
+        <p>Trong lúc chờ, bạn vẫn học bình thường và ghi điều muốn hỏi vào <a href="/nhat-ky/">Nhật ký</a>.</p>
+      </section>
+      <section data-dd-tt="chua-dang-nhap" class="dd-tt note" hidden aria-labelledby="dd-chua-dn-h">
+        <h2 id="dd-chua-dn-h" tabindex="-1">Bạn chưa đăng nhập</h2>
+        <p>
+          Diễn đàn chỉ dành cho người được chủ dự án mời. Người được mời vào bằng chính email của mình: trang đăng nhập sẽ gửi một mã
+          dùng một lần vào email đó, bạn nhập mã là vào được. Email không có trong danh sách mời thì không vào được.
+        </p>
+        <p>Nếu bạn đã được mời, có thể phiên đăng nhập đã hết hạn. Bấm nút dưới đây để tải lại trang và đăng nhập lại.</p>
+        <div class="btn-row"><button type="button" class="btn" data-dd-tai-lai>Tải lại trang để đăng nhập</button></div>
+        <p class="hint">Muốn được mời, hãy nhắn trực tiếp cho chủ dự án.</p>
+      </section>
+      <section data-dd-tt="loi-mang" class="dd-tt note" hidden aria-labelledby="dd-loi-mang-h">
+        <h2 id="dd-loi-mang-h" tabindex="-1">Diễn đàn cần mạng</h2>
+        <p>Không kết nối được tới máy chủ. Diễn đàn không đọc được khi ngoại tuyến (bài viết không được lưu sẵn trên máy). Hãy kiểm tra mạng rồi thử lại.</p>
+        <div class="btn-row"><button type="button" class="btn" data-dd-thu-lai>Thử lại</button></div>
+      </section>
+      <section data-dd-tt="loi" class="dd-tt note" hidden aria-labelledby="dd-loi-h">
+        <h2 id="dd-loi-h" tabindex="-1">Diễn đàn đang tạm lỗi</h2>
+        <p>Máy chủ chưa trả lời được lúc này. Hãy thử lại sau ít phút.</p>
+        <div class="btn-row"><button type="button" class="btn" data-dd-thu-lai>Thử lại</button></div>
+      </section>
+
+      <section data-dd-tt="biet-danh" class="dd-tt" hidden aria-labelledby="dd-bd-h">
+        <h2 id="dd-bd-h" tabindex="-1" data-dd-bd-h>Đặt biệt danh</h2>
+        <p data-dd-bd-gt>Trước khi viết, hãy chọn một biệt danh. Mọi người trong diễn đàn sẽ thấy biệt danh này thay cho email của bạn.</p>
+        <form class="dd-form" data-dd-form-bd autocomplete="off" novalidate>
+          <div class="field">
+            <label for="dd-biet-danh">Biệt danh (tối đa {GH.bietDanh} ký tự)</label>
+            <input type="text" id="dd-biet-danh" name="bietDanh" maxlength={GH.bietDanh} required aria-describedby="dd-bd-nhac" />
+            <p class="hint" id="dd-bd-nhac">Không cần dùng tên thật. Không dùng email hay dấu @. Biệt danh không trùng với người khác; bạn đổi được về sau.</p>
+          </div>
+          <p class="dd-loi" data-dd-loi role="alert"></p>
+          <div class="btn-row">
+            <button type="submit" class="btn">Lưu biệt danh</button>
+            <button type="button" class="btn secondary" data-dd-bd-huy hidden>Hủy</button>
+          </div>
+        </form>
+      </section>
+
+      <section data-dd-tt="mo" class="dd-tt" hidden>
+        <div class="dd-toi">
+          <p>Bạn đang viết với biệt danh <strong data-dd-ten></strong>.</p>
+          <button type="button" class="btn secondary" data-dd-doi-bd>Đổi biệt danh</button>
+        </div>
+        <p class="badge" data-dd-qt hidden>Bạn có quyền quản trị: xóa được mọi bài.</p>
+
+        <div data-dd-view="ds">
+          <h2 id="dd-ds-h" tabindex="-1">Các chủ đề</h2>
+          <div class="btn-row"><button type="button" class="btn" data-dd-mo-viet aria-expanded="false" aria-controls="dd-form-cd">Viết chủ đề mới</button></div>
+          <form class="dd-form" id="dd-form-cd" data-dd-form-cd autocomplete="off" novalidate hidden>
+            <h3 class="dd-h-form">Chủ đề mới</h3>
+            <div class="field">
+              <label for="dd-cd-tieu-de">Tiêu đề (tối đa {GH.tieuDe} ký tự)</label>
+              <input type="text" id="dd-cd-tieu-de" name="tieuDe" maxlength={GH.tieuDe} required />
+            </div>
+            <div class="field">
+              <label for="dd-cd-noi-dung">Nội dung</label>
+              <p class="dd-nhac" id="dd-cd-nhac">{NHAC}</p>
+              <textarea id="dd-cd-noi-dung" name="noiDung" rows="8" maxlength={GH.noiDung} required aria-describedby="dd-cd-nhac dd-cd-dem"></textarea>
+              <p class="hint" id="dd-cd-dem" data-dd-dem>0/{fmt(GH.noiDung)} ký tự</p>
+            </div>
+            <p class="dd-loi" data-dd-loi role="alert"></p>
+            <div class="btn-row">
+              <button type="submit" class="btn">Đăng chủ đề</button>
+              <button type="button" class="btn secondary" data-dd-dong-viet>Hủy</button>
+            </div>
+          </form>
+          <p class="muted" data-dd-tong></p>
+          <ol class="dd-list" data-dd-list></ol>
+          <nav class="dd-trang" aria-label="Phân trang chủ đề" data-dd-phan-trang hidden>
+            <a class="btn secondary" data-dd-truoc href="#">Trang trước</a>
+            <span data-dd-so-trang></span>
+            <a class="btn secondary" data-dd-sau href="#">Trang sau</a>
+          </nav>
+        </div>
+
+        <div data-dd-view="cd" hidden>
+          <p><a class="standalone" href="#" data-dd-ve>← Về danh sách chủ đề</a></p>
+          <div data-dd-cd></div>
+          <h3 data-dd-tl-h>Trả lời</h3>
+          <ol class="dd-list dd-tl" data-dd-tl></ol>
+          <form class="dd-form" data-dd-form-tl autocomplete="off" novalidate>
+            <h3 class="dd-h-form">Viết trả lời</h3>
+            <div class="field">
+              <label for="dd-tl-noi-dung">Nội dung trả lời</label>
+              <p class="dd-nhac" id="dd-tl-nhac">{NHAC}</p>
+              <textarea id="dd-tl-noi-dung" name="noiDung" rows="6" maxlength={GH.noiDung} required aria-describedby="dd-tl-nhac dd-tl-dem"></textarea>
+              <p class="hint" id="dd-tl-dem" data-dd-dem>0/{fmt(GH.noiDung)} ký tự</p>
+            </div>
+            <p class="dd-loi" data-dd-loi role="alert"></p>
+            <div class="btn-row"><button type="submit" class="btn">Gửi trả lời</button></div>
+          </form>
+        </div>
+      </section>
+      <p class="vh" data-dd-say role="status" aria-live="polite"></p>
+    </div>
+
+    <dialog id="dlg-dd-xoa" aria-labelledby="dlg-dd-xoa-h">
+      <h2 id="dlg-dd-xoa-h" style="margin-top:0">Xóa bài này?</h2>
+      <p data-dd-xoa-gt></p>
+      <p class="dd-loi" data-dd-xoa-loi role="alert"></p>
+      <div class="btn-row">
+        <button type="button" class="btn secondary" data-dd-xoa-khong>Không, giữ lại</button>
+        <button type="button" class="btn danger" data-dd-xoa-co>Có, xóa hẳn</button>
+      </div>
+    </dialog>
+  </div>
+  <script>
+    import '../scripts/dien-dan';
+  </script>
+</Layout>

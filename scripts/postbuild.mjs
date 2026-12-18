@@ -20,6 +20,8 @@ async function walk(dir) {
   return out;
 }
 const rel = (p) => path.relative(dist, p).split(path.sep).join('/');
+// Diễn đàn (SPEC §16): cần đăng nhập, không lập chỉ mục tìm kiếm, không lưu vào service worker, không đếm.
+const laDienDan = (r) => r === 'dien-dan/index.html' || r.startsWith('dien-dan/');
 
 const fold = (w) => w.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
 
@@ -38,6 +40,7 @@ if (errors?.length) throw new Error(errors.join('\n'));
 let pages = 0;
 for (const file of (await walk(dist)).filter((f) => f.endsWith('.html'))) {
   const r = rel(file);
+  if (laDienDan(r)) continue;
   const html = withFoldedD(await readFile(file, 'utf8'));
   const res = await index.addHTMLFile({ sourcePath: r, content: html });
   if (res.errors?.length) throw new Error(r + ': ' + res.errors.join('\n'));
@@ -56,6 +59,7 @@ console.log(`Pagefind: đã lập chỉ mục ${pages} trang HTML vào dist/page
 const all = (await walk(dist)).map(rel);
 const precache = new Set(['/']);
 for (const f of all) {
+  if (laDienDan(f)) continue;
   if (f.endsWith('index.html')) precache.add('/' + f.replace(/index\.html$/, ''));
   else if (f === '404.html' || f === 'sw.js' || f === '_headers' || f === 'og.png') continue;
   else if (f.startsWith('pagefind/')) precache.add('/' + f); // cả chỉ mục, để tìm kiếm chạy được khi offline
@@ -77,9 +81,9 @@ await writeFile(
 console.log(`Service worker: dist/sw.js, lưu sẵn ${list.length} tệp`);
 
 // 3. Danh sách đường dẫn hợp lệ cho Worker bộ đếm (worker/paths.json): mọi trang nội dung có thật.
-// Không đếm 404 và offline.
+// Không đếm 404, offline và diễn đàn (trang diễn đàn không có bộ đếm).
 const pagePaths = all
-  .filter((f) => f.endsWith('index.html') && !f.startsWith('pagefind/'))
+  .filter((f) => f.endsWith('index.html') && !f.startsWith('pagefind/') && !laDienDan(f))
   .map((f) => '/' + f.replace(/index\.html$/, ''))
   .filter((u) => u !== '/404/' && u !== '/offline/')
   .sort();

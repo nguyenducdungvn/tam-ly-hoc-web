@@ -6,7 +6,7 @@ import Layout from '../layouts/Layout.astro';
   <h1>Quyền riêng tư: dữ liệu lưu ở đâu</h1>
   <p>
     Tóm tắt: những gì bạn nhập hay đánh dấu trên website này (hồ sơ, tiến độ, cỡ chữ, giao diện, kết quả tự kiểm tra, lịch ôn thẻ ghi nhớ, nhật ký) chỉ nằm
-    trong trình duyệt của bạn, trên chính thiết bị bạn đang dùng. Chúng không được gửi lên máy chủ. Ngoại lệ duy nhất hiện nay là bộ đếm ẩn danh, mô tả bên dưới.
+    trong trình duyệt của bạn, trên chính thiết bị bạn đang dùng. Chúng không được gửi lên máy chủ. Hai ngoại lệ: bộ đếm ẩn danh và diễn đàn cho người được mời (bài viết phải lưu trên máy chủ để người khác đọc), cả hai mô tả bên dưới.
   </p>
 
   <h2>Cái gì lưu ở đâu</h2>
@@ -28,7 +28,7 @@ import Layout from '../layouts/Layout.astro';
         <tr><td data-label="Dữ liệu">Các trang đã được đếm trong phiên này</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (sessionStorage, mất khi đóng tab)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
         <tr><td data-label="Dữ liệu">Mã tab ngẫu nhiên tạm, để đếm số người đang online</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (sessionStorage, mất khi đóng tab) và máy chủ trong tối đa 5 phút</td><td data-label="Gửi lên máy chủ?">Có, kèm giờ nhận. Máy chủ tự xóa mã sau tối đa 5 phút kể từ tín hiệu cuối. Mã không gắn với tên, địa chỉ IP hay thông tin nào về bạn.</td></tr>
         <tr><td data-label="Dữ liệu">Số lượt xem từng trang, tổng số người đã ghé</td><td data-label="Lưu ở đâu">Máy chủ của website (Cloudflare Durable Objects, chỉ là các con số)</td><td data-label="Gửi lên máy chủ?">Chỉ gửi đường dẫn trang đang xem</td></tr>
-        <tr><td data-label="Dữ liệu">Bài viết trên diễn đàn (sẽ có ở giai đoạn sau)</td><td data-label="Lưu ở đâu">Máy chủ của website (cơ sở dữ liệu Cloudflare D1)</td><td data-label="Gửi lên máy chủ?">Có, vì người khác cần đọc được. Sẽ có nhắc: không ghi tên hay chuyện riêng của người thân.</td></tr>
+        <tr><td data-label="Dữ liệu">Diễn đàn (chỉ người được mời; mở khi chủ dự án bật đăng nhập): email đăng nhập, biệt danh, tiêu đề và nội dung bài, thời điểm viết và sửa</td><td data-label="Lưu ở đâu">Máy chủ của website (Cloudflare Durable Objects)</td><td data-label="Gửi lên máy chủ?">Có, vì người khác cần đọc được bài. Email chỉ dùng để nhận ra bài nào là của bạn, không hiện cho người khác. Không lưu địa chỉ IP. Bạn tự xóa được bài của mình. Xem <a href="#dien-dan">mục Diễn đàn</a>.</td></tr>
       </tbody>
     </table>
   </div>
@@ -38,11 +38,11 @@ import Layout from '../layouts/Layout.astro';
     <li>Đổi thiết bị hoặc trình duyệt thì dữ liệu không tự theo sang. Dùng "Xuất dữ liệu (JSON)" ở trang Hồ sơ để mang đi, rồi "Nhập dữ liệu" ở nơi mới.</li>
     <li>Xóa dữ liệu duyệt web của trình duyệt có thể làm mất dữ liệu học. Nên xuất file dự phòng thỉnh thoảng.</li>
     <li>Người dùng chung máy có thể thấy dữ liệu của bạn. Dùng nút "Xóa toàn bộ dữ liệu" nếu máy không phải của riêng bạn.</li>
-    <li>Website không dùng công cụ theo dõi hành vi của bên thứ ba (analytics), không quảng cáo, không cookie, không tải phông chữ hay mã từ máy chủ ngoài.</li>
+    <li>Website không dùng công cụ theo dõi hành vi của bên thứ ba (analytics), không quảng cáo, không tải phông chữ hay mã từ máy chủ ngoài. Website không đặt cookie; ngoại lệ duy nhất là cookie đăng nhập của Cloudflare Access khi bạn vào diễn đàn.</li>
     <li>File "Xuất dữ liệu (JSON)" ở trang Hồ sơ gồm mọi khóa học tập ở bảng trên: "tlh:v1", "tlh:bai", "tlh:quiz", "tlh:the", "tlh:nhatky". File có thể chứa nhật ký riêng của bạn, hãy cất ở nơi an toàn. Các khóa của bộ đếm ("tlh:counted" và các khóa trong sessionStorage) không nằm trong file xuất.</li>
     <li>Nút "Xóa toàn bộ dữ liệu" ở trang Hồ sơ xóa mọi khóa bắt đầu bằng "tlh:" trong localStorage của website này, gồm cả nhật ký, kết quả tự kiểm tra và lịch ôn thẻ.</li>
     <li>Nhật ký không nên chứa tên thật hay chuyện riêng nhạy cảm của người thân: dù chỉ lưu trên máy bạn, người dùng chung máy vẫn đọc được.</li>
-    <li>Website không yêu cầu tên thật. Biệt danh là tùy chọn và chỉ hiện trên máy bạn.</li>
+    <li>Website không yêu cầu tên thật. Biệt danh ở trang Hồ sơ là tùy chọn và chỉ hiện trên máy bạn (biệt danh diễn đàn là một biệt danh riêng, lưu trên máy chủ, xem mục Diễn đàn).</li>
   </ul>
 
   <h2 id="bo-dem">Bộ đếm lượt xem ẩn danh</h2>
@@ -54,6 +54,18 @@ import Layout from '../layouts/Layout.astro';
     <li><strong>Đang online:</strong> mỗi tab tạo một mã ngẫu nhiên tạm, gửi một tín hiệu khoảng 2 phút một lần khi tab đang hiển thị. Máy chủ tự xóa mã sau tối đa 5 phút kể từ tín hiệu cuối. Tab ẩn hoặc đã đóng thì không gửi nữa.</li>
     <li>Tất cả là số ước tính: xóa dữ liệu trình duyệt hoặc dùng nhiều máy sẽ được đếm thành nhiều người.</li>
     <li>Khi mất mạng hoặc bộ đếm tạm ngừng (ví dụ vượt hạn mức miễn phí), dòng số này tự ẩn đi và website vẫn chạy bình thường.</li>
+  </ul>
+
+  <h2 id="dien-dan">Diễn đàn cho người được mời</h2>
+  <p>Diễn đàn mở khi chủ dự án bật đăng nhập. Đây là phần duy nhất của website mà nội dung bạn viết được lưu trên máy chủ, vì người khác cần đọc được.</p>
+  <ul>
+    <li><strong>Đăng nhập:</strong> do Cloudflare Access (dịch vụ của Cloudflare, nơi lưu trữ website) xử lý. Bạn nhập email đã được mời, Cloudflare gửi một mã dùng một lần vào email đó. Website không có mật khẩu của bạn. Sau khi đăng nhập, Cloudflare Access giữ một cookie đăng nhập trong trình duyệt để bạn không phải nhập mã mỗi lần, đến khi phiên hết hạn. Cookie này chỉ dùng cho diễn đàn.</li>
+    <li><strong>Máy chủ lưu gì:</strong> email của bạn (chỉ để nhận ra bài nào là của bạn và ai có quyền quản trị), biệt danh bạn tự đặt, tiêu đề và nội dung bài, thời điểm viết và sửa. Để chống viết dồn dập, máy chủ ghi tạm thời điểm của mỗi lần viết và tự xóa sau 10 phút.</li>
+    <li><strong>Máy chủ không lưu:</strong> địa chỉ IP, thông tin trình duyệt (User-Agent). Website không ghi nhật ký các lần gọi diễn đàn.</li>
+    <li><strong>Người khác thấy gì:</strong> biệt danh, bài viết và thời điểm. Email của bạn không bao giờ hiện cho người khác, kể cả trong dữ liệu trang gửi về trình duyệt của họ.</li>
+    <li><strong>Xóa:</strong> bạn sửa và xóa được bài của mình bất cứ lúc nào; xóa là xóa hẳn khỏi cơ sở dữ liệu, không khôi phục được. Xóa một chủ đề thì các trả lời trong đó cũng bị xóa. Chủ dự án (quản trị) xóa được mọi bài nếu cần.</li>
+    <li><strong>Nên tránh:</strong> không ghi tên thật, chuyện riêng của người thân. Diễn đàn để học cùng nhau, không thay thế tư vấn hoặc trị liệu.</li>
+    <li>Trình duyệt không lưu bài diễn đàn để đọc khi ngoại tuyến; trang diễn đàn không có bộ đếm và không nằm trong kết quả tìm kiếm.</li>
   </ul>
 
   <h2>Quản lý dữ liệu của bạn</h2>

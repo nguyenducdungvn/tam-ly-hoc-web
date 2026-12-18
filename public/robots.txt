@@ -1,6 +1,7 @@
-# Cho phép mọi bot lập chỉ mục; chỉ chặn đường dẫn API.
+# Cho phép mọi bot lập chỉ mục; chặn đường dẫn API và diễn đàn (khóa bằng Cloudflare Access, SPEC §16).
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /dien-dan/
 
 Sitemap: https://tamlyhoc.fyi/sitemap.xml

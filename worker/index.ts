@@ -1,8 +1,14 @@
 // Worker của tamlyhoc.fyi: chỉ xử lý /api/*, còn lại chuyển cho tệp tĩnh (ASSETS).
 // Bộ đếm ẩn danh theo docs/SPEC.md mục 12. Không lưu IP, User-Agent, cookie; không ghi log request.
+// Diễn đàn /api/dien-dan/* theo SPEC §16: xem worker/dien-dan-api.ts (xác thực Cloudflare Access trước mọi thứ).
 import { DurableObject } from 'cloudflare:workers';
 import paths from './paths.json';
 import { MAX_BODY, validPath, validTab } from './validate';
+import { taoLayKhoa, type LayKhoa } from './access';
+import { xuLyDienDan, loiRa, type KhoApi } from './dien-dan-api';
+import { readBody } from './http';
+
+export { DienDan } from './dien-dan';
 
 const ALLOWED: ReadonlySet<string> = new Set(paths as string[]);
 const ONLINE_MS = 5 * 60 * 1000; // tab quá 5 phút bị xóa
@@ -84,33 +90,6 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
   new Response(JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } });
 const err = (status: number, error: string, extra?: Record<string, string>) => json({ error }, status, extra);
 
-/** Đọc thân yêu cầu, dừng ngay khi vượt MAX_BODY byte. Trả null nếu quá lớn. */
-async function readBody(req: Request): Promise<string | null> {
-  const declared = req.headers.get('content-length');
-  if (declared !== null && Number(declared) > MAX_BODY) return null;
-  if (!req.body) return '';
-  const reader = req.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > MAX_BODY) {
-      await reader.cancel();
-      return null;
-    }
-    chunks.push(value);
-  }
-  const all = new Uint8Array(total);
-  let o = 0;
-  for (const c of chunks) {
-    all.set(c, o);
-    o += c.byteLength;
-  }
-  return new TextDecoder().decode(all);
-}
-
 async function api(req: Request, env: Env, url: URL): Promise<Response> {
   const route = url.pathname.replace(/\/+$/, '');
   const stub = env.COUNTER.get(env.COUNTER.idFromName('global'));
@@ -126,7 +105,7 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
   if (route === '/api/hit' || route === '/api/ping') {
     if (req.method !== 'POST') return err(405, 'method', { Allow: 'POST' });
     if (!(req.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) return err(415, 'content-type');
-    const text = await readBody(req);
+    const text = await readBody(req, MAX_BODY);
     if (text === null) return err(413, 'too-large');
     let body: Record<string, unknown>;
     try {
@@ -148,10 +127,30 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
   return err(404, 'not-found');
 }
 
+// Bộ đệm khóa công khai của Access, sống theo vòng đời isolate (tải lại khi hết hạn hoặc gặp kid lạ).
+const boKhoa = new Map<string, LayKhoa>();
+function layKhoa(teamDomain: string): LayKhoa {
+  let f = boKhoa.get(teamDomain);
+  if (!f) boKhoa.set(teamDomain, (f = taoLayKhoa(teamDomain)));
+  return f;
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    if (url.pathname === '/api/dien-dan' || url.pathname.startsWith('/api/dien-dan/')) {
+      try {
+        return await xuLyDienDan(req, url, {
+          env,
+          layKhoa,
+          kho: () => env.DIEN_DAN.get(env.DIEN_DAN.idFromName('dien-dan')) as unknown as KhoApi,
+        });
+      } catch {
+        // Không ghi log. Lỗi hoặc hết hạn mức: báo tạm lỗi, không bao giờ cho qua.
+        return loiRa(503, 'tam-loi', { 'Retry-After': '60' });
+      }
+    }
     try {
       return await api(req, env, url);
     } catch {

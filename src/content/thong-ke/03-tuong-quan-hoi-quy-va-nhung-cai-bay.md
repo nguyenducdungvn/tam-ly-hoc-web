@@ -155,7 +155,7 @@ Học phần 4, bài 3 đã bàn kỹ: khi A và B tương quan, có thể A gâ
 
 ## Giới hạn của những gì ta biết
 
-<span class="tag tag-y">Nhận định chung</span> Bài này dừng ở mức đọc hiểu; cách tính r và hồi quy nhiều biến không được trình bày. Với Galton [[S-TK-11]], ví dụ người hướng dẫn bay [[S-UD-03]], bài năm 1973 [[S-TK-01]] và Berkeley [[S-TK-08]], bài chỉ nêu ý chính đã đối chiếu, không nêu số liệu hay chi tiết thí nghiệm. Các ví dụ về đi chữa bệnh, lớp phụ đạo, đội bóng rổ, bệnh viện là minh họa của người viết, không dựa trên một nghiên cứu cụ thể.
+<span class="tag tag-y">Nhận định chung</span> Bài này dừng ở mức đọc hiểu; cách tính r và hồi quy nhiều biến không được trình bày. Với Galton [[S-TK-11]], ví dụ người hướng dẫn bay [[S-UD-03]], bài năm 1973 [[S-TK-01]] và Berkeley [[S-TK-08]], bài chỉ nêu ý chính đã đối chiếu, không nêu số liệu hay chi tiết thí nghiệm. Các ví dụ về đi chữa bệnh, lớp phụ đạo, bệnh viện là minh họa của người viết, không dựa trên một nghiên cứu cụ thể.
 
 ## Bài tập đọc một con số: "Phương pháp mới giúp học sinh yếu tiến bộ vượt bậc"
 

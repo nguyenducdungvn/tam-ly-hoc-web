@@ -29,7 +29,7 @@ export const questions: Question[] = [
       'Từ mẫu 40 em, ước lượng giờ ngủ của học sinh cả thành phố kèm mức sai có thể có.',
     ],
     answer: 3,
-    explain: 'Thống kê mô tả tóm tắt những gì đã đo (A, B, D). Thống kê suy luận đi từ mẫu đến tổng thể và cho biết kết luận có thể sai đến đâu vì may rủi; bài 4 và 5 sẽ bàn kỹ.',
+    explain: 'Thống kê mô tả tóm tắt những gì đã đo (A, B, C). Thống kê suy luận đi từ mẫu đến tổng thể và cho biết kết luận có thể sai đến đâu vì may rủi; bài 4 và 5 sẽ bàn kỹ.',
   },
   {
     id: 'tk-1-02', topic: t1, kind: 'kt',
@@ -65,13 +65,13 @@ export const questions: Question[] = [
       'Hai nửa trái phải gần như soi gương nhau.',
     ],
     answer: 0,
-    explain: 'Tên độ lệch đặt theo phía cái đuôi, không phải phía cái đỉnh. Lệch phải: đuôi dài về phía số lớn. Phương án A mô tả lệch trái; D là phân bố đối xứng.',
+    explain: 'Tên độ lệch đặt theo phía cái đuôi, không phải phía cái đỉnh. Lệch phải: đuôi dài về phía số lớn. Phương án B nhầm theo phía đỉnh; C mô tả lệch trái; D là phân bố đối xứng.',
   },
   {
     id: 'tk-1-05', topic: t1, kind: 'th',
     q: 'Lớp của Đạt (hư cấu) có 20 học sinh, 5 em đi xe buýt. Lớp bên cạnh có 40 học sinh, 8 em đi xe buýt. Nhận xét nào đúng?',
     options: [
-      'Lớp bên cạnh, vì có 8 em.',
+      'Lớp bên cạnh có tỉ lệ đi xe buýt cao hơn, vì có 8 em.',
       'Hai lớp có tỉ lệ như nhau vì đều là số ít.',
       'Không so được vì hai lớp có sĩ số khác nhau.',
       'Lớp của Đạt có tỉ lệ cao hơn: 25% so với 20%.',
@@ -246,7 +246,7 @@ export const questions: Question[] = [
       'Vì họ chủ quan sau khi đạt điểm cao.',
       'Vì đề lần thi thứ hai thường được ra khó hơn.',
       'Vì điểm gồm năng lực và may rủi; phần may ở lần đầu thường không lặp lại.',
-      'Vì sau mỗi lần thi, điểm của cả lớp dần trở nên giống nhau hơn, ai cũng tiến về mức giữa.',
+      'Vì sau mỗi lần thi, điểm của cả lớp dần co cụm lại, khoảng cách giữa người cao và người thấp hẹp đi.',
     ],
     answer: 2,
     explain: 'Hồi quy về trung bình: nhóm được chọn vì điểm cực cao thường có cả năng lực cao lẫn vận may; vận may không giữ được nên lần sau, tính trung bình, điểm gần trung bình hơn. Cả lớp không "dồn về giữa" vì lần nào cũng có người mới gặp may [[S-TK-11]].',

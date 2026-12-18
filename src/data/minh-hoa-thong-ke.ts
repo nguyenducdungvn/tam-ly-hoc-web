@@ -52,7 +52,7 @@ export const layMauTK = {
   nut: 'Lấy 20 mẫu',
   coMau: 'Cỡ mỗi mẫu',
   y: 'Mỗi mẫu cho một khoảng khác nhau. Khoảng tin cậy 95% có nghĩa là cách làm này, nếu lặp lại rất nhiều lần, sẽ bắt được trung bình thật trong khoảng 95% số lần: bấm nhiều lần, tỉ lệ cộng dồn sẽ quanh 95%. Với riêng một khoảng đã tính, nó chứa hoặc không chứa giá trị thật; ta không biết là trường hợp nào. Mẫu lớn hơn cho khoảng hẹp hơn, nhưng tỉ lệ bắt trúng vẫn quanh 95%.',
-  loiNhac: 'Cách nói thường gặp "có 95% khả năng giá trị thật nằm trong khoảng này" chỉ là cách hiểu gần đúng, dễ gây nhầm; cách nói chặt chẽ là về tỉ lệ bắt trúng của phương pháp khi lặp lại nhiều lần.',
+  loiNhac: 'Câu "có 95% khả năng giá trị thật nằm trong khoảng này" là cách hiểu sai thường gặp: với khoảng tin cậy thông thường, con số 95% nói về tỉ lệ bắt trúng của phương pháp khi lặp lại nhiều lần, không nói về một khoảng cụ thể.',
 };
 
 // ---------- Nguy cơ tương đối và tuyệt đối (bài 6) ----------

@@ -32,17 +32,17 @@ Con số ta muốn biết là thời gian đi làm trung bình của cả 1.200 
 
 ## Sai số lấy mẫu: không ai làm sai mà con số vẫn lệch
 
-Giả sử chị Lam làm đúng bài bản: lấy danh sách cả công ty, bốc thăm ngẫu nhiên 10 người, hỏi thời gian đi làm, tính trung bình. Rồi làm lại, bốc 10 người khác. Rồi làm thêm ba lần nữa. Bảng dưới là kết quả của năm lần bốc như vậy, do máy tính sinh từ tổng thể giả (số giả để minh họa). Cột bên phải là năm lần bốc, mỗi lần 100 người.
+Giả sử chị Lam làm đúng bài bản: lấy danh sách cả công ty, bốc thăm ngẫu nhiên 10 người, hỏi thời gian đi làm, tính trung bình. Rồi làm lại, bốc 10 người khác. Rồi làm thêm ba lần nữa. Bảng dưới là kết quả của năm lần bốc như vậy, đặt theo kiểu một máy tính có thể sinh ra từ tổng thể giả (số giả để minh họa). Cột bên phải là năm lần bốc, mỗi lần 100 người.
 
 | Lần bốc | Trung bình của mẫu 10 người | Trung bình của mẫu 100 người |
 |---|---|---|
 | 1 | 41 phút | 37 phút |
 | 2 | 36 phút | 36 phút |
 | 3 | 37 phút | 32 phút |
-| 4 | 50 phút | 35 phút |
+| 4 | 44 phút | 35 phút |
 | 5 | 38 phút | 33 phút |
 
-Giá trị thật là 35 phút. Không lần bốc nào "sai cách": ai cũng có cơ hội được chọn như nhau, ai cũng trả lời thật. Vậy mà mẫu 10 người cho con số từ 36 đến 50 phút. Mẫu 100 người cũng không trúng đúng 35 mọi lần, nhưng các con số đứng gần nhau hơn hẳn, từ 32 đến 37 phút.
+Giá trị thật là 35 phút. Không lần bốc nào "sai cách": ai cũng có cơ hội được chọn như nhau, ai cũng trả lời thật. Vậy mà mẫu 10 người cho con số từ 36 đến 44 phút. Mẫu 100 người cũng không trúng đúng 35 mọi lần, nhưng các con số đứng gần nhau hơn hẳn, từ 32 đến 37 phút.
 
 Phần chênh lệch giữa con số của mẫu và giá trị thật, sinh ra chỉ vì ta tình cờ chọn những người này chứ không phải những người khác, gọi là **sai số lấy mẫu** (sampling error). Chữ "sai số" ở đây không có nghĩa là ai làm sai. Nó là cái giá phải trả khi chỉ hỏi một phần.
 

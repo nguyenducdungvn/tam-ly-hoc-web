@@ -58,7 +58,7 @@ Trong nhiều ngành, kể cả tâm lý học, người ta quen đặt trước
 
 Hai điều cần nhớ ngay:
 
-- Ngưỡng 0,05 là một **quy ước**, không phải ranh giới tự nhiên. Tuyên bố năm 2016 của Hội Thống kê Hoa Kỳ (ASA) nói rõ không nên đưa ra kết luận khoa học hay quyết định chỉ dựa vào việc p vượt qua một ngưỡng nào đó [[S-TK-03]]. <span class="tag tag-y">Nhận định chung</span> Một kết quả p = 0,049 và một kết quả p = 0,051 gần như mang cùng một lượng bằng chứng.
+- Ngưỡng 0,05 là một **quy ước**, không phải ranh giới tự nhiên. Tuyên bố năm 2016 của Hiệp hội Thống kê Hoa Kỳ (ASA) nói rõ không nên đưa ra kết luận khoa học hay quyết định chỉ dựa vào việc p vượt qua một ngưỡng nào đó [[S-TK-03]]. <span class="tag tag-y">Nhận định chung</span> Một kết quả p = 0,049 và một kết quả p = 0,051 gần như mang cùng một lượng bằng chứng.
 - Chữ "ý nghĩa" trong "có ý nghĩa thống kê" chỉ có nghĩa là "khó giải thích chỉ bằng may rủi, nếu giả thuyết không là đúng". Nó **không** có nghĩa là "quan trọng", "lớn" hay "đáng quan tâm trong đời sống". Bài 6 sẽ bàn kỹ chỗ này.
 
 ## Giá trị p không phải là gì
@@ -112,7 +112,7 @@ Ví dụ bằng con số (phép tính của người viết, dựa trên mô ph�
 | 20 | khoảng 33%, tức chỉ khoảng 1 trong 3 nghiên cứu như vậy "thấy" được hiệu ứng có thật |
 | 64 | khoảng 80% |
 
-Nếu hiệu ứng chỉ "nhỏ" (d = 0,2), thì với 64 người mỗi nhóm, lực chỉ còn khoảng 19%.
+Nếu hiệu ứng chỉ "nhỏ" (d = 0,2), thì với 64 người mỗi nhóm, lực chỉ còn khoảng 20%.
 
 <span class="tag tag-y">Nhận định chung</span> Nhiều nhà nghiên cứu lấy mức lực 80% làm mục tiêu khi tính cỡ mẫu trước khi làm nghiên cứu; đây cũng là một quy ước.
 

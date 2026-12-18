@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: "Lương trung bình gần 29 triệu"
 
-Ngân (nhân vật hư cấu) vừa tốt nghiệp, thấy một tin tuyển dụng của một công ty nhỏ ở Cần Thơ: "Môi trường trẻ, lương trung bình của nhân viên gần 29 triệu đồng một tháng!" Ngân hỏi một người quen làm ở đó và được biết: công ty có mười người, chín nhân viên nhận từ 6 đến 15 triệu, còn giám đốc kiêm chủ công ty nhận 200 triệu. Con số "gần 29 triệu" không sai về phép tính. Nhưng chín trên mười người ở đó nhận chưa tới một nửa con số ấy.
+Ngân (nhân vật hư cấu) vừa tốt nghiệp, thấy một tin tuyển dụng của một công ty nhỏ ở Cần Thơ: "Môi trường trẻ, lương trung bình của nhân viên gần 29 triệu đồng một tháng!" Ngân hỏi một người quen làm ở đó và được biết: công ty có mười người, chín nhân viên nhận từ 6 đến 15 triệu, còn giám đốc kiêm chủ công ty nhận 200 triệu. Con số "gần 29 triệu" không sai về phép tính. Nhưng chín trên mười người ở đó nhận dưới mức trung bình ấy.
 
 Bài này nói về hai câu hỏi ta luôn nên đặt cho một nhóm số: **"ở giữa" là bao nhiêu** và **các số trải ra rộng đến đâu**. Mọi con số trong bài là **số giả để minh họa**.
 

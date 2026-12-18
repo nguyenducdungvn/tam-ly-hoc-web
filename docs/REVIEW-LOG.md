@@ -202,3 +202,11 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 ### Vòng 2 (18/12/2026), implementer: sửa lỗi [B] và 9 gợi ý; thống nhất "phân tích gộp" HP1–HP4, Erickson và Draganski thống nhất HP3–HP4. Commit 04ccf38.
 ### Vòng 2, reviewer: PASS (13/13 [B]). Agent chủ làm luôn gợi ý: nhãn taxi ở HP3 khớp HP4; định nghĩa "Nhận định chung" gồm cả kết quả của một nghiên cứu đơn lẻ (trang học phần, chú giải trong bài HP3–HP4).
 - Cần người thật xem lại: toàn văn Erickson 2011, Draganski 2004, Pfungst; người Việt làm thử câu hỏi; Lighthouse F4; chữ SVG minh họa Pavlov ở 360px (11,7px, có từ trước).
+
+## Hạng mục 9: Học phần 5 Thống kê cho tâm lý học (SPEC §19)
+### Vòng 1 (18/12/2026), implementer: 3 tác giả + 1 kỹ sư; 6 bài (3.370–3.934 chữ), phổ thông 11–12, gia đình 11–12, 44 câu (43% tình huống), 48 thẻ, 72 thuật ngữ, 4 minh họa (trung-binh-trung-vi, ve-trung-binh, lay-mau, nguy-co). Agent chủ xác minh 16 nguồn S-TK qua Crossref; sửa SPEC: học phần 3 tín chỉ ≈150 giờ (không phải 2). Commit da31169.
+### Vòng 1, reviewer kỹ thuật: FAIL 1 lỗi [B]: giải thích tk-1-01 ghi sai chữ cái phương án. Mọi tiêu chí khác đạt (build 80 trang, astro check 0/0/0, npm test 47/47, check-seo OK, 360px sáng/tối, chữ SVG ≥14,2px, nút ≥44px, mô phỏng khoảng tin cậy ≈95%).
+### Vòng 1, reviewer nội dung: FAIL 4 lỗi [B]: (1) "chín trên mười người nhận chưa tới một nửa" sai số học; (2) tk-1-01 chữ cái; (3) tk-1-04 giải thích ngược; (4) minh họa lay-mau gọi cách hiểu "95% khả năng" là "gần đúng". 10 gợi ý [N]. Đã tính lại gần như mọi con số bằng node: khớp.
+### Vòng 2 (18/12/2026), implementer: sửa 4 [B] và 10 [N] (mẫu 50→44 phút, lực ≈20%, tên ASA, thuật ngữ trùng tổng thể/mẫu, từ tuyệt đối, nhãn Galton…).
+### Vòng 2, reviewer: PASS (không [B]). Agent chủ làm luôn 2 gợi ý: rút gọn đáp án tk-6-07; bài 4 không còn nói bảng "do máy tính sinh".
+- Cần người thật xem lại: số "gần tám trăm lượt đoán" của Galton 1907 (SOURCES ghi TB); mô tả bốn hình Anscombe; biểu đồ rừng dạng ký tự trên điện thoại thật; trò đoán hạt với ông bà; link DOI; Lighthouse F4.

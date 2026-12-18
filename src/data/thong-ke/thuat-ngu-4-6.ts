@@ -17,8 +17,6 @@ const k = 'thong-ke' as const;
 
 export const terms: TermTK[] = [
   // Bài 4
-  { vi: 'tổng thể', en: 'population', def: 'Toàn bộ nhóm người mà nghiên cứu muốn kết luận về họ.', course: k, bai: b4 },
-  { vi: 'mẫu', en: 'sample', def: 'Nhóm người thực sự tham gia một nghiên cứu.', course: k, bai: b4 },
   { vi: 'cỡ mẫu', en: 'sample size', def: 'Số người (hoặc đơn vị) tham gia một nghiên cứu.', course: k, bai: b4 },
   { vi: 'sai số lấy mẫu', en: 'sampling error', def: 'Chênh lệch giữa con số của mẫu và giá trị thật của tổng thể, sinh ra do may rủi khi chỉ hỏi một phần; nhỏ đi khi mẫu lớn lên.', course: k, bai: b4 },
   { vi: 'phân bố mẫu', en: 'sampling distribution', def: 'Phân bố của một con số (như trung bình) qua rất nhiều lần lấy mẫu cùng cỡ; cho biết một lần lấy mẫu có thể trượt xa giá trị thật đến đâu.', course: k, bai: b4 },

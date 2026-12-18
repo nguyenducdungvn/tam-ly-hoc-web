@@ -24,7 +24,7 @@ Mục đích **không phải** là để xem ai đoán giỏi, ai đoán kém. C
 
 ## Dựa trên điều gì
 
-**Trí tuệ của nhiều người.** Năm 1907, nhà khoa học người Anh Francis Galton viết một bài ngắn trên tạp chí Nature về một hội chợ. Ở đó, rất nhiều người đoán cân nặng của một con bò. Galton gom các lượt đoán lại và thấy: con số đứng giữa các lượt đoán (tức là trung vị) rất gần cân nặng thật của con bò [[S-TK-10]].
+**Trí tuệ của nhiều người.** <span class="tag tag-y">Nhận định chung</span> Năm 1907, nhà khoa học người Anh Francis Galton viết một bài ngắn trên tạp chí Nature về một hội chợ. Ở đó, rất nhiều người đoán cân nặng của một con bò. Galton gom các lượt đoán lại và thấy: con số đứng giữa các lượt đoán (tức là trung vị) rất gần cân nặng thật của con bò [[S-TK-10]].
 
 **Vì sao có thể như vậy?** <span class="tag tag-y">Nhận định chung</span> Cách giải thích thường gặp là: người đoán quá cao, người đoán quá thấp, khi gộp lại thì những chỗ lệch đó bù trừ cho nhau một phần. Điều này cần mỗi người **đoán riêng**. Nếu nghe người khác nói trước, ta dễ đoán theo họ, và các chỗ lệch không còn bù trừ được nữa.
 

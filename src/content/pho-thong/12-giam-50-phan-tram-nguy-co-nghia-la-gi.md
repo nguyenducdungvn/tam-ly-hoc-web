@@ -59,7 +59,7 @@ Cùng một bảng số, có hai cách nói:
 
 **Cách 1:** "Giảm **50%** nguy cơ." Đây là so sánh hai nhóm với nhau: 1 so với 2 là một nửa. Người ta gọi là **nguy cơ tương đối**.
 
-**Cách 2:** "Giảm từ **2 người xuống 1 người trên 1.000**." Tức là bớt đi 1 người trên 1.000, hay 0,1%. Người ta gọi là **nguy cơ tuyệt đối**.
+**Cách 2:** "Giảm từ **2 người xuống 1 người trên 1.000**." Tức là bớt đi 1 người trên 1.000 (0,1 điểm phần trăm). Người ta gọi là **nguy cơ tuyệt đối**.
 
 Cả hai đều **đúng**. Nhưng nghe "50%" thì ta tưởng rất lớn. Nghe "1 người trên 1.000" thì ta thấy rõ hơn đó là bao nhiêu.
 

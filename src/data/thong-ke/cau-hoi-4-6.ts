@@ -96,7 +96,7 @@ export const questions: Question[] = [
     options: [
       'Trong nhóm có ít nhất một chuyên gia.',
       'Các ước đoán được đưa ra độc lập, không ai nghe người khác trước.',
-      'Cả nhóm bàn bạc kỹ với nhau rồi thống nhất một con số chung mà ai cũng đồng ý.',
+      'Cả nhóm bàn bạc kỹ với nhau rồi thống nhất một con số chung để cùng nộp.',
       'Nhóm dưới mười người để dễ tính toán.',
     ],
     answer: 1,
@@ -258,7 +258,7 @@ export const questions: Question[] = [
     options: [
       'Hiệu ứng không tồn tại, vì từng nghiên cứu khi đứng riêng đều không có ý nghĩa thống kê.',
       'Các nghiên cứu mâu thuẫn nhau nên phép gộp đã tính sai.',
-      'Gộp lại, các nghiên cứu cho một ước lượng chung chính xác hơn từng nghiên cứu.',
+      'Gộp lại, khoảng chung không chứa 0: có bằng chứng về một hiệu ứng, dù có thể nhỏ.',
       'Nên bỏ các nghiên cứu nhỏ và chỉ đọc nghiên cứu lớn nhất.',
     ],
     answer: 2,

@@ -1,0 +1,61 @@
+---
+// Bài 3, Học phần 5: hồi quy về trung bình. 40 người giả, điểm = năng lực + may rủi, thi hai lần (src/lib/thong-ke-mo-phong.ts).
+// Lúc build vẽ lượt đầu (hạt cố định, may rủi vừa); nút "Thi lại với nhóm mới" đổi hạt giống và vẽ lại trong trình duyệt;
+// ba nút mức may rủi (aria-pressed, phím mũi tên) vẽ lại cùng 40 người (cùng hạt) với phần may rủi ít/vừa/nhiều. Không có chuyển động.
+// Nhóm 10 người cao nhất lần 1: chấm đậm có viền + đường nối; trung bình nhóm: vạch liền dày; trung bình cả 40 người: vạch đứt.
+import { veTrungBinh as t, nguonMinhHoaTK } from '../../data/minh-hoa-thong-ke';
+import { thiHaiLan, toaDoThi, Y_DIEM, COT_THI, soTK } from '../../lib/thong-ke-mo-phong';
+
+const SD0 = t.mayRui[1].sd;
+const kq = thiHaiLan(t.hat, t.soNguoi, t.soChon, SD0);
+const td = toaDoThi(kq);
+const cau = `Lượt 1 (${t.mayRui[1].ten.toLowerCase()}). ${t.soChon} người điểm cao nhất lần 1: trung bình lần 1 là ${soTK(kq.tb1Nhom)}, lần 2 là ${soTK(kq.tb2Nhom)}. Cả ${t.soNguoi} người: lần 1 là ${soTK(kq.tb1Ca)}, lần 2 là ${soTK(kq.tb2Ca)}.`;
+const [n1, n2] = nguonMinhHoaTK['ve-trung-binh'];
+const vach: [number, number, string, string][] = [
+  [0, Y_DIEM(kq.tb1Ca), 'vtb-tb-ca', 'ca1'], [1, Y_DIEM(kq.tb2Ca), 'vtb-tb-ca', 'ca2'],
+  [0, Y_DIEM(kq.tb1Nhom), 'vtb-tb-nhom', 'nhom1'], [1, Y_DIEM(kq.tb2Nhom), 'vtb-tb-nhom', 'nhom2'],
+];
+---
+<figure class="mh mh-vtb" data-mh-vtb data-hat={t.hat} data-so-nguoi={t.soNguoi} data-so-chon={t.soChon} data-sd={SD0}>
+  <p class="mh-title">Nhóm điểm cao nhất lần 1, thi lại thì sao?</p>
+  <p class="mh-warn"><strong>Dữ liệu giả, mô phỏng bằng máy.</strong> Không phải điểm thi của ai cả.</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <svg class="vtb-svg" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+    {[40, 60, 80, 100].map((s) => (
+      <g>
+        <line class="vtb-luoi" x1="56" y1={Y_DIEM(s)} x2="392" y2={Y_DIEM(s)} />
+        <text class="vtb-t" x="48" y={Y_DIEM(s) + 6} text-anchor="end">{s}</text>
+      </g>
+    ))}
+    <text class="vtb-t" x={COT_THI[0]} y="292" text-anchor="middle">Lần thi 1</text>
+    <text class="vtb-t" x={COT_THI[1]} y="292" text-anchor="middle">Lần thi 2</text>
+    {kq.nhom.map((i) => <line class="vtb-noi" data-noi x1={td.c1[i].x.toFixed(1)} y1={td.c1[i].y.toFixed(1)} x2={td.c2[i].x.toFixed(1)} y2={td.c2[i].y.toFixed(1)} />)}
+    {[td.c1, td.c2].map((cot, c) => cot.map((p) => <circle class={p.nhom ? 'vtb-cham nhom' : 'vtb-cham'} data-c={c} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.nhom ? 6 : 4.5} />))}
+    {vach.map(([c, y, lop, ten]) => <line class={lop} data-v={ten} x1={COT_THI[c] - 34} y1={y.toFixed(1)} x2={COT_THI[c] + 34} y2={y.toFixed(1)} />)}
+  </svg>
+  <ul class="vtb-chu-giai">
+    <li><svg viewBox="0 0 30 16" aria-hidden="true"><circle class="vtb-cham nhom" cx="15" cy="8" r="6" /></svg> {t.soChon} người cao nhất lần 1 (có đường nối sang lần 2)</li>
+    <li><svg viewBox="0 0 30 16" aria-hidden="true"><circle class="vtb-cham" cx="15" cy="8" r="4.5" /></svg> Những người khác</li>
+    <li><svg viewBox="0 0 30 16" aria-hidden="true"><line class="vtb-tb-nhom" x1="2" y1="8" x2="28" y2="8" /></svg> Trung bình của nhóm {t.soChon} người (vạch liền dày)</li>
+    <li><svg viewBox="0 0 30 16" aria-hidden="true"><line class="vtb-tb-ca" x1="2" y1="8" x2="28" y2="8" /></svg> Trung bình cả {t.soNguoi} người (vạch đứt)</li>
+  </ul>
+  <div hidden data-chi-js>
+    <p class="vtb-nhan" id="vtb-may-rui">{t.mayRuiNhan}:</p>
+    <div class="btn-row vtb-btns" role="group" aria-labelledby="vtb-may-rui">
+      {t.mayRui.map((m) => <button type="button" class="btn secondary" data-vtb-sd={m.sd} aria-pressed={m.sd === SD0 ? "true" : "false"}>{m.ten}</button>)}
+    </div>
+    <p class="btn-row"><button type="button" class="btn" data-vtb-nut>{t.nut}</button></p>
+  </div>
+  <p class="vtb-so" role="status" data-vtb-so>{cau}</p>
+  <p class="vtb-dem" data-vtb-dem hidden></p>
+  <div class="mh-panel"><p>{t.y} <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a></p></div>
+  <p class="mh-note">{t.loiNhac} <a class="cite" href={`#src-${n2}`} aria-label={`Nguồn ${n2}`}>[{n2}]</a></p>
+  <figcaption>
+    Hai cột chấm: cột trái là điểm lần thi 1, cột phải là điểm lần thi 2 (thang 0 đến 100, trục dọc từ 30), mỗi chấm một người.
+    Điểm do máy tạo: năng lực mỗi người lấy ngẫu nhiên quanh 65 (độ lệch chuẩn 8), cộng một phần may rủi mới cho mỗi lần thi (độ lệch chuẩn {t.mayRui.map((m) => m.sd).join(', ')} điểm ở ba mức ít, vừa, nhiều); hạt giống cố định nên lượt đầu lần nào mở cũng giống nhau.
+    Bấm "{t.nut}" để máy tạo 40 người khác. Ý tưởng hồi quy về trung bình theo Galton <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/ve-trung-binh';
+</script>

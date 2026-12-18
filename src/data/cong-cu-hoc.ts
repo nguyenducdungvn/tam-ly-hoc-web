@@ -9,6 +9,7 @@ import { cards as theNhapMon } from './nhap-mon-the';
 import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/index';
 import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
 import { questions as cauPPNC, cards as thePPNC } from './pp-nghien-cuu/index';
+import { questions as cauTK, cards as theTK } from './thong-ke/index';
 
 export interface HocPhanCongCu {
   /** courseId trong src/data/curriculum.ts. */
@@ -67,5 +68,15 @@ export const hocPhanCoCongCu: HocPhanCongCu[] = [
     collection: 'ppNghienCuu',
     cardIds: thePPNC.map((c) => c.id),
     questionIds: cauPPNC.map((q) => q.id),
+  },
+  {
+    courseId: 'thong-ke',
+    ten: 'Học phần 5: Thống kê cho tâm lý học',
+    url: '/hoc-phan/thong-ke/',
+    theUrl: '/hoc-phan/thong-ke/the-ghi-nho/',
+    baiPrefix: 'thong-ke',
+    collection: 'thongKe',
+    cardIds: theTK.map((c) => c.id),
+    questionIds: cauTK.map((q) => q.id),
   },
 ];

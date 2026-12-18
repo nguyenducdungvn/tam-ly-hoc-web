@@ -107,4 +107,5 @@ export const courseLinks: Record<string, string> = {
   'phat-trien': '/hoc-phan/phat-trien/',
   'sinh-hoc': '/hoc-phan/sinh-hoc/',
   'pp-nghien-cuu': '/hoc-phan/pp-nghien-cuu/',
+  'thong-ke': '/hoc-phan/thong-ke/',
 };

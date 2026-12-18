@@ -17,7 +17,7 @@ const bai = z.object({
   /** Bài phổ thông: slug bài chuyên sâu tương ứng ("Học sâu hơn"). */
   hocSauHon: z.string().optional(),
   /** Bài phổ thông: courseId của học phần chứa bài chuyên sâu tương ứng. Bỏ trống = 'nhap-mon' (Học phần 1). */
-  hocPhan: z.enum(['nhap-mon', 'phat-trien', 'sinh-hoc', 'pp-nghien-cuu']).optional(),
+  hocPhan: z.enum(['nhap-mon', 'phat-trien', 'sinh-hoc', 'pp-nghien-cuu', 'thong-ke']).optional(),
 });
 
 /** Hoạt động thực hành gia đình (src/content/gia-dinh/). */
@@ -30,7 +30,7 @@ const giaDinh = z.object({
   /** Thời gian gợi ý, ví dụ "20–30 phút". */
   thoiGian: z.string(),
   /** courseId của học phần đi kèm hoạt động. Bỏ trống = 'phat-trien' (Học phần 2). */
-  hocPhan: z.enum(['phat-trien', 'sinh-hoc', 'pp-nghien-cuu']).optional(),
+  hocPhan: z.enum(['phat-trien', 'sinh-hoc', 'pp-nghien-cuu', 'thong-ke']).optional(),
   sources: z.array(z.string()),
   dieuCanNho: z.array(z.string()).min(3),
 });
@@ -41,5 +41,6 @@ export const collections = {
   phatTrien: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/phat-trien' }), schema: bai }),
   sinhHoc: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/sinh-hoc' }), schema: bai }),
   ppNghienCuu: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/pp-nghien-cuu' }), schema: bai }),
+  thongKe: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/thong-ke' }), schema: bai }),
   giaDinh: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/gia-dinh' }), schema: giaDinh }),
 };

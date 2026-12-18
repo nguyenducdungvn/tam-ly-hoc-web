@@ -1,15 +1,18 @@
 // Thuật ngữ Anh–Việt. Trang /thuat-ngu/ tự sinh từ đây. Mỗi mục: định nghĩa ngắn và bài có thuật ngữ
 // (slug trong src/content/<học phần>/). Thuật ngữ phải xuất hiện (kèm tiếng Anh) trong bài tương ứng.
 // Học phần 1 viết ngay trong tệp này; Học phần 2 ở src/data/phat-trien/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts;
-// Học phần 3 ở src/data/sinh-hoc/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts; Học phần 4 ở src/data/pp-nghien-cuu/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts.
+// Học phần 3 ở src/data/sinh-hoc/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts; Học phần 4 ở src/data/pp-nghien-cuu/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts;
+// Học phần 5 ở src/data/thong-ke/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts.
 import { terms as pt13 } from './phat-trien/thuat-ngu-1-3';
 import { terms as pt46 } from './phat-trien/thuat-ngu-4-6';
 import { terms as sh13 } from './sinh-hoc/thuat-ngu-1-3';
 import { terms as sh46 } from './sinh-hoc/thuat-ngu-4-6';
 import { terms as pp13 } from './pp-nghien-cuu/thuat-ngu-1-3';
 import { terms as pp46 } from './pp-nghien-cuu/thuat-ngu-4-6';
+import { terms as tk13 } from './thong-ke/thuat-ngu-1-3';
+import { terms as tk46 } from './thong-ke/thuat-ngu-4-6';
 
-export type TermCourse = 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu';
+export type TermCourse = 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu' | 'thong-ke';
 export interface Term {
   vi: string;
   en: string;
@@ -87,8 +90,8 @@ const termsNhapMon: Term[] = [
   { vi: 'học giãn cách', en: 'distributed practice', def: 'Chia việc học thành nhiều lần cách nhau thay vì học dồn một lần.', course: k, bai: b6 },
 ];
 
-/** Mọi thuật ngữ, theo thứ tự: Học phần 1, 2, 3 rồi 4. Một thuật ngữ có thể xuất hiện ở nhiều bài (nhiều mục). */
-export const terms: Term[] = [...termsNhapMon, ...pt13, ...pt46, ...sh13, ...sh46, ...pp13, ...pp46];
+/** Mọi thuật ngữ, theo thứ tự: Học phần 1, 2, 3, 4 rồi 5. Một thuật ngữ có thể xuất hiện ở nhiều bài (nhiều mục). */
+export const terms: Term[] = [...termsNhapMon, ...pt13, ...pt46, ...sh13, ...sh46, ...pp13, ...pp46, ...tk13, ...tk46];
 
 /** Khóa gộp: cùng tên tiếng Việt và tiếng Anh (không phân biệt hoa thường) coi là một thuật ngữ. */
 export const khoaThuatNgu = (t: Pick<Term, 'vi' | 'en'>) => `${t.vi.toLowerCase().trim()}|${t.en.toLowerCase().trim()}`;

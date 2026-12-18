@@ -1,5 +1,5 @@
 // Nguồn dùng trên các trang giới thiệu. Bản đầy đủ (kèm mức chắc chắn và ghi chú) nằm ở docs/SOURCES.md; hai nơi phải khớp nhau.
-// Mức kiểm chứng (field level): "doi" = agent chủ đã đối chiếu 08/12/2026, mã S-PD, S-SH và S-PP ngày 18/12/2026 (Crossref/trang gốc); "kinh-dien" = tài liệu kinh điển chưa đối chiếu bản gốc; "tb" = còn cần kiểm một phần.
+// Mức kiểm chứng (field level): "doi" = agent chủ đã đối chiếu 08/12/2026, mã S-PD, S-SH, S-PP và S-TK ngày 18/12/2026 (Crossref/trang gốc); "kinh-dien" = tài liệu kinh điển chưa đối chiếu bản gốc; "tb" = còn cần kiểm một phần.
 export interface Source {
   code: string;
   cite: string;
@@ -151,6 +151,23 @@ const list: Source[] = [
   { code: 'S-PP-21', cite: 'Button, K. S., Ioannidis, J. P. A., Mokrysz, C., et al. (2013). Power failure: why small sample size undermines the reliability of neuroscience. Nature Reviews Neuroscience, 14(5), 365–376.', url: 'https://doi.org/10.1038/nrn3475', level: 'doi' },
   { code: 'S-PP-22', cite: 'Messerli, F. H. (2012). Chocolate consumption, cognitive function, and Nobel laureates. New England Journal of Medicine, 367(16), 1562–1564. Bài viết mang tính hài hước, dùng làm ví dụ tương quan không phải nhân quả.', url: 'https://doi.org/10.1056/NEJMon1211064', level: 'doi' },
   { code: 'S-PP-23', cite: 'Popper, K. R. (1959). The Logic of Scientific Discovery. Hutchinson (bản tiếng Đức 1934).', level: 'kinh-dien' },
+  // Học phần 5 (agent chủ xác minh 18/12/2026; khớp docs/SOURCES.md mục Học phần 5).
+  { code: 'S-TK-01', cite: 'Kahneman, D., & Tversky, A. (1973). On the psychology of prediction. Psychological Review, 80(4), 237–251. Đã đối chiếu thông tin thư mục; chi tiết ví dụ cần kiểm thêm.', url: 'https://doi.org/10.1037/h0034747', level: 'doi' },
+  { code: 'S-TK-02', cite: 'Cumming, G. (2014). The new statistics: Why and how. Psychological Science, 25(1), 7–29.', url: 'https://doi.org/10.1177/0956797613504966', level: 'doi' },
+  { code: 'S-TK-03', cite: 'Wasserstein, R. L., & Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133.', url: 'https://doi.org/10.1080/00031305.2016.1154108', level: 'doi' },
+  { code: 'S-TK-04', cite: 'Greenland, S., Senn, S. J., Rothman, K. J., Carlin, J. B., Poole, C., Goodman, S. N., & Altman, D. G. (2016). Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. European Journal of Epidemiology, 31(4), 337–350.', url: 'https://doi.org/10.1007/s10654-016-0149-3', level: 'doi' },
+  { code: 'S-TK-05', cite: 'Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155–159.', url: 'https://doi.org/10.1037/0033-2909.112.1.155', level: 'doi' },
+  { code: 'S-TK-06', cite: 'Gigerenzer, G., Gaissmaier, W., Kurz-Milcke, E., Schwartz, L. M., & Woloshin, S. (2007). Helping doctors and patients make sense of health statistics. Psychological Science in the Public Interest, 8(2), 53–96. Đã đối chiếu thông tin thư mục; số liệu chi tiết cần kiểm thêm.', url: 'https://doi.org/10.1111/j.1539-6053.2008.00033.x', level: 'doi' },
+  { code: 'S-TK-07', cite: 'Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. Psychological Review, 102(4), 684–704.', url: 'https://doi.org/10.1037/0033-295X.102.4.684', level: 'doi' },
+  { code: 'S-TK-08', cite: "Bickel, P. J., Hammel, E. A., & O'Connell, J. W. (1975). Sex bias in graduate admissions: Data from Berkeley. Science, 187(4175), 398–404.", url: 'https://doi.org/10.1126/science.187.4175.398', level: 'doi' },
+  { code: 'S-TK-09', cite: 'Anscombe, F. J. (1973). Graphs in statistical analysis. The American Statistician, 27(1), 17–21.', url: 'https://doi.org/10.1080/00031305.1973.10478966', level: 'doi' },
+  { code: 'S-TK-10', cite: 'Galton, F. (1907). Vox populi. Nature, 75(1949), 450–451. Đã đối chiếu thông tin thư mục; chi tiết số liệu cần kiểm thêm.', url: 'https://doi.org/10.1038/075450a0', level: 'doi' },
+  { code: 'S-TK-11', cite: 'Galton, F. (1886). Regression towards mediocrity in hereditary stature. Journal of the Anthropological Institute of Great Britain and Ireland, 15, 246–263.', url: 'https://doi.org/10.2307/2841583', level: 'doi' },
+  { code: 'S-TK-12', cite: 'Cohen, J. (1994). The earth is round (p < .05). American Psychologist, 49(12), 997–1003.', url: 'https://doi.org/10.1037/0003-066X.49.12.997', level: 'doi' },
+  { code: 'S-TK-13', cite: 'Hoekstra, R., Morey, R. D., Rouder, J. N., & Wagenmakers, E.-J. (2014). Robust misinterpretation of confidence intervals. Psychonomic Bulletin & Review, 21(5), 1157–1164. Đã đối chiếu thông tin thư mục; đây là một nghiên cứu.', url: 'https://doi.org/10.3758/s13423-013-0572-3', level: 'doi' },
+  { code: 'S-TK-14', cite: 'Tversky, A., & Kahneman, D. (1971). Belief in the law of small numbers. Psychological Bulletin, 76(2), 105–110.', url: 'https://doi.org/10.1037/h0031322', level: 'doi' },
+  { code: 'S-TK-15', cite: 'Gelman, A., & Stern, H. (2006). The difference between "significant" and "not significant" is not itself statistically significant. The American Statistician, 60(4), 328–331.', url: 'https://doi.org/10.1198/000313006X152649', level: 'doi' },
+  { code: 'S-TK-16', cite: 'Matejka, J., & Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. Proceedings of CHI 2017, 1290–1294.', url: 'https://doi.org/10.1145/3025453.3025912', level: 'doi' },
 ];
 
 export const sources: Record<string, Source> = Object.fromEntries(list.map((s) => [s.code, s]));

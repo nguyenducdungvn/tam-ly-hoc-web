@@ -1,0 +1,54 @@
+---
+// Bài 6, Học phần 5: nguy cơ tương đối và tuyệt đối bằng hình 1.000 người (lưới 40 × 25, vẽ bằng <pattern> cho nhẹ).
+// Hai nút (aria-pressed, phím mũi tên): "Không dùng X" 2 người gặp vấn đề, "Có dùng X" 1 người. Câu kết luận tính từ số trong dữ liệu.
+// Người gặp vấn đề: ô tô đậm + vòng tròn liền; người tránh được: vòng tròn nét đứt, ô không tô (không chỉ dựa vào màu). Không có chuyển động.
+import { nguyCo as t, nguonMinhHoaTK } from '../../data/minh-hoa-thong-ke';
+import { soTK } from '../../lib/thong-ke-mo-phong';
+
+const TONG = 1000;
+const giam = t.benhKhong - t.benhCo;
+const ketLuan = `Giảm ${soTK((100 * giam) / t.benhKhong, 0)}% nguy cơ tương đối = bớt ${giam} người trên ${TONG.toLocaleString('vi-VN')} (${soTK((100 * giam) / TONG, 1)} điểm phần trăm).`;
+const cau = (ten: string, so: number) => `${ten}: ${so} trên ${TONG.toLocaleString('vi-VN')} người gặp vấn đề (${soTK((100 * so) / TONG, 1)}%).`;
+const [n1, n2] = nguonMinhHoaTK['nguy-co'];
+const o = (c: number, r: number) => [c * 10 + 5, r * 10 + 5];
+---
+<figure class="mh mh-nc" data-mh-nc data-che="khong" data-cau-khong={cau(t.khong, t.benhKhong)} data-cau-co={cau(t.co, t.benhCo)}>
+  <p class="mh-title">"Giảm 50% nguy cơ" trên 1.000 người</p>
+  <p class="mh-warn"><strong>Dữ liệu giả để minh họa.</strong> Sản phẩm X và số người gặp vấn đề đều là giả định, không phải kết quả nghiên cứu thật.</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <svg class="nc-svg" viewBox="0 0 400 250" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="nc-o" width="10" height="10" patternUnits="userSpaceOnUse"><rect class="nc-o" x="1.5" y="1.5" width="7" height="7" rx="1" /></pattern>
+    </defs>
+    <rect width="400" height="250" fill="url(#nc-o)" />
+    {t.viTri.map(([c, r], i) => {
+      const [x, y] = o(c, r);
+      return (
+        <g class={i < t.benhCo ? 'nc-b luon' : 'nc-b tranh'}>
+          <rect class="nc-benh" x={x - 4.5} y={y - 4.5} width="9" height="9" rx="1" />
+          <circle class="nc-vong" cx={x} cy={y} r="13" />
+        </g>
+      );
+    })}
+  </svg>
+  <ul class="nc-chu-giai">
+    <li><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="nc-o" x="11.5" y="11.5" width="7" height="7" rx="1" /></svg> Một người không gặp vấn đề</li>
+    <li><svg viewBox="0 0 30 30" aria-hidden="true"><g class="nc-b"><rect class="nc-benh" x="10.5" y="10.5" width="9" height="9" rx="1" /><circle class="nc-vong" cx="15" cy="15" r="13" /></g></svg> Người gặp vấn đề (ô đậm, vòng liền)</li>
+    <li data-nc-tranh hidden><svg viewBox="0 0 30 30" aria-hidden="true"><g class="nc-b tranh"><circle class="nc-vong" cx="15" cy="15" r="13" /><rect class="nc-o" x="11.5" y="11.5" width="7" height="7" rx="1" /></g></svg> Người tránh được vấn đề nhờ X, theo số giả này (vòng nét đứt)</li>
+  </ul>
+  <div class="btn-row nc-btns" role="group" aria-label="Chọn nhóm" hidden data-chi-js>
+    <button type="button" class="btn secondary" data-nc="khong" aria-pressed="true">{t.khong}</button>
+    <button type="button" class="btn secondary" data-nc="co" aria-pressed="false">{t.co}</button>
+  </div>
+  <p class="nc-so" role="status" data-nc-so>{cau(t.khong, t.benhKhong)}</p>
+  <p class="nc-ket"><strong>{ketLuan}</strong></p>
+  <div class="mh-panel"><p>{t.y} <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a> <a class="cite" href={`#src-${n2}`} aria-label={`Nguồn ${n2}`}>[{n2}]</a></p></div>
+  <p class="mh-note">{t.loiNhac}</p>
+  <figcaption>
+    Lưới 1.000 ô vuông nhỏ (40 cột, 25 hàng), mỗi ô một người giả. {cau(t.khong, t.benhKhong)} {cau(t.co, t.benhCo)}{" "}
+    Ý nguy cơ tương đối dễ gây hiểu lầm hơn nguy cơ tuyệt đối theo Gigerenzer và cộng sự <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a>; ý tần số tự nhiên dễ hiểu hơn phần trăm theo Gigerenzer và Hoffrage <a class="cite" href={`#src-${n2}`} aria-label={`Nguồn ${n2}`}>[{n2}]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/nguy-co';
+</script>

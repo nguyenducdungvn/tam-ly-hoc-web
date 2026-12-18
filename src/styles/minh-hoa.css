@@ -465,3 +465,77 @@
 @media (prefers-reduced-motion: reduce) {
   .nn-ng, .bia-nen, .lr-luoi li { transition: none; }
 }
+
+/* ===== Học phần 5 ===== */
+.mh-lm .btn[aria-pressed='true']::after, .mh-nc .btn[aria-pressed='true']::after { content: ' \2713'; }
+.mh-lm .btn[aria-disabled='true'] { cursor: progress; opacity: 0.75; }
+
+/* ---- Trung bình và trung vị ---- */
+.tbtv-svg { width: min(100%, 32rem); margin: 0 auto; }
+.tbtv-truc, .tbtv-vach-chia { stroke: var(--fg); stroke-width: 2.5; }
+.tbtv-ngat { stroke: var(--fg); stroke-width: 2.5; fill: none; }
+.tbtv-t { font-size: 19px; font-weight: 600; }
+.tbtv-dv { font-weight: 400; fill: var(--muted) !important; }
+.tbtv-cham { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.tbtv-cham-giau { fill: var(--mh-hl); }
+.tbtv-giau { display: none; }
+.mh-tbtv.co-giau .tbtv-giau { display: inline; }
+.tbtv-tb, .tbtv-tv { transition: transform 0.5s ease; }
+.tbtv-tb line, .tbtv-l-tb { stroke: var(--mh-hl); stroke-width: 4; stroke-dasharray: 8 5; }
+.tbtv-tv line, .tbtv-l-tv { stroke: var(--fg); stroke-width: 4; }
+.tbtv-chu-giai, .vtb-chu-giai, .lm-chu-giai, .nc-chu-giai { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+.tbtv-chu-giai li, .vtb-chu-giai li, .lm-chu-giai li, .nc-chu-giai li { display: flex; align-items: center; gap: 0.35rem; }
+.tbtv-chu-giai svg, .vtb-chu-giai svg, .lm-chu-giai svg { width: 2.1em; height: 1.1em; flex: none; }
+.nc-chu-giai svg { width: 1.6em; height: 1.6em; flex: none; }
+.nc-chu-giai li[hidden] { display: none; }
+.tbtv-so, .vtb-so, .lm-so, .nc-so { font-weight: 600; }
+
+/* ---- Hồi quy về trung bình ---- */
+.vtb-svg { width: min(100%, 32rem); margin: 0 auto; }
+.vtb-luoi { stroke: var(--border); stroke-width: 1.5; }
+.vtb-t { font-size: 19px; font-weight: 600; }
+.vtb-cham { fill: var(--muted); fill-opacity: 0.55; }
+.vtb-cham.nhom { fill: var(--accent); fill-opacity: 1; stroke: var(--fg); stroke-width: 1.5; }
+.vtb-noi { stroke: var(--accent); stroke-width: 1.8; stroke-opacity: 0.7; }
+.vtb-tb-nhom { stroke: var(--mh-hl); stroke-width: 6; stroke-linecap: round; }
+.vtb-tb-ca { stroke: var(--fg); stroke-width: 3; stroke-dasharray: 6 5; }
+.vtb-dem[hidden] { display: none; }
+
+/* ---- Lấy mẫu và khoảng tin cậy ---- */
+.lm-svg { width: min(100%, 32rem); margin: 0 auto; }
+.lm-t { font-size: 19px; font-weight: 600; }
+.lm-truc { stroke: var(--fg); stroke-width: 2.5; }
+.lm-that { stroke: var(--fg); stroke-width: 2.5; }
+.lm-doan { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.lm-tb { fill: var(--fg); }
+.lm-x { stroke: var(--mh-hl); stroke-width: 3; stroke-linecap: round; display: none; }
+.lm-k.truot .lm-doan { stroke: var(--mh-hl); stroke-dasharray: 6 4; stroke-linecap: butt; }
+.lm-k.truot .lm-x { display: inline; }
+.lm-k.an { visibility: hidden; }
+.lm-nhan { margin: 0.6rem 0 0; font-weight: 600; }
+.lm-btns { margin-top: 0.2rem; }
+.lm-btns .btn { flex: 1 1 7rem; }
+.lm-dem { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.4rem; margin: 0.4rem 0 0.75rem; }
+.lm-dem[hidden] { display: none; }
+.lm-dem div { border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.6rem; }
+.lm-dem dt { font-size: 0.9rem; color: var(--muted); }
+.lm-dem dd { margin: 0; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---- Nguy cơ tương đối và tuyệt đối ---- */
+.nc-svg { width: min(100%, 32rem); margin: 0 auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.nc-o { fill: var(--muted); fill-opacity: 0.45; }
+.nc-benh { fill: var(--mh-hl); stroke: var(--fg); stroke-width: 1.5; }
+.nc-vong { fill: none; stroke: var(--mh-hl); stroke-width: 3.5; }
+.mh-nc[data-che='co'] .nc-b.tranh .nc-benh { display: none; }
+.mh-nc[data-che='co'] .nc-b.tranh .nc-vong, .nc-chu-giai .nc-b.tranh .nc-vong { stroke: var(--fg); stroke-width: 2; stroke-dasharray: 4 3; }
+.nc-btns .btn { flex: 1 1 8rem; }
+.nc-ket { margin: 0.4rem 0 0.75rem; }
+.nc-btns[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tbtv-tb, .tbtv-tv { transition: none; }
+}
+.mh-vtb .btn[aria-pressed='true']::after { content: ' \2713'; }
+.vtb-nhan { margin: 0.6rem 0 0; font-weight: 600; }
+.vtb-btns { margin-top: 0.2rem; }
+.vtb-btns .btn { flex: 1 1 7rem; }

@@ -1,0 +1,72 @@
+---
+// Bài 2, Học phần 5: trung bình và trung vị. 9 thu nhập giả trên trục số; nút thêm/bỏ một người rất giàu.
+// Trung bình và trung vị tính lúc build từ chính dãy số (src/lib/thong-ke-mo-phong.ts), cả hai trạng thái; JS chỉ chuyển trạng thái.
+// Vạch trung bình nét đứt, vạch trung vị nét liền (không chỉ khác màu). Vạch trượt ngắn, tắt khi giảm chuyển động.
+import { trungBinhTrungVi as t, nguonMinhHoaTK } from '../../data/minh-hoa-thong-ke';
+import { trungBinh, trungVi, soTK } from '../../lib/thong-ke-mo-phong';
+
+const X = (v: number) => 24 + v * 10; // 0..30 triệu -> 24..324
+const XG = 374; // chỗ vẽ người rất giàu, sau dấu ngắt trục
+const TRUC = 122;
+const truoc = { tb: trungBinh(t.thuNhap), tv: trungVi(t.thuNhap) };
+const sau = { tb: trungBinh([...t.thuNhap, t.nguoiGiau]), tv: trungVi([...t.thuNhap, t.nguoiGiau]) };
+const dem: Record<number, number> = {};
+const cham = t.thuNhap.map((v) => {
+  const k = (dem[v] = (dem[v] ?? 0) + 1) - 1;
+  return { x: X(v), y: TRUC - 14 - k * 17 };
+});
+const nhanTB = (x: number) => (x > 200 ? { x: x - 5, a: 'end' } : { x: x + 5, a: 'start' });
+const cau = (s: { tb: number; tv: number }, giau: boolean) =>
+  `${giau ? '10 người (có người rất giàu)' : '9 người'}: trung bình ${soTK(s.tb)}, trung vị ${soTK(s.tv)} ${t.donVi} (làm tròn một chữ số).`;
+const nguon = nguonMinhHoaTK['trung-binh-trung-vi'][0];
+const n0 = nhanTB(X(truoc.tb));
+---
+<figure class="mh mh-tbtv" data-mh-tbtv
+  data-tb0={X(truoc.tb)} data-tv0={X(truoc.tv)} data-tb1={X(sau.tb)} data-tv1={X(sau.tv)}
+  data-cau0={cau(truoc, false)} data-cau1={cau(sau, true)} data-them={t.nutThem} data-bo={t.nutBo}>
+  <p class="mh-title">Trung bình chạy, trung vị đứng yên</p>
+  <p class="mh-warn"><strong>Dữ liệu giả để minh họa.</strong> Thu nhập của những người này do người viết đặt ra, không phải số liệu thật.</p>
+  <p class="mh-lead">{t.moDau} Bấm "{t.nutThem}" rồi xem hai vạch.</p>
+  <svg class="tbtv-svg" viewBox="0 0 400 176" aria-hidden="true" focusable="false">
+    <line class="tbtv-truc" x1="16" y1={TRUC} x2="334" y2={TRUC} />
+    <path class="tbtv-ngat" d={`M336 ${TRUC + 8} l6 -16 M344 ${TRUC + 8} l6 -16`} />
+    <line class="tbtv-truc tbtv-giau" x1="352" y1={TRUC} x2="392" y2={TRUC} />
+    {[0, 5, 10, 15, 20, 25, 30].map((v) => (
+      <g>
+        <line class="tbtv-vach-chia" x1={X(v)} y1={TRUC} x2={X(v)} y2={TRUC + 7} />
+        <text class="tbtv-t" x={X(v)} y={TRUC + 28} text-anchor="middle">{v}</text>
+      </g>
+    ))}
+    <g class="tbtv-giau">
+      <line class="tbtv-vach-chia" x1={XG} y1={TRUC} x2={XG} y2={TRUC + 7} />
+      <text class="tbtv-t" x={XG} y={TRUC + 28} text-anchor="middle">{t.nguoiGiau}</text>
+      <circle class="tbtv-cham tbtv-cham-giau" cx={XG} cy={TRUC - 14} r="8" />
+    </g>
+    {cham.map((c) => <circle class="tbtv-cham" cx={c.x} cy={c.y} r="7" />)}
+    <g class="tbtv-tv" style={`transform: translateX(${X(truoc.tv)}px)`}>
+      <line x1="0" y1="56" x2="0" y2={TRUC} />
+      <text class="tbtv-t" x="-5" y="52" text-anchor="end">Trung vị</text>
+    </g>
+    <g class="tbtv-tb" style={`transform: translateX(${X(truoc.tb)}px)`}>
+      <line x1="0" y1="28" x2="0" y2={TRUC} />
+      <text class="tbtv-t" data-nhan-tb x={n0.x - X(truoc.tb)} y="24" text-anchor={n0.a}>Trung bình</text>
+    </g>
+    <text class="tbtv-t tbtv-dv" x="16" y="172">triệu đồng/tháng</text>
+  </svg>
+  <ul class="tbtv-chu-giai">
+    <li><svg viewBox="0 0 30 16" aria-hidden="true"><line class="tbtv-l-tb" x1="2" y1="8" x2="28" y2="8" /></svg> Trung bình (nét đứt)</li>
+    <li><svg viewBox="0 0 30 16" aria-hidden="true"><line class="tbtv-l-tv" x1="2" y1="8" x2="28" y2="8" /></svg> Trung vị (nét liền)</li>
+  </ul>
+  <div hidden data-chi-js><p class="btn-row"><button type="button" class="btn" data-tbtv-nut>{t.nutThem}</button></p></div>
+  <p class="tbtv-so" role="status" data-tbtv-so>{cau(truoc, false)}</p>
+  <div class="mh-panel"><p>{t.y}</p></div>
+  <figcaption>
+    Trục số thu nhập từ 0 đến 30 triệu đồng mỗi tháng; người rất giàu ({t.nguoiGiau} triệu) nằm sau dấu ngắt trục vì quá xa.
+    Chín người: {t.thuNhap.join(', ')} triệu, trung bình {soTK(truoc.tb)}, trung vị {soTK(truoc.tv)}.
+    Thêm người {t.nguoiGiau} triệu: trung bình {soTK(sau.tb)}, trung vị {soTK(sau.tv)}.
+    Cách tính trung bình và trung vị theo giáo trình <a class="cite" href={`#src-${nguon}`} aria-label={`Nguồn ${nguon}`}>[{nguon}]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/trung-binh-trung-vi';
+</script>

@@ -1,0 +1,68 @@
+---
+// Bài 4, Học phần 5: lấy mẫu và khoảng tin cậy 95%. Tổng thể giả (trung bình thật 50, độ lệch chuẩn 10, phân phối chuẩn).
+// Mỗi lần bấm: 20 mẫu cỡ n (10 hoặc 100); mỗi mẫu một khoảng = trung bình mẫu ± t × độ lệch chuẩn mẫu / √n
+// (t = 2,262 khi n = 10; 1,984 khi n = 100). Tính ở src/lib/thong-ke-mo-phong.ts. Lúc build vẽ lượt đầu (hạt cố định, n = 10).
+// Khoảng không chứa giá trị thật: màu khác, nét đứt và dấu ✕ ở đầu hàng (không chỉ dựa vào màu).
+// Khi không bật giảm chuyển động, 20 khoảng hiện lần lượt; lúc đó nút dùng cờ busy + aria-disabled (không dùng disabled).
+import { layMauTK as t, nguonMinhHoaTK } from '../../data/minh-hoa-thong-ke';
+import { layMau, TONG_THE, X_KTC, Y_KTC, GIA_TRI_T, soTK } from '../../lib/thong-ke-mo-phong';
+
+const N0 = 10;
+const ds = layMau(t.hat, N0, t.soMau);
+const chua0 = ds.filter((k) => k.chua).length;
+const nguon = nguonMinhHoaTK['lay-mau'][0];
+const xThat = X_KTC(TONG_THE.tb);
+const ySau = Y_KTC(t.soMau - 1) + 12;
+---
+<figure class="mh mh-lm" data-mh-lm data-hat={t.hat} data-so-mau={t.soMau}>
+  <p class="mh-title">Hai mươi mẫu, hai mươi khoảng tin cậy</p>
+  <p class="mh-warn"><strong>Dữ liệu giả, mô phỏng bằng máy.</strong> Tổng thể và các mẫu đều do máy tạo, không phải số liệu nghiên cứu thật.</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <svg class="lm-svg" viewBox="0 0 400 362" aria-hidden="true" focusable="false">
+    <line class="lm-that" x1={xThat} y1="30" x2={xThat} y2={ySau} />
+    <text class="lm-t" x={xThat} y="22" text-anchor="middle">Trung bình thật: {TONG_THE.tb}</text>
+    {ds.map((k, i) => (
+      <g class={k.chua ? 'lm-k' : 'lm-k truot'} data-k>
+        <line class="lm-doan" x1={X_KTC(k.duoi).toFixed(1)} y1={Y_KTC(i)} x2={X_KTC(k.tren).toFixed(1)} y2={Y_KTC(i)} />
+        <circle class="lm-tb" cx={X_KTC(k.tb).toFixed(1)} cy={Y_KTC(i)} r="3.5" />
+        <path class="lm-x" d={`M16 ${Y_KTC(i) - 5} l10 10 m0 -10 l-10 10`} />
+      </g>
+    ))}
+    <line class="lm-truc" x1="40" y1={ySau + 4} x2="388" y2={ySau + 4} />
+    {[35, 40, 45, 50, 55, 60, 65].map((v) => (
+      <g>
+        <line class="lm-truc" x1={X_KTC(v)} y1={ySau + 4} x2={X_KTC(v)} y2={ySau + 10} />
+        <text class="lm-t" x={X_KTC(v)} y={ySau + 30} text-anchor="middle">{v}</text>
+      </g>
+    ))}
+  </svg>
+  <ul class="lm-chu-giai">
+    <li><svg viewBox="0 0 34 16" aria-hidden="true"><g class="lm-k"><line class="lm-doan" x1="2" y1="8" x2="32" y2="8" /><circle class="lm-tb" cx="17" cy="8" r="3.5" /></g></svg> Khoảng chứa trung bình thật (chấm giữa là trung bình mẫu)</li>
+    <li><svg viewBox="0 0 34 16" aria-hidden="true"><g class="lm-k truot"><path class="lm-x" d="M1 3 l10 10 m0 -10 l-10 10" /><line class="lm-doan" x1="15" y1="8" x2="33" y2="8" /></g></svg> Khoảng trượt: không chứa trung bình thật (nét đứt, dấu ✕)</li>
+  </ul>
+  <div hidden data-chi-js>
+    <p class="lm-nhan" id="lm-co-mau">{t.coMau}:</p>
+    <div class="btn-row lm-btns" role="group" aria-labelledby="lm-co-mau">
+      {Object.keys(GIA_TRI_T).map((n) => <button type="button" class="btn secondary" data-lm-n={n} aria-pressed={Number(n) === N0 ? "true" : "false"}>n = {n}</button>)}
+    </div>
+    <p class="btn-row"><button type="button" class="btn" data-lm-nut>{t.nut}</button></p>
+  </div>
+  <p class="lm-so" role="status" data-lm-so>Lượt 1 (n = {N0}): {chua0} trên {t.soMau} khoảng chứa trung bình thật.</p>
+  <dl class="lm-dem" hidden data-chi-js>
+    {Object.keys(GIA_TRI_T).map((n) => (
+      <div><dt>Cộng dồn với n = {n}</dt><dd data-lm-dem={n}>{Number(n) === N0 ? `${chua0}/${t.soMau} (${soTK((100 * chua0) / t.soMau)}%)` : 'chưa lấy'}</dd></div>
+    ))}
+  </dl>
+  <div class="mh-panel"><p>{t.y} <a class="cite" href={`#src-${nguon}`} aria-label={`Nguồn ${nguon}`}>[{nguon}]</a></p></div>
+  <p class="mh-note">{t.loiNhac}</p>
+  <figcaption>
+    Mỗi hàng ngang là một mẫu: đoạn thẳng là khoảng tin cậy 95%, chấm giữa là trung bình của mẫu; vạch dọc là trung bình thật của tổng thể giả ({TONG_THE.tb}, độ lệch chuẩn {TONG_THE.sd}).
+    Khoảng tính bằng trung bình mẫu cộng trừ t nhân độ lệch chuẩn mẫu chia căn n, với t bằng {soTK(GIA_TRI_T[10], 3)} khi n = 10 và {soTK(GIA_TRI_T[100], 3)} khi n = 100.
+    Bảng đếm cộng dồn mọi lần bấm, tách theo cỡ mẫu. Hạt giống đổi sau mỗi lần bấm; lượt đầu lần nào mở cũng giống nhau.
+    Ý dùng khoảng tin cậy thay cho chỉ nhìn giá trị p theo Cumming <a class="cite" href={`#src-${nguon}`} aria-label={`Nguồn ${nguon}`}>[{nguon}]</a>.
+    Khi máy bạn bật chế độ giảm chuyển động, 20 khoảng hiện cùng lúc.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/lay-mau';
+</script>

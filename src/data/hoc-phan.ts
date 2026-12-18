@@ -14,19 +14,21 @@ import * as sinhHoc from './sinh-hoc/hoc-phan';
 import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
 import * as ppNghienCuu from './pp-nghien-cuu/hoc-phan';
 import { questions as cauPPNC, cards as thePPNC } from './pp-nghien-cuu/index';
+import * as thongKe from './thong-ke/hoc-phan';
+import { questions as cauTK, cards as theTK } from './thong-ke/index';
 import type { PlanBlock, Material } from './nhap-mon';
 
 export interface CauHoi { id: string; topic: string; kind: 'kt' | 'th'; q: string; options: string[]; answer: number; explain: string }
 export interface The { id: string; topic: string; front: string; back: string }
 
 export interface HocPhanTrang {
-  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu';
+  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu' | 'thong-ke';
   /** Số thứ tự hiển thị ("Học phần 1"). */
   so: number;
   hocKy: number;
   courseName: string;
   /** Tên content collection chứa bài chuyên sâu. */
-  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc' | 'ppNghienCuu';
+  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc' | 'ppNghienCuu' | 'thongKe';
   /** Tiền tố khóa tlh:bai của bài chuyên sâu ("nm" cho Học phần 1 vì lý do lịch sử; học phần sau dùng chính courseId). */
   baiPrefix: string;
   /** Mô tả trang (thẻ meta, ≤ 160 ký tự) và mô tả trang thẻ ghi nhớ. */
@@ -137,6 +139,28 @@ export const hocPhanTrang: HocPhanTrang[] = [
     questions: cauPPNC,
     cards: thePPNC,
     nguonGoc: ['S-NM-02', 'S-ND-04', 'S-PP-01', 'S-PP-03', 'S-PP-10', 'S-PP-16', 'S-PP-19', 'S-CT-02'],
+    giaDinh: true,
+  },
+  {
+    courseId: 'thong-ke',
+    so: 5,
+    hocKy: 1,
+    courseName: thongKe.courseName,
+    collection: 'thongKe',
+    baiPrefix: 'thong-ke',
+    moTa: 'Học phần 5 (3 tín chỉ, khoảng 150 giờ): thống kê để đọc hiểu: phân bố, trung bình, tương quan, mẫu, giá trị p, độ lớn hiệu ứng, nguy cơ. Sáu bài, câu hỏi.',
+    gioiThieu: 'Học phần này giúp đọc hiểu những con số trong nghiên cứu tâm lý và trong tin tức: dữ liệu và biểu đồ, trung bình và độ phân tán, tương quan và hồi quy về trung bình, mẫu và khoảng tin cậy, kiểm định giả thuyết và giá trị p, độ lớn hiệu ứng và nguy cơ. Đây là thống kê để đọc hiểu, không phải để tính tay hay dùng phần mềm; con số trong ví dụ là số giả để minh họa, trừ khi có ghi nguồn. Kèm hai hoạt động gia đình tự nguyện.',
+    doDai: '2.500 đến 4.000',
+    outcomes: thongKe.outcomes,
+    plan: thongKe.plan,
+    totalHours: thongKe.totalHours,
+    blockHours: thongKe.blockHours,
+    materials: thongKe.materials,
+    reflection: thongKe.reflection,
+    passCriteria: thongKe.passCriteria,
+    questions: cauTK,
+    cards: theTK,
+    nguonGoc: ['S-NM-02', 'S-ND-04', 'S-TK-02', 'S-TK-03', 'S-TK-05', 'S-TK-06', 'S-CT-02'],
     giaDinh: true,
   },
 ];

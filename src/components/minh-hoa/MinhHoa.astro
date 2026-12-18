@@ -4,6 +4,7 @@
 // Học phần 3: no-ron (bài 1), ban-do-nao (bài 2), truc-hpa (bài 4), nhip-ngu (bài 5).
 // Học phần 4: tin-cay-hieu-luc (bài 2), tuong-quan (bài 3), ngau-nhien (bài 4), nhieu-loi-re (bài 6).
 // Học phần 5: trung-binh-trung-vi (bài 2), ve-trung-binh (bài 3), lay-mau (bài 4), nguy-co (bài 6).
+// Học phần 6: nguy-bien (bài 2), barnum (bài 3), lan-truyen và doc-ngang (bài 4).
 import DongThoiGian from './DongThoiGian.astro';
 import ChuyenDongBieuKien from './ChuyenDongBieuKien.astro';
 import HinhNen from './HinhNen.astro';
@@ -32,6 +33,10 @@ import TrungBinhTrungVi from './TrungBinhTrungVi.astro';
 import VeTrungBinh from './VeTrungBinh.astro';
 import LayMau from './LayMau.astro';
 import NguyCo from './NguyCo.astro';
+import NguyBien from './NguyBien.astro';
+import Barnum from './Barnum.astro';
+import LanTruyen from './LanTruyen.astro';
+import DocNgang from './DocNgang.astro';
 interface Props { name: string; bai?: number }
 const { name, bai = 0 } = Astro.props;
 ---
@@ -67,3 +72,7 @@ const { name, bai = 0 } = Astro.props;
 {name === 've-trung-binh' && <VeTrungBinh />}
 {name === 'lay-mau' && <LayMau />}
 {name === 'nguy-co' && <NguyCo />}
+{name === 'nguy-bien' && <NguyBien />}
+{name === 'barnum' && <Barnum />}
+{name === 'lan-truyen' && <LanTruyen />}
+{name === 'doc-ngang' && <DocNgang />}

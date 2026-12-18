@@ -1,0 +1,41 @@
+---
+// Bài 3, Học phần 6: hiệu ứng Barnum. Chữ do tác giả viết ở src/data/tu-duy-dao-duc/barnum-mh.ts (đoạn tự viết mới,
+// không chép đoạn gốc của Forer). Ai bấm cũng nhận cùng một đoạn; trang không dùng thông tin gì về người dùng.
+// Điểm tự chấm 1–5 (nhóm radio gốc của trình duyệt, phím mũi tên dùng được) chỉ nằm trên màn hình: không localStorage,
+// không gửi đi (không có <form>, autocomplete="off" để trình duyệt không tự điền lại khi quay về trang).
+// Không có JS: đoạn mô tả hiện sẵn, phần tự chấm ẩn, "Xem điều bất ngờ" là <details> mở được. Không có chuyển động.
+import { barnumTD as t, nguonMinhHoaTD } from '../../data/minh-hoa-tu-duy-dao-duc';
+const [n1] = nguonMinhHoaTD.barnum;
+---
+<figure class="mh mh-bn" data-mh-bn>
+  <p class="mh-title">Bản mô tả tính cách "dành riêng cho bạn"</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <p class="btn-row" hidden data-chi-js><button type="button" class="btn" aria-expanded="false" aria-controls="bn-mo-ta" data-bn-nut>{t.nut}</button></p>
+  <div class="bn-mo-ta" id="bn-mo-ta" data-bn-mo-ta>
+    <p class="bn-td">{t.tieuDeMoTa}</p>
+    {t.moTa.map((c) => <p>{c}</p>)}
+  </div>
+  <div class="bn-cham" hidden data-bn-cham>
+    <fieldset class="bn-fs">
+      <legend>{t.hoiCham}</legend>
+      <div class="bn-thang">
+        {t.thang.map((ten, k) => (
+          <label class="bn-o"><input type="radio" name="bn-diem" value={k + 1} autocomplete="off" /><span class="bn-so">{k + 1}</span><span class="bn-ten">{ten}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <p class="bn-rieng">{t.riengTu}</p>
+  </div>
+  <details class="bn-tl" data-bn-tl>
+    <summary>{t.nutTietLo}</summary>
+    <p class="bn-ban" data-bn-ban hidden></p>
+    <p>{t.tietLo} <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a></p>
+  </details>
+  <figcaption>
+    Đoạn mô tả gồm {t.moTa.length} câu chung chung, do dự án tự viết mới theo tinh thần buổi trình diễn của Forer <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a>, không phải đoạn gốc.
+    Mọi người nhận cùng một đoạn, cùng thứ tự. Thang tự chấm từ 1 (không đúng) đến 5 (rất đúng); điểm không được lưu hay gửi đi.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/barnum';
+</script>

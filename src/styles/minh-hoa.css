@@ -539,3 +539,93 @@
 .vtb-nhan { margin: 0.6rem 0 0; font-weight: 600; }
 .vtb-btns { margin-top: 0.2rem; }
 .vtb-btns .btn { flex: 1 1 7rem; }
+
+/* ===== Học phần 6 ===== */
+.mh-lt .btn[aria-disabled='true'], .mh-nb .btn[aria-disabled='true'] { cursor: progress; opacity: 0.75; }
+
+/* ---- Tin đồn lan qua mạng ---- */
+.lt-svg { width: min(100%, 32rem); margin: 0 auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.lt-c { stroke: var(--border-strong); stroke-width: 1.2; stroke-opacity: 0.55; }
+.lt-c.di { stroke: var(--mh-hl); stroke-width: 3; stroke-opacity: 1; }
+.lt-vong { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.lt-cham { fill: var(--bg); }
+.lt-n.nhan .lt-vong { stroke: none; }
+.lt-n.nhan .lt-cham { fill: var(--accent); }
+.lt-n.chia .lt-vong { stroke: var(--fg); stroke-width: 2.4; stroke-dasharray: none; }
+.lt-goc { fill: var(--mh-hl); stroke: var(--fg); stroke-width: 2; }
+.lt-chu-giai { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+.lt-chu-giai li { display: flex; align-items: center; gap: 0.35rem; }
+.lt-chu-giai svg { width: 1.4em; height: 1.4em; flex: none; }
+.lt-so { font-weight: 600; }
+.lt-vong-ds { margin: 0.2rem 0 0.6rem; padding-left: 1.4rem; columns: 2 10rem; column-gap: 1.5rem; font-variant-numeric: tabular-nums; }
+.lt-tb { margin: 0 0 0.75rem; }
+.lt-ct { display: inline-flex; align-items: center; gap: 0.6rem; text-align: left; }
+.lt-ct-o { flex: none; width: 2.6rem; height: 1.5rem; border-radius: 999px; border: 2px solid var(--border-strong); background: var(--surface); position: relative; }
+.lt-ct-o::after { content: ''; position: absolute; top: 2px; left: 2px; width: 1rem; height: 1rem; border-radius: 50%; background: var(--border-strong); transition: transform 0.2s; }
+.lt-ct[aria-checked='true'] .lt-ct-o { background: var(--accent); border-color: var(--accent); }
+.lt-ct[aria-checked='true'] .lt-ct-o::after { transform: translateX(1.1rem); background: var(--surface); }
+@media (prefers-reduced-motion: reduce) {
+  .lt-ct-o::after { transition: none; }
+}
+
+/* ---- Đọc ngang ---- */
+.dn-trang { border: 2px dashed var(--border-strong); border-radius: 10px; background: var(--bg); padding: 0.6rem 0.9rem; margin: 0 0 0.9rem; }
+.dn-nhan { margin: 0 0 0.3rem; }
+.dn-ten { margin: 0; font-weight: 700; font-size: 1.1rem; line-height: 1.4; }
+.dn-kh { margin: 0 0 0.4rem; font-style: italic; color: var(--muted); }
+.dn-nd { margin: 0; padding-left: 1.2rem; }
+.dn-buoc { margin: 0 0 0.4rem; padding-left: 1.4rem; }
+.dn-buoc li { margin: 0 0 0.6rem; border-radius: 6px; }
+.dn-buoc li[hidden] { display: none; }
+.dn-buoc p { margin: 0; }
+.dn-kq { border-left: 4px solid var(--accent); padding-left: 0.6rem; margin-top: 0.2rem !important; }
+.dn-so { font-weight: 600; }
+.dn-so:empty { min-height: 0; margin: 0; }
+
+/* ---- Gọi tên ngụy biện ---- */
+.nb-d { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 0.5rem 0.9rem 0.7rem; margin: 0 0 0.75rem; }
+.nb-d[hidden] { display: none; }
+.nb-h { margin: 0 0 0.4rem; font-size: 1rem; }
+.nb-h:focus { outline-offset: 3px; }
+.nb-loi { margin: 0 0 0.5rem; padding: 0.3rem 0 0.3rem 0.8rem; border-left: 4px solid var(--border-strong); }
+.nb-loi p { margin: 0 0 0.3rem; }
+.nb-hoi { margin: 0 0 0.3rem; font-weight: 600; }
+.nb-ds { margin: 0 0 0.4rem; padding-left: 1.2rem; }
+.nb-pa { display: grid; gap: 0.5rem; margin: 0.3rem 0 0.5rem; }
+.nb-pa[hidden], .nb-ph[hidden], .nb-ds[hidden], .nb-nojs[hidden] { display: none; }
+.nb-o { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; text-align: left; font: inherit; color: var(--fg); background: var(--surface); border: 2px solid var(--border-strong); border-radius: 8px; padding: 0.4rem 0.75rem; cursor: pointer; line-height: 1.45; }
+.nb-o[aria-disabled='true'] { cursor: default; }
+.nb-o.is-right { background: var(--ok-bg); border-color: var(--ok-fg); }
+.nb-o.is-wrong { background: var(--bad-bg); border-color: var(--bad-fg); }
+.nb-dau { flex: none; width: 1.2rem; text-align: center; font-weight: 700; }
+.nb-o.is-right .nb-dau::before { content: '\2713'; }
+.nb-o.is-wrong .nb-dau::before { content: '\2717'; }
+.nb-tag { font-weight: 600; }
+.nb-ph { border-top: 1px dashed var(--border-strong); padding-top: 0.4rem; }
+.nb-ph p { margin: 0 0 0.3rem; }
+.nb-kq { font-weight: 700; }
+.nb-nojs summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); font-weight: 600; }
+.nb-so { font-weight: 600; }
+
+/* ---- Hiệu ứng Barnum ---- */
+.bn-mo-ta { border: 2px solid var(--border-strong); border-radius: 10px; background: var(--bg); padding: 0.5rem 0.9rem; margin: 0.4rem 0 0.75rem; }
+.bn-mo-ta[hidden], .bn-cham[hidden], .bn-tl[hidden], .bn-ban[hidden] { display: none; }
+.bn-mo-ta p { margin: 0 0 0.45rem; }
+.bn-td { font-weight: 700; }
+.bn-fs { border: 0; margin: 0; padding: 0; min-width: 0; }
+.bn-fs legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+.bn-thang { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.4rem; }
+.bn-o { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 0.3rem 0.4rem; border: 2px solid var(--border-strong); border-radius: 8px; background: var(--surface); cursor: pointer; text-align: center; line-height: 1.3; }
+.bn-o input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.bn-so { font-weight: 700; font-size: 1.1rem; }
+.bn-ten { font-size: 0.85rem; }
+.bn-o:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--btn-fg); }
+.bn-o:has(input:checked) .bn-so::after { content: ' \2713'; }
+.bn-o:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bn-rieng { font-size: 0.9rem; color: var(--muted); margin: 0.4rem 0 0.6rem; }
+.bn-tl { border: 2px solid var(--badge-border); border-radius: 10px; background: var(--badge-bg); color: var(--badge-fg); padding: 0 0.9rem; margin: 0 0 0.5rem; }
+.bn-tl summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.bn-tl[open] { padding-bottom: 0.6rem; }
+.bn-tl p { margin: 0 0 0.4rem; }
+.bn-tl a { color: inherit; }
+.bn-ban { font-weight: 600; }

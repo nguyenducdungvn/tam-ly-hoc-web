@@ -16,19 +16,21 @@ import * as ppNghienCuu from './pp-nghien-cuu/hoc-phan';
 import { questions as cauPPNC, cards as thePPNC } from './pp-nghien-cuu/index';
 import * as thongKe from './thong-ke/hoc-phan';
 import { questions as cauTK, cards as theTK } from './thong-ke/index';
+import * as tuDuyDaoDuc from './tu-duy-dao-duc/hoc-phan';
+import { questions as cauTD, cards as theTD } from './tu-duy-dao-duc/index';
 import type { PlanBlock, Material } from './nhap-mon';
 
 export interface CauHoi { id: string; topic: string; kind: 'kt' | 'th'; q: string; options: string[]; answer: number; explain: string }
 export interface The { id: string; topic: string; front: string; back: string }
 
 export interface HocPhanTrang {
-  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu' | 'thong-ke';
+  courseId: 'nhap-mon' | 'phat-trien' | 'sinh-hoc' | 'pp-nghien-cuu' | 'thong-ke' | 'tu-duy-dao-duc';
   /** Số thứ tự hiển thị ("Học phần 1"). */
   so: number;
   hocKy: number;
   courseName: string;
   /** Tên content collection chứa bài chuyên sâu. */
-  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc' | 'ppNghienCuu' | 'thongKe';
+  collection: 'nhapMon' | 'phatTrien' | 'sinhHoc' | 'ppNghienCuu' | 'thongKe' | 'tuDuyDaoDuc';
   /** Tiền tố khóa tlh:bai của bài chuyên sâu ("nm" cho Học phần 1 vì lý do lịch sử; học phần sau dùng chính courseId). */
   baiPrefix: string;
   /** Mô tả trang (thẻ meta, ≤ 160 ký tự) và mô tả trang thẻ ghi nhớ. */
@@ -161,6 +163,28 @@ export const hocPhanTrang: HocPhanTrang[] = [
     questions: cauTK,
     cards: theTK,
     nguonGoc: ['S-NM-02', 'S-ND-04', 'S-TK-02', 'S-TK-03', 'S-TK-05', 'S-TK-06', 'S-CT-02'],
+    giaDinh: true,
+  },
+  {
+    courseId: 'tu-duy-dao-duc',
+    so: 6,
+    hocKy: 1,
+    courseName: tuDuyDaoDuc.courseName,
+    collection: 'tuDuyDaoDuc',
+    baiPrefix: 'tu-duy-dao-duc',
+    moTa: 'Học phần 6 (3 tín chỉ, khoảng 150 giờ): tư duy phản biện, ngụy biện, giả khoa học, tin sai trên mạng, đạo đức nghề tâm lý và công nghệ. Sáu bài, câu hỏi.',
+    gioiThieu: 'Học phần này luyện cách đánh giá lý lẽ và bằng chứng trước khi tin hay chia sẻ: vì sao tư duy phản biện khó, lập luận và ngụy biện, khoa học và giả khoa học về tâm lý, tin sai lệch trên mạng xã hội, đạo đức nghề tâm lý, và đạo đức khi dùng hiểu biết tâm lý trong đời sống và công nghệ. Tư duy phản biện dùng cho chính mình trước, không phải để bắt lỗi người khác; mọi ví dụ ngụy biện và tin sai đều hư cấu. Đây là học phần cuối của học kỳ 1. Kèm hai hoạt động gia đình tự nguyện.',
+    doDai: '2.500 đến 4.000',
+    outcomes: tuDuyDaoDuc.outcomes,
+    plan: tuDuyDaoDuc.plan,
+    totalHours: tuDuyDaoDuc.totalHours,
+    blockHours: tuDuyDaoDuc.blockHours,
+    materials: tuDuyDaoDuc.materials,
+    reflection: tuDuyDaoDuc.reflection,
+    passCriteria: tuDuyDaoDuc.passCriteria,
+    questions: cauTD,
+    cards: theTD,
+    nguonGoc: ['S-NM-02', 'S-ND-04', 'S-TD-01', 'S-TD-02', 'S-TD-06', 'S-TD-14', 'S-PP-12', 'S-CT-02'],
     giaDinh: true,
   },
 ];

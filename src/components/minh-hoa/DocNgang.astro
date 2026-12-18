@@ -1,0 +1,38 @@
+---
+// Bài 4, Học phần 6: đọc ngang. Một trang web hư cấu (khung HTML, không phải ảnh) và các bước rời trang để kiểm tra.
+// Không có JS: mọi bước và kết quả hiện đầy đủ. Có JS: chỉ hiện các bước đã làm; nút "Làm bước tiếp theo" hiện bước kế
+// cùng kết quả, rồi đưa tiêu điểm vào bước vừa hiện (đọc được bằng trình đọc màn hình); hết bước thì nút thành "Làm lại từ đầu".
+// Chữ do tác giả viết ở src/data/tu-duy-dao-duc/doc-ngang-mh.ts. Không có chuyển động.
+import { docNgangTD as t, nguonMinhHoaTD } from '../../data/minh-hoa-tu-duy-dao-duc';
+const [n1] = nguonMinhHoaTD['doc-ngang'];
+const tong = t.buoc.length;
+---
+<figure class="mh mh-dn" data-mh-dn data-tong={tong} data-nut={t.nut} data-nut-lai={t.nutLai}>
+  <p class="mh-title">Đọc ngang: rời trang để xem ai đứng sau</p>
+  <p class="mh-warn"><strong>Mọi thứ trong khung đều hư cấu:</strong> tên viện, con số, kết quả tìm kiếm. Không có tổ chức hay nghiên cứu nào có thật.</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <div class="dn-trang">
+    <p class="dn-nhan"><span class="badge">{t.nhanTrang}</span></p>
+    <p class="dn-ten">{t.trang.ten}</p>
+    <p class="dn-kh">{t.trang.khauHieu}</p>
+    <ul class="dn-nd">{t.trang.noiDung.map((d) => <li>{d}</li>)}</ul>
+  </div>
+  <ol class="dn-buoc">
+    {t.buoc.map((b, i) => (
+      <li data-dn-b={i} tabindex="-1">
+        <p class="dn-viec"><strong>Bước {i + 1}.</strong> {b.buoc}</p>
+        <p class="dn-kq"><strong>Kết quả:</strong> {b.ketQua}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="btn-row" hidden data-chi-js><button type="button" class="btn" data-dn-nut>{t.nut} (1/{tong})</button></p>
+  <p class="dn-so" role="status" data-dn-so></p>
+  <div class="mh-panel"><p>{t.y} <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a></p></div>
+  <figcaption>
+    Khung trên là một trang web hư cấu, viết bằng chữ thường (không phải ảnh chụp). Danh sách đánh số là {tong} bước rời trang để kiểm tra và kết quả (hư cấu) của từng bước.
+    Ý "đọc ngang" của người kiểm chứng chuyên nghiệp theo Wineburg và McGrew <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a>; các bước cụ thể ở đây là gợi ý của bài, không phải quy trình trong nghiên cứu đó.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/doc-ngang';
+</script>

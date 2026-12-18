@@ -14,10 +14,11 @@ import { nguonMinhHoaPT } from '../../../data/minh-hoa-phat-trien';
 import { nguonMinhHoaSH } from '../../../data/minh-hoa-sinh-hoc';
 import { nguonMinhHoaPP } from '../../../data/minh-hoa-pp-nghien-cuu';
 import { nguonMinhHoaTK } from '../../../data/minh-hoa-thong-ke';
+import { nguonMinhHoaTD } from '../../../data/minh-hoa-tu-duy-dao-duc';
 import '../../../styles/hoc-phan.css';
 import '../../../styles/minh-hoa.css';
 
-type Bai = CollectionEntry<'nhapMon'> | CollectionEntry<'phatTrien'> | CollectionEntry<'sinhHoc'> | CollectionEntry<'ppNghienCuu'> | CollectionEntry<'thongKe'>;
+type Bai = CollectionEntry<'nhapMon'> | CollectionEntry<'phatTrien'> | CollectionEntry<'sinhHoc'> | CollectionEntry<'ppNghienCuu'> | CollectionEntry<'thongKe'> | CollectionEntry<'tuDuyDaoDuc'>;
 export async function getStaticPaths() {
   const out = [];
   for (const cfg of hocPhanTrang) {
@@ -35,7 +36,7 @@ const toc: [string, string][] = headings.filter((h) => h.depth === 2).map((h) =>
 toc.push(['dieu-can-nho', 'Điều cần nhớ'], ['nguon', 'Nguồn']);
 const pho = (await getCollection('phoThong')).filter((p) => p.data.hocSauHon === e.id && (p.data.hocPhan ?? 'nhap-mon') === courseId);
 // Nguồn của bài cộng nguồn mà các minh họa trong bài dẫn (nếu bài chưa liệt kê).
-const nguonMinhHoa: Record<string, string[]> = { ...nguonMinhHoaPT, ...nguonMinhHoaSH, ...nguonMinhHoaPP, ...nguonMinhHoaTK };
+const nguonMinhHoa: Record<string, string[]> = { ...nguonMinhHoaPT, ...nguonMinhHoaSH, ...nguonMinhHoaPP, ...nguonMinhHoaTK, ...nguonMinhHoaTD };
 const mhCodes = parts.flatMap((p) => (p.mh ? (nguonMinhHoa[p.mh] ?? []) : []));
 const codes = [...new Set([...e.data.sources, ...mhCodes])];
 const base = `/hoc-phan/${courseId}/`;

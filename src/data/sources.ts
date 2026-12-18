@@ -1,5 +1,5 @@
 // Nguồn dùng trên các trang giới thiệu. Bản đầy đủ (kèm mức chắc chắn và ghi chú) nằm ở docs/SOURCES.md; hai nơi phải khớp nhau.
-// Mức kiểm chứng (field level): "doi" = agent chủ đã đối chiếu 08/12/2026, mã S-PD, S-SH, S-PP và S-TK ngày 18/12/2026 (Crossref/trang gốc); "kinh-dien" = tài liệu kinh điển chưa đối chiếu bản gốc; "tb" = còn cần kiểm một phần.
+// Mức kiểm chứng (field level): "doi" = agent chủ đã đối chiếu 08/12/2026, mã S-PD, S-SH, S-PP, S-TK và S-TD ngày 18/12/2026 (Crossref/trang gốc); "kinh-dien" = tài liệu kinh điển chưa đối chiếu bản gốc; "tb" = còn cần kiểm một phần.
 export interface Source {
   code: string;
   cite: string;
@@ -168,6 +168,27 @@ const list: Source[] = [
   { code: 'S-TK-14', cite: 'Tversky, A., & Kahneman, D. (1971). Belief in the law of small numbers. Psychological Bulletin, 76(2), 105–110.', url: 'https://doi.org/10.1037/h0031322', level: 'doi' },
   { code: 'S-TK-15', cite: 'Gelman, A., & Stern, H. (2006). The difference between "significant" and "not significant" is not itself statistically significant. The American Statistician, 60(4), 328–331.', url: 'https://doi.org/10.1198/000313006X152649', level: 'doi' },
   { code: 'S-TK-16', cite: 'Matejka, J., & Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. Proceedings of CHI 2017, 1290–1294.', url: 'https://doi.org/10.1145/3025453.3025912', level: 'doi' },
+  // Học phần 6 (agent chủ xác minh 18/12/2026; khớp docs/SOURCES.md mục Học phần 6).
+  { code: 'S-TD-01', cite: 'Pronin, E., Lin, D. Y., & Ross, L. (2002). The bias blind spot: Perceptions of bias in self versus others. Personality and Social Psychology Bulletin, 28(3), 369–381.', url: 'https://doi.org/10.1177/0146167202286008', level: 'doi' },
+  { code: 'S-TD-02', cite: 'Kunda, Z. (1990). The case for motivated reasoning. Psychological Bulletin, 108(3), 480–498.', url: 'https://doi.org/10.1037/0033-2909.108.3.480', level: 'doi' },
+  { code: 'S-TD-03', cite: 'Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123. Đã đối chiếu thông tin thư mục; chi tiết số liệu cần kiểm thêm.', url: 'https://doi.org/10.1037/h0059240', level: 'doi' },
+  { code: 'S-TD-04', cite: 'Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. Psychological Science in the Public Interest, 9(3), 105–119.', url: 'https://doi.org/10.1111/j.1539-6053.2009.01038.x', level: 'doi' },
+  { code: 'S-TD-05', cite: 'Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221.', url: 'https://doi.org/10.1037/1065-9293.57.3.210', level: 'doi' },
+  { code: 'S-TD-06', cite: 'Vosoughi, S., Roy, D., & Aral, S. (2018). The spread of true and false news online. Science, 359(6380), 1146–1151. Dữ liệu Twitter giai đoạn 2006–2017.', url: 'https://doi.org/10.1126/science.aap9559', level: 'doi' },
+  { code: 'S-TD-07', cite: 'Roozenbeek, J., van der Linden, S., Goldberg, B., Rathje, S., & Lewandowsky, S. (2022). Psychological inoculation improves resilience against misinformation on social media. Science Advances, 8(34), eabo6254.', url: 'https://doi.org/10.1126/sciadv.abo6254', level: 'doi' },
+  { code: 'S-TD-08', cite: 'Pennycook, G., Epstein, Z., Mosleh, M., Arechar, A. A., Eckles, D., & Rand, D. G. (2021). Shifting attention to accuracy can reduce misinformation online. Nature, 592(7855), 590–595.', url: 'https://doi.org/10.1038/s41586-021-03344-2', level: 'doi' },
+  { code: 'S-TD-09', cite: 'Hasher, L., Goldstein, D., & Toppino, T. (1977). Frequency and the conference of referential validity. Journal of Verbal Learning and Verbal Behavior, 16(1), 107–112.', url: 'https://doi.org/10.1016/S0022-5371(77)80012-1', level: 'doi' },
+  { code: 'S-TD-10', cite: 'Wineburg, S., & McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. Teachers College Record, 121(11), 1–40.', url: 'https://doi.org/10.1177/016146811912101102', level: 'doi' },
+  { code: 'S-TD-11', cite: 'National Research Council (2003). The Polygraph and Lie Detection. National Academies Press. Đã đối chiếu thông tin thư mục; kết luận chi tiết cần kiểm thêm.', url: 'https://doi.org/10.17226/10420', level: 'doi' },
+  { code: 'S-TD-12', cite: 'Mathur, A., Acar, G., Friedman, M. J., et al. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), 1–32.', url: 'https://doi.org/10.1145/3359183', level: 'doi' },
+  { code: 'S-TD-13', cite: 'Leary, M. R., Diebels, K. J., Davisson, E. K., et al. (2017). Cognitive and interpersonal features of intellectual humility. Personality and Social Psychology Bulletin, 43(6), 793–813.', url: 'https://doi.org/10.1177/0146167217697695', level: 'doi' },
+  { code: 'S-TD-14', cite: 'Lewandowsky, S., Ecker, U. K. H., Seifert, C. M., Schwarz, N., & Cook, J. (2012). Misinformation and its correction: Continued influence and successful debiasing. Psychological Science in the Public Interest, 13(3), 106–131.', url: 'https://doi.org/10.1177/1529100612451018', level: 'doi' },
+  { code: 'S-TD-15', cite: 'American Psychological Association (11/2025). Health advisory: Use of generative AI chatbots and wellness applications for mental health.', url: 'https://apa.org/topics/artificial-intelligence-machine-learning/health-advisory-chatbots-wellness-apps', level: 'doi' },
+  { code: 'S-TD-16', cite: 'Tổ chức Y tế Thế giới (WHO) (28/06/2021). Ethics and governance of artificial intelligence for health (báo cáo và sáu nguyên tắc hướng dẫn).', url: 'https://who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use', level: 'doi' },
+  { code: 'S-TD-17', cite: 'Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux. Sách phổ thông của nhà khoa học.', level: 'tb' },
+  { code: 'S-TD-18', cite: 'Sagan, C. (1995). The Demon-Haunted World: Science as a Candle in the Dark. Random House. Sách phổ thông.', level: 'tb' },
+  { code: 'S-TD-19', cite: 'Lilienfeld, S. O., Lynn, S. J., Ruscio, J., & Beyerstein, B. L. (2010). 50 Great Myths of Popular Psychology. Wiley-Blackwell.', level: 'tb' },
+  { code: 'S-TD-20', cite: 'Thaler, R. H., & Sunstein, C. R. (2008). Nudge: Improving Decisions About Health, Wealth, and Happiness. Yale University Press.', level: 'tb' },
 ];
 
 export const sources: Record<string, Source> = Object.fromEntries(list.map((s) => [s.code, s]));

@@ -1,0 +1,69 @@
+---
+// Bài 4, Học phần 6: một tin đồn hư cấu lan qua mạng 60 người giả (mô hình đơn giản, src/lib/lan-truyen-mo-phong.ts).
+// Lúc build vẽ lượt đầu (hạt cố định, công tắc tắt) và tính trung bình qua nhiều lần chạy cho cả hai trường hợp (ghi dưới hình).
+// Công tắc (role="switch", aria-checked) chạy lại cùng hạt giống với xác suất chia sẻ thấp hơn, để so sánh công bằng;
+// "Chạy lại" đổi hạt giống. Khi không bật giảm chuyển động, tin hiện theo từng vòng; lúc đó hai nút dùng cờ busy + aria-disabled
+// (không dùng disabled, giữ tiêu điểm). Trạng thái người không chỉ dựa vào màu: chưa nhận = vòng rỗng nét đứt; đã nhận
+// nhưng không chia sẻ = chấm đặc; đã nhận và chia sẻ tiếp = chấm đặc có vòng ngoài; người khởi đầu = hình thoi.
+import { lanTruyenTD as t, nguonMinhHoaTD } from '../../data/minh-hoa-tu-duy-dao-duc';
+import { taoMang, lanTruyen, trungBinhNhan, nguoiGiua, XAC_SUAT, SO_NGUOI, KHUNG } from '../../lib/lan-truyen-mo-phong';
+
+const m = taoMang(t.hatMang);
+const goc = nguoiGiua(m);
+const kq = lanTruyen(m, t.hatChay, XAC_SUAT.thuong, goc);
+const tong = kq.congDon[kq.congDon.length - 1];
+const soChia = kq.chiaSe.filter(Boolean).length;
+const tbThuong = Math.round(trungBinhNhan(m, XAC_SUAT.thuong, t.soLanTB, goc));
+const tbKiem = Math.round(trungBinhNhan(m, XAC_SUAT.kiemTra, t.soLanTB, goc));
+const pct = (p: number) => `${Math.round(p * 100)}%`;
+const lop = (i: number) => (kq.vong[i] < 0 ? 'lt-n' : kq.chiaSe[i] ? 'lt-n nhan chia' : 'lt-n nhan');
+const di = (a: number, b: number) => (kq.vong[a] >= 0 && kq.vong[b] >= 0 && ((kq.chiaSe[a] && kq.vong[b] === kq.vong[a] + 1) || (kq.chiaSe[b] && kq.vong[a] === kq.vong[b] + 1)));
+const ketThuc = `Kết thúc sau ${kq.congDon.length - 1} vòng: ${tong} trên ${SO_NGUOI} người đã nhận tin, ${soChia} người chia sẻ tiếp.`;
+const [n1, n2] = nguonMinhHoaTD['lan-truyen'];
+const thoi = (x: number, y: number) => `M${x} ${y - 10} L${x + 10} ${y} L${x} ${y + 10} L${x - 10} ${y} Z`;
+---
+<figure class="mh mh-lt" data-mh-lt data-hat-mang={t.hatMang} data-hat={t.hatChay} data-goc={goc}>
+  <p class="mh-title">Một tin đồn lan qua mạng người quen</p>
+  <p class="mh-warn"><strong>Mô hình giả, không phải số liệu thật.</strong> Mạng 60 người và tin đồn đều do máy tạo để minh họa.</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <svg class="lt-svg" viewBox={`0 0 ${KHUNG.rong} ${KHUNG.cao}`} aria-hidden="true" focusable="false">
+    {m.canh.map(([a, b]) => (
+      <line class={di(a, b) ? 'lt-c di' : 'lt-c'} data-c={`${a}-${b}`} x1={m.x[a]} y1={m.y[a]} x2={m.x[b]} y2={m.y[b]} />
+    ))}
+    {m.x.map((x, i) => (
+      i === goc
+        ? <path class="lt-goc" d={thoi(x, m.y[i])} />
+        : <g class={lop(i)} data-n={i}><circle class="lt-vong" cx={x} cy={m.y[i]} r="10" /><circle class="lt-cham" cx={x} cy={m.y[i]} r="6.5" /></g>
+    ))}
+  </svg>
+  <ul class="lt-chu-giai">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lt-goc" d={thoi(12, 12)} /></svg> Người tung tin</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><g class="lt-n"><circle class="lt-vong" cx="12" cy="12" r="10" /><circle class="lt-cham" cx="12" cy="12" r="6.5" /></g></svg> Chưa nhận tin (vòng nét đứt)</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><g class="lt-n nhan"><circle class="lt-vong" cx="12" cy="12" r="10" /><circle class="lt-cham" cx="12" cy="12" r="6.5" /></g></svg> Đã nhận, không chia sẻ (chấm đặc)</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><g class="lt-n nhan chia"><circle class="lt-vong" cx="12" cy="12" r="10" /><circle class="lt-cham" cx="12" cy="12" r="6.5" /></g></svg> Đã nhận và chia sẻ tiếp (chấm đặc, vòng ngoài)</li>
+  </ul>
+  <div hidden data-chi-js>
+    <p class="btn-row">
+      <button type="button" class="btn secondary lt-ct" role="switch" aria-checked="false" data-lt-ct>
+        <span class="lt-ct-o" aria-hidden="true"></span>{t.congTac}
+      </button>
+    </p>
+    <p class="btn-row"><button type="button" class="btn" data-lt-nut>{t.nut}</button></p>
+  </div>
+  <p class="lt-so" role="status" data-lt-so>Lượt 1 (công tắc tắt). {ketThuc}</p>
+  <ol class="lt-vong-ds" data-lt-ds aria-label="Số người đã nhận tin sau mỗi vòng">
+    {kq.congDon.slice(1).map((s, v) => <li>Sau vòng {v + 1}: {s} người</li>)}
+  </ol>
+  <p class="lt-tb">Chạy mô hình này {t.soLanTB.toLocaleString('vi-VN')} lần: trung bình khoảng <strong>{tbThuong}</strong> trên {SO_NGUOI} người nhận tin khi công tắc tắt, và khoảng <strong>{tbKiem}</strong> người khi công tắc bật.</p>
+  <div class="mh-panel"><p>{t.y} <a class="cite" href={`#src-${n2}`} aria-label={`Nguồn ${n2}`}>[{n2}]</a></p></div>
+  <p class="mh-note">{t.loiNhac}</p>
+  <figcaption>
+    Mô hình: mỗi người mới nhận tin quyết định một lần có chia sẻ tiếp hay không, với xác suất {pct(XAC_SUAT.thuong)} khi công tắc tắt và {pct(XAC_SUAT.kiemTra)} khi công tắc bật; ai chia sẻ thì gửi tin cho mọi người quen ở vòng sau.
+    Hai con số {pct(XAC_SUAT.thuong)} và {pct(XAC_SUAT.kiemTra)} là số tự đặt để minh họa, không lấy từ nghiên cứu nào.
+    Bật hay tắt công tắc sẽ chạy lại với cùng hạt giống để so sánh; "{t.nut}" đổi hạt giống nên mỗi lần một khác. Khi máy bạn bật chế độ giảm chuyển động, kết quả hiện ngay, không theo từng vòng.
+    Bối cảnh: trên Twitter giai đoạn 2006–2017, tin sai lan xa, nhanh và rộng hơn tin đúng theo Vosoughi và cộng sự <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a>; mô hình ở đây không mô phỏng nghiên cứu đó.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/lan-truyen';
+</script>

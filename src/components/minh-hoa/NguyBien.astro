@@ -1,0 +1,59 @@
+---
+// Bài 2, Học phần 6: gọi tên ngụy biện trong 8 đoạn hội thoại hư cấu (chữ do tác giả viết ở src/data/tu-duy-dao-duc/nguy-bien-mh.ts).
+// Thứ tự phương án được xáo lúc build bằng bộ số giả ngẫu nhiên có hạt (cố định), để đáp án không luôn ở cùng chỗ.
+// Không có JS: mọi đoạn hiện liền nhau, phương án là danh sách chữ, đáp án và giải thích nằm trong <details>.
+// Có JS: mỗi lần một đoạn; bấm phương án thì hiện phản hồi bằng CHỮ ("Đúng", "Bạn chọn, chưa đúng", "Đáp án đúng") và dấu ✓/✗,
+// không chỉ dựa vào màu; phương án đã trả lời giữ tiêu điểm được (aria-disabled, không dùng disabled). Điểm không được lưu.
+import { nguyBienTD as t, nguonMinhHoaTD } from '../../data/minh-hoa-tu-duy-dao-duc';
+import { taoNgauNhien } from '../../lib/gia-ngau-nhien';
+
+const { rand } = taoNgauNhien(t.hatXao);
+const xao = <T,>(a: T[]) => {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+const ds = t.doan.map((d) => ({ ...d, pa: xao(d.luaChon), loi: d.doan.split('\n') }));
+const tong = ds.length;
+const [n1, n2] = nguonMinhHoaTD['nguy-bien'];
+const chu = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+<figure class="mh mh-nb" data-mh-nb data-tong={tong}>
+  <p class="mh-title">Gọi tên ngụy biện</p>
+  <p class="mh-warn"><strong>Mọi đoạn hội thoại đều hư cấu.</strong> Tên người là nhân vật tưởng tượng; điểm của bạn không được lưu.</p>
+  <p class="mh-lead">{t.moDau}</p>
+  <p class="nb-so" role="status" data-nb-so></p>
+  {ds.map((d, i) => (
+    <section class="nb-d" data-nb-d={i} data-dung={d.pa.indexOf(d.dapAn)} aria-labelledby={`nb-h-${d.id}`}>
+      <h3 class="nb-h" id={`nb-h-${d.id}`} tabindex="-1">Đoạn {i + 1} trên {tong}</h3>
+      <blockquote class="nb-loi">{d.loi.map((l) => <p>{l}</p>)}</blockquote>
+      <p class="nb-hoi" id={`nb-q-${d.id}`}>{t.hoi}</p>
+      <ul class="nb-ds" data-chi-nojs>{d.pa.map((p) => <li>{chu(p)}</li>)}</ul>
+      <div class="nb-pa" role="group" aria-labelledby={`nb-q-${d.id}`} hidden data-chi-js>
+        {d.pa.map((p, k) => (
+          <button type="button" class="nb-o" data-k={k}><span class="nb-dau" aria-hidden="true"></span><span>{chu(p)}</span><span class="nb-tag" data-tag></span></button>
+        ))}
+      </div>
+      <div class="nb-ph" data-nb-ph hidden>
+        <p class="nb-kq" data-nb-kq></p>
+        <p>{d.giaiThich}</p>
+      </div>
+      <details class="nb-nojs" data-chi-nojs>
+        <summary>{t.xemDapAn}</summary>
+        <p><strong>Đáp án: {d.dapAn}.</strong> {d.giaiThich}</p>
+      </details>
+    </section>
+  ))}
+  <p class="btn-row" hidden data-chi-js><button type="button" class="btn" data-nb-tiep>{t.nutTiep} →</button></p>
+  <div class="mh-panel"><p>Tên các ngụy biện theo cách các sách về tư duy phản biện và ngộ nhận tâm lý thường trình bày <a class="cite" href={`#src-${n1}`} aria-label={`Nguồn ${n1}`}>[{n1}]</a> <a class="cite" href={`#src-${n2}`} aria-label={`Nguồn ${n2}`}>[{n2}]</a>. Một đoạn hội thoại thật thường có nhiều lỗi đan xen; ở đây mỗi đoạn được viết để có một lỗi chính.</p></div>
+  <figcaption>
+    {tong} đoạn hội thoại hư cấu, mỗi đoạn kèm bốn tên ngụy biện để chọn; thứ tự phương án được xáo cố định cho mọi người.
+    Chọn xong, phản hồi hiện bằng chữ (Đúng, hoặc Chưa đúng kèm đáp án đúng) và lời giải thích. Bạn có thể làm lại từ đầu; kết quả chỉ nằm trên màn hình, không lưu và không gửi đi.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/nguy-bien';
+</script>

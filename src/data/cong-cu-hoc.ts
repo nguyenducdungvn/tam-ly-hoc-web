@@ -10,6 +10,7 @@ import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/i
 import { questions as cauSinhHoc, cards as theSinhHoc } from './sinh-hoc/index';
 import { questions as cauPPNC, cards as thePPNC } from './pp-nghien-cuu/index';
 import { questions as cauTK, cards as theTK } from './thong-ke/index';
+import { questions as cauTD, cards as theTD } from './tu-duy-dao-duc/index';
 
 export interface HocPhanCongCu {
   /** courseId trong src/data/curriculum.ts. */
@@ -78,5 +79,15 @@ export const hocPhanCoCongCu: HocPhanCongCu[] = [
     collection: 'thongKe',
     cardIds: theTK.map((c) => c.id),
     questionIds: cauTK.map((q) => q.id),
+  },
+  {
+    courseId: 'tu-duy-dao-duc',
+    ten: 'Học phần 6: Tư duy phản biện và đạo đức trong tâm lý học',
+    url: '/hoc-phan/tu-duy-dao-duc/',
+    theUrl: '/hoc-phan/tu-duy-dao-duc/the-ghi-nho/',
+    baiPrefix: 'tu-duy-dao-duc',
+    collection: 'tuDuyDaoDuc',
+    cardIds: theTD.map((c) => c.id),
+    questionIds: cauTD.map((q) => q.id),
   },
 ];

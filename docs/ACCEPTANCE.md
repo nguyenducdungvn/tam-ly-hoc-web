@@ -175,6 +175,23 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 
 ---
 
+## L. Diễn đàn khóa bằng email (Hạng mục 6, 18/12/2026)
+
+Dùng cùng A11, A12, E1, E5, E7 (phần diễn đàn), F1–F3, F7, D7.
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| L1 | B | API /api/dien-dan/* từ chối (401/403) mọi request không có JWT Access hợp lệ: thiếu header, sai chữ ký, sai aud, sai iss, hết hạn, nbf tương lai, kid lạ; thiếu cấu hình → 503, không bao giờ cho qua | Test đơn vị với khóa RSA tự tạo, đọc mã |
+| L2 | B | Người dùng hợp lệ: tạo chủ đề, trả lời, sửa/xóa bài của mình; không sửa/xóa được bài người khác (403); email trong ADMIN_EMAILS xóa được mọi bài | Test tích hợp (wrangler dev hoặc gọi trực tiếp hàm xử lý) với 2–3 email giả |
+| L3 | B | Không lộ email người khác trong bất kỳ phản hồi API hay HTML nào; nội dung hiển thị dạng chữ thuần (thử chèn `<script>`, `<img onerror>`) | Test, xem DOM |
+| L4 | B | Giới hạn độ dài, giới hạn nhịp viết, chỉ nhận JSON, kiểm Origin cho request ghi, body quá lớn bị từ chối | Test |
+| L5 | B | /dien-dan/ noindex, không trong sitemap, robots.txt có Disallow: /dien-dan/, không bị service worker lưu, không vào Pagefind; có lời nhắc E5 ở ô viết | grep dist, đọc sw.js |
+| L6 | B | Trang hiện đúng trạng thái: chưa cấu hình ("chưa mở"), lỗi mạng, chưa đặt biệt danh; dùng được ở 360px, bàn phím, tương phản AA | Playwright với API giả |
+| L7 | B | docs/HUONG-DAN-DEPLOY.md có phần bật Access từng bước bằng tiếng Việt, gồm thử email được phép và không được phép, thêm/bớt người; wrangler.jsonc có keep_vars; không ghi email, team name, AUD thật vào repo | Đọc |
+| L8 | B | Bộ đếm và mọi trang cũ không hồi quy; build, astro check, npm test, check-seo, check:worker đều sạch | Chạy |
+
+---
+
 ## Mẫu báo cáo của reviewer
 
 ```

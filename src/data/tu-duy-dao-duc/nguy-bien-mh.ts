@@ -8,24 +8,24 @@
 export const doanNguyBien: { id: string; doan: string; dapAn: string; luaChon: string[]; giaiThich: string }[] = [
   {
     id: 'nb-01',
-    doan: 'Thu: "Em nghĩ tổ mình nên đổi giờ họp sang buổi sáng, chiều ai cũng mệt."\nKhánh: "Em mới vào công ty được ba tháng thì đã hiểu gì về nhịp làm việc ở đây mà đòi đổi."',
+    doan: 'Chị G.: "Em nghĩ tổ mình nên đổi giờ họp sang buổi sáng, chiều ai cũng mệt."\nAnh L.: "Em mới vào công ty được ba tháng thì đã hiểu gì về nhịp làm việc ở đây mà đòi đổi."',
     dapAn: 'công kích cá nhân',
     luaChon: ['công kích cá nhân', 'người rơm', 'dựa vào số đông', 'lựa chọn sai'],
-    giaiThich: 'Khánh không bàn về đề xuất (họp buổi sáng có tốt hơn không) mà nhắm vào người nói (mới vào công ty). Thời gian làm việc có thể là thông tin, nhưng không thay được việc xem lý do "chiều ai cũng mệt" có đúng không.',
+    giaiThich: 'Anh L. không bàn về đề xuất (họp buổi sáng có tốt hơn không) mà nhắm vào người nói (mới vào công ty). Thời gian làm việc có thể là thông tin, nhưng không thay được việc xem lý do "chiều ai cũng mệt" có đúng không.',
   },
   {
     id: 'nb-02',
-    doan: 'Liên: "Cuối tuần anh bớt chút thời gian xem điện thoại để chơi với con được không?"\nHưng: "Tức là em muốn anh vứt điện thoại đi, không liên lạc với ai, mất việc luôn chứ gì?"',
+    doan: 'Khánh: "Cuối tuần anh bớt chút thời gian xem điện thoại để chơi với con được không?"\nHưng: "Tức là em muốn anh vứt điện thoại đi, không liên lạc với ai nữa chứ gì?"',
     dapAn: 'người rơm',
     luaChon: ['dốc trượt', 'người rơm', 'công kích cá nhân', 'khái quát vội'],
-    giaiThich: 'Liên chỉ đề nghị bớt một chút thời gian; Hưng biến nó thành "vứt điện thoại đi" rồi phản đối phiên bản cực đoan ấy. Đây là người rơm. Câu này có dáng dốc trượt ("mất việc luôn"), nhưng lỗi chính là bóp méo ý của Liên.',
+    giaiThich: 'Khánh chỉ đề nghị bớt một chút thời gian; Hưng biến nó thành "vứt điện thoại đi" rồi phản đối phiên bản cực đoan ấy. Đây là người rơm: bóp méo ý của người kia rồi bác bỏ phiên bản đã bị bóp méo.',
   },
   {
     id: 'nb-03',
-    doan: 'Khánh: "Một ca sĩ có hàng triệu người theo dõi vừa nói trẻ con không cần ăn sáng, nhịn cho quen là khỏe. Người nổi tiếng như thế chắc phải tìm hiểu kỹ rồi."',
+    doan: 'Khánh: "Một ca sĩ nổi tiếng vừa nói trẻ con không cần ăn sáng, nhịn cho quen là khỏe. Người nổi tiếng như thế chắc phải tìm hiểu kỹ rồi."',
     dapAn: 'dựa dẫm thẩm quyền',
     luaChon: ['dựa vào số đông', 'sau đó nên do đó', 'dựa dẫm thẩm quyền', 'khái quát vội'],
-    giaiThich: 'Danh tiếng của ca sĩ không làm người ấy thành chuyên gia dinh dưỡng. Coi một điều là đúng vì người nổi tiếng nói, nhất là ngoài chuyên môn của họ, là dựa dẫm thẩm quyền. Chuyện ăn uống của trẻ nên hỏi thầy thuốc hoặc chuyên gia dinh dưỡng. "Hàng triệu người theo dõi" gợi số đông, nhưng lập luận dựa chủ yếu vào uy tín của một người.',
+    giaiThich: 'Danh tiếng của ca sĩ không làm người ấy thành chuyên gia dinh dưỡng. Coi một điều là đúng vì người nổi tiếng nói, nhất là ngoài chuyên môn của họ, là dựa dẫm thẩm quyền. Chuyện ăn uống của trẻ nên hỏi thầy thuốc hoặc chuyên gia dinh dưỡng.',
   },
   {
     id: 'nb-04',
@@ -43,7 +43,7 @@ export const doanNguyBien: { id: string; doan: string; dapAn: string; luaChon: s
   },
   {
     id: 'nb-06',
-    doan: 'Liên: "Từ hôm em đổi cho con dùng loại gối mới, bé út nhà mình hết hẳn quấy đêm. Gối này đúng là chữa quấy khóc cho trẻ."',
+    doan: 'Chị H.: "Từ hôm em đổi cho con dùng loại gối mới, bé út nhà mình hết hẳn quấy đêm. Gối này đúng là chữa quấy khóc cho trẻ."',
     dapAn: 'sau đó nên do đó',
     luaChon: ['khái quát vội', 'dốc trượt', 'sau đó nên do đó', 'dựa vào số đông'],
     giaiThich: 'Bé hết quấy sau khi đổi gối không có nghĩa là do gối. Trẻ nhỏ thay đổi giấc ngủ theo tuổi, theo thời tiết, theo bệnh vặt vừa khỏi. Kết luận A gây ra B chỉ vì B xảy ra sau A là ngụy biện sau đó nên do đó. Nếu trẻ quấy đêm kéo dài, nên hỏi thầy thuốc.',

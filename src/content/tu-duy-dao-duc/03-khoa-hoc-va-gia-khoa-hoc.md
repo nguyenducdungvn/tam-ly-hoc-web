@@ -2,11 +2,11 @@
 title: "Khoa học và giả khoa học về tâm lý"
 description: "Dấu hiệu của giả khoa học, hiệu ứng Barnum, phong cách học, giới hạn của MBTI, máy đo nói dối và các trắc nghiệm \"bạn là ai\" trên mạng."
 order: 3
-sources: [S-TD-19, S-PP-23, S-TD-03, S-TD-04, S-TD-05, S-TD-11, S-TD-02, S-NM-13, S-NM-02, S-ND-04]
+sources: [S-TD-19, S-PP-23, S-TD-03, S-NM-14, S-TD-05, S-TD-11, S-TD-02, S-NM-13, S-NM-02, S-ND-04]
 dieuCanNho:
   - "Giả khoa học là điều được trình bày như khoa học nhưng không làm theo cách làm của khoa học. Dấu hiệu thường gặp: khó bị bác bỏ, chỉ dựa vào giai thoại, tránh phản biện, mượn từ ngữ khoa học, hứa hẹn quá lớn [[S-TD-19]] [[S-PP-23]]."
   - "Hiệu ứng Barnum: người ta dễ thấy một mô tả tính cách chung chung là \"rất đúng với mình\", nhất là khi tin nó được viết riêng cho mình [[S-TD-03]]. Cảm giác \"đúng quá\" không phải bằng chứng."
-  - "Bằng chứng cho việc dạy theo phong cách học giúp học tốt hơn là thiếu [[S-TD-04]]. Thích một cách học là có thật; điều thiếu bằng chứng là xếp nhóm rồi dạy riêng."
+  - "Bằng chứng cho việc dạy theo phong cách học giúp học tốt hơn là thiếu [[S-NM-14]]. Thích một cách học là có thật; điều thiếu bằng chứng là xếp nhóm rồi dạy riêng."
   - "MBTI chia người thành các kiểu dù phần lớn người nằm ở khoảng giữa, và làm lại có thể ra kiểu khác; cần thận trọng khi dùng để tuyển chọn hay xếp việc [[S-TD-05]]. Máy đo nói dối có cơ sở khoa học yếu [[S-TD-11]]."
   - "Xem trắc nghiệm vui hay tử vi để giải trí là chuyện riêng của mỗi người; điều cần tránh là dùng chúng để chọn người, chọn việc, hay quyết định chuyện lớn."
 ---
@@ -90,13 +90,13 @@ Học phần 1 đã gặp ngộ nhận về phong cách học ở [bài 6](/hoc-
 
 Quan niệm về **phong cách học** (learning styles) cho rằng mỗi người thuộc một kiểu học (thường chia nhìn, nghe, vận động) và sẽ học tốt hơn nếu được dạy đúng kiểu ấy.
 
-<span class="tag tag-vung">Kết quả vững</span> Một tổng quan năm 2008 của Harold Pashler, Mark McDaniel, Doug Rohrer và Robert Bjork kết luận rằng bằng chứng cho việc dạy theo phong cách học giúp học tốt hơn là thiếu [[S-TD-04]].
+<span class="tag tag-vung">Kết quả vững</span> Một tổng quan năm 2008 của Harold Pashler, Mark McDaniel, Doug Rohrer và Robert Bjork kết luận rằng bằng chứng cho việc dạy theo phong cách học giúp học tốt hơn là thiếu [[S-NM-14]].
 
 <span class="tag tag-y">Nhận định chung</span> Điểm tinh tế: việc mỗi người **thích** một cách học là có thật. Điều thiếu bằng chứng là bước tiếp theo: xếp người vào nhóm rồi dạy riêng theo nhóm sẽ làm họ học tốt hơn. Quan niệm này hấp dẫn vì nó tôn trọng sự khác biệt, nghe nhân văn và dễ đóng gói thành bài trắc nghiệm, khóa học. Đó là một bài học chung: một ý tưởng có thể đẹp, được nhiều người tin, được dạy trong trường, mà vẫn chưa được bằng chứng ủng hộ.
 
 ## Phần 5. MBTI: phổ biến nhưng nên dùng thận trọng
 
-MBTI là tên viết tắt của một bảng hỏi tính cách rất phổ biến, chia người ta thành 16 kiểu dựa trên bốn cặp đối lập (ví dụ hướng ngoại hay hướng nội) [[S-TD-05]]. Nhiều công ty, trường học dùng nó trong hội thảo, xây dựng đội nhóm.
+MBTI là tên viết tắt của một bảng hỏi tính cách rất phổ biến, chia người ta thành 16 kiểu dựa trên bốn cặp đối lập (ví dụ hướng ngoại hay hướng nội) [[S-TD-05]]. <span class="tag tag-y">Nhận định chung</span> Nhiều công ty, trường học dùng nó trong hội thảo, xây dựng đội nhóm.
 
 <span class="tag tag-y">Nhận định chung</span> Năm 2005, nhà tâm lý học David Pittenger viết một bài trên tạp chí tâm lý học tư vấn, nêu những điểm đáng lưu ý về MBTI [[S-TD-05]]. Hai điểm chính:
 
@@ -115,7 +115,7 @@ Phim ảnh hay có cảnh nghi phạm ngồi nối dây, kim máy vẽ nguệch 
 
 <span class="tag tag-y">Nhận định chung</span> Vấn đề cơ bản: những phản ứng này là dấu hiệu của **căng thẳng, xúc động**, không riêng gì nói dối. Một người trung thực nhưng sợ hãi có thể phản ứng mạnh; một người nói dối mà bình tĩnh có thể phản ứng ít.
 
-<span class="tag tag-vung">Kết quả vững</span> Năm 2003, Hội đồng Nghiên cứu Quốc gia Hoa Kỳ công bố một báo cáo tổng hợp bằng chứng về máy đo nói dối, kết luận rằng cơ sở khoa học của nó yếu và độ chính xác không đủ để dùng sàng lọc nhiều người [[S-TD-11]].
+<span class="tag tag-y">Nhận định chung</span> Năm 2003, Hội đồng Nghiên cứu Quốc gia Hoa Kỳ công bố một báo cáo về máy đo nói dối. Báo cáo kết luận rằng cơ sở khoa học của máy còn yếu và độ chính xác chưa đủ để dùng sàng lọc nhiều người [[S-TD-11]].
 
 <span class="tag tag-y">Nhận định chung</span> Ví dụ này cho thấy một bài học lớn: một thiết bị có dây, có màn hình, có con số trông rất khoa học. Nhưng câu hỏi đúng không phải "máy có hiện đại không", mà là "cái nó đo có thật sự là cái người ta nói nó đo không?". Đó chính là câu hỏi về độ hiệu lực.
 
@@ -139,7 +139,7 @@ Hai ngộ nhận quen thuộc là "chỉ dùng 10% bộ não" và "người thi�
 
 **"Bài trắc nghiệm này đúng với tôi đến thế thì chắc chắn chính xác."** Cảm giác đúng có thể là hiệu ứng Barnum [[S-TD-03]]. Phép thử là: nó có dự đoán được gì cụ thể không, và mình có nhận ra bản của mình giữa nhiều bản khác không?
 
-**"Dạy đúng phong cách học thì con sẽ học tốt hơn."** Thiếu bằng chứng [[S-TD-04]].
+**"Dạy đúng phong cách học thì con sẽ học tốt hơn."** Thiếu bằng chứng [[S-NM-14]].
 
 **"MBTI cho biết con người thật của tôi và nên dùng để tuyển người."** Kết quả có thể đổi khi làm lại, và cách chia kiểu làm mất thông tin; nên thận trọng khi dùng để tuyển chọn [[S-TD-05]].
 

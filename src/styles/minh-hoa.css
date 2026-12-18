@@ -601,6 +601,11 @@
 .nb-o.is-right .nb-dau::before { content: '\2713'; }
 .nb-o.is-wrong .nb-dau::before { content: '\2717'; }
 .nb-tag { font-weight: 600; }
+/* Nhãn "(Bạn chọn, chưa đúng)" / "(Đáp án đúng)" xuống dòng riêng dưới tên ngụy biện để tên không bị bóp hẹp ở màn hình 360px. */
+.nb-o { flex-wrap: wrap; row-gap: 0.15rem; }
+.nb-o > span:nth-child(2) { flex: 1 1 0; min-width: 0; }
+.nb-tag { flex: 0 0 100%; padding-left: 1.7rem; }
+.nb-tag:empty { display: none; }
 .nb-ph { border-top: 1px dashed var(--border-strong); padding-top: 0.4rem; }
 .nb-ph p { margin: 0 0 0.3rem; }
 .nb-kq { font-weight: 700; }

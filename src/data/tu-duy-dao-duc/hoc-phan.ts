@@ -76,7 +76,7 @@ export const reflection = {
     'Nhìn lại bằng công cụ của học phần: có dấu hiệu nào của suy nghĩ nhanh, suy luận có động cơ, ảo tưởng sự thật do lặp lại, một ngụy biện (dựa dẫm thẩm quyền, số đông, sau đó nên do đó…), hiệu ứng Barnum hay dấu hiệu giả khoa học không? Gọi tên và giải thích bằng lời mình.',
     'Điều gì làm bạn đổi ý hay nhận ra mình nhầm: một bằng chứng, một người góp ý, hay một lần tự kiểm tra (đọc ngang, tìm nguồn gốc)? Lúc nhận ra mình sai, bạn cảm thấy thế nào, và bạn đã làm gì sau đó (đính chính, xin lỗi, im lặng)?',
     'Nếu gặp lại một chuyện tương tự, bạn sẽ dừng lại ở bước nào và tự hỏi câu gì? Viết ra hai hay ba thói quen cụ thể bạn muốn giữ.',
-    'Tổng kết học kỳ 1: chọn một ý từ mỗi học phần đã học (nhập môn, phát triển, sinh học, phương pháp nghiên cứu, thống kê, tư duy phản biện và đạo đức) mà bạn thấy dùng được trong đời sống gia đình. Nếu đã làm một hoạt động gia đình của học phần này: điều gì diễn ra tốt, và điều gì bạn làm chưa tốt?',
+    'Tổng kết sáu học phần đã có trên web (năm học phần của học kỳ 1 cùng Học phần 2 Phát triển, thuộc học kỳ 2 trên lộ trình nhưng đã đăng sớm): chọn một ý từ mỗi học phần (nhập môn, phát triển, sinh học, phương pháp nghiên cứu, thống kê, tư duy phản biện và đạo đức) mà bạn thấy dùng được trong đời sống gia đình. Nếu đã làm một hoạt động gia đình của học phần này: điều gì diễn ra tốt, và điều gì bạn làm chưa tốt?',
   ],
   note:
     'Bài phản tư chỉ để bạn tự học, không ai chấm. Bạn có thể viết ngay vào Nhật ký học tập của website tại /nhat-ky/ (nút bên dưới; chỉ lưu trong trình duyệt trên máy này, sửa và xóa được; ai dùng chung máy có thể đọc), hoặc vào sổ tay của mình. Viết xong là coi như đã nộp.',

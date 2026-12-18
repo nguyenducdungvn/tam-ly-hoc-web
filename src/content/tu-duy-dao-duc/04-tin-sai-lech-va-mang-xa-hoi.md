@@ -34,7 +34,7 @@ Khác với nó, **tin sai có chủ đích** (disinformation) là thông tin sa
 
 <span class="tag tag-y">Nhận định chung</span> Sự phân biệt này nhắc ta rằng người chia sẻ tin sai trong nhóm gia đình thường là người tốt bụng; chê bai chỉ làm họ phòng thủ. Người tạo ra tin "Viện Thiên Tài" có thể muốn bán khóa học, còn người bác chỉ muốn các cháu khỏe.
 
-Nhiều tin cũng không sai rạch ròi mà có một hạt sự thật bị bóp méo: nghiên cứu có thật nhưng bị nói quá, con số đúng nhưng mất bối cảnh. Ở Học phần 4, một nghiên cứu cho thấy phóng đại có thể bắt đầu ngay từ thông cáo báo chí của các trường đại học [[S-PP-19]]. Câu hỏi tốt thường là "tin này đúng đến đâu, và thiếu điều gì?".
+Nhiều tin cũng không sai rạch ròi mà có một hạt sự thật bị bóp méo: nghiên cứu có thật nhưng bị nói quá, con số đúng nhưng mất bối cảnh. <span class="tag tag-y">Nhận định chung</span> Ở Học phần 4, một nghiên cứu cho thấy phóng đại có thể bắt đầu ngay từ thông cáo báo chí của các trường đại học [[S-PP-19]]. Câu hỏi tốt thường là "tin này đúng đến đâu, và thiếu điều gì?".
 
 ## Tin sai lan nhanh hơn tin đúng?
 
@@ -66,7 +66,7 @@ Trên mạng xã hội, sự lặp lại đến rất dễ: cùng một tin đư
 
 Giả sử hôm sau người bác nhắn: "Tin hôm qua sai nhé." Một tuần sau, mọi người có nghĩ về chuyện ăn sáng của trẻ như chưa từng đọc tin ấy?
 
-<span class="tag tag-vung">Kết quả vững</span> Tổng quan của Lewandowsky và cộng sự năm 2012 cho thấy tin sai thường **vẫn tiếp tục ảnh hưởng** đến cách người ta suy nghĩ và lý giải sự việc sau khi đã được đính chính, kể cả khi người ta nhớ và chấp nhận lời đính chính [[S-TD-14]]. Hiện tượng này gọi là **ảnh hưởng kéo dài của tin sai** (continued influence effect).
+<span class="tag tag-vung">Kết quả vững</span> Tổng quan của Lewandowsky và cộng sự năm 2012 cho thấy tin sai thường **vẫn tiếp tục ảnh hưởng** đến cách người ta suy nghĩ và lý giải sự việc sau khi đã được đính chính [[S-TD-14]]. Hiện tượng này gọi là **ảnh hưởng kéo dài của tin sai** (continued influence effect).
 
 <span class="tag tag-y">Nhận định chung</span> Vì sao? Một cách hiểu dễ hình dung: khi đọc tin, ta dựng trong đầu một "câu chuyện" để hiểu sự việc ("ăn sáng sớm thì não khỏe, nên con thông minh hơn"). Lời đính chính chỉ nói "phần đó sai" thì để lại một lỗ hổng trong câu chuyện. Đầu óc không thích lỗ hổng, nên khi cần giải thích, nó lại với lấy mảnh cũ, vì đó là mảnh duy nhất có sẵn.
 

@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: chị Khánh chọn lớp luyện thi
 
-Chị Khánh (nhân vật hư cấu) làm kế toán ở Đà Nẵng, có con trai sắp thi vào lớp 10. Trong nhóm Zalo phụ huynh, ai cũng bàn về một trung tâm luyện thi mới mở. Tờ rơi ghi "100% học viên đỗ nguyện vọng 1", kèm ảnh mấy em học sinh cầm giấy khen. Một phụ huynh khác hỏi: "100% là trên bao nhiêu em? Có phải trung tâm chỉ nhận em vốn đã học giỏi không?". Chị Khánh thấy người này "khó tính quá", vì chị đã quý cô giáo dạy thử, lại thấy con hào hứng.
+Chị Khánh (nhân vật hư cấu) làm kế toán ở Đà Nẵng, có con trai sắp thi vào lớp 10. Trong nhóm nhắn tin phụ huynh, ai cũng bàn về một trung tâm luyện thi mới mở. Tờ rơi ghi "100% học viên đỗ nguyện vọng 1", kèm ảnh mấy em học sinh cầm giấy khen. Một phụ huynh khác hỏi: "100% là trên bao nhiêu em? Có phải trung tâm chỉ nhận em vốn đã học giỏi không?". Chị Khánh thấy người này "khó tính quá", vì chị đã quý cô giáo dạy thử, lại thấy con hào hứng.
 
 Một tuần sau, chồng chị, anh Hưng (hư cấu), muốn mua một bộ sách luyện đề vì "trên mạng ai cũng khen". Chị Khánh lập tức hỏi lại: "Ai khen? Có phải người bán tự khen không?". Câu hỏi rất hay. Có điều, đó cũng chính là câu hỏi chị đã không đặt ra cho trung tâm mình thích.
 
@@ -108,7 +108,7 @@ Thử tự kiểm bằng một phép đổi chỗ: **nếu bằng chứng y hệ
 
 ### Người thông minh có thoát được không?
 
-<span class="tag tag-y">Nhận định chung</span> Một hiểu lầm phổ biến là chỉ người kém hiểu biết mới mắc suy luận có động cơ. Thực ra, người giỏi lập luận lại càng giỏi dựng lý lẽ cho điều mình đã muốn tin. Trí thông minh là công cụ mạnh, và công cụ mạnh có thể phục vụ cả việc tìm sự thật lẫn việc bào chữa. Điều giúp ta không nằm ở mức thông minh, mà ở thói quen tự hỏi "mình có đang muốn kết luận này không?".
+<span class="tag tag-y">Nhận định chung</span> Một hiểu lầm phổ biến là chỉ người kém hiểu biết mới mắc suy luận có động cơ. Có lẽ ngược lại: người giỏi lập luận có thể còn giỏi dựng lý lẽ cho điều mình đã muốn tin. Trí thông minh là công cụ mạnh, và công cụ mạnh có thể phục vụ cả việc tìm sự thật lẫn việc bào chữa. Điều giúp ta không nằm ở mức thông minh, mà ở thói quen tự hỏi "mình có đang muốn kết luận này không?".
 
 ## Phần 4. Điểm mù thiên lệch
 
@@ -168,7 +168,7 @@ Một câu đơn giản có sức mạnh lớn trong gia đình: "Có thể anh 
 
 **"Hệ 1 là cảm tính, Hệ 2 là lý trí; người giỏi dùng Hệ 2."** Hai hệ là cách nói mô tả [[S-TD-17]]; ai cũng dùng cả hai, và phần lớn thời gian Hệ 1 làm rất tốt.
 
-**"Chỉ người ít học mới suy luận có động cơ."** Mong muốn ảnh hưởng đến cách đánh giá bằng chứng là hiện tượng chung [[S-TD-02]]; người giỏi lập luận có khi còn bào chữa khéo hơn.
+**"Chỉ người ít học mới suy luận có động cơ."** Mong muốn ảnh hưởng đến cách đánh giá bằng chứng là hiện tượng chung [[S-TD-02]]. <span class="tag tag-y">Nhận định chung</span> Người giỏi lập luận có khi còn bào chữa khéo hơn.
 
 **"Biết về thiên lệch thì sẽ hết thiên lệch."** Người ta dễ thấy thiên lệch ở người khác hơn ở mình [[S-TD-01]]. Biết tên thiên lệch chỉ là bước đầu.
 

@@ -52,11 +52,13 @@ Hiệp hội Tâm lý học Hoa Kỳ (APA) có một bộ quy tắc đạo đứ
 
 Với Hiền: câu hỏi đầu tiên không phải "mình có biết trả lời không", mà là "câu trả lời của mình có thể gây hại gì?". Một nhận xét kiểu chẩn đoán về anh rể có thể làm cuộc hôn nhân căng thẳng thêm, trong khi Hiền không có cách nào kiểm tra.
 
+<span class="tag tag-y">Nhận định chung</span> Nguyên tắc này gần với nguyên tắc "hành thiện" trong Báo cáo Belmont mà bạn đã học ở [Học phần 4, bài 5](/hoc-phan/pp-nghien-cuu/05-dao-duc-nghien-cuu-voi-con-nguoi/).
+
 ### B. Trung thực và trách nhiệm
 
 **Trung thực và trách nhiệm** (fidelity and responsibility): giữ lời hứa, xây dựng quan hệ tin cậy, hiểu rõ trách nhiệm nghề nghiệp của mình với người được giúp và với xã hội, và hợp tác với đồng nghiệp hay chuyên gia khác khi cần, vì lợi ích của người được giúp.
 
-Với Hiền: trách nhiệm ở đây là nói thật về vai trò của mình. "Em đang tự học, em không được đào tạo để đánh giá ai" là một câu trung thực và có trách nhiệm.
+Với Hiền: chị họ đã dặn "em đừng kể với ai", nên giữ lời ấy là một phần của việc giữ niềm tin; Hiền không đem chuyện của chị kể với người khác trong họ. Trách nhiệm cũng là biết chuyển gửi: thay vì tự nhận vai người giúp, Hiền có thể gợi ý chị tìm đến một người được đào tạo, như nhà tâm lý hay chuyên viên tư vấn, nếu chị thấy cần.
 
 ### C. Chính trực
 

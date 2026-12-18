@@ -1,6 +1,6 @@
 ---
 title: "Đạo đức khi dùng tâm lý học trong đời sống"
-description: "Thuyết phục và thao túng, cú hích, mẫu thiết kế lừa, AI và sức khỏe tinh thần theo APA 2025 và WHO 2021, riêng tư dữ liệu tâm lý; tổng kết học kỳ 1."
+description: "Thuyết phục và thao túng, cú hích, mẫu thiết kế lừa, AI và sức khỏe tinh thần theo APA 2025 và WHO 2021, riêng tư dữ liệu tâm lý; tổng kết sáu học phần đã có."
 order: 6
 sources: [S-TD-20, S-TD-12, S-TD-15, S-TD-16, S-TD-08, S-TD-13, S-ND-24, S-ND-26, S-ND-27, S-ND-28, S-NM-02, S-ND-04]
 dieuCanNho:
@@ -22,7 +22,7 @@ Tối hôm đó, anh thấy cậu con trai Phong (hư cấu) đang gõ rất lâ
 
 Hai chuyện này có chung một câu hỏi: khi ai đó, một con người hay một cỗ máy, dùng hiểu biết về tâm lý con người, thế nào là giúp và thế nào là lợi dụng? Bài 5 đã nói về đạo đức của **người làm nghề** tâm lý. Bài này nói về đạo đức khi hiểu biết tâm lý đi ra khỏi phòng tư vấn, vào cửa hàng, vào ứng dụng, vào điện thoại của con mình, và vào chính cách ta nói chuyện với người khác.
 
-Cuối bài là phần tổng kết học kỳ 1, nối lại sáu học phần đã học.
+Cuối bài là phần tổng kết sáu học phần đã có trên web: năm học phần của học kỳ 1 cùng Học phần 2 (Phát triển), thuộc học kỳ 2 trên lộ trình nhưng đã đăng sớm.
 
 Ba nhãn mức chắc chắn như các bài trước: <span class="tag tag-vung">Kết quả vững</span>, <span class="tag tag-tranh">Còn tranh cãi</span> và <span class="tag tag-y">Nhận định chung</span> (cách giáo trình thường trình bày, ý của người viết, hoặc kết quả một nghiên cứu đơn lẻ chưa được nhiều nghiên cứu khác xác nhận). Nội dung của một văn bản khuyến cáo được nêu kèm nguồn, không gắn nhãn.
 
@@ -90,16 +90,16 @@ Tháng 11 năm 2025, Hiệp hội Tâm lý học Hoa Kỳ (APA) ra một khuyế
 
 ### Sáu nguyên tắc của WHO năm 2021
 
-Năm 2021, Tổ chức Y tế Thế giới (WHO) công bố báo cáo về đạo đức và quản trị AI trong y tế, kèm sáu nguyên tắc định hướng cho việc thiết kế và sử dụng AI [[S-TD-16]]. Nói gọn bằng lời của người viết:
+Năm 2021, Tổ chức Y tế Thế giới (WHO) công bố báo cáo về đạo đức và quản trị AI trong y tế, kèm sáu nguyên tắc định hướng cho việc thiết kế và sử dụng AI [[S-TD-16]]. Tên các nguyên tắc, dịch bằng lời của người viết:
 
-1. **Bảo vệ quyền tự quyết của con người:** con người, không phải máy, giữ quyền quyết định về sức khỏe của mình.
-2. **Vì sức khỏe, sự an toàn và lợi ích chung của con người.**
-3. **Minh bạch và giải thích được:** người dùng và người làm nghề hiểu được AI hoạt động thế nào ở mức cần thiết.
-4. **Có trách nhiệm:** phải rõ ai chịu trách nhiệm khi AI gây sai sót.
-5. **Bao trùm và công bằng:** AI phục vụ được mọi nhóm người, không thiên vị.
-6. **Đáp ứng và bền vững:** AI được theo dõi, đánh giá và điều chỉnh liên tục.
+1. **Bảo vệ quyền tự quyết của con người.**
+2. **Vì sức khỏe, sự an toàn và lợi ích chung.**
+3. **Minh bạch và giải thích được.**
+4. **Có trách nhiệm.**
+5. **Bao trùm và công bằng.**
+6. **Đáp ứng và bền vững.**
 
-Khuyến cáo của APA hướng nhiều đến **người dùng** và cách dùng an toàn; nguyên tắc của WHO hướng nhiều đến **người thiết kế, cơ sở y tế và nhà quản lý**. Đọc cùng nhau, chúng cho thấy một tinh thần chung: AI có thể là công cụ hỗ trợ, nhưng con người phải được bảo vệ, được biết và được quyết định.
+<span class="tag tag-y">Nhận định chung</span> Khuyến cáo của APA hướng nhiều đến **người dùng** và cách dùng an toàn; nguyên tắc của WHO hướng nhiều đến **người thiết kế, cơ sở y tế và nhà quản lý**. Đọc cùng nhau, chúng cho thấy một tinh thần chung: AI có thể là công cụ hỗ trợ, nhưng con người phải được bảo vệ, được biết và được quyết định.
 
 ### Anh Đức nên nói gì với Phong?
 
@@ -161,14 +161,14 @@ Phần tự làm: mở điện thoại của bạn, tìm một ví dụ cho mỗ
 - Nghiên cứu về mẫu thiết kế lừa [[S-TD-12]] mô tả các trang mua sắm, không đo ảnh hưởng của từng mẫu lên người mua.
 - Khuyến cáo của APA [[S-TD-15]] và nguyên tắc của WHO [[S-TD-16]] là văn bản định hướng, được tóm tắt bằng lời của người viết; công nghệ AI thay đổi nhanh hơn các văn bản ấy.
 
-## Tổng kết học kỳ 1: nối sáu học phần đã học
+## Tổng kết sáu học phần đã có trên web
 
-Bạn đã đi qua sáu học phần đầu tiên của lộ trình. Bảng dưới gom mỗi học phần thành một câu hỏi lớn và một điều nên mang theo.
+Học phần này là học phần cuối của học kỳ 1. Đến đây bạn đã đi qua sáu học phần đã có trên web: năm học phần của học kỳ 1 cùng Học phần 2 (Phát triển), thuộc học kỳ 2 trên lộ trình nhưng đã đăng sớm. Bảng dưới gom mỗi học phần thành một câu hỏi lớn và một điều nên mang theo.
 
 | Học phần | Câu hỏi lớn | Một điều mang theo |
 |---|---|---|
 | [1. Nhập môn Tâm lý học và lịch sử ngành](/hoc-phan/nhap-mon/) | Tâm lý học là gì, khác lẽ thường ở đâu? | Một hành vi có nhiều góc nhìn: sinh học, tâm lý, xã hội; khoa học khác lẽ thường ở chỗ chịu kiểm tra. |
-| [2. Tâm lý học phát triển suốt đời](/hoc-phan/phat-trien/) | Con người thay đổi thế nào từ lúc sinh đến tuổi già? | Phát triển kéo dài cả đời, có được có mất; ai trong nhà ba thế hệ cũng còn đang lớn lên. |
+| [2. Tâm lý học phát triển suốt đời](/hoc-phan/phat-trien/) (học kỳ 2 trên lộ trình, đã đăng sớm) | Con người thay đổi thế nào từ lúc sinh đến tuổi già? | Phát triển kéo dài cả đời, có được có mất; ai trong nhà ba thế hệ cũng còn đang lớn lên. |
 | [3. Tâm lý học sinh học](/hoc-phan/sinh-hoc/) | Não và cơ thể liên quan gì đến tâm trí? | Não là một tầng giải thích, không phải tầng duy nhất; cẩn thận với những câu "do thiếu chất X trong não". |
 | [4. Phương pháp nghiên cứu tâm lý học](/hoc-phan/pp-nghien-cuu/) | Làm sao biết một điều về con người là đúng? | Tương quan chưa phải nhân quả; một nghiên cứu chưa phải sự thật; nghiên cứu phải tôn trọng người tham gia. |
 | [5. Thống kê cho tâm lý học](/hoc-phan/thong-ke/) | Đọc con số thế nào cho đúng? | Hỏi "trên bao nhiêu người", "lớn cỡ nào", "từ bao nhiêu xuống bao nhiêu"; có ý nghĩa thống kê chưa chắc đã đáng kể. |
@@ -187,9 +187,9 @@ Bạn đã đi qua sáu học phần đầu tiên của lộ trình. Bảng dư�
 - **Học phần 5:** "9/10" là trên 10 trẻ hay 10.000 trẻ? "Tăng 30%" là từ bao nhiêu điểm?
 - **Học phần 6:** tin có đủ thủ thuật của bài 4 (mượn danh khoa học, số đông, hối thúc); đọc ngang để biết ai đứng sau; có mẫu khan hiếm giả như bài này; và trước khi chia sẻ hay mua, hãy tự hỏi mình có đang muốn tin vì lo cho con không.
 
-Học kỳ 1 không làm bạn thành nhà tâm lý. Nó cho bạn một bộ câu hỏi để hiểu mình và người thân tốt hơn, và để không bị dắt mũi. <span class="tag tag-y">Nhận định chung</span> Điều quan trọng nhất có lẽ là một thái độ: sẵn lòng nói "mình có thể sai" và thay đổi khi có bằng chứng tốt hơn, điều mà bài 1 gọi là khiêm tốn trí tuệ [[S-TD-13]]. Bài phản tư cuối học kỳ trên trang học phần mời bạn nhìn lại một niềm tin của chính mình đã thay đổi nhờ bằng chứng, hoặc một lần mình chia sẻ nhầm tin.
+Sáu học phần này không làm bạn thành nhà tâm lý. Nó cho bạn một bộ câu hỏi để hiểu mình và người thân tốt hơn, và để không bị dắt mũi. <span class="tag tag-y">Nhận định chung</span> Điều quan trọng nhất có lẽ là một thái độ: sẵn lòng nói "mình có thể sai" và thay đổi khi có bằng chứng tốt hơn, điều mà bài 1 gọi là khiêm tốn trí tuệ [[S-TD-13]]. Bài phản tư cuối học kỳ trên trang học phần mời bạn nhìn lại một niềm tin của chính mình đã thay đổi nhờ bằng chứng, hoặc một lần mình chia sẻ nhầm tin.
 
-Các học phần tiếp theo trên [lộ trình](/lo-trinh/) sẽ đi vào cách ta nhận thức, học tập, cảm xúc, nhân cách và quan hệ xã hội; bộ câu hỏi của học kỳ 1 sẽ đi cùng bạn ở mọi học phần ấy.
+Các học phần tiếp theo trên [lộ trình](/lo-trinh/) sẽ đi vào cách ta nhận thức, học tập, cảm xúc, nhân cách và quan hệ xã hội; bộ câu hỏi của sáu học phần này sẽ đi cùng bạn ở mọi học phần ấy.
 
 ## Cách học bài này
 

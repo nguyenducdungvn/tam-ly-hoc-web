@@ -81,15 +81,15 @@ export const questions: Question[] = [
   },
   {
     id: 'td-1-06', topic: t1, kind: 'th',
-    q: 'Sau khi học bài về thiên lệch, Khánh (hư cấu) bắt đầu nói với bố mẹ "bố đang thiên lệch xác nhận đấy" mỗi lần hai bên khác ý. Theo bài, cách nhìn nào phù hợp hơn?',
+    q: 'Sau khi học bài về thiên lệch, anh P. (hư cấu) bắt đầu nói với bố mẹ "bố đang thiên lệch xác nhận đấy" mỗi lần hai bên khác ý. Theo bài, cách nhìn nào phù hợp hơn?',
     options: [
       'Nên nói thường xuyên hơn để bố mẹ quen dần với các thuật ngữ và tự sửa cách nghĩ.',
       'Nên in bài học ra cho bố mẹ đọc để hai bên cùng dùng một bộ khái niệm khi tranh luận.',
-      'Khánh nên xét mình trước và hỏi về nội dung thay vì gán tên lỗi.',
+      'Anh P. nên xét mình trước và hỏi về nội dung thay vì gán tên lỗi.',
       'Nên tránh nói chuyện với bố mẹ về những chủ đề hai bên dễ bất đồng.',
     ],
     answer: 2,
-    explain: 'C đúng: Khánh có thể đang có điểm mù thiên lệch, vì ta dễ thấy thiên lệch ở người khác hơn ở mình [[S-TD-01]]; gán tên lỗi cho người thân thường làm họ phòng thủ. A và B vẫn dùng kiến thức để chấm lỗi người thân, dễ làm căng thẳng hơn. D né tránh, trong khi có thể bàn về nội dung một cách tôn trọng.',
+    explain: 'C đúng: anh P. có thể đang có điểm mù thiên lệch, vì ta dễ thấy thiên lệch ở người khác hơn ở mình [[S-TD-01]]; gán tên lỗi cho người thân thường làm họ phòng thủ. A và B vẫn dùng kiến thức để chấm lỗi người thân, dễ làm căng thẳng hơn. D né tránh, trong khi có thể bàn về nội dung một cách tôn trọng.',
   },
   {
     id: 'td-1-07', topic: t1, kind: 'th',
@@ -143,15 +143,15 @@ export const questions: Question[] = [
   },
   {
     id: 'td-2-04', topic: t2, kind: 'th',
-    q: 'Liên (hư cấu) nói: "Mình nên đặt giờ cho con dùng máy tính bảng." Chồng đáp: "Vậy em muốn con lạc hậu, không biết công nghệ gì như người tối cổ à?" Câu đáp là ngụy biện nào?',
+    q: 'Chị Khánh (hư cấu) nói với chồng: "Mình nên đặt giờ cho con dùng máy tính bảng." Chồng đáp: "Vậy em muốn con lạc hậu, không biết công nghệ gì như người tối cổ à?" Câu đáp là ngụy biện nào?',
     options: [
-      'Công kích cá nhân: chồng chê Liên là người lạc hậu, không hiểu công nghệ.',
+      'Công kích cá nhân: chồng chê Khánh là người lạc hậu, không hiểu công nghệ.',
       'Khái quát vội: chồng suy từ một lần con dùng máy ra cả thói quen của con.',
       'Sau đó nên do đó: chồng cho rằng đặt giờ xong thì con sẽ lạc hậu.',
       'Người rơm: biến ý "đặt giờ" thành "không cho con dùng" rồi phản đối.',
     ],
     answer: 3,
-    explain: 'D đúng: ý của Liên là đặt giờ, chồng bóp méo thành một phiên bản cực đoan để bác bỏ. A sai: chồng không chê Liên mà chê một ý Liên không hề nói. B và C không mô tả lỗi của câu này: không có suy luận từ ít trường hợp, cũng không có quan sát "A rồi B".',
+    explain: 'D đúng: ý của Khánh là đặt giờ, chồng bóp méo thành một phiên bản cực đoan để bác bỏ. A sai: chồng không chê Khánh mà chê một ý Khánh không hề nói. B và C không mô tả lỗi của câu này: không có suy luận từ ít trường hợp, cũng không có quan sát "A rồi B".',
   },
   {
     id: 'td-2-05', topic: t2, kind: 'th',
@@ -167,9 +167,9 @@ export const questions: Question[] = [
   },
   {
     id: 'td-2-06', topic: t2, kind: 'th',
-    q: 'Ai đó nói: "Không ai chứng minh được là đá phong thủy này không mang lại may mắn, vậy là nó có tác dụng." Lỗi chính của câu này là gì?',
+    q: 'Ai đó nói về một loại vòng tay năng lượng (hư cấu): "Không ai chứng minh được là chiếc vòng này không mang lại may mắn, vậy là nó có tác dụng." Lỗi chính của câu này là gì?',
     options: [
-      'Công kích cá nhân: câu nói chê bai những người không tin đá phong thủy.',
+      'Công kích cá nhân: câu nói chê bai những người không tin chiếc vòng.',
       'Đẩy gánh nặng chứng minh sang người nghi ngờ thay vì người khẳng định.',
       'Khái quát vội: câu nói suy từ vài người gặp may ra cả số đông.',
       'Người rơm: câu nói bóp méo ý của người nghi ngờ.',
@@ -213,7 +213,7 @@ export const questions: Question[] = [
       'Học sinh kiểu "thị giác" nhìn chung học tốt hơn học sinh kiểu "thính giác" ở các môn.',
     ],
     answer: 1,
-    explain: 'B đúng [[S-TD-04]]. A sai: việc thích một cách học là có thật; điều thiếu bằng chứng là xếp nhóm rồi dạy riêng. C và D không phải kết luận của tổng quan.',
+    explain: 'B đúng [[S-NM-14]]. A sai: việc thích một cách học là có thật; điều thiếu bằng chứng là xếp nhóm rồi dạy riêng. C và D không phải kết luận của tổng quan.',
   },
   {
     id: 'td-3-03', topic: t3, kind: 'kt',
@@ -265,7 +265,7 @@ export const questions: Question[] = [
   },
   {
     id: 'td-3-07', topic: t3, kind: 'th',
-    q: 'Công ty của Khánh (hư cấu) định dùng một bài trắc nghiệm màu sắc để xếp việc cho nhân viên. Câu hỏi nào nên hỏi đầu tiên?',
+    q: 'Công ty của chị Liên (hư cấu) định dùng một bài trắc nghiệm màu sắc để xếp việc cho nhân viên. Câu hỏi nào nên hỏi đầu tiên?',
     options: [
       'Bài trắc nghiệm có giao diện đẹp và dễ dùng trên điện thoại không?',
       'Bao nhiêu công ty lớn khác đã mua và hài lòng với bài trắc nghiệm này?',

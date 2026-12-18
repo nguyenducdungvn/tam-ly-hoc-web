@@ -7,7 +7,7 @@ sources: [S-TD-03, S-TD-05]
 hocSauHon: 03-khoa-hoc-va-gia-khoa-hoc
 dieuCanNho:
   - "Một bản mô tả viết chung chung, nhiều câu hai mặt, nhiều lời khen, thì hầu như ai đọc cũng thấy \"đúng với mình\"."
-  - "Năm 1949, nhà tâm lý học Forer phát cho cả lớp cùng một bản mô tả tính cách. Sinh viên vẫn chấm bản đó là rất đúng với mình [[S-TD-03]]."
+  - "Năm 1949, nhà tâm lý học Forer phát cho cả lớp cùng một bản mô tả tính cách. Nhiều sinh viên chấm bản đó là rất đúng với mình [[S-TD-03]]."
   - "Cảm giác \"đúng quá\" chưa phải là bằng chứng. Muốn biết, hãy thử đọc bản mô tả của ngày sinh khác mà không biết trước."
   - "Ngay cả bài trắc nghiệm chia người thành vài \"kiểu\" cũng có giới hạn, nên thận trọng khi dùng để chọn người [[S-TD-05]]."
   - "Xem cho vui thì không sao. Đừng dùng để chọn người yêu, chọn chồng chọn vợ, chọn người làm, chọn nghề cho con, hay gán nhãn con cháu."
@@ -51,9 +51,9 @@ Bà Nga, Bông và trang web trong bài đều là **hư cấu**. Các đoạn m
 
 ## Một lớp học năm 1949
 
-Năm 1949, một nhà tâm lý học tên là Forer làm một việc thú vị với lớp học của mình. Ông phát cho mỗi sinh viên một bản mô tả tính cách. Mỗi người tưởng đó là bản viết cho riêng mình. Thật ra, cả lớp nhận **cùng một bản**.
+<span class="tag tag-y">Nhận định chung</span> Năm 1949, một nhà tâm lý học tên là Forer làm một việc thú vị với lớp học của mình. Ông phát cho mỗi sinh viên một bản mô tả tính cách. Mỗi người tưởng đó là bản viết cho riêng mình. Thật ra, cả lớp nhận **cùng một bản**.
 
-Rồi ông nhờ sinh viên chấm xem bản mô tả đúng với mình đến đâu. Phần lớn chấm là **rất đúng** [[S-TD-03]].
+Rồi ông nhờ sinh viên chấm xem bản mô tả đúng với mình đến đâu. Nhiều sinh viên chấm là **rất đúng** [[S-TD-03]].
 
 Ông viết bài này để cho thấy: cảm giác "đúng với mình" rất dễ đến, kể cả với một bản mô tả chung cho tất cả mọi người.
 

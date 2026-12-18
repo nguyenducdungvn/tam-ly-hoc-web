@@ -210,3 +210,11 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 ### Vòng 2 (18/12/2026), implementer: sửa 4 [B] và 10 [N] (mẫu 50→44 phút, lực ≈20%, tên ASA, thuật ngữ trùng tổng thể/mẫu, từ tuyệt đối, nhãn Galton…).
 ### Vòng 2, reviewer: PASS (không [B]). Agent chủ làm luôn 2 gợi ý: rút gọn đáp án tk-6-07; bài 4 không còn nói bảng "do máy tính sinh".
 - Cần người thật xem lại: số "gần tám trăm lượt đoán" của Galton 1907 (SOURCES ghi TB); mô tả bốn hình Anscombe; biểu đồ rừng dạng ký tự trên điện thoại thật; trò đoán hạt với ông bà; link DOI; Lighthouse F4.
+
+## Hạng mục 10: Học phần 6 Tư duy phản biện và đạo đức (SPEC §20)
+### Vòng 1 (18/12/2026), implementer: 3 tác giả + 1 kỹ sư; 6 bài (3.700–3.935 chữ), phổ thông 13–14, gia đình 13–14, 45 câu (44% tình huống), 53 thẻ, 57 thuật ngữ, 4 minh họa (barnum, nguy-bien, lan-truyen, doc-ngang). Agent chủ xác minh 16 nguồn qua Crossref và trang gốc (khuyến cáo APA 11/2025, WHO 28/06/2021), 4 sách mức TB. Commit d1919ca.
+### Vòng 1, reviewer kỹ thuật: FAIL 1 [B]: tên thương hiệu thật trong ví dụ (bài 1). Mọi tiêu chí kỹ thuật khác đạt (92 trang, 0/0/0, 47/47, 360px, barnum không lưu và không gửi dữ liệu, mô phỏng lan truyền 42 so với 11 người).
+### Vòng 1, reviewer nội dung: FAIL 2 [B]: NRC 2003 gắn "Kết quả vững" khi nguồn mới đối chiếu metadata; "Tổng kết học kỳ 1" gộp cả Học phần 2 (thuộc học kỳ 2). 11 gợi ý [N].
+### Vòng 2 (18/12/2026), implementer: sửa 3 [B] và 13 [N] (nhân vật mỗi tên một vai, đáp án ngụy biện duy nhất, S-NM-14, tên sáu nguyên tắc WHO, ví dụ trung tính thay phong thủy, câu nối Belmont, CSS nút). Agent chủ sửa SPEC §20 (gọi "sáu học phần đã có trên web").
+### Vòng 2, reviewer: PASS (không [B]). Agent chủ làm luôn gợi ý: bỏ chi tiết "kể cả khi nhớ và chấp nhận lời đính chính" khỏi câu Kết quả vững; ghi S-TD-04 và S-NM-14 là cùng bài.
+- Cần người thật xem lại: đối chiếu toàn văn S-TD-02, S-TD-14, S-UD-03; khuyến cáo APA 2025 và nguyên tắc WHO trên trang gốc; minh họa trên điện thoại thật; Lighthouse F4; bài 5 sát 4.000 chữ.

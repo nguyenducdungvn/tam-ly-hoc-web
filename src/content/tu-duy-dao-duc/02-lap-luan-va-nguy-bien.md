@@ -13,9 +13,9 @@ dieuCanNho:
 
 ## Mở đầu: bữa cơm nhà anh Hưng
 
-Tối thứ sáu, cả nhà anh Hưng và chị Liên (nhân vật hư cấu, sống ở Cần Thơ) bàn chuyện hè này có cho con gái lớp 7 đi học bơi không.
+Tối thứ sáu, cả nhà anh Hưng và chị Khánh (nhân vật hư cấu, hai vợ chồng đã gặp ở bài 1) bàn chuyện hè này có cho con gái út đang học lớp 7 đi học bơi không.
 
-Chị Liên nói: "Năm nào cũng có tin trẻ đuối nước, con biết bơi thì an toàn hơn. Hơn nữa con cũng thích." Anh Hưng đáp: "Hồi nhỏ anh có học bơi đâu, vẫn lớn lên bình thường. Với lại chị hàng xóm bảo bể bơi ở quận nhiều người lắm, con ra đó dễ ốm. Cứ cho đi bơi là hết hè chẳng học hành gì."
+Chị Khánh nói: "Năm nào cũng có tin trẻ đuối nước, con biết bơi thì an toàn hơn. Hơn nữa con cũng thích." Anh Hưng đáp: "Hồi nhỏ anh có học bơi đâu, vẫn lớn lên bình thường. Với lại chị hàng xóm bảo bể bơi ở quận nhiều người lắm, con ra đó dễ ốm. Cứ cho đi bơi là hết hè chẳng học hành gì."
 
 Không ai trong hai người là "sai" hay "vô lý". Nhưng nếu đặt các câu nói ấy cạnh nhau, có những lý do vững hơn và những lý do yếu hơn. Bài này đưa ra vài công cụ để thấy sự khác biệt đó, trước hết là để mỗi người tự xem lại lý lẽ của chính mình.
 
@@ -33,7 +33,7 @@ Phần lớn nội dung bài này là kiến thức nền của logic học nh�
 
 Trong logic, **lập luận** (argument) không có nghĩa là cãi nhau. Nó là một tập hợp các câu, trong đó một số câu được đưa ra làm lý do để tin một câu khác. Các câu làm lý do gọi là **tiền đề** (premise); câu được ủng hộ gọi là **kết luận** (conclusion).
 
-Lấy lời chị Liên:
+Lấy lời chị Khánh:
 
 - Tiền đề 1: Năm nào cũng có trẻ đuối nước.
 - Tiền đề 2: Trẻ biết bơi thì ít nguy cơ đuối nước hơn.
@@ -98,7 +98,7 @@ Kinh nghiệm của người nói có thể là thông tin liên quan, nhưng kh
 
 **Người rơm** (straw man) là bóp méo ý của người kia thành một phiên bản cực đoan hay ngớ ngẩn hơn, rồi bác bỏ phiên bản ấy.
 
-> Liên: "Em nghĩ tối nào mình cũng nên tắt tivi lúc ăn cơm."
+> Khánh: "Em nghĩ tối nào mình cũng nên tắt tivi lúc ăn cơm."
 > Hưng: "Vậy là em muốn cả nhà sống như thời đồ đá, không được xem gì à?"
 
 **Tự hỏi:** người kia có đồng ý rằng mình vừa nói đúng ý họ không? Thói quen "nói lại ý người kia cho đến khi họ gật đầu" ở bài 1 chính là cách tránh lỗi này.
@@ -131,7 +131,7 @@ Kinh nghiệm của người nói có thể là thông tin liên quan, nhưng kh
 
 **Sau đó nên do đó** (post hoc ergo propter hoc) là kết luận rằng A gây ra B chỉ vì B xảy ra sau A. Tên gọi dịch từ câu tiếng La-tinh có nghĩa "sau điều này, vậy do điều này".
 
-> "Từ khi đặt chậu cây lưỡi hổ ở góc phòng, con thi được điểm cao hẳn. Cây này hợp phong thủy học hành."
+> "Từ khi đeo chiếc vòng tay năng lượng (hư cấu), con thi được điểm cao hẳn. Vòng này đúng là giúp học hành."
 
 Học phần 4 và 5 đã bàn tương quan, biến thứ ba, hồi quy về trung bình; ngụy biện này là phiên bản đời thường của lỗi "tương quan nên nhân quả", với chỉ một lần quan sát. Có thể con được điểm cao vì đã ôn kỹ hơn, vì đề dễ hơn, hay chỉ là lần trước điểm thấp bất thường. **Tự hỏi:** còn điều gì khác đã thay đổi cùng lúc? Nếu không có A, B có xảy ra không?
 
@@ -159,7 +159,7 @@ Minh họa dưới đây có những đoạn hội thoại hư cấu khác với
 
 ### Hai lưu ý khi dùng danh sách ngụy biện
 
-<span class="tag tag-y">Nhận định chung</span> **Thứ nhất, lập luận có ngụy biện không làm kết luận thành sai.** "Chú hàng xóm không có chuyên môn mà bảo trẻ biết bơi thì an toàn hơn" có thể là dựa dẫm thẩm quyền, nhưng kết luận vẫn có thể đúng vì những lý do khác. Kết luận rằng một điều sai chỉ vì lý lẽ ủng hộ nó dở cũng là một lỗi lập luận. Ngụy biện chỉ cho biết: **lý lẽ này chưa đủ**, cần tìm lý lẽ tốt hơn.
+<span class="tag tag-y">Nhận định chung</span> **Thứ nhất, lập luận có ngụy biện không làm kết luận thành sai.** Tin câu "trẻ biết bơi thì an toàn hơn" chỉ vì một cầu thủ bóng đá nổi tiếng (hư cấu) nói thế trong quảng cáo là dựa dẫm thẩm quyền, vì người ấy nói ngoài chuyên môn của mình. Dù vậy, kết luận vẫn có thể đúng vì những lý do khác. Kết luận rằng một điều sai chỉ vì lý lẽ ủng hộ nó dở cũng là một lỗi lập luận. Ngụy biện chỉ cho biết: **lý lẽ này chưa đủ**, cần tìm lý lẽ tốt hơn.
 
 <span class="tag tag-y">Nhận định chung</span> **Thứ hai, danh sách ngụy biện là gương soi, không phải gậy.** Theo điểm mù thiên lệch ở bài 1 [[S-TD-01]], ta sẽ thấy ngụy biện của người khác nhanh hơn nhiều so với của mình. Nói với bố mẹ "bố đang công kích cá nhân đấy" hiếm khi giúp được ai. Cách làm hữu ích hơn là hỏi lại nội dung: "Bỏ chuyện ai nói sang một bên, mình xem ý này đúng không nhé?".
 
@@ -217,7 +217,7 @@ Ví dụ: "Hàng xóm mới chuyển đến có con chó nhỏ" cần rất ít 
 
 Tin nhắn dưới đây là **hư cấu**, viết ra để luyện tập. Không có người, trường hay sản phẩm nào như vậy.
 
-> **Tin nhắn trong nhóm "Đại gia đình" (hư cấu):** "Cả nhà ơi, bác Thu bên nội bảo năm nay đừng cho bọn trẻ học trường quốc tế. Bác làm giám đốc ngân hàng bao năm, nhìn người là biết. Con nhà bạn bác học trường đó mà giờ ăn nói hỗn hào. Mà ai chẳng biết học trường quốc tế thì hoặc thành tây hết, hoặc chẳng theo kịp ai. Cho học tiếng Anh nhiều là dần dần quên tiếng Việt, rồi quên luôn gốc gác. Ai còn nghĩ khác thì chắc là sính ngoại."
+> **Tin nhắn trong nhóm "Đại gia đình" (hư cấu):** "Cả nhà ơi, bác cả bên nội bảo năm nay đừng cho bọn trẻ học trường quốc tế. Bác làm giám đốc ngân hàng bao năm, nhìn người là biết. Con nhà bạn bác học trường đó mà giờ ăn nói hỗn hào. Mà ai chẳng biết học trường quốc tế thì hoặc thành tây hết, hoặc chẳng theo kịp ai. Cho học tiếng Anh nhiều là dần dần quên tiếng Việt, rồi quên luôn gốc gác. Ai còn nghĩ khác thì chắc là sính ngoại."
 
 Hãy tự làm:
 
@@ -228,14 +228,14 @@ Hãy tự làm:
 
 **Gợi ý** (<span class="tag tag-y">Nhận định chung</span>):
 
-1. Kết luận: không nên cho trẻ học trường quốc tế. Tiền đề: bác Thu bảo vậy; một đứa trẻ học trường đó ăn nói hỗn; học trường đó chỉ có hai kết cục xấu; học nhiều tiếng Anh sẽ quên tiếng Việt và gốc gác. Giả định ngầm: kinh nghiệm quản lý ngân hàng giúp đánh giá trường học; một đứa trẻ đại diện cho cả trường.
+1. Kết luận: không nên cho trẻ học trường quốc tế. Tiền đề: bác cả bảo vậy; một đứa trẻ học trường đó ăn nói hỗn; học trường đó chỉ có hai kết cục xấu; học nhiều tiếng Anh sẽ quên tiếng Việt và gốc gác. Giả định ngầm: kinh nghiệm quản lý ngân hàng giúp đánh giá trường học; một đứa trẻ đại diện cho cả trường.
 2. "Bác làm giám đốc ngân hàng, nhìn người là biết": dựa dẫm thẩm quyền (chuyên môn khác lĩnh vực). "Con nhà bạn bác… hỗn hào": khái quát vội từ một trường hợp, cũng là giai thoại. "Hoặc thành tây hết, hoặc chẳng theo kịp ai": lựa chọn sai. "Học tiếng Anh nhiều… quên luôn gốc gác": dốc trượt. "Ai nghĩ khác thì chắc là sính ngoại": công kích cá nhân nhằm vào người bất đồng.
 3. Có thể người viết lo con cháu mất kết nối với tiếng Việt và văn hóa gia đình, hoặc lo về chi phí. Đó là những mối lo chính đáng, đáng bàn bằng thông tin cụ thể về từng trường.
 4. Ví dụ: "Cháu hiểu bác và mọi người lo bọn trẻ giữ được tiếng Việt và nề nếp nhà mình. Hay mình hỏi thử vài trường xem họ dạy tiếng Việt thế nào, rồi bàn tiếp ạ?". Không cần gọi tên ngụy biện nào trong nhóm.
 
 ## Ví dụ vận dụng: nhà anh Hưng bàn lại
 
-Sau bữa cơm, chị Liên (hư cấu) thử viết lý lẽ của cả hai ra giấy. Chị thấy lý lẽ của mình cũng có chỗ yếu: "năm nào cũng có trẻ đuối nước" đúng, nhưng chị chưa biết lớp bơi ở quận dạy thế nào, có an toàn không. Lý lẽ của chồng có một ý đáng giá (thời gian ôn tập) nằm lẫn trong một giai thoại và một dốc trượt. Hai người thống nhất: chị đi hỏi về lớp bơi (giáo viên, giờ học, số trẻ mỗi lớp), anh cùng con lập lịch ôn bài hè. Cuối cùng con học bơi hai buổi sáng mỗi tuần. <span class="tag tag-y">Nhận định chung</span> Không ai "thắng"; cả nhà có một quyết định tốt hơn hai ý ban đầu.
+Sau bữa cơm, chị Khánh thử viết lý lẽ của cả hai ra giấy. Chị thấy lý lẽ của mình cũng có chỗ yếu: "năm nào cũng có trẻ đuối nước" đúng, nhưng chị chưa biết lớp bơi ở quận dạy thế nào, có an toàn không. Lý lẽ của chồng có một ý đáng giá (thời gian ôn tập) nằm lẫn trong một giai thoại và một dốc trượt. Hai người thống nhất: chị đi hỏi về lớp bơi (giáo viên, giờ học, số trẻ mỗi lớp), anh cùng con lập lịch ôn bài hè. Cuối cùng con học bơi hai buổi sáng mỗi tuần. <span class="tag tag-y">Nhận định chung</span> Không ai "thắng"; cả nhà có một quyết định tốt hơn hai ý ban đầu.
 
 ## Cách học bài này
 

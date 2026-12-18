@@ -46,6 +46,13 @@ for (const f of (await walk(dist)).map(rel).filter((x) => x.endsWith('.html') &&
   const h = await readFile(path.join(dist, f), 'utf8');
   const url = 'https://tamlyhoc.fyi/' + f.replace(/(^|\/)index\.html$/, '$1');
   const ni = noindex(h);
+  // Mọi trang (kể cả noindex) phải có mô tả riêng, dài không quá 160 ký tự (tính sau khi giải mã thực thể HTML).
+  {
+    const raw = attr(h, /<meta name="description" content="([^"]*)"/);
+    const dd = raw?.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    if (!dd) bad('thiếu description: ' + f);
+    else if ([...dd].length > 160) bad(`description ${[...dd].length} ký tự (> 160): ${f}`);
+  }
   // Khu thực hành gia đình (/gia-dinh/ và mọi hoạt động) công khai nhưng noindex, không vào sitemap (SPEC §15).
   const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html', 'nhat-ky/index.html'].includes(f) || f.startsWith('gia-dinh/');
   if (ni !== shouldNoindex) bad(`noindex sai: ${f} (noindex=${ni})`);
@@ -58,7 +65,6 @@ for (const f of (await walk(dist)).map(rel).filter((x) => x.endsWith('.html') &&
   if (attr(h, /property="og:url" content="([^"]+)"/) !== url) bad('og:url sai: ' + f);
   const t = attr(h, /<title>([^<]*)<\/title>/), d = attr(h, /<meta name="description" content="([^"]*)"/);
   if (!t || !d) bad('thiếu title/description: ' + f);
-  if (d.length > 160) bad(`description ${d.length} ký tự: ${f}`);
   titles.set(t, [...(titles.get(t) ?? []), f]);
   descs.set(d, [...(descs.get(d) ?? []), f]);
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

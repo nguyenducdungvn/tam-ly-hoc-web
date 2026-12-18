@@ -13,9 +13,9 @@ dieuCanNho:
 
 ## Mở đầu: hai cốc nước ở bàn ăn
 
-Bữa sáng, chị Lan (gia đình hư cấu ở bài 1) rót cho bé Na (5 tuổi) và anh họ Tí (9 tuổi) hai cốc sữa bằng nhau, trong hai cái cốc giống hệt nhau. Na hài lòng. Rồi chị rót cốc của Tí sang một cái cốc cao và hẹp hơn cho Tí dễ cầm. Na lập tức phụng phịu: "Anh Tí được nhiều hơn!" Tí cười phá lên: "Vẫn thế mà, mẹ chỉ đổ sang cốc khác thôi." Na nhất định không chịu.
+Bữa sáng, chị Lan (gia đình hư cấu ở bài 1) rót cho bé Na (6 tuổi, vừa vào lớp 1) và anh họ Tí (9 tuổi, con nhà chú ở ngay cạnh, hay sang ăn sáng cùng) hai cốc sữa bằng nhau, trong hai cái cốc giống hệt nhau. Na hài lòng. Rồi chị rót cốc của Tí sang một cái cốc cao và hẹp hơn cho Tí dễ cầm. Na lập tức phụng phịu: "Anh Tí được nhiều hơn!" Tí cười phá lên: "Vẫn thế mà, bác chỉ đổ sang cốc khác thôi." Na nhất định không chịu.
 
-Đây là phiên bản đời thường của một bài tập nổi tiếng. Na không "vô lý", cũng không "tham". Theo cách nhìn của Jean Piaget, Na đang suy nghĩ theo cách đặc trưng của tuổi mầm non, còn Tí đã chuyển sang một cách suy nghĩ khác [[S-PD-05]].
+Đây là phiên bản đời thường của một bài tập nổi tiếng. Na không "vô lý", cũng không "tham". Theo cách nhìn của Jean Piaget, Na vẫn đang suy nghĩ theo kiểu của giai đoạn tiền thao tác (khoảng 2–7 tuổi), còn Tí đã chuyển sang một cách suy nghĩ khác [[S-PD-05]].
 
 Bài này nói về khoảng 3 đến 11 tuổi: Piaget và phê bình, Vygotsky, thuyết tâm trí, kiểu nuôi dạy của Baumrind, thí nghiệm kẹo dẻo và bản làm lại, và Erikson. Nhãn mức chắc chắn dùng như các bài trước: <span class="tag tag-vung">Kết quả vững</span>, <span class="tag tag-tranh">Còn tranh cãi</span>, <span class="tag tag-y">Nhận định chung</span>.
 
@@ -57,8 +57,8 @@ Các bài viết của Lev Vygotsky được tập hợp trong cuốn *Mind in S
 
 Khái niệm nổi tiếng nhất của Vygotsky là **vùng phát triển gần nhất** (zone of proximal development, viết tắt ZPD) [[S-PD-06]]. Hãy hình dung ba vùng:
 
-1. Những gì trẻ **đã tự làm được**: Na tự đếm được đến 10.
-2. Những gì trẻ **làm được khi có người giúp**: Na đếm đến 20 khi mẹ cùng chỉ tay vào từng hạt lạc và nhắc "mười một, rồi sao nữa nhỉ?".
+1. Những gì trẻ **đã tự làm được**: Na tự đếm được đến 20.
+2. Những gì trẻ **làm được khi có người giúp**: Na đếm đến 50 khi mẹ cùng chỉ tay vào từng hạt lạc và nhắc "hai mươi mốt, rồi sao nữa nhỉ?".
 3. Những gì trẻ **chưa làm được kể cả có người giúp**: phép nhân hai chữ số.
 
 Vùng phát triển gần nhất là vùng thứ hai: khoảng cách giữa điều trẻ tự làm được và điều trẻ làm được với sự hướng dẫn của người lớn hoặc bạn giỏi hơn [[S-PD-06]]. Theo Vygotsky, việc dạy có ích nhất khi nhắm vào vùng này, nơi trẻ được kéo lên một chút so với khả năng hiện tại, chứ không phải lặp lại điều đã biết hay nhảy tới điều còn quá xa.
@@ -103,9 +103,9 @@ Tên bài báo của Wimmer và Perner nhắc tới việc trẻ hiểu về s�
 
 Năm 1966, Diana Baumrind công bố bài báo phân biệt các cách cha mẹ kiểm soát con, và mô tả ba kiểu nuôi dạy mà đến nay vẫn được dạy rộng rãi [[S-PD-11]]:
 
-- **Độc đoán** (authoritarian): đòi hỏi con vâng lời, đặt quy tắc cứng nhắc, ít giải thích, ít lắng nghe ý con. Câu cửa miệng: "Bố mẹ bảo thì phải nghe, không cãi."
-- **Dễ dãi** (permissive): ấm áp, chấp nhận, nhưng ít đặt yêu cầu và giới hạn. "Con thích thì cứ làm."
-- **Có thẩm quyền** (authoritative): vừa đặt yêu cầu và giới hạn rõ ràng, vừa giải thích lý do, lắng nghe, tôn trọng ý kiến của con theo độ tuổi. "Chín giờ là giờ đi ngủ vì sáng mai con phải dậy sớm. Con muốn đọc truyện nào trước khi ngủ?"
+- **Kiểu nuôi dạy độc đoán** (authoritarian): đòi hỏi con vâng lời, đặt quy tắc cứng nhắc, ít giải thích, ít lắng nghe ý con. Câu cửa miệng: "Bố mẹ bảo thì phải nghe, không cãi."
+- **Kiểu nuôi dạy dễ dãi** (permissive): ấm áp, chấp nhận, nhưng ít đặt yêu cầu và giới hạn. "Con thích thì cứ làm."
+- **Kiểu nuôi dạy có thẩm quyền** (authoritative): vừa đặt yêu cầu và giới hạn rõ ràng, vừa giải thích lý do, lắng nghe, tôn trọng ý kiến của con theo độ tuổi. "Chín giờ là giờ đi ngủ vì sáng mai con phải dậy sớm. Con muốn đọc truyện nào trước khi ngủ?"
 
 Bài báo của Baumrind lập luận cho cách kiểm soát kiểu có thẩm quyền [[S-PD-11]]. <span class="tag tag-y">Nhận định chung</span> Về sau, các giáo trình thường thêm kiểu thứ tư là thờ ơ, bỏ mặc; danh mục nguồn của dự án chưa có tài liệu gốc cho phần bổ sung này.
 
@@ -154,8 +154,8 @@ Tiếp nối bài 2, hai giai đoạn tâm lý xã hội của Erikson rơi vào
 Tối thứ ba, Tí làm bài toán có lời văn, Na đòi "làm bài" theo anh. Thử nhìn qua những gì vừa học, chỉ để luyện cách nghĩ:
 
 - Tí giải được bài cộng trừ khi có que tính nhưng lúng túng khi chỉ có lời văn: phù hợp với cách Piaget mô tả tư duy thao tác cụ thể [[S-PD-05]]. Có thể thử để Tí vẽ sơ đồ hoặc dùng đồ vật.
-- Bài toán nằm trong vùng Tí "sắp làm được": bố gợi ý từng bước rồi bớt dần, thay vì làm hộ hay bỏ mặc [[S-PD-06]].
-- Na chơi "cô giáo", lấy gấu bông làm học sinh: chơi giả vờ, dùng biểu tượng [[S-PD-05]]. Không cần bắt Na "học thật".
+- Bài toán nằm trong vùng Tí "sắp làm được": người lớn ngồi cạnh (bác Lan hay bố Tí) gợi ý từng bước rồi bớt dần, thay vì làm hộ hay bỏ mặc [[S-PD-06]].
+- Na chơi "cô giáo", lấy gấu bông làm học sinh: chơi giả vờ, dùng biểu tượng [[S-PD-05]]. Chơi giả vờ cũng là một cách học của tuổi này, không cần bắt Na ngồi "học thật" như anh.
 - Tí nản, nói "con dốt lắm": nhớ tới giai đoạn siêng năng hay tự ti [[S-ND-25]], tìm việc Tí thấy mình làm được.
 
 Điều ta không làm: xếp bố mẹ Tí vào "kiểu nuôi dạy" nào, hay kết luận Tí "chậm" hơn bạn. Các khái niệm là để hiểu và thử cách giúp, không phải để chấm điểm.

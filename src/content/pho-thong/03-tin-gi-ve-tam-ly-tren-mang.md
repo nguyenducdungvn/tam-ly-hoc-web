@@ -57,7 +57,7 @@ Kết quả: ta chưa nên tin, và chưa nên chia sẻ. Và ta cũng chưa nê
 
 Bài trên mạng thường nói về **cả nhóm người**. Nó không nói được về **từng người** trong nhà mình. Một bài viết "trẻ hay cãi là do..." không cho phép ta kết luận về một bé cụ thể. Càng không nên đem ra gán nhãn: "con bị thế này", "mẹ bị thế kia". Gán nhãn dễ sai, và dễ làm người thân buồn.
 
-Nếu ta thật sự lo cho ai đó, cách tốt hơn là trò chuyện nhẹ nhàng, khi người đó sẵn lòng, rồi lắng nghe. Nếu người đó không muốn nói, hãy dừng lại. Mọi người đều có quyền dừng.
+Nếu ta thật sự lo cho ai đó, cách tốt hơn là trò chuyện nhẹ nhàng, khi người đó sẵn lòng. Nói rõ mình hỏi vì quan tâm, muốn hiểu, không phải để kết luận gì về họ. Rồi lắng nghe. Nếu người đó không muốn nói, hãy dừng lại. Mọi người đều có quyền dừng.
 
 ## Khi nào nên nhờ chuyên gia
 

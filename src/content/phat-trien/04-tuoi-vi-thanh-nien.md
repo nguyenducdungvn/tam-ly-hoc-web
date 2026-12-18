@@ -41,7 +41,7 @@ Bạn có thể từng nghe trên mạng một con số chính xác về "tuổi
 
 ### Đặc biệt nhạy với bạn bè và bối cảnh xã hội
 
-<span class="tag tag-vung">Kết quả vững</span> Một tổng quan của Blakemore và Mills trên *Annual Review of Psychology* đặt câu hỏi liệu tuổi vị thành niên có phải là một **giai đoạn nhạy cảm** (sensitive period) đối với việc xử lý thông tin xã hội và văn hóa hay không, và các tác giả tổng hợp nhiều bằng chứng cho thấy não ở tuổi này đặc biệt nhạy với bối cảnh xã hội, nhất là với bạn bè [[S-PD-14]].
+<span class="tag tag-tranh">Còn tranh cãi</span> Một tổng quan của Blakemore và Mills trên *Annual Review of Psychology* đặt câu hỏi liệu tuổi vị thành niên có phải là một **giai đoạn nhạy cảm** (sensitive period) đối với việc xử lý thông tin xã hội và văn hóa hay không. Tổng quan này cho rằng não ở tuổi này đặc biệt nhạy với bối cảnh xã hội, nhất là với bạn bè [[S-PD-14]]. Vì tiêu đề còn ở dạng câu hỏi, nên hiểu đây là một giả thuyết có nhiều bằng chứng ủng hộ, chưa phải kết luận đã khép lại.
 
 Minh có thể không bận tâm bố nghĩ gì về kiểu tóc mới, nhưng một lời chê của bạn cùng lớp làm em buồn cả tuần. Người lớn gọi đây là "bị bạn bè rủ rê". <span class="tag tag-y">Nhận định chung</span> Nhìn theo hướng phát triển, **ảnh hưởng của bạn đồng trang lứa** (peer influence) có chức năng rõ ràng: đây là lúc các em học sống trong một thế giới rộng hơn gia đình, học cách được chấp nhận, cách hợp tác giữa những người ngang hàng.
 
@@ -176,6 +176,6 @@ Cách thứ ba vẫn có giới hạn (an toàn), nhưng giới hạn được g
 
 - Viết ra hai cột: "Điều tôi từng nghĩ về tuổi teen" và "Điều bài học nói, kèm mức chắc chắn". Bạn sẽ thấy nhiều điều mình tin nằm ở cột "nhận định chung" hoặc "còn tranh cãi" chứ không phải "kết quả vững".
 - Tự đặt chính mình (không phải người khác) vào bảng của Marcia ở tuổi 15 và hiện tại: bạn đã đổi trạng thái ở lĩnh vực nào?
-- Nếu trong nhà có một bạn trẻ và bạn ấy muốn, hãy thử hỏi một câu mở về điều bạn ấy đang quan tâm, rồi chỉ nghe. Bạn ấy có quyền không trả lời; đừng biến việc này thành buổi kiểm tra.
+- Nếu trong nhà có một bạn trẻ và bạn ấy muốn, hãy thử hỏi một câu mở về điều bạn ấy đang quan tâm, rồi chỉ nghe. Nói rõ trước vì sao mình hỏi, ví dụ "bố/mẹ muốn nghe con, không phải để kiểm tra". Bạn ấy có quyền không trả lời và dừng lúc nào cũng được; đừng biến việc này thành buổi kiểm tra.
 - Đọc thêm: giáo trình tiếng Việt *Tâm lý học phát triển* [[S-PD-01]]; chương về phát triển suốt đời trong giáo trình mở OpenStax *Psychology 2e* (tiếng Anh, tự đọc) [[S-ND-04]].
 - Làm các câu tự kiểm tra của chủ đề 4 trên trang học phần trước khi sang bài 5.

@@ -203,6 +203,11 @@
 .mh-panel p { margin: 0 0 0.4rem; }
 .mh-panel > :last-child { margin-bottom: 0; }
 .mh-panel[hidden] { display: none; }
+/* Màn hẹp: nới chỗ cho hình, và chừa lề phải để nút "Về đầu trang" (52px, cố định góc dưới phải) không che bảng giải thích. */
+@media (max-width: 480px) {
+  .mh { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .mh-o, .mh-nt .mh-panel { margin-right: 3.4rem; }
+}
 .mh-vd { display: inline-block; font-size: 0.8rem; font-weight: 700; background: var(--accent); color: var(--bg); border-radius: 999px; padding: 0 0.6rem; margin-right: 0.3rem; }
 [data-mh-chon] [hidden], [data-mh-nt] [hidden] { display: none !important; }
 [data-mh-chon] .btn[aria-pressed='true']::after { content: ' \2713'; }
@@ -218,7 +223,7 @@
 .st-r.on { fill: var(--mh-hl); fill-opacity: 0.55; stroke: var(--mh-hl); stroke-width: 4; }
 .st-tre { fill: var(--btn-bg); pointer-events: none; }
 .st-tre-t { fill: var(--btn-fg) !important; font-weight: 700; font-size: 15px; pointer-events: none; }
-.st-t { font-size: 13px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.st-t { font-size: 15px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .st-btns .btn { flex: 1 1 9rem; }
 
 /* ---- Dòng đời ---- */
@@ -241,7 +246,7 @@
 .lk-svg { width: min(100%, 30rem); margin: 0 auto; }
 .lk-truc { fill: none; stroke: var(--fg); stroke-width: 2; }
 .lk-mui { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
-.lk-nho { font-size: 12px; }
+.lk-nho { font-size: 15px; }
 .lk-g { cursor: pointer; }
 .lk-cham { fill: none; stroke: transparent; stroke-width: 26; pointer-events: stroke; }
 .lk-d { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-width 0.2s; }
@@ -249,7 +254,7 @@
 .lk-ket-tinh .lk-d { stroke: var(--warm); stroke-dasharray: 10 6; }
 :root:not([data-theme='dark']) .lk-ket-tinh .lk-d { stroke: #9a5b00; }
 .lk-g.on .lk-d { stroke-width: 7; }
-.lk-ten { font-size: 14px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.lk-ten { font-size: 16px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .lk-mau { display: inline-block; width: 1.6em; height: 0; border-top: 4px solid var(--accent); margin-right: 0.4em; vertical-align: middle; }
 .lk-mau-ket-tinh { border-top: 4px dashed #9a5b00; }
 :root[data-theme='dark'] .lk-mau-ket-tinh { border-top-color: var(--warm); }

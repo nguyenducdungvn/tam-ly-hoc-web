@@ -107,7 +107,8 @@ Những câu này thường không có ý xấu. Nhưng nếu nói nhiều, ngư
 **Trước khi bắt đầu,** hãy nói rõ:
 
 - "Mình thử một trò nhỏ. Mỗi người kể một điều mình đang học hoặc đang tập. Ai không muốn kể thì cứ nói 'cho qua', không sao cả."
-- Ai cũng có thể dừng bất cứ lúc nào.
+- Nói rõ vì sao mình rủ: "Mình muốn biết thêm mọi người đang bận tâm chuyện gì, không phải để so ai giỏi hơn ai."
+- Ai muốn dừng lúc nào cũng được, kể cả người rủ.
 
 **Cách làm:**
 

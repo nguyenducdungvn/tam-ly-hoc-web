@@ -83,7 +83,7 @@ Năm 1967, Horn và Cattell công bố nghiên cứu về sự khác biệt theo
 - **Trí tuệ linh hoạt** (fluid intelligence): khả năng suy luận, giải quyết vấn đề mới, nhận ra quy luật trong tình huống chưa gặp bao giờ, không dựa nhiều vào kiến thức đã học. Ví dụ: tìm ra quy luật trong một dãy hình lạ, hoặc nhanh chóng hiểu cách dùng một ứng dụng điện thoại mới.
 - **Trí tuệ kết tinh** (crystallized intelligence): vốn hiểu biết, từ ngữ, kỹ năng và kinh nghiệm tích lũy qua học tập và đời sống. Ví dụ: vốn từ, hiểu biết về lịch sử, kinh nghiệm xử lý chuyện họ hàng.
 
-<span class="tag tag-vung">Kết quả vững</span> Hai loại trí tuệ này đi theo hai xu hướng khác nhau khi tuổi tăng: theo cách giáo trình thường tóm tắt, trí tuệ linh hoạt có xu hướng giảm dần từ một thời điểm nào đó ở tuổi trưởng thành, còn trí tuệ kết tinh được duy trì hoặc tiếp tục tăng lâu hơn [[S-PD-18]]. Bài này cố ý không nêu tuổi cụ thể hay mức giảm bằng con số, vì các con số phụ thuộc nhiều vào cách đo và cách thiết kế nghiên cứu.
+Bài báo của Horn và Cattell (1967) bàn về khác biệt theo tuổi của hai loại trí tuệ này [[S-PD-18]]. <span class="tag tag-y">Nhận định chung</span> Theo cách giáo trình thường tóm tắt (dự án chưa đối chiếu bài gốc), hai loại trí tuệ đi theo hai xu hướng khác nhau khi tuổi tăng: trí tuệ linh hoạt có xu hướng giảm dần từ một thời điểm nào đó ở tuổi trưởng thành, còn trí tuệ kết tinh được duy trì hoặc tiếp tục tăng lâu hơn. Bài này cố ý không nêu tuổi cụ thể hay mức giảm bằng con số, vì các con số phụ thuộc nhiều vào cách đo và cách thiết kế nghiên cứu.
 
 [[MH:linh-hoat-ket-tinh]]
 

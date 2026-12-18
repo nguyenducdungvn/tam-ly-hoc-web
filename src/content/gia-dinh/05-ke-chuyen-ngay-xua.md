@@ -1,6 +1,6 @@
 ---
 title: "Kể chuyện ngày xưa"
-description: "Hoạt động cho con cháu và ông bà: cháu hỏi chuyện ông bà về một kỷ niệm vui do chính ông bà chọn. Có thể ghi âm nếu ông bà đồng ý. Dừng khi ông bà mệt hoặc không muốn kể."
+description: "Cho con cháu và ông bà: cháu hỏi chuyện ông bà về một kỷ niệm vui do ông bà chọn, có thể ghi âm nếu ông bà đồng ý. Dừng khi ông bà mệt hay không muốn kể."
 order: 5
 nhom: ong-ba-chau
 thoiGian: "15–30 phút"

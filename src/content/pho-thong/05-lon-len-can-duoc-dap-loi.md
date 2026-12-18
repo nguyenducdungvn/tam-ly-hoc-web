@@ -94,10 +94,11 @@ Một cách nghe được gọi là **lắng nghe tích cực** [[S-ND-01]]. Ngh
 
 Gợi ý nhỏ này dành cho bố mẹ có con tuổi teen. Chỉ làm khi con có vẻ thoải mái, ví dụ lúc cùng đi xe, cùng nấu ăn. Không làm khi vừa cãi nhau.
 
-1. Hỏi một câu mở, không có đúng sai. Ví dụ: "Hôm nay có chuyện gì làm con thấy buồn cười không?"
-2. Nếu con kể, chỉ nghe. Không sửa, không dạy, không nhắc chuyện học.
-3. Nếu con nói "để sau" hay "không có gì", hãy đáp: "Ừ, lúc nào con muốn thì kể nhé." Rồi thôi. Con có quyền không kể.
-4. Làm lại vào hôm khác. Không đặt mục tiêu con phải kể.
+1. Nói thật vì sao mình hỏi: "Bố/mẹ muốn nghe con kể, không phải để kiểm tra. Con không muốn kể thì thôi, dừng lúc nào cũng được."
+2. Hỏi một câu mở, không có đúng sai. Ví dụ: "Hôm nay có chuyện gì làm con thấy buồn cười không?"
+3. Nếu con kể, chỉ nghe. Không sửa, không dạy, không nhắc chuyện học.
+4. Nếu con nói "để sau" hay "không có gì", hãy đáp: "Ừ, lúc nào con muốn thì kể nhé." Rồi thôi. Con có quyền không kể.
+5. Làm lại vào hôm khác, nếu con vẫn thoải mái. Không đặt mục tiêu con phải kể.
 
 Điều không làm:
 

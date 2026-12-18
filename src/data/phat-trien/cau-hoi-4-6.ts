@@ -23,7 +23,7 @@ export const questions: Question[] = [
     options: [
       'Từ 10 đến 19 tuổi, theo quy ước của WHO.',
       'Từ 13 đến 18 tuổi, tức là từ khi vào cấp hai đến hết cấp ba.',
-      'Dưới 16 tuổi, giống hệt định nghĩa trẻ em trong luật Việt Nam.',
+      'Dưới 16 tuổi, trùng với định nghĩa trẻ em trong luật Việt Nam.',
       'Từ 12 đến 25 tuổi.',
     ],
     answer: 0,
@@ -33,7 +33,7 @@ export const questions: Question[] = [
     id: 'pq4-2', topic: t4, kind: 'kt',
     q: 'Marcia mô tả bốn trạng thái bản sắc dựa trên hai chiều nào?',
     options: [
-      'Cảm xúc và lý trí của người trẻ khi ra các quyết định quan trọng.',
+      'Cảm xúc và lý trí của người trẻ khi lựa chọn những việc quan trọng.',
       'Khám phá các lựa chọn và cam kết với một lựa chọn.',
       'Mức độ nghe lời cha mẹ và mức độ chịu ảnh hưởng của bạn bè.',
       'Dậy thì sớm hay muộn.',
@@ -71,8 +71,8 @@ export const questions: Question[] = [
     options: [
       'Có mối liên hệ trung bình rất nhỏ; chủ đề còn tranh cãi.',
       'Đã chứng minh mạng xã hội là nguyên nhân chính gây trầm cảm ở hầu hết thanh thiếu niên.',
-      'Không có liên hệ nào cả.',
-      'Chỉ có hại với các em dưới 13 tuổi, còn từ 13 tuổi trở lên thì vô hại.',
+      'Có thể khẳng định không có liên hệ nào.',
+      'Có hại rõ với các em dưới 13 tuổi, còn từ 13 tuổi trở lên thì vô hại.',
     ],
     answer: 0,
     explain: 'Nghiên cứu thấy mối liên hệ trung bình rất nhỏ [[S-PD-15]]; giới nghiên cứu vẫn tranh luận về cách đo và diễn giải. Dữ liệu chủ yếu là tương quan, nên không cho phép kết luận "gây ra"; nói chắc "hủy hoại" hay "vô hại" đều vượt quá bằng chứng.',
@@ -87,7 +87,7 @@ export const questions: Question[] = [
       'Não con chưa phát triển nên con không thể suy nghĩ đúng đắn được.',
     ],
     answer: 1,
-    explain: 'Tổng quan của Blakemore và Mills cho thấy não tuổi vị thành niên đặc biệt nhạy với bối cảnh xã hội và bạn bè [[S-PD-14]]. Đây là đặc điểm phát triển, không phải "vấn đề" hay "nổi loạn"; và kết quả ở mức nhóm không cho phép kết luận con "không biết nghĩ".',
+    explain: 'Tổng quan của Blakemore và Mills cho rằng não tuổi vị thành niên đặc biệt nhạy với bối cảnh xã hội và bạn bè [[S-PD-14]]. Đây là đặc điểm phát triển, không phải "vấn đề" hay "nổi loạn"; và kết quả ở mức nhóm không cho phép kết luận con "không biết nghĩ".',
   },
 
   // ===== Bài 5: Tuổi trưởng thành =====
@@ -95,8 +95,8 @@ export const questions: Question[] = [
     id: 'pq5-1', topic: t5, kind: 'kt',
     q: 'Mô tả nào đúng nhất về khái niệm "trưởng thành mới nổi" (emerging adulthood) của Arnett?',
     options: [
-      'Một giai đoạn phổ quát mà người trẻ ở mọi nền văn hóa, mọi hoàn cảnh đều trải qua giống hệt nhau.',
-      'Giai đoạn khủng hoảng bắt buộc mà ai cũng phải trải qua trước khi lập gia đình.',
+      'Một giai đoạn phổ quát, người trẻ ở các nền văn hóa và hoàn cảnh đều trải qua theo cùng một cách.',
+      'Một cuộc khủng hoảng bắt buộc phải trải qua trước khi lập gia đình.',
       'Quãng cuối tuổi teen đến khoảng hai mươi mấy, nhiều khám phá; dựa chủ yếu trên nước công nghiệp.',
       'Tên gọi khác của tuổi vị thành niên theo định nghĩa của WHO.',
     ],
@@ -108,8 +108,8 @@ export const questions: Question[] = [
     q: 'Phân tích tổng hợp của Roberts, Walton và Viechtbauer (2006) cho thấy gì về nhân cách ở tuổi trưởng thành?',
     options: [
       'Nhân cách cố định hẳn sau tuổi 30.',
-      'Nhân cách chỉ thay đổi ở tuổi vị thành niên, sau đó gần như đứng yên suốt đời.',
-      'Ai cũng thay đổi giống hệt nhau theo tuổi, không có khác biệt cá nhân nào.',
+      'Nhân cách thay đổi ở tuổi vị thành niên, sau đó gần như đứng yên suốt đời.',
+      'Các cá nhân thay đổi theo tuổi theo cùng một kiểu, không khác nhau.',
       'Trung bình vẫn thay đổi ở tuổi trưởng thành, theo hướng chín chắn hơn.',
     ],
     answer: 3,
@@ -120,8 +120,8 @@ export const questions: Question[] = [
     q: 'Ông 72 tuổi mất khá lâu mới quen một ứng dụng điện thoại mới, nhưng chỉ nghe hai câu là hiểu ngay chuyện giận nhau trong họ và biết nên nói với ai trước. Khái niệm nào giúp giải thích?',
     options: [
       'Trí tuệ linh hoạt và kết tinh đi theo hai xu hướng khác nhau.',
-      'Người già kém hơn người trẻ về mọi mặt của trí tuệ, chỉ là ông giấu được.',
-      'Ông đang bị sa sút trí tuệ nên cần được chẩn đoán ngay lập tức.',
+      'Người già kém hơn người trẻ về các mặt của trí tuệ, nhưng ông khéo che giấu.',
+      'Ông có thể đang bị sa sút trí tuệ, vì chậm quen ứng dụng mới.',
       'Hiệu ứng tích cực trong trí nhớ.',
     ],
     answer: 0,
@@ -131,7 +131,7 @@ export const questions: Question[] = [
     id: 'pq5-4', topic: t5, kind: 'th',
     q: 'Chú 46 tuổi phải đổi việc sau khi công ty giải thể, mấy tháng nay hay trầm ngâm. Người nhà bảo: "Khủng hoảng tuổi trung niên rồi, ai cũng thế." Nhận xét nào phù hợp với bài học?',
     options: [
-      'Đúng vậy, ai đến tuổi trung niên cũng có khủng hoảng, chỉ cần chờ nó tự qua.',
+      'Đúng vậy, tuổi trung niên là lúc khủng hoảng, cứ chờ nó tự qua.',
       'Khủng hoảng tuổi trung niên không phải ai cũng trải qua; nên nhìn vào biến cố thật.',
       'Đó là dấu hiệu nhân cách của chú đã đóng khung, không thể thay đổi được nữa.',
       'Chú đang ở giai đoạn gần gũi và cô lập của Erikson nên mới như vậy.',
@@ -143,8 +143,8 @@ export const questions: Question[] = [
     id: 'pq5-5', topic: t5, kind: 'kt',
     q: 'Nghiên cứu theo dõi dọc Seattle của Schaie thường được nhắc để minh họa điều gì?',
     options: [
-      'Trí tuệ người lớn giảm mạnh ngay từ tuổi 25 ở tất cả mọi người.',
-      'Chỉ cần nghiên cứu cắt ngang là đủ.',
+      'Trí tuệ người lớn bắt đầu giảm mạnh từ tuổi 25.',
+      'Nghiên cứu cắt ngang là đủ để biết trí tuệ đổi theo tuổi.',
       'Kết quả cắt ngang và theo dõi dọc có thể khác nhau.',
       'Trí tuệ kết tinh giảm nhanh hơn trí tuệ linh hoạt khi về già.',
     ],
@@ -153,9 +153,9 @@ export const questions: Question[] = [
   },
   {
     id: 'pq5-6', topic: t5, kind: 'th',
-    q: 'Sau khi làm một bài trắc nghiệm "kiểu gắn bó" trên mạng, chị Hà nói với bạn trai: "Anh là kiểu né tránh, nên mình khó bền." Theo bài học, nhận xét nào hợp lý nhất?',
+    q: 'Sau khi làm một bài trắc nghiệm "kiểu gắn bó" trên mạng, chị Vy nói với bạn trai: "Anh là kiểu né tránh, nên mình khó bền." Theo bài học, nhận xét nào hợp lý nhất?',
     options: [
-      'Hợp lý, vì kiểu gắn bó thuở nhỏ quyết định chuyện yêu đương cả đời của mỗi người.',
+      'Hợp lý, vì kiểu gắn bó thuở nhỏ định sẵn chuyện yêu đương về sau.',
       'Hợp lý, vì Hazan và Shaver đã chứng minh mỗi người thuộc đúng một kiểu cố định.',
       'Nên làm thêm trắc nghiệm cho chắc.',
       'Không nên dán nhãn người yêu; ý gắn bó ở người lớn vẫn còn được bàn luận.',
@@ -170,8 +170,8 @@ export const questions: Question[] = [
     q: 'Tờ thông tin của WHO về sa sút trí tuệ (dementia) nói gì về quan hệ giữa sa sút trí tuệ và tuổi già?',
     options: [
       'Phổ biến hơn sau 65 tuổi nhưng không phải tất yếu của lão hóa.',
-      'Ai sống đủ lâu cũng sẽ bị, đó là một phần hoàn toàn bình thường của tuổi già.',
-      'Chỉ gặp ở người trên 85 tuổi và không bao giờ gặp ở người dưới 65 tuổi.',
+      'Sống đủ lâu thì sẽ bị, vì đó là một phần bình thường của tuổi già.',
+      'Gặp ở người trên 85 tuổi, còn người dưới 65 tuổi thì không gặp.',
       'Tên khác của chứng hay quên khi già.',
     ],
     answer: 0,
@@ -205,9 +205,9 @@ export const questions: Question[] = [
     id: 'pq6-4', topic: t6, kind: 'kt',
     q: 'Nhận định nào về "năm giai đoạn đau buồn" phù hợp với bằng chứng được nêu trong bài?',
     options: [
-      'Ai cũng qua đủ năm bước theo thứ tự.',
+      'Người đau buồn thường đi qua đủ năm bước theo đúng thứ tự.',
       'Người không thấy giận dữ khi mất người thân là đang kìm nén cảm xúc nguy hiểm.',
-      'Năm giai đoạn đã được chứng minh chắc chắn qua rất nhiều nghiên cứu theo dõi dọc.',
+      'Năm giai đoạn đã được nhiều nghiên cứu theo dõi dọc chứng minh.',
       'Không được bằng chứng ủng hộ như một trình tự mà ai cũng phải đi qua.',
     ],
     answer: 3,
@@ -220,7 +220,7 @@ export const questions: Question[] = [
       'Qua lại giữa hướng về mất mát và hướng về khôi phục là bình thường.',
       'Ông đã hết thương bạn nên cả nhà không cần quan tâm thêm nữa.',
       'Ông đang mắc kẹt ở giai đoạn phủ nhận và cần được thúc sang giai đoạn tiếp theo.',
-      'Ông đang che giấu nỗi buồn, cả nhà nên gặng hỏi để ông nói ra hết mọi chuyện.',
+      'Ông đang che giấu nỗi buồn, cả nhà nên gặng hỏi để ông nói ra hết.',
     ],
     answer: 0,
     explain: 'Mô hình hai quá trình của Stroebe và Schut mô tả sự dao động giữa hướng về mất mát và hướng về khôi phục; cả hai đều cần thiết [[S-PD-21]]. Nhiều người có khả năng phục hồi sau mất mát [[S-PD-23]]; ép nói ra hay ép "vui lên" đều không nên.',

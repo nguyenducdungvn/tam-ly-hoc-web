@@ -1,6 +1,6 @@
 ---
 title: "Hỏi để hiểu, không để kiểm tra"
-description: "Hoạt động cho bố mẹ và con: một cuộc trò chuyện ngắn về một ngày của con bằng câu hỏi mở và cách nghe để hiểu. Có cách làm riêng cho con nhỏ và cho con đã trưởng thành."
+description: "Hoạt động cho bố mẹ và con: trò chuyện ngắn về một ngày của con bằng câu hỏi mở và cách nghe để hiểu. Có cách làm riêng cho con nhỏ và con đã trưởng thành."
 order: 4
 nhom: cha-me-con
 thoiGian: "10–20 phút"

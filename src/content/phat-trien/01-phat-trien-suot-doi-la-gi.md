@@ -13,9 +13,9 @@ dieuCanNho:
 
 ## Mở đầu: ba thế hệ dưới một mái nhà
 
-Tối chủ nhật, nhà chị Lan (một gia đình hư cấu, chỉ để làm ví dụ) đông đủ. Bà nội ngồi gọt hoa quả, vừa gọt vừa kể chuyện hồi còn đi làm ở hợp tác xã. Anh Minh, chồng chị Lan, loay hoay cài lại điện thoại cho bà vì bà vừa bấm nhầm. Bé Na sáu tuổi đang tập đọc to từng chữ trong quyển truyện tranh. Cậu anh họ của Na, mười lăm tuổi, cắm tai nghe ở góc phòng, thỉnh thoảng ngẩng lên cười một câu rồi lại cúi xuống.
+Tối chủ nhật, nhà chị Lan (một gia đình hư cấu, chỉ để làm ví dụ) đông đủ. Bà nội ngồi gọt hoa quả, vừa gọt vừa kể chuyện hồi còn đi làm ở hợp tác xã. Anh Toàn, chồng chị Lan, loay hoay cài lại điện thoại cho bà vì bà vừa bấm nhầm. Bé Na sáu tuổi đang tập đọc to từng chữ trong quyển truyện tranh. Anh họ của Na là Tí, chín tuổi, con nhà chú ở ngay cạnh, đang nằm bò ra sàn làm nốt bài tập, thỉnh thoảng ngẩng lên chêm một câu rồi lại cúi xuống.
 
-Nhiều người sẽ nói: bé Na và cậu anh họ "đang lớn", còn ba người lớn thì "đã lớn xong rồi". Bài học đầu tiên của học phần này hỏi ngược lại: nếu ai trong căn phòng ấy cũng đang thay đổi thì sao? Bà nội vẫn đang học dùng điện thoại. Anh Minh và chị Lan đang học làm cha mẹ của một đứa trẻ vào lớp 1, việc họ chưa từng làm. Mỗi người ở một chặng, nhưng không ai đứng yên.
+Nhiều người sẽ nói: bé Na và anh Tí "đang lớn", còn ba người lớn thì "đã lớn xong rồi". Bài học đầu tiên của học phần này hỏi ngược lại: nếu ai trong căn phòng ấy cũng đang thay đổi thì sao? Bà nội vẫn đang học dùng điện thoại. Anh Toàn và chị Lan đang học làm cha mẹ của một đứa trẻ vào lớp 1, việc họ chưa từng làm. Mỗi người ở một chặng, nhưng không ai đứng yên.
 
 Đó chính là tinh thần của **tâm lý học phát triển** (developmental psychology): ngành nghiên cứu con người thay đổi và giữ ổn định như thế nào qua các lứa tuổi, về cơ thể, nhận thức, cảm xúc và quan hệ xã hội [[S-PD-01]]. Bài này đi qua: ý nghĩa của "phát triển suốt đời", bẩm sinh và môi trường, các lớp môi trường quanh một người, cách nghiên cứu thay đổi theo tuổi, và vì sao mốc tuổi chỉ là quy ước.
 
@@ -35,7 +35,7 @@ Một người góp phần lớn vào sự chuyển hướng ấy là nhà tâm 
 
 ### 1. Phát triển kéo dài cả đời
 
-Thay đổi không dừng ở tuổi 18 hay 25. Không có lứa tuổi nào được coi là "đỉnh" mà mọi lứa tuổi khác chỉ là đi lên hoặc đi xuống so với nó [[S-PD-02]]. Bà nội của Na học dùng điện thoại thông minh ở tuổi ngoài bảy mươi; anh Minh học kiên nhẫn với con khi con tập đọc chậm. Cả hai đều đang phát triển, theo nghĩa đang thay đổi để thích nghi với hoàn cảnh mới.
+Thay đổi không dừng ở tuổi 18 hay 25. Không có lứa tuổi nào được coi là "đỉnh" mà mọi lứa tuổi khác chỉ là đi lên hoặc đi xuống so với nó [[S-PD-02]]. Bà nội của Na học dùng điện thoại thông minh ở tuổi ngoài bảy mươi; anh Toàn học kiên nhẫn với con khi con tập đọc chậm. Cả hai đều đang phát triển, theo nghĩa đang thay đổi để thích nghi với hoàn cảnh mới.
 
 ### 2. Phát triển nhiều chiều và nhiều hướng
 
@@ -51,7 +51,7 @@ Một người không thay đổi như một khối. Có mặt tăng, có mặt 
 
 ### 5. Gắn với bối cảnh lịch sử và xã hội
 
-Phát triển diễn ra trong một thời đại cụ thể. Baltes nhấn mạnh rằng điều kiện lịch sử và văn hóa định hình cách con người lớn lên [[S-PD-02]]. Bà nội của Na lớn lên trong thời thiếu thốn, đi học muộn, lấy chồng sớm; anh Minh lớn lên trong thời kỳ đổi mới; bé Na lớn lên với máy tính bảng và học trực tuyến. <span class="tag tag-y">Nhận định chung</span> Những người sinh ra cùng một giai đoạn, cùng trải qua những biến cố lịch sử tương tự, thường được gọi là một **thế hệ** hay **đoàn hệ** (cohort). Hiểu đoàn hệ giúp ta bớt vội vàng khi so sánh: bà không giỏi máy tính không có nghĩa là "người già không học được", mà có thể đơn giản là thời của bà chưa có máy tính.
+Phát triển diễn ra trong một thời đại cụ thể. Baltes nhấn mạnh rằng điều kiện lịch sử và văn hóa định hình cách con người lớn lên [[S-PD-02]]. Bà nội của Na lớn lên trong thời thiếu thốn, đi học muộn, lấy chồng sớm; anh Toàn lớn lên trong thời kỳ đổi mới; bé Na lớn lên với máy tính bảng và học trực tuyến. <span class="tag tag-y">Nhận định chung</span> Những người sinh ra cùng một giai đoạn, cùng trải qua những biến cố lịch sử tương tự, thường được gọi là một **thế hệ** hay **đoàn hệ** (cohort). Hiểu đoàn hệ giúp ta bớt vội vàng khi so sánh: bà không giỏi máy tính không có nghĩa là "người già không học được", mà có thể đơn giản là thời của bà chưa có máy tính.
 
 Lưu ý: năm ý trên là một khung lý thuyết Baltes trình bày [[S-PD-02]], không phải kết quả của một thí nghiệm; giá trị của chúng là giúp ta đặt câu hỏi đúng hơn.
 
@@ -79,7 +79,7 @@ Vòng trong cùng là **vi hệ** (microsystem). Đây là những nơi và nh�
 
 Vòng thứ hai là **trung hệ** (mesosystem). Đây là mối liên hệ giữa các vi hệ với nhau. Bố mẹ có nói chuyện với cô giáo không? Bà nội và mẹ có thống nhất cách dỗ Na đi ngủ không? Một đứa trẻ có thể chịu ảnh hưởng rất khác nhau khi nhà và trường "nói cùng một tiếng" so với khi hai nơi mâu thuẫn nhau.
 
-Vòng thứ ba là **ngoại hệ** (exosystem). Đây là những môi trường trẻ không trực tiếp tham gia nhưng vẫn ảnh hưởng tới trẻ. Ví dụ: công ty của anh Minh bắt tăng ca suốt mùa cuối năm, anh về nhà muộn và mệt, ít thời gian đọc truyện cùng con. Na chưa bao giờ đến công ty bố, nhưng công ty ấy vẫn chạm tới buổi tối của Na.
+Vòng thứ ba là **ngoại hệ** (exosystem). Đây là những môi trường trẻ không trực tiếp tham gia nhưng vẫn ảnh hưởng tới trẻ. Ví dụ: công ty của anh Toàn bắt tăng ca suốt mùa cuối năm, anh về nhà muộn và mệt, ít thời gian đọc truyện cùng con. Na chưa bao giờ đến công ty bố, nhưng công ty ấy vẫn chạm tới buổi tối của Na.
 
 Vòng ngoài cùng là **vĩ hệ** (macrosystem). Đây là văn hóa, giá trị, luật lệ, điều kiện kinh tế chung của xã hội. Quan niệm coi trọng việc học, tục lệ ông bà ở cùng con cháu, chính sách giáo dục, mức sống chung của đất nước đều thuộc vòng này.
 
@@ -149,7 +149,7 @@ Vì thế, hãy giữ hai câu hỏi trong đầu: "Nghiên cứu ở ai?" và "
 
 ## Ví dụ vận dụng: nhìn một chuyện qua khung phát triển suốt đời
 
-Hãy quay lại nhà chị Lan. Dạo gần đây bà nội hay nói "già rồi, học làm gì nữa" mỗi khi anh Minh chỉ cách gọi video cho cô út ở xa. Thử nhìn chuyện ấy qua những gì vừa học, chỉ để luyện cách nghĩ, không để kết luận về ai:
+Hãy quay lại nhà chị Lan. Dạo gần đây bà nội hay nói "già rồi, học làm gì nữa" mỗi khi anh Toàn chỉ cách gọi video cho cô út ở xa. Thử nhìn chuyện ấy qua những gì vừa học, chỉ để luyện cách nghĩ, không để kết luận về ai:
 
 - **Tính dẻo:** câu "già rồi học làm gì" có thể là quan niệm bà đã nghe cả đời, chứ không phải giới hạn thật của bà [[S-PD-02]].
 - **Được và mất:** bà có thể chậm hơn khi bấm nhiều nút nhỏ; cách học hợp hơn có thể là ít bước, chữ to, có giấy ghi lại.

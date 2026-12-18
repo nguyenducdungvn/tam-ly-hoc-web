@@ -13,9 +13,9 @@ dieuCanNho:
 
 ## Mở đầu: trò ú òa ở hiên nhà
 
-Chiều nào bà ngoại cũng bế bé Bin (nhân vật hư cấu) ra hiên. Bin mười tháng tuổi. Bà lấy cái khăn sữa che mặt mình, rồi bỏ ra: "Ú òa!" Bin cười như nắc nẻ, đập tay đòi chơi nữa. Lúc bà đứng dậy vào bếp, Bin nhìn theo, mếu máo, rồi bò theo tới tận cửa. Khi chị Hà, mẹ Bin, đi làm về, Bin bỏ cả đồ chơi để giơ tay đòi mẹ bế. Nhưng hôm có cô hàng xóm lạ sang chơi, Bin quay mặt đi, ôm chặt lấy cổ bà.
+Chiều nào bà ngoại cũng bế bé Cốm (nhân vật hư cấu) ra hiên. Cốm mười tháng tuổi. Bà lấy cái khăn sữa che mặt mình, rồi bỏ ra: "Ú òa!" Cốm cười như nắc nẻ, đập tay đòi chơi nữa. Lúc bà đứng dậy vào bếp, Cốm nhìn theo, mếu máo, rồi bò theo tới tận cửa. Khi chị Ngọc, mẹ Cốm, đi làm về, Cốm bỏ cả đồ chơi để giơ tay đòi mẹ bế. Nhưng hôm có cô hàng xóm lạ sang chơi, Cốm quay mặt đi, ôm chặt lấy cổ bà.
 
-Những cảnh quen ấy chứa gần đủ nội dung bài học hôm nay. Trò ú òa liên quan tới cách trẻ hiểu rằng đồ vật và người vẫn còn đó khi bị che khuất. Tiếng cười và tiếng đòi của Bin là những lần "giao bóng" mà người lớn đáp lại. Việc Bin bò theo bà, đòi mẹ và ngại người lạ là dấu hiệu của một mối liên hệ đặc biệt mà tâm lý học gọi là gắn bó.
+Những cảnh quen ấy chứa gần đủ nội dung bài học hôm nay. Trò ú òa liên quan tới cách trẻ hiểu rằng đồ vật và người vẫn còn đó khi bị che khuất. Tiếng cười và tiếng đòi của Cốm là những lần "giao bóng" mà người lớn đáp lại. Việc Cốm bò theo bà, đòi mẹ và ngại người lạ là dấu hiệu của một mối liên hệ đặc biệt mà tâm lý học gọi là gắn bó.
 
 Bài này đi qua bốn phần: thai kỳ như điểm khởi đầu; não bộ và tương tác "giao bóng – đỡ bóng"; cách trẻ nhỏ suy nghĩ theo Piaget; và gắn bó, từ Bowlby, Harlow, Ainsworth đến khác biệt văn hóa. Cuối bài là những ngộ nhận cần tránh. Nhãn mức chắc chắn dùng như các bài trước: <span class="tag tag-vung">Kết quả vững</span>, <span class="tag tag-tranh">Còn tranh cãi</span>, <span class="tag tag-y">Nhận định chung</span>.
 
@@ -51,7 +51,7 @@ Jean Piaget là một trong những người có ảnh hưởng lớn nhất t�
 
 ### Hiểu thế giới bằng tay, miệng và mắt
 
-Giai đoạn đầu tiên, thường được tính từ lúc sinh đến khoảng 2 tuổi, được Piaget gọi là **giai đoạn cảm giác – vận động** (sensorimotor stage) [[S-PD-05]]. Ý chính: trẻ hiểu thế giới qua giác quan và hành động. Bé Bin đưa mọi thứ lên miệng, đập cái thìa xuống bàn hết lần này đến lần khác, thả đồ chơi xuống đất rồi nhìn theo. Với người lớn, đó là "nghịch". Với Piaget, đó là cách trẻ làm thí nghiệm: cái này cứng hay mềm, kêu thế nào, rơi đi đâu.
+Giai đoạn đầu tiên, thường được tính từ lúc sinh đến khoảng 2 tuổi, được Piaget gọi là **giai đoạn cảm giác – vận động** (sensorimotor stage) [[S-PD-05]]. Ý chính: trẻ hiểu thế giới qua giác quan và hành động. Bé Cốm đưa mọi thứ lên miệng, đập cái thìa xuống bàn hết lần này đến lần khác, thả đồ chơi xuống đất rồi nhìn theo. Với người lớn, đó là "nghịch". Với Piaget, đó là cách trẻ làm thí nghiệm: cái này cứng hay mềm, kêu thế nào, rơi đi đâu.
 
 <span class="tag tag-y">Nhận định chung</span> Trong giai đoạn này, trẻ dần chuyển từ những phản xạ bẩm sinh (bú, nắm) sang những hành động có chủ đích, rồi tới những hành động thử nghiệm có biến đổi, và cuối giai đoạn bắt đầu có thể hình dung trong đầu (ví dụ bắt chước lại một hành động đã thấy từ hôm trước) [[S-PD-05]].
 
@@ -59,7 +59,7 @@ Giai đoạn đầu tiên, thường được tính từ lúc sinh đến khoả
 
 Một thành tựu nổi tiếng của giai đoạn này là **tính thường tồn của đối tượng** (object permanence): hiểu rằng đồ vật và con người vẫn tồn tại ngay cả khi ta không nhìn thấy, nghe thấy hay chạm vào chúng [[S-PD-05]]. Piaget quan sát rằng với trẻ rất nhỏ, đồ chơi bị lấy khăn che đi thì trẻ không tìm, như thể nó đã biến mất. Lớn hơn một chút, trẻ bắt đầu lật khăn để tìm.
 
-Trò ú òa của bà ngoại vui chính vì nó chơi đùa với ranh giới ấy: mặt bà biến mất rồi lại hiện ra. Và khi Bin bò theo bà vào bếp, có thể một phần là vì Bin đã hiểu rằng bà vẫn ở đâu đó dù khuất khỏi tầm mắt, và Bin muốn tìm.
+Trò ú òa của bà ngoại vui chính vì nó chơi đùa với ranh giới ấy: mặt bà biến mất rồi lại hiện ra. Và khi Cốm bò theo bà vào bếp, có thể một phần là vì Cốm đã hiểu rằng bà vẫn ở đâu đó dù khuất khỏi tầm mắt, và Cốm muốn tìm.
 
 ### Phê bình: trẻ có thể hiểu sớm hơn
 
@@ -75,8 +75,8 @@ John Bowlby đã xây dựng **lý thuyết gắn bó** (attachment theory) tron
 
 Bowlby nhìn gắn bó qua lăng kính tiến hóa: ở loài người, trẻ sơ sinh rất non nớt, nên việc bám lấy và gọi người lớn khi gặp nguy hiểm giúp trẻ sống sót [[S-ND-05]]. Hai ý trong lý thuyết của ông đặc biệt dễ thấy trong đời sống:
 
-- **Tìm sự gần gũi khi bất an.** Khi cô hàng xóm lạ bước vào, Bin ôm chặt cổ bà. Người gắn bó là "nơi trú ẩn an toàn".
-- **Chỗ dựa an toàn** (secure base) để khám phá. Khi bà ngồi gần, Bin dám bò ra xa nghịch chậu cây, thỉnh thoảng quay lại nhìn bà rồi lại đi tiếp. Gắn bó không làm trẻ "bám riết", mà giúp trẻ đủ yên tâm để rời đi khám phá.
+- **Tìm sự gần gũi khi bất an.** Khi cô hàng xóm lạ bước vào, Cốm ôm chặt cổ bà. Người gắn bó là "nơi trú ẩn an toàn".
+- **Chỗ dựa an toàn** (secure base) để khám phá. Khi bà ngồi gần, Cốm dám bò ra xa nghịch chậu cây, thỉnh thoảng quay lại nhìn bà rồi lại đi tiếp. Gắn bó không làm trẻ "bám riết", mà giúp trẻ đủ yên tâm để rời đi khám phá.
 
 <span class="tag tag-y">Nhận định chung</span> Ban đầu Bowlby nhấn mạnh vai trò của người mẹ. Các giáo trình hiện nay thường trình bày rằng trẻ có thể gắn bó với nhiều người chăm sóc, như bố, ông bà, người trông trẻ ổn định. Điều này rất gần với thực tế nhiều gia đình Việt Nam, nơi trẻ lớn lên giữa bố mẹ, ông bà và cả cô dì chú bác.
 
@@ -98,8 +98,8 @@ Nhà tâm lý học Mary Ainsworth và các cộng sự phát triển một các
 Từ đó, Ainsworth và cộng sự mô tả một số **kiểu gắn bó** (attachment patterns) [[S-ND-06]]. <span class="tag tag-y">Nhận định chung</span> Theo cách giáo trình thường tóm tắt:
 
 - **Gắn bó an toàn** (secure attachment): trẻ có thể buồn khi người chăm sóc rời đi, và khi họ quay lại thì tìm đến, được dỗ là bình tĩnh lại và chơi tiếp.
-- **Gắn bó không an toàn kiểu né tránh** (avoidant attachment): trẻ có vẻ ít tìm đến người chăm sóc khi họ quay lại.
-- **Gắn bó không an toàn kiểu chống đối hay lo âu** (resistant hoặc ambivalent attachment): trẻ rất bất an, khi người chăm sóc quay lại thì vừa đòi gần vừa khó dỗ.
+- **Gắn bó né tránh** (avoidant attachment), một kiểu gắn bó không an toàn: trẻ có vẻ ít tìm đến người chăm sóc khi họ quay lại.
+- **Gắn bó chống đối, lo âu** (resistant hoặc ambivalent attachment), một kiểu gắn bó không an toàn: trẻ rất bất an, khi người chăm sóc quay lại thì vừa đòi gần vừa khó dỗ.
 
 Về sau, các nhà nghiên cứu khác bổ sung thêm một kiểu thứ tư; danh mục nguồn của dự án chưa có tài liệu gốc cho phần bổ sung này nên bài không đi sâu.
 
@@ -130,13 +130,13 @@ Nhà tâm lý học Erik Erikson mô tả đời người qua tám giai đoạn 
 
 ## Ngộ nhận thường gặp
 
-**"Cho con nghe nhạc Mozart thì con thông minh hơn."** <span class="tag tag-vung">Kết quả vững</span> Đây là ngộ nhận được bàn trong cuốn sách tổng hợp ngộ nhận tâm lý học đại chúng của Lilienfeld và cộng sự [[S-NM-13]]: không có bằng chứng rằng nghe nhạc cổ điển làm trẻ thông minh hơn lâu dài. Nghe nhạc cùng con vẫn có thể là một khoảnh khắc vui, nhất là khi người lớn cùng hát, cùng lắc lư với con, tức là thêm một trận giao bóng – đỡ bóng. Nhưng chiếc loa tự nó không làm nên điều kỳ diệu.
+**"Cho con nghe nhạc Mozart thì con thông minh hơn."** <span class="tag tag-y">Nhận định chung</span> Đây là một trong những ngộ nhận được bàn trong cuốn sách tổng hợp ngộ nhận tâm lý học đại chúng của Lilienfeld và cộng sự [[S-NM-13]]. Theo cách sách này trình bày, chưa có bằng chứng thuyết phục rằng nghe nhạc cổ điển làm trẻ thông minh hơn lâu dài. Dự án chưa đối chiếu từng nghiên cứu gốc, nên chỉ nêu ở mức này. Nghe nhạc cùng con vẫn có thể là một khoảnh khắc vui, nhất là khi người lớn cùng hát, cùng lắc lư với con, tức là thêm một trận giao bóng – đỡ bóng. Nhưng chiếc loa tự nó không làm nên điều kỳ diệu.
 
 **"Cứ bế nhiều là con hư, quen hơi."** <span class="tag tag-y">Nhận định chung</span> Theo lý thuyết gắn bó, việc người chăm sóc đáp lại khi trẻ sợ hãi hay khó chịu là nền tảng giúp trẻ yên tâm khám phá [[S-ND-05]], và theo khái niệm giao bóng – đỡ bóng, đáp lại tín hiệu của trẻ là điều có ích [[S-PD-09]]. Quan niệm "bế là hư" vì vậy không khớp với cách các lý thuyết này nhìn trẻ nhỏ. Bài không có nguồn đo lường trực tiếp chuyện "bế nhiều", nên chỉ nêu ở mức này.
 
 **"Mẹ đi làm sớm, để ông bà trông thì con không gắn bó với mẹ."** <span class="tag tag-y">Nhận định chung</span> Trẻ có thể gắn bó với nhiều người chăm sóc ổn định, và việc có ông bà yêu thương bên cạnh không "lấy mất" chỗ của bố mẹ. Điều đáng quan tâm là trẻ có những người quen thuộc đáp lại mình một cách ổn định, hơn là ai trông trẻ bao nhiêu giờ.
 
-**"Ba năm đầu quyết định tất cả, lỡ rồi là hết."** Những năm đầu quan trọng, nhưng quan điểm phát triển suốt đời nhấn mạnh tính dẻo ở mọi lứa tuổi [[S-PD-02]]. Nói "lỡ rồi là hết" vừa thiếu cơ sở vừa gây ra nỗi lo và cảm giác tội lỗi không cần thiết cho cha mẹ.
+**"Ba năm đầu quyết định tất cả, lỡ rồi là hết."** <span class="tag tag-y">Nhận định chung</span> Những năm đầu quan trọng, nhưng quan điểm phát triển suốt đời nhấn mạnh tính dẻo ở mọi lứa tuổi [[S-PD-02]]. Nói "lỡ rồi là hết" vừa thiếu cơ sở vừa gây ra nỗi lo và cảm giác tội lỗi không cần thiết cho cha mẹ.
 
 **"Xem bài này rồi có thể biết con thuộc kiểu gắn bó nào."** Như đã nói, kiểu gắn bó là khái niệm nghiên cứu, đo bằng quy trình chuẩn hóa [[S-ND-06]]. Đừng dùng nó để dán nhãn con, dán nhãn mình hay người thân.
 
@@ -148,15 +148,15 @@ Bài này là nội dung học tập, không thay cho khám và tư vấn. Nên 
 
 Nhìn lại cảnh mở đầu, chỉ để luyện cách nghĩ:
 
-- Trò ú òa và việc Bin bò theo bà: một cửa sổ nhìn vào **tính thường tồn của đối tượng** theo Piaget [[S-PD-05]].
-- Bin chỉ tay vào con gà, bà nói "con gà đấy, gà gáy ò ó o", Bin cười và chỉ tiếp: **giao bóng – đỡ bóng** [[S-PD-09]].
-- Bin ôm cổ bà khi người lạ đến, rồi khi đã quen lại tụt xuống chơi: bà là **chỗ dựa an toàn** [[S-ND-05]].
+- Trò ú òa và việc Cốm bò theo bà: một cửa sổ nhìn vào **tính thường tồn của đối tượng** theo Piaget [[S-PD-05]].
+- Cốm chỉ tay vào con gà, bà nói "con gà đấy, gà gáy ò ó o", Cốm cười và chỉ tiếp: **giao bóng – đỡ bóng** [[S-PD-09]].
+- Cốm ôm cổ bà khi người lạ đến, rồi khi đã quen lại tụt xuống chơi: bà là **chỗ dựa an toàn** [[S-ND-05]].
 
-Điều ta không làm: kết luận Bin thuộc "kiểu gắn bó" nào, hay so Bin với con nhà hàng xóm. Khái niệm giúp ta để ý và đáp lại tốt hơn, không phải để chấm điểm.
+Điều ta không làm: kết luận Cốm thuộc "kiểu gắn bó" nào, hay so Cốm với con nhà hàng xóm. Khái niệm giúp ta để ý và đáp lại tốt hơn, không phải để chấm điểm.
 
 ## Cách học bài này
 
-- Tự giải thích bằng lời của mình cho một người trong nhà: "giao bóng – đỡ bóng" là gì, kèm một ví dụ trong một bữa cơm hay một lần tắm cho bé.
+- Tự giải thích bằng lời của mình "giao bóng – đỡ bóng" là gì, kèm một ví dụ trong một bữa cơm hay một lần tắm cho bé. Nếu muốn nói cho một người trong nhà nghe, hãy hỏi họ có muốn nghe không, nói rõ là bạn đang tập giải thích bài học (không phải góp ý cách họ chăm con), và dừng khi họ không muốn nghe tiếp.
 - Viết hai dòng về thí nghiệm của Harlow: điều nó gợi ý, và vì sao ngày nay bị phê phán về đạo đức.
 - Liệt kê ba lý do không nên dùng các kiểu gắn bó để "chấm" con.
 - Đọc thêm: phần tuổi sơ sinh và tuổi nhà trẻ trong giáo trình *Tâm lý học phát triển* của Trương Thị Khánh Hà [[S-PD-01]]; trang "Serve and Return" của Center on the Developing Child (tiếng Anh) [[S-PD-09]]; chương phát triển trong OpenStax *Psychology 2e* (tiếng Anh, tự đọc) [[S-ND-04]].

@@ -33,14 +33,15 @@ Tổ chức Y tế Thế giới nói rõ: sa sút trí tuệ phổ biến hơn �
 
 ## Khi nào nên đưa ông bà đi khám
 
-Đây là gợi ý chung để cả nhà quyết định có đi khám hay không. Nó **không** dùng để tự chẩn đoán. Chỉ bác sĩ mới chẩn đoán được.
+<span class="tag tag-y">Nhận định chung</span> Đây là gợi ý chung để cả nhà quyết định có đi khám hay không. Nó **không** dùng để tự chẩn đoán. Chỉ bác sĩ mới chẩn đoán được. Các ví dụ trong bảng do người viết soạn để dễ hình dung, cần chuyên gia y tế xem lại.
 
 | Thường gặp khi tuổi cao | Nên đưa đi khám |
 |---|---|
-| Thỉnh thoảng quên tên người, sau đó nhớ ra | Quên thường xuyên những việc quen thuộc hằng ngày |
-| Thỉnh thoảng để quên đồ, tìm lại được | Lạc đường ở nơi rất quen |
-| Cần thêm thời gian để học cách dùng máy mới | Không còn tự làm được việc trước đây vẫn làm, như nấu cơm, tiêu tiền |
-| Hỏi lại một chuyện vừa nói | Tính tình thay đổi rõ so với trước, nghi ngờ, cáu gắt nhiều |
+| Thỉnh thoảng quên để đồ ở đâu, rồi nhớ ra hoặc tìm lại được | Quên nhiều đến mức ảnh hưởng sinh hoạt: không tự làm được việc quen thuộc như nấu cơm, đi chợ, trả tiền |
+| Thỉnh thoảng không nhớ ra tên một người quen, lát sau nhớ lại | Lạc đường ở nơi rất quen; hỏi đi hỏi lại một câu trong thời gian ngắn |
+| Cần thêm thời gian để học cách dùng điện thoại mới | Tính tình thay đổi rõ so với trước: nghi ngờ người thân lấy đồ, cáu giận bất thường |
+
+**Quay lại chuyện của bà.** Nếu bà chỉ thỉnh thoảng quên rồi tự nhớ ra, điều đó giống cột bên trái. Nhưng nếu bà hỏi đi hỏi lại một câu trong thời gian ngắn, hay quên đã cắm nồi cơm nhiều lần, và việc này lặp lại thường xuyên, ảnh hưởng đến sinh hoạt, thì nên đưa bà đi khám. Cả nhà không tự kết luận bà "lẫn" hay "không sao". Để bác sĩ xem.
 
 Khi thấy dấu hiệu ở cột phải, hãy nói chuyện nhẹ nhàng với ông bà và cùng đi khám. Nên nói "đi kiểm tra sức khỏe", không nói "đi xem có bị lẫn không".
 
@@ -88,9 +89,13 @@ Theo người viết, những dịp như giỗ, thắp hương có thể là lú
 
 ## Thử trò chuyện: một kỷ niệm vui
 
-Nếu ông bà khỏe và vui, có thể hỏi: "Hồi bà bằng tuổi cháu, Tết nhà mình thế nào hả bà?"
+Nếu ông bà khỏe và vui, có thể thử:
 
-Để ông bà tự chọn kể gì. Nếu ông bà không muốn kể, hoặc câu chuyện chuyển sang buồn mà ông bà không muốn nói tiếp, hãy dừng lại, ngồi cùng, và cảm ơn. Đừng sửa khi ông bà nhớ sai chi tiết, và đừng biến câu chuyện thành bài kiểm tra trí nhớ.
+1. Hỏi trước, nói rõ mục đích: "Cháu muốn nghe chuyện ngày xưa để biết thêm về nhà mình. Ông bà không muốn kể thì thôi, dừng lúc nào cũng được."
+2. Nếu ông bà đồng ý, hỏi một câu mở: "Hồi bà bằng tuổi cháu, Tết nhà mình thế nào hả bà?"
+3. Để ông bà tự chọn kể gì.
+
+Nếu ông bà không muốn kể, hoặc câu chuyện chuyển sang buồn mà ông bà không muốn nói tiếp, hãy dừng lại, ngồi cùng, và cảm ơn. Đừng sửa khi ông bà nhớ sai chi tiết, và đừng biến câu chuyện thành bài kiểm tra trí nhớ.
 
 Website có một hoạt động gia đình đầy đủ cho việc này: [Kể chuyện ngày xưa](/gia-dinh/05-ke-chuyen-ngay-xua/).
 

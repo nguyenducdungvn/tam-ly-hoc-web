@@ -52,9 +52,9 @@ Chuyện ông Bảy quên chìa khóa nhưng vẫn đánh cờ giỏi, nhớ ng�
 
 ### Sa sút trí tuệ không phải là "già thì ai cũng thế"
 
-**Sa sút trí tuệ** (dementia) là một hội chứng mà dân gian hay gọi là "lẫn". Tổ chức Y tế Thế giới ghi rõ: sa sút trí tuệ phổ biến hơn sau 65 tuổi, nhưng **không phải là hệ quả tất yếu của lão hóa** [[S-ND-13]]. Nói cách khác, đa số người già không bị sa sút trí tuệ, và "lẫn" không phải điều ai già cũng phải chịu.
+**Sa sút trí tuệ** (dementia) là một hội chứng mà dân gian hay gọi là "lẫn". Tổ chức Y tế Thế giới ghi rõ: sa sút trí tuệ phổ biến hơn sau 65 tuổi, nhưng **không phải là hệ quả tất yếu của lão hóa** [[S-ND-13]]. Nói cách khác, gặp nhiều hơn ở người cao tuổi không có nghĩa là "lẫn" là phần đương nhiên của việc già đi.
 
-<span class="tag tag-y">Nhận định chung</span> Điểm phân biệt hay được nhắc đến trong tài liệu phổ thông là **mức độ ảnh hưởng đến sinh hoạt hằng ngày**. Bảng dưới đây chỉ là ví dụ để biết khi nào nên đi khám, không phải công cụ chẩn đoán; các ví dụ do người viết soạn và cần chuyên gia y tế xem lại.
+<span class="tag tag-y">Nhận định chung</span> Điểm phân biệt hay được nhắc đến trong tài liệu phổ thông là **mức độ ảnh hưởng đến sinh hoạt hằng ngày**. Bảng dưới đây chỉ là ví dụ để biết khi nào nên đi khám, không phải công cụ chẩn đoán. Các ví dụ trong bảng do người viết soạn để dễ hình dung, cần chuyên gia y tế xem lại.
 
 | Thường gặp khi về già | Nên đưa đi khám sớm |
 |---|---|
@@ -70,7 +70,7 @@ Chuyện ông Bảy quên chìa khóa nhưng vẫn đánh cờ giỏi, nhớ ng�
 
 Quay lại chuyện bà Bảy "chọn việc đáng làm". **Thuyết chọn lọc cảm xúc – xã hội** (socioemotional selectivity theory) của Carstensen và cộng sự cho rằng cách ta nhìn thời gian còn lại của đời mình ảnh hưởng đến việc ta chọn mục tiêu nào [[S-ND-15]]. Khi thấy thời gian phía trước còn dài, người ta hướng nhiều đến mục tiêu thu thập thông tin, mở rộng quan hệ, chuẩn bị cho tương lai. Khi thấy thời gian có hạn, người ta ưu tiên những mục tiêu giàu ý nghĩa cảm xúc và những mối quan hệ thân thiết nhất [[S-ND-15]].
 
-<span class="tag tag-vung">Kết quả vững</span> Thuyết này giúp hiểu vì sao vòng quan hệ của nhiều người cao tuổi nhỏ lại mà không có nghĩa là họ cô đơn hay buồn bã: đó có thể là sự chọn lọc chủ động [[S-ND-15]].
+<span class="tag tag-y">Nhận định chung</span> Theo cách diễn giải của người viết, thuyết này giúp hiểu vì sao vòng quan hệ của nhiều người cao tuổi nhỏ lại mà không có nghĩa là họ cô đơn hay buồn bã: đó có thể là sự chọn lọc chủ động [[S-ND-15]].
 
 Điều này giúp con cháu đọc khác đi những thay đổi của ông bà. Bà Bảy bỏ bớt hội nhóm không nhất thiết vì bà "thu mình"; bà có thể đang dành thời gian cho điều bà thấy quan trọng nhất. Tất nhiên, nếu một người cao tuổi rút khỏi mọi quan hệ, kể cả những người họ yêu quý, và buồn bã kéo dài, đó lại là chuyện khác (xem hộp "Khi nào nên tìm chuyên gia" cuối bài).
 
@@ -102,7 +102,7 @@ Tổ chức Y tế Thế giới gọi **định kiến theo tuổi** (ageism) l�
 - "Ông cứ ngồi yên đấy, để con làm cho" (khi ông hoàn toàn làm được, và muốn làm).
 - "Già rồi học làm gì nữa."
 
-Và cả định kiến với chính mình: ông Bảy có lần từ chối học dùng ứng dụng gọi video vì "già rồi, đầu óc không theo kịp". Câu ấy có thể khiến ông bỏ lỡ cơ hội nói chuyện với người cháu đang học xa nhà.
+Và cả định kiến với chính mình: ông Bảy có lần từ chối học dùng ứng dụng gọi video vì "già rồi, đầu óc không theo kịp". Câu ấy có thể khiến ông bỏ lỡ cơ hội nói chuyện với người thân ở xa.
 
 <span class="tag tag-y">Nhận định chung</span> Một điều cần nói rõ: chống định kiến theo tuổi không có nghĩa là phủ nhận những thay đổi thật của tuổi già. Thừa nhận ông cần nhiều thời gian hơn để học ứng dụng mới (tốc độ xử lý chậm hơn) khác với kết luận ông "không học được". Kiến thức về lão hóa bình thường ở phần trên giúp ta tôn trọng cả hai điều.
 
@@ -120,7 +120,7 @@ Năm 1963, Butler viết một bài báo cho rằng việc người già hay k�
 
 <span class="tag tag-vung">Kết quả vững</span> Một tổng quan năm 2014 của Westerhof và Bohlmeijer tổng kết khoảng năm mươi năm nghiên cứu về hồi tưởng và nhìn lại cuộc đời [[S-PD-25]]. Ý quan trọng: hồi tưởng có **nhiều chức năng khác nhau**, và không phải lúc nào cũng dễ chịu; nhớ lại có thể đem đến niềm vui, cảm giác gắn kết, nhưng cũng có thể khơi lại nỗi buồn, tiếc nuối [[S-PD-25]].
 
-<span class="tag tag-y">Nhận định chung</span> Với con cháu, điều này có nghĩa là: nghe ông bà kể chuyện xưa là một việc đáng làm, nhưng nên để ông bà chọn chuyện để kể, không gặng hỏi những chuyện buồn, và dừng lại khi ông bà mệt hoặc không muốn nói tiếp. Một hoạt động gia đình của học phần, "Kể chuyện ngày xưa", được thiết kế theo tinh thần này. Đây là trò chuyện trong gia đình, không phải trị liệu.
+<span class="tag tag-y">Nhận định chung</span> Với con cháu, điều này có nghĩa là: nghe ông bà kể chuyện xưa là một việc đáng làm, nhưng nên hỏi trước ông bà có muốn kể không, nói rõ vì sao mình muốn nghe (ví dụ "để biết thêm về nhà mình"), để ông bà chọn chuyện để kể, không gặng hỏi những chuyện buồn, và dừng lại khi ông bà mệt hoặc không muốn nói tiếp. Một hoạt động gia đình của học phần, "Kể chuyện ngày xưa", được thiết kế theo tinh thần này. Đây là trò chuyện trong gia đình, không phải trị liệu.
 
 ## Mất mát và đau buồn
 

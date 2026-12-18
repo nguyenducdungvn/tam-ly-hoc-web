@@ -10,7 +10,7 @@ const khung: { kids: Kid[]; bi: 'tay' | 'gio' | 'hop' | 'bay'; cua: boolean }[] 
   { kids: [kid({ x: 60, ten: 'Su', lop: 'nt-su' }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'gio', cua: false },
   { kids: [kid({ x: 22, ten: 'Su', lop: 'nt-su', mo: true }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'gio', cua: true },
   { kids: [kid({ x: 22, ten: 'Su', lop: 'nt-su', mo: true }), kid({ x: 160, ten: 'Bo', lop: 'nt-bo' })], bi: 'bay', cua: true },
-  { kids: [kid({ x: 42, ten: 'Su', lop: 'nt-su', nghi: true }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'hop', cua: true },
+  { kids: [kid({ x: 56, ten: 'Su', lop: 'nt-su', nghi: true }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'hop', cua: true },
 ];
 ---
 <figure class="mh mh-nt" data-mh-nt>
@@ -35,7 +35,7 @@ const khung: { kids: Kid[]; bi: 'tay' | 'gio' | 'hop' | 'bay'; cua: boolean }[] 
               <circle cx="0" cy="66" r="13" />
               <path d="M-14 124V96C-14 86 14 86 14 96V124Z" />
               <path class="nt-chan" d="M-7 124V140M7 124V140" />
-              <text x="0" y="40" text-anchor="middle" class="nt-ten">{c.ten}</text>
+              <text x="0" y="31" text-anchor="middle" class="nt-ten">{c.ten}</text>
               {c.nghi && <g class="nt-nghi"><ellipse cx="44" cy="30" rx="24" ry="16" /><circle cx="22" cy="50" r="4" /><text x="44" y="37" text-anchor="middle">?</text></g>}
             </g>
           ))}

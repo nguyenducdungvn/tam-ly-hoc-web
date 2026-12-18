@@ -71,7 +71,7 @@ Nếu hành vi chủ nghĩa là phản ứng với nội quan, thì tâm lý h�
 
 Maslow công bố bài báo *A theory of human motivation* năm 1943 [[S-NM-07]]. Đây là nguồn gốc của điều mà hôm nay nhiều người gọi là "tháp nhu cầu Maslow", một hình tháp đã xuất hiện trong vô số bài giảng, slide và sách kinh doanh.
 
-<span class="tag tag-y">Nhận định chung</span> Ý tưởng được mô tả thường như sau: con người có các nhóm nhu cầu, từ cơ bản như ăn uống, ngủ nghỉ, an toàn, đến nhu cầu thuộc về một cộng đồng, được tôn trọng, và cuối cùng là nhu cầu phát huy hết khả năng của mình (tự thể hiện, self-actualization). Cách trình bày phổ biến cho rằng nhu cầu ở tầng dưới cần được đáp ứng ở mức nào đó trước, thì nhu cầu tầng trên mới nổi lên mạnh.
+<span class="tag tag-y">Nhận định chung</span> Ý tưởng được mô tả thường như sau: con người có các nhóm nhu cầu, từ cơ bản như ăn uống, ngủ nghỉ, an toàn, đến nhu cầu thuộc về một cộng đồng, được tôn trọng, và cuối cùng là nhu cầu phát huy hết khả năng của mình (**tự thể hiện**, self-actualization). Cách trình bày phổ biến cho rằng nhu cầu ở tầng dưới cần được đáp ứng ở mức nào đó trước, thì nhu cầu tầng trên mới nổi lên mạnh.
 
 Ví dụ: một người thất nghiệp đang lo tiền thuê nhà tháng này thì ít tâm trí để nghĩ đến chuyện "thực hiện đam mê". Điều đó nghe rất hợp lý, và nhiều người thấy đúng với kinh nghiệm của mình.
 

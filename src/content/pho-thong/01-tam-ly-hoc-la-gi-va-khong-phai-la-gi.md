@@ -61,6 +61,7 @@ Nếu cả nhà muốn thử, đây là một việc nhẹ nhàng.
 
 - Chọn một lúc ai cũng rảnh và thoải mái.
 - Hỏi: "Mình thử đoán một chuyện nhỏ nhé, ví dụ ngày mai trời mưa hay nắng. Rồi mai xem ai đoán đúng."
+- Nói rõ mục đích: "Mình chơi cho vui, để xem mình hay đoán chắc đến đâu, không phải để thi ai giỏi."
 - Chỉ làm nếu mọi người thấy vui. Ai không muốn thì không tham gia, và ai cũng có quyền dừng bất cứ lúc nào.
 
 Chuyện này chỉ để thấy một điều: ta hay chắc chắn hơn mức ta nên chắc chắn. Đừng dùng nó để chấm điểm ai đoán giỏi hơn ai.

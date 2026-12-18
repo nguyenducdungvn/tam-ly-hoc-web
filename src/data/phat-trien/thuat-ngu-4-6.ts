@@ -57,7 +57,7 @@ export const terms: Term[] = [
   { vi: 'sa sút trí tuệ', en: 'dementia', def: 'Hội chứng suy giảm nhận thức; theo WHO phổ biến hơn sau 65 tuổi nhưng không phải hệ quả tất yếu của lão hóa.', course: k, bai: b6 },
   { vi: 'thuyết chọn lọc cảm xúc – xã hội', en: 'socioemotional selectivity theory', def: 'Khi thấy thời gian phía trước có hạn, người ta ưu tiên mục tiêu và quan hệ giàu ý nghĩa cảm xúc.', course: k, bai: b6 },
   { vi: 'hiệu ứng tích cực', en: 'positivity effect', def: 'Xu hướng người cao tuổi chú ý và ghi nhớ thông tin tích cực nhiều hơn so với người trẻ.', course: k, bai: b6 },
-  { vi: 'chọn lọc – tối ưu – bù trừ (SOC)', en: 'selective optimization with compensation', def: 'Mô hình của Baltes và Baltes về cách thích nghi với mất mát: chọn việc quan trọng, luyện để làm tốt, tìm cách bù khả năng đã giảm.', course: k, bai: b6 },
+  { vi: 'chọn lọc – tối ưu – bù trừ', en: 'selective optimization with compensation (SOC)', def: 'Mô hình của Baltes và Baltes về cách thích nghi với mất mát: chọn việc quan trọng, luyện để làm tốt, tìm cách bù khả năng đã giảm.', course: k, bai: b6 },
   { vi: 'chọn lọc', en: 'selection', def: 'Trong mô hình SOC: tập trung vào mục tiêu quan trọng nhất, bỏ bớt việc ít quan trọng.', course: k, bai: b6 },
   { vi: 'tối ưu', en: 'optimization', def: 'Trong mô hình SOC: đầu tư thời gian, công sức để làm tốt việc đã chọn.', course: k, bai: b6 },
   { vi: 'bù trừ', en: 'compensation', def: 'Trong mô hình SOC: dùng cách khác, công cụ khác để bù cho khả năng đã giảm.', course: k, bai: b6 },

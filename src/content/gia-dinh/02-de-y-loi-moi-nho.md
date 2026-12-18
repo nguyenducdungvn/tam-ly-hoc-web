@@ -1,6 +1,6 @@
 ---
 title: "Để ý lời mời nhỏ"
-description: "Hoạt động cho vợ chồng: trong một tuần, mỗi người tự để ý những lời mời kết nối nhỏ của người kia (một câu chuyện, một cái chỉ tay, một tiếng gọi) và tập đáp lại."
+description: "Hoạt động cho vợ chồng: trong một tuần, mỗi người để ý những lời mời kết nối nhỏ của người kia (một câu chuyện, một cái chỉ tay, một tiếng gọi) và tập đáp lại."
 order: 2
 nhom: vo-chong
 thoiGian: "Vài giây mỗi lần trong ngày, cộng 15–20 phút trò chuyện cuối tuần"

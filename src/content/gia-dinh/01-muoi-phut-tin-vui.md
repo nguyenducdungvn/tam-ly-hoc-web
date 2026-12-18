@@ -1,6 +1,6 @@
 ---
 title: "Mười phút tin vui"
-description: "Hoạt động cho vợ chồng: mỗi tối dành khoảng mười phút kể cho nhau một chuyện vui nhỏ trong ngày, và tập đáp lại tin vui của người kia một cách quan tâm, hào hứng."
+description: "Hoạt động cho vợ chồng: mỗi tối khoảng mười phút kể cho nhau một chuyện vui nhỏ trong ngày, và tập đáp lại tin vui của người kia một cách quan tâm, hào hứng."
 order: 1
 nhom: vo-chong
 thoiGian: "10–15 phút mỗi tối, thử trong một tuần"

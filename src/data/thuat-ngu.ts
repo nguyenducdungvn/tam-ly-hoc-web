@@ -61,7 +61,7 @@ const termsNhapMon: Term[] = [
   { vi: 'củng cố', en: 'reinforcement', def: 'Hậu quả làm cho hành vi có xu hướng lặp lại nhiều hơn.', course: k, bai: b4 },
   { vi: 'dập tắt', en: 'extinction', def: 'Trong điều kiện hóa, liên kết yếu dần khi kích thích có điều kiện (ví dụ tiếng chuông) lặp lại mà không còn đi kèm kích thích tự nhiên (thức ăn).', course: k, bai: b4 },
   { vi: 'lắng nghe tích cực', en: 'active listening', def: 'Cách nghe để hiểu người đối diện, phản hồi lại điều nghe được, không phán xét; do Rogers và Farson mô tả năm 1957.', course: k, bai: b4 },
-  { vi: 'tự thể hiện (hiện thực hóa bản thân)', en: 'self-actualization', def: 'Trong cách trình bày phổ biến về Maslow: nhu cầu phát huy hết khả năng của mình.', course: k, bai: b4 },
+  { vi: 'tự thể hiện', en: 'self-actualization', def: 'Trong cách trình bày phổ biến về Maslow: nhu cầu phát huy hết khả năng của mình (có sách gọi là hiện thực hóa bản thân).', course: k, bai: b4 },
   { vi: 'trị liệu bằng trò chuyện', en: 'talk therapy', def: 'Cách trị liệu chủ yếu dựa vào trò chuyện giữa nhà trị liệu và người được giúp đỡ.', course: k, bai: b4 },
   { vi: 'trừng phạt', en: 'punishment', def: 'Hậu quả khó chịu làm cho hành vi có xu hướng giảm đi.', course: k, bai: b4 },
   // Bài 5

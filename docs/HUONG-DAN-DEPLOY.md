@@ -125,7 +125,7 @@ Lưu ý: giao diện Cloudflare hay đổi. Tên nút, tên menu dưới đây *
     - `ADMIN_EMAILS` = email của anh (người có quyền xóa mọi bài). Nhiều người thì cách nhau dấu phẩy.
 24. Bấm **Deploy** (hoặc "Save and deploy" / "Save").
     Từ nay, mỗi lần website tự build lại, ba biến này vẫn được giữ (file `wrangler.jsonc` đã có `"keep_vars": true`).
-24a. (Nên làm, để đúng câu "Website không ghi nhật ký các lần gọi diễn đàn" ở trang Quyền riêng tư.) Vẫn ở Worker `tam-ly-hoc-web`, vào **Settings** hoặc tab **Observability** / **Logs**. **Nếu thấy mục** **Workers Logs** (hoặc "Logs", "Observability", "Persist logs") đang **bật**, hãy tắt rồi lưu. Mã của website không tự ghi nhật ký, nhưng tính năng này của Cloudflare nếu bật sẽ lưu thông tin từng lần gọi (đường dẫn, thời điểm) trong tài khoản. Nếu không thấy mục này thì bỏ qua bước này.
+24a. Việc tắt ghi nhật ký (Workers Logs) đã được đặt sẵn trong cấu hình (`"observability": { "enabled": false }` trong `wrangler.jsonc`), anh không cần làm gì. Nếu sau này thấy mục **Workers Logs** đang bật trên bảng điều khiển thì báo em kiểm tra.
 
 ### C7. Thử
 

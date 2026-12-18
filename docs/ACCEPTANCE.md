@@ -190,6 +190,21 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 
 ---
 
+## N. Học phần 4 Phương pháp nghiên cứu (Hạng mục 8, 18/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| N1 | B | Học phần 4 đủ như M1 (6 bài 2.500–4.000 chữ, A2, ≥30 câu, mỗi chủ đề ≥5, ≥30% tình huống, đáp án đúng dài nhất ≤40%, ≥40 thẻ, thuật ngữ); mỗi bài có ít nhất một bài tập đọc tin/đọc nghiên cứu | Đếm, `npm run dem-dap-an` |
+| N2 | B | 2 bài phổ thông mới đạt B7; tổng 10 bài phổ thông | Đếm, đọc |
+| N3 | B | 2 hoạt động gia đình đủ các phần như SPEC §15, đạt D1–D7 | Đọc |
+| N4 | B | Mọi nguồn trong SOURCES.md; khái niệm phương pháp (tin cậy, hiệu lực, tương quan, ngẫu nhiên, mù đôi, hiệu lực nội/ngoại, tiền đăng ký) đúng; không trình bày như sự thật: "tương quan chứng minh nhân quả", "hiệu ứng Hawthorne là kết quả vững", "thí nghiệm nhà tù Stanford chứng minh con người tự trở nên tàn ác" | Truy 10 khẳng định, rà |
+| N5 | B | Nghiên cứu gây hại được kể tôn trọng, chính xác (năm, số người theo nguồn), không giật gân; phạm vi Thông tư 43/2024 ghi đúng là nghiên cứu y sinh học | Đọc |
+| N6 | B | Như M6 cho học phần 4 (trang chủ, lộ trình, chương trình, tìm kiếm, công cụ học, /gia-dinh/) | Mở trang, Playwright |
+| N7 | B | ≥3 minh họa theo §13c; mô phỏng ngẫu nhiên ghi rõ là dữ liệu giả | Thử thực tế |
+| N8 | B | Như M8 (E3, build, astro check, npm test, check-seo, link) | Chạy lệnh |
+
+---
+
 ## L. Diễn đàn khóa bằng email (Hạng mục 6, 18/12/2026)
 
 Dùng cùng A11, A12, E1, E5, E7 (phần diễn đàn), F1–F3, F7, D7.

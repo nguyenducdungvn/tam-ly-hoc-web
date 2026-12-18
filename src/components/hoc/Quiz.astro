@@ -1,0 +1,63 @@
+---
+// Câu tự kiểm tra dùng chung cho mọi học phần. Kết quả lưu trong trình duyệt (khóa "tlh:quiz", theo courseId).
+// Dùng: <Quiz courseId="nhap-mon" questions={questions} topics={topics} passPct={80} />
+// - questions: { id, topic, kind: 'kt' | 'th', q, options[], answer (0 = A), explain (có thể chứa [[S-XX-nn]]) }
+// - topics: { id (slug bài), title, order } theo thứ tự hiển thị. Mỗi chủ đề có neo #cau-hoi-<id>.
+// Trang chứa thành phần này phải có <Sources> gồm các mã nguồn dùng trong explain (codesIn(...)).
+import { cites } from '../../lib/cite';
+import '../../styles/hoc-phan.css';
+
+export interface QuizQuestion { id: string; topic: string; kind: 'kt' | 'th'; q: string; options: string[]; answer: number; explain: string }
+export interface QuizTopic { id: string; title: string; order: number }
+interface Props { courseId: string; questions: QuizQuestion[]; topics: QuizTopic[]; passPct: number }
+const { courseId, questions, topics, passPct } = Astro.props;
+const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+---
+
+<div class="quiz" data-quiz data-course={courseId} data-need={passPct}>
+  <p class="quiz-nojs noscript">Cần bật JavaScript để làm câu tự kiểm tra tương tác.</p>
+  <div class="quiz-panel" data-quiz-tools hidden data-pagefind-ignore>
+    <p class="quiz-last" data-quiz-last>Bạn chưa làm trọn lượt nào.</p>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" data-quiz-wrong>Chỉ làm lại câu sai</button>
+      <button type="button" class="btn secondary" data-quiz-reset>Làm lại từ đầu</button>
+    </div>
+    <p class="hint" data-quiz-status></p>
+  </div>
+  {topics.map((t) => {
+    const qs = questions.filter((q) => q.topic === t.id);
+    return (
+      <section class="quiz-topic" id={`cau-hoi-${t.id}`} aria-labelledby={`qh-${courseId}-${t.id}`}>
+        <h3 id={`qh-${courseId}-${t.id}`}>Bài {t.order}. {t.title}</h3>
+        <p class="muted" data-topic-score={t.id}>{qs.length} câu.</p>
+        {qs.map((q, idx) => (
+          <fieldset class="q" data-q data-qid={q.id} data-topic={q.topic} data-answer={q.answer}>
+            <legend><span class="kind">Câu {t.order}.{idx + 1} · {q.kind === 'th' ? 'Tình huống' : 'Kiến thức'}</span>{' '}{q.q}</legend>
+            <div class="opts">
+              {q.options.map((o, i) => (
+                <button type="button" class="opt" data-opt={i}>
+                  <span class="letter">{letters[i]}.</span>
+                  <span><span data-tag></span>{o}</span>
+                </button>
+              ))}
+            </div>
+            <p class="q-result" data-result></p>
+            <div class="explain" data-explain hidden data-pagefind-ignore>
+              <p><strong>Giải thích.</strong> <Fragment set:html={cites(q.explain)} /></p>
+            </div>
+          </fieldset>
+        ))}
+      </section>
+    );
+  })}
+  <p class="vh" data-quiz-say role="status" aria-live="polite"></p>
+  <div class="quiz-summary" data-quiz-summary data-pagefind-ignore>Bạn chưa trả lời câu nào.</div>
+  <div class="btn-row" data-quiz-tools hidden data-pagefind-ignore>
+    <button type="button" class="btn secondary" data-quiz-wrong>Chỉ làm lại câu sai</button>
+    <button type="button" class="btn secondary" data-quiz-reset>Làm lại từ đầu</button>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/hoc/quiz';
+</script>

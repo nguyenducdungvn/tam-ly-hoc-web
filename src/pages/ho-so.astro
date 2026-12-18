@@ -1,7 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Progress from '../components/Progress.astro';
+import { getCollection } from 'astro:content';
 import { semesters, totalCredits } from '../data/curriculum';
+import { hocPhanCoCongCu } from '../data/cong-cu-hoc';
+import { GIOI_HAN } from '../lib/hoc/kho';
+import '../styles/hoc-phan.css';
+
+const tomTat = await Promise.all(
+  hocPhanCoCongCu.map(async (h) => ({
+    id: h.courseId,
+    ten: h.ten,
+    url: h.url,
+    theUrl: h.theUrl,
+    baiPrefix: h.baiPrefix,
+    cards: h.cardIds,
+    nCau: h.questionIds.length,
+    nBai: (await getCollection(h.collection)).length,
+  })),
+);
 ---
 
 <Layout title="Hồ sơ người học" current="/ho-so/" search={false} noindex description="Hồ sơ người học, tiến độ, xuất và xóa dữ liệu. Tất cả chỉ lưu trong trình duyệt.">
@@ -56,8 +73,22 @@ import { semesters, totalCredits } from '../data/curriculum';
   {semesters.map((s) => <Progress sem={s.id} />)}
   <p><a class="standalone" href="/lo-trinh/">Đổi trạng thái học phần ở trang Lộ trình ({totalCredits} tín chỉ)</a></p>
 
+  <section data-hoc-tomtat data-cfg={JSON.stringify(tomTat)} aria-labelledby="tt-h" data-pagefind-ignore>
+    <h2 id="tt-h">Công cụ học: tóm tắt</h2>
+    <ul class="lesson-list" data-tt-list>
+      {tomTat.map((h) => <li><a class="t" href={h.url}>{h.ten}</a></li>)}
+    </ul>
+    <p data-tt-nk>Nhật ký: chưa có mục nào.</p>
+    <p><a class="btn" href="/nhat-ky/">Mở Nhật ký học tập</a></p>
+  </section>
+
   <h2>Dữ liệu của bạn</h2>
-  <p>Xuất ra file JSON để lưu dự phòng hoặc mang sang thiết bị khác; nhập lại từ file đã xuất; hoặc xóa sạch.</p>
+  <p>
+    Xuất ra file JSON để lưu dự phòng hoặc mang sang thiết bị khác; nhập lại từ file đã xuất; hoặc xóa sạch.
+    File xuất gồm: hồ sơ, cỡ chữ và giao diện, trạng thái học phần, các bài đã đánh dấu học xong, kết quả tự kiểm tra,
+    lịch ôn thẻ ghi nhớ và toàn bộ nhật ký (tối đa {GIOI_HAN.nkSoMuc} mục).
+  </p>
+  <p class="hint">File xuất có thể chứa nhật ký riêng của bạn. Hãy cất ở nơi an toàn, đừng gửi cho người khác.</p>
   <div class="btn-row">
     <button type="button" class="btn" id="btn-export">Xuất dữ liệu (JSON)</button>
     <button type="button" class="btn danger" id="btn-clear">Xóa toàn bộ dữ liệu</button>
@@ -65,12 +96,12 @@ import { semesters, totalCredits } from '../data/curriculum';
   <div class="field">
     <label for="file-import">Nhập dữ liệu từ file JSON đã xuất</label>
     <input type="file" id="file-import" accept="application/json,.json" aria-describedby="import-hint" />
-    <p class="hint" id="import-hint">Dữ liệu nhập vào sẽ thay thế dữ liệu hiện có trên trình duyệt này.</p>
+    <p class="hint" id="import-hint">Dữ liệu nhập vào sẽ thay thế dữ liệu hiện có trên trình duyệt này. Dữ liệu lạ hoặc sai dạng trong file sẽ bị bỏ qua.</p>
   </div>
 
   <dialog id="dlg-clear" aria-labelledby="dlg-title">
     <h2 id="dlg-title" style="margin-top:0">Xóa toàn bộ dữ liệu?</h2>
-    <p>Hồ sơ, tiến độ, cỡ chữ và giao diện đã lưu trong trình duyệt này sẽ bị xóa và không khôi phục được (trừ khi bạn đã xuất file). Bạn chắc chắn chứ?</p>
+    <p>Hồ sơ, tiến độ, cỡ chữ và giao diện, các bài đã học xong, kết quả tự kiểm tra, lịch ôn thẻ và nhật ký đã lưu trong trình duyệt này sẽ bị xóa và không khôi phục được (trừ khi bạn đã xuất file). Bạn chắc chắn chứ?</p>
     <div class="btn-row">
       <button type="button" class="btn secondary" id="btn-clear-no">Không, giữ lại</button>
       <button type="button" class="btn danger" id="btn-clear-yes">Có, xóa hết</button>
@@ -92,4 +123,7 @@ import { semesters, totalCredits } from '../data/curriculum';
     <li>Chọn "Thêm vào MH chính", rồi bấm "Thêm".</li>
   </ol>
   <p class="muted">Tên nút có thể khác tùy máy và phiên bản hệ điều hành.</p>
+  <script>
+    import '../scripts/hoc/tom-tat';
+  </script>
 </Layout>

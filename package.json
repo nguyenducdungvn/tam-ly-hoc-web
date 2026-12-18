@@ -15,7 +15,8 @@
     "icons": "node scripts/make-icons.mjs",
     "og": "node scripts/make-og.mjs",
     "check:worker": "tsc -p worker/tsconfig.json",
-    "test": "node --test --experimental-strip-types worker/validate.test.ts"
+    "test": "node --test --experimental-strip-types worker/validate.test.ts src/lib/hoc/hoc.test.ts",
+    "dem-dap-an": "node --experimental-strip-types scripts/dem-dap-an-dai.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",

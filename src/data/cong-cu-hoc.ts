@@ -1,0 +1,38 @@
+// Danh sách học phần đã có công cụ học (tự kiểm tra, thẻ ghi nhớ, nhật ký).
+// Dùng cho: trang Nhật ký (chọn học phần, bài), trang Hồ sơ (tóm tắt), không dùng cho việc làm sạch dữ liệu
+// (việc làm sạch nhận mọi courseId trong src/data/curriculum.ts).
+//
+// KHI THÊM HỌC PHẦN MỚI: thêm một mục vào mảng dưới đây (import câu hỏi, thẻ của học phần đó).
+import type { CollectionKey } from 'astro:content';
+import { questions as cauNhapMon } from './nhap-mon-cau-hoi';
+import { cards as theNhapMon } from './nhap-mon-the';
+
+export interface HocPhanCongCu {
+  /** courseId trong src/data/curriculum.ts. */
+  courseId: string;
+  /** Tên ngắn hiển thị. */
+  ten: string;
+  /** Trang học phần, trang thẻ ghi nhớ. */
+  url: string;
+  theUrl: string;
+  /** Tiền tố khóa tlh:bai của bài chuyên sâu trong học phần này ("nm" cho Học phần 1; học phần sau dùng chính courseId). */
+  baiPrefix: string;
+  /** Tên content collection chứa bài giảng (để trang Nhật ký liệt kê bài). */
+  collection: CollectionKey;
+  /** Mã các thẻ ghi nhớ, mã các câu tự kiểm tra (để tóm tắt số thẻ đến hạn, số câu). */
+  cardIds: string[];
+  questionIds: string[];
+}
+
+export const hocPhanCoCongCu: HocPhanCongCu[] = [
+  {
+    courseId: 'nhap-mon',
+    ten: 'Học phần 1: Nhập môn Tâm lý học và lịch sử ngành',
+    url: '/hoc-phan/nhap-mon/',
+    theUrl: '/hoc-phan/nhap-mon/the-ghi-nho/',
+    baiPrefix: 'nm',
+    collection: 'nhapMon',
+    cardIds: theNhapMon.map((c) => c.id),
+    questionIds: cauNhapMon.map((q) => q.id),
+  },
+];

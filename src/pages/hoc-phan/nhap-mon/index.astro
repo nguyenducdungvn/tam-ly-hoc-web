@@ -3,17 +3,19 @@ import { getCollection } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Toc from '../../../components/Toc.astro';
 import Sources from '../../../components/Sources.astro';
-import { cites, codesIn } from '../../../lib/cite';
+import { codesIn } from '../../../lib/cite';
 import { apaGoals } from '../../../data/curriculum';
-import { outcomes, plan, totalHours, blockHours, materials, reflection, passCriteria, courseName } from '../../../data/nhap-mon';
+import { courseId, outcomes, plan, totalHours, blockHours, materials, reflection, passCriteria, courseName } from '../../../data/nhap-mon';
 import { questions } from '../../../data/nhap-mon-cau-hoi';
 import { cards } from '../../../data/nhap-mon-the';
 import { terms } from '../../../data/thuat-ngu';
+import Quiz from '../../../components/hoc/Quiz.astro';
+import NhatKyNut from '../../../components/hoc/NhatKyNut.astro';
 import '../../../styles/hoc-phan.css';
 
 const lessons = (await getCollection('nhapMon')).sort((a, b) => a.data.order - b.data.order);
 const pho = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
-const letters = ['A', 'B', 'C', 'D'];
+const topics = lessons.map((l) => ({ id: l.id, title: l.data.title, order: l.data.order }));
 const nTh = questions.filter((q) => q.kind === 'th').length;
 const pctTh = Math.round((nTh / questions.length) * 100);
 const must = Math.ceil((passCriteria.pct / 100) * questions.length);
@@ -129,44 +131,15 @@ const toc: [string, string][] = [
   <h2 id="tu-kiem-tra">Câu tự kiểm tra</h2>
   <p>
     Có {questions.length} câu, trong đó {nTh} câu tình huống vận dụng ({pctTh}%). Mỗi chủ đề có từ 5 câu trở lên.
-    Chọn một đáp án thì đáp án đúng và lời giải thích mới hiện ra. Kết quả chỉ nằm trên trang này, không gửi đi đâu và không lưu; tải lại trang là làm lại từ đầu (lưu kết quả sẽ có ở bản sau).
+    Chọn một đáp án thì đáp án đúng và lời giải thích mới hiện ra. Lựa chọn của bạn được lưu trong trình duyệt trên máy này (không gửi đi đâu):
+    tải lại trang vẫn thấy câu đã làm và điểm. Nút "Chỉ làm lại câu sai" mở lại những câu chưa đúng; "Làm lại từ đầu" xóa các câu đã làm của học phần này.
   </p>
-  <div data-quiz data-need={passCriteria.pct}>
-    <p class="quiz-nojs noscript">Cần bật JavaScript để làm câu tự kiểm tra tương tác.</p>
-    {lessons.map((l) => {
-      const qs = questions.filter((q) => q.topic === l.id);
-      return (
-        <section class="quiz-topic" id={`cau-hoi-${l.id}`} aria-labelledby={`qh-${l.id}`}>
-          <h3 id={`qh-${l.id}`}>Bài {l.data.order}. {l.data.title}</h3>
-          <p class="muted" data-topic-score={l.id}>{qs.length} câu.</p>
-          {qs.map((q, idx) => (
-            <fieldset class="q" data-q data-topic={q.topic} data-answer={q.answer}>
-              <legend><span class="kind">Câu {l.data.order}.{idx + 1} · {q.kind === 'th' ? 'Tình huống' : 'Kiến thức'}</span>{" "}{q.q}</legend>
-              <div class="opts">
-                {q.options.map((o, i) => (
-                  <button type="button" class="opt" data-opt={i}>
-                    <span class="letter">{letters[i]}.</span>
-                    <span><span data-tag></span>{o}</span>
-                  </button>
-                ))}
-              </div>
-              <p class="q-result" data-result role="status" aria-live="polite"></p>
-              <div class="explain" data-explain hidden data-pagefind-ignore>
-                <p><strong>Giải thích.</strong> <Fragment set:html={cites(q.explain)} /></p>
-              </div>
-            </fieldset>
-          ))}
-        </section>
-      );
-    })}
-    <div class="quiz-summary" data-quiz-summary role="status" aria-live="polite" data-pagefind-ignore>Bạn chưa trả lời câu nào.</div>
-    <p><button type="button" class="btn secondary" data-quiz-reset>Làm lại từ đầu</button></p>
-  </div>
+  <Quiz courseId={courseId} questions={questions} topics={topics} passPct={passCriteria.pct} />
 
   <h2 id="the-ghi-nho">Thẻ ghi nhớ (flashcard)</h2>
   <p>
-    Có {cards.length} thẻ, mỗi chủ đề {cards.length / lessons.length} thẻ. Lật thẻ để tự kiểm tra trí nhớ: nghĩ câu trả lời trước rồi mới lật.
-    Lịch ôn lại theo ngày sẽ có ở bản sau.
+    Có {cards.length} thẻ, mỗi chủ đề {cards.length / lessons.length} thẻ. Nghĩ câu trả lời trước rồi mới lật thẻ, sau đó tự chấm "Nhớ" hoặc "Chưa nhớ".
+    Website xếp lịch ôn theo năm hộp (ôn lại sau 0, 1, 3, 7, 14 ngày): thẻ chưa nhớ gặp lại sớm, thẻ đã nhớ gặp lại thưa dần. Lịch ôn lưu trong trình duyệt trên máy này.
   </p>
   <p><a class="btn" href="/hoc-phan/nhap-mon/the-ghi-nho/">Mở thẻ ghi nhớ</a></p>
 
@@ -175,7 +148,8 @@ const toc: [string, string][] = [
   <ol>
     {reflection.prompts.map((p) => <li>{p}</li>)}
   </ol>
-  <p class="note">{reflection.note} <span class="soon">Nhật ký: sắp có</span></p>
+  <p class="note">{reflection.note}</p>
+  <NhatKyNut courseId={courseId} tieuDe="Phản tư cuối học phần" nhan="Viết bài phản tư vào Nhật ký" />
 
   <h2 id="tieu-chi-dat">Tiêu chí đạt</h2>
   <ul>
@@ -190,9 +164,6 @@ const toc: [string, string][] = [
   <p><a class="btn" href="/thuat-ngu/">Mở bảng thuật ngữ</a></p>
 
   <Sources codes={sourceCodes} />
-  <script>
-    import '../../../scripts/quiz';
-  </script>
 </Layout>
 
 <script>

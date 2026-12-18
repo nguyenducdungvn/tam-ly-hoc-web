@@ -1,0 +1,36 @@
+---
+// Nút mở trang Nhật ký (/nhat-ky/) với biểu mẫu đã gắn sẵn ngữ cảnh. Dùng chung cho mọi học phần và hoạt động gia đình.
+// Ngữ cảnh truyền qua phần "#..." của địa chỉ (không gửi lên máy chủ).
+// Dùng:
+//   <NhatKyNut courseId="nhap-mon" tieuDe="Phản tư cuối học phần" />                     (trang học phần)
+//   <NhatKyNut courseId="nhap-mon" bai="01-tam-ly-hoc-la-gi" />                          (cuối bài)
+//   <NhatKyNut courseId="phat-trien" hoatDong="gia-dinh/muoi-phut-tin-vui" ten="Mười phút tin vui" tieuDe="Phản tư của tôi" />
+// Props (đều tùy chọn): courseId (trong curriculum.ts), bai (slug bài), hoatDong ("gia-dinh/<slug>"),
+// ten (tên hoạt động để hiển thị), tieuDe (tiêu đề điền sẵn), nhan (chữ trên nút).
+import '../../styles/hoc-phan.css';
+
+interface Props { courseId?: string; bai?: string; hoatDong?: string; ten?: string; tieuDe?: string; nhan?: string }
+const { courseId = '', bai = '', hoatDong = '', ten = '', tieuDe = '', nhan = 'Viết vào Nhật ký' } = Astro.props;
+if (hoatDong && !/^gia-dinh\/[a-z0-9][a-z0-9-]{0,79}$/.test(hoatDong)) throw new Error(`NhatKyNut: hoatDong phải có dạng "gia-dinh/<slug>": ${hoatDong}`);
+const p = new URLSearchParams();
+if (courseId) p.set('hp', courseId);
+if (bai) p.set('bai', bai);
+if (hoatDong) p.set('hd', hoatDong);
+if (ten) p.set('ten', ten);
+if (tieuDe) p.set('td', tieuDe);
+const qs = p.toString();
+const href = `/nhat-ky/#viet${qs ? '?' + qs : ''}`;
+---
+
+<div class="nk-nut" data-nk-nut data-k={courseId} data-b={bai} data-h={hoatDong} data-pagefind-ignore>
+  <p><a class="btn" href={href}>{nhan}</a></p>
+  <p class="hint">
+    Nhật ký chỉ lưu trong trình duyệt trên máy này, không gửi lên máy chủ. Không nên ghi tên thật hay chuyện riêng nhạy cảm của người thân;
+    ai dùng chung máy có thể đọc được.
+  </p>
+  <p class="hint" data-nk-dem hidden></p>
+</div>
+
+<script>
+  import '../../scripts/hoc/nhat-ky-nut';
+</script>

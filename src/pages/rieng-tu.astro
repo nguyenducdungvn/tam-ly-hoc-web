@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Quyền riêng tư" current="/rieng-tu/" description="Dữ liệu học tập lưu ở đâu: trong trình duyệt của bạn, không gửi lên máy chủ.">
   <h1>Quyền riêng tư: dữ liệu lưu ở đâu</h1>
   <p>
-    Tóm tắt: những gì bạn nhập hay đánh dấu trên website này (hồ sơ, tiến độ, cỡ chữ, giao diện) chỉ nằm
+    Tóm tắt: những gì bạn nhập hay đánh dấu trên website này (hồ sơ, tiến độ, cỡ chữ, giao diện, kết quả tự kiểm tra, lịch ôn thẻ ghi nhớ, nhật ký) chỉ nằm
     trong trình duyệt của bạn, trên chính thiết bị bạn đang dùng. Chúng không được gửi lên máy chủ. Ngoại lệ duy nhất hiện nay là bộ đếm ẩn danh, mô tả bên dưới.
   </p>
 
@@ -20,6 +20,9 @@ import Layout from '../layouts/Layout.astro';
         <tr><td data-label="Dữ liệu">Cỡ chữ, sáng/tối</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (cùng khóa)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
         <tr><td data-label="Dữ liệu">Trạng thái từng học phần (Chưa học / Đang học / Đã xong)</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (cùng khóa)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
         <tr><td data-label="Dữ liệu">Các bài bạn đánh dấu "Đã học xong"</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (localStorage, khóa "tlh:bai")</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
+        <tr><td data-label="Dữ liệu">Kết quả tự kiểm tra: đáp án bạn chọn ở từng câu, kết quả lần làm trọn gần nhất của mỗi học phần</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (localStorage, khóa "tlh:quiz")</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
+        <tr><td data-label="Dữ liệu">Lịch ôn thẻ ghi nhớ: mỗi thẻ đang ở hộp nào, ngày nào đến hạn ôn</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (localStorage, khóa "tlh:the")</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
+        <tr><td data-label="Dữ liệu">Nhật ký học tập và phản tư: tiêu đề, nội dung, học phần, bài hoặc hoạt động gia đình gắn kèm, thời điểm viết và sửa</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (localStorage, khóa "tlh:nhatky")</td><td data-label="Gửi lên máy chủ?">Không. Ngữ cảnh khi bấm nút "Viết vào Nhật ký" nằm sau dấu # của địa chỉ trang, phần này trình duyệt không gửi lên máy chủ.</td></tr>
         <tr><td data-label="Dữ liệu">Các trang đã xem để đọc khi không có mạng</td><td data-label="Lưu ở đâu">Bộ nhớ đệm của trình duyệt (do service worker quản lý)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
         <tr><td data-label="Dữ liệu">Cờ "đã được đếm" của bộ đếm (chỉ là một dấu, không phải mã của bạn)</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (localStorage, khóa "tlh:counted")</td><td data-label="Gửi lên máy chủ?">Không. Chỉ khi cờ chưa có, trình duyệt báo "người mới" một lần để máy chủ cộng 1; máy chủ không lưu gì về bạn.</td></tr>
         <tr><td data-label="Dữ liệu">Các trang đã được đếm trong phiên này</td><td data-label="Lưu ở đâu">Trình duyệt của bạn (sessionStorage, mất khi đóng tab)</td><td data-label="Gửi lên máy chủ?">Không</td></tr>
@@ -36,7 +39,9 @@ import Layout from '../layouts/Layout.astro';
     <li>Xóa dữ liệu duyệt web của trình duyệt có thể làm mất dữ liệu học. Nên xuất file dự phòng thỉnh thoảng.</li>
     <li>Người dùng chung máy có thể thấy dữ liệu của bạn. Dùng nút "Xóa toàn bộ dữ liệu" nếu máy không phải của riêng bạn.</li>
     <li>Website không dùng công cụ theo dõi hành vi của bên thứ ba (analytics), không quảng cáo, không cookie, không tải phông chữ hay mã từ máy chủ ngoài.</li>
-    <li>Khóa "tlh:bai" không nằm trong file xuất ở trang Hồ sơ, nhưng nút "Xóa toàn bộ dữ liệu" xóa cả khóa này.</li>
+    <li>File "Xuất dữ liệu (JSON)" ở trang Hồ sơ gồm mọi khóa học tập ở bảng trên: "tlh:v1", "tlh:bai", "tlh:quiz", "tlh:the", "tlh:nhatky". File có thể chứa nhật ký riêng của bạn, hãy cất ở nơi an toàn. Các khóa của bộ đếm ("tlh:counted" và các khóa trong sessionStorage) không nằm trong file xuất.</li>
+    <li>Nút "Xóa toàn bộ dữ liệu" ở trang Hồ sơ xóa mọi khóa bắt đầu bằng "tlh:" trong localStorage của website này, gồm cả nhật ký, kết quả tự kiểm tra và lịch ôn thẻ.</li>
+    <li>Nhật ký không nên chứa tên thật hay chuyện riêng nhạy cảm của người thân: dù chỉ lưu trên máy bạn, người dùng chung máy vẫn đọc được.</li>
     <li>Website không yêu cầu tên thật. Biệt danh là tùy chọn và chỉ hiện trên máy bạn.</li>
   </ul>
 

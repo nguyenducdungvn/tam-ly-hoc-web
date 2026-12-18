@@ -1,0 +1,100 @@
+---
+// Thẻ ghi nhớ có lịch ôn (hộp Leitner 5 hộp: 0/1/3/7/14 ngày), dùng chung cho mọi học phần.
+// Lưu trong trình duyệt (khóa "tlh:the", theo courseId). Không có JavaScript thì mỗi thẻ vẫn bấm mở được.
+// Dùng: <TheGhiNho courseId="nhap-mon" cards={cards} topics={topics} />
+// - cards: { id, topic, front, back (có thể chứa [[S-XX-nn]]) }; topics: { id, title, order }.
+// Trang chứa thành phần này phải có <Sources> gồm 'S-NM-15' (nguồn của phương pháp) và các mã trong mặt sau thẻ;
+// dùng hằng số NGUON_PHUONG_PHAP_THE ở src/lib/hoc/nguon.ts.
+import { cites } from '../../lib/cite';
+import '../../styles/hoc-phan.css';
+
+export interface FlashCard { id: string; topic: string; front: string; back: string }
+export interface CardTopic { id: string; title: string; order: number }
+interface Props { courseId: string; cards: FlashCard[]; topics: CardTopic[] }
+const { courseId, cards, topics } = Astro.props;
+const uid = `the-${courseId}`;
+const hop = [
+  ['Hộp 1', 'ôn lại ngay trong ngày'],
+  ['Hộp 2', 'ôn lại sau 1 ngày'],
+  ['Hộp 3', 'sau 3 ngày'],
+  ['Hộp 4', 'sau 7 ngày'],
+  ['Hộp 5', 'sau 14 ngày'],
+];
+---
+
+<div class="the" data-the data-course={courseId}>
+  <section class="note" aria-labelledby={`${uid}-cach`}>
+    <h2 id={`${uid}-cach`} style="margin-top:0.5rem">Cách ôn theo lịch</h2>
+    <p>
+      Mỗi thẻ nằm trong một trong năm hộp. Hộp 1 ôn lại ngay trong ngày, hộp 2 sau 1 ngày, hộp 3 sau 3 ngày, hộp 4 sau 7 ngày, hộp 5 sau 14 ngày.
+      Hãy tự nhớ câu trả lời trước rồi mới lật thẻ. Bấm <strong>"Nhớ"</strong> thì thẻ lên một hộp (lâu hơn mới gặp lại);
+      bấm <strong>"Chưa nhớ"</strong> thì thẻ về hộp 1 và quay lại sau vài thẻ khác ngay trong lượt ôn này.
+      Thẻ mới coi như ở hộp 1 và đến hạn ngay. Mỗi lượt ôn chỉ gồm các thẻ đến hạn hôm nay.
+    </p>
+    <p>
+      Cách xếp hộp này thường được gọi là hộp Leitner; các khoảng ngày trên là quy ước của website, không phải con số lấy từ nghiên cứu.
+      Lý do nên tự nhớ trước khi lật và ôn giãn ra nhiều ngày: bài tổng quan của Dunlosky và cộng sự xếp tự kiểm tra (luyện nhớ lại) và học giãn cách vào nhóm kỹ thuật hữu ích cao <a class="cite" href="#src-S-NM-15" aria-label="Nguồn S-NM-15">[S-NM-15]</a>.
+    </p>
+    <p class="muted">Lịch ôn chỉ lưu trong trình duyệt trên máy này, không gửi đi đâu. Nút "Xóa toàn bộ dữ liệu" ở trang <a href="/ho-so/">Hồ sơ</a> xóa cả lịch ôn.</p>
+  </section>
+
+  <div class="the-ui" data-the-ui hidden data-pagefind-ignore>
+    <div class="deck-controls">
+      <label for={`${uid}-topic`} style="margin:0">Chủ đề:</label>
+      <select id={`${uid}-topic`} data-the-topic>
+        <option value="">Tất cả ({cards.length} thẻ)</option>
+        {topics.map((t) => <option value={t.id}>Bài {t.order}. {t.title}</option>)}
+      </select>
+    </div>
+    <div class="seg the-mode" role="group" aria-label="Chế độ">
+      <button type="button" class="btn secondary" data-mode="on" aria-pressed="true">Ôn theo lịch</button>
+      <button type="button" class="btn secondary" data-mode="xem" aria-pressed="false">Xem tất cả thẻ</button>
+    </div>
+
+    <div class="the-stats">
+      <p class="the-due" data-the-due>Đang tải lịch ôn…</p>
+      <ul class="the-hop" aria-label="Số thẻ trong mỗi hộp">
+        <li><span>Thẻ mới</span> <strong data-hop-n="0">0</strong></li>
+        {hop.map(([n, k], i) => <li><span>{n} <span class="muted">({k})</span></span> <strong data-hop-n={i + 1}>0</strong></li>)}
+      </ul>
+    </div>
+
+    <div data-panel="on">
+      <p class="deck-info" data-the-info></p>
+      <div class="deck-controls" data-the-flip-row>
+        <button type="button" class="btn" data-act="flip" aria-expanded="false">Lật thẻ</button>
+      </div>
+      <div class="deck-controls the-grade" data-the-grade hidden>
+        <button type="button" class="btn" data-act="nho">Nhớ</button>
+        <button type="button" class="btn secondary" data-act="chua">Chưa nhớ</button>
+      </div>
+    </div>
+    <div data-panel="xem" hidden>
+      <p class="deck-info" data-the-info-xem></p>
+      <div class="deck-controls">
+        <button type="button" class="btn secondary" data-act="prev">Thẻ trước</button>
+        <button type="button" class="btn" data-act="flip" aria-expanded="false">Lật thẻ</button>
+        <button type="button" class="btn secondary" data-act="next">Thẻ sau</button>
+        <button type="button" class="btn secondary" data-act="shuffle">Xáo trộn</button>
+      </div>
+    </div>
+    <p class="vh" data-the-say role="status" aria-live="polite"></p>
+  </div>
+
+  <div data-deck>
+    {cards.map((c) => (
+      <div data-card data-id={c.id} data-topic={c.topic} class="fc">
+        <details>
+          <summary>{c.front}</summary>
+          <div class="back"><Fragment set:html={cites(c.back)} /></div>
+        </details>
+        <p class="fc-hop muted" data-hop hidden></p>
+      </div>
+    ))}
+  </div>
+  <noscript><p class="noscript">Không bật JavaScript thì mỗi thẻ vẫn bấm để mở được, nhưng không có lịch ôn, nút xáo trộn và lọc theo chủ đề.</p></noscript>
+</div>
+
+<script>
+  import '../../scripts/hoc/the';
+</script>

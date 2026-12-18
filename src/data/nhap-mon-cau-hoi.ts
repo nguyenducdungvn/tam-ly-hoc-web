@@ -30,7 +30,7 @@ export const questions: Question[] = [
     q: 'Câu nào sau đây có thể trở thành một giả thuyết khoa học trong tâm lý học?',
     options: [
       'Học sinh ngủ đủ giấc nhớ bài tốt hơn học sinh ngủ thiếu, khi đo bằng cùng một bài kiểm tra.',
-      'Con người ai cũng thiện, chỉ là chưa gặp hoàn cảnh phù hợp.',
+      'Con người ai sinh ra cũng thiện, chỉ là chưa gặp hoàn cảnh phù hợp để bộc lộ ra, và điều này đúng với mọi người.',
       'Mỗi người có một số phận định sẵn mà không thể kiểm tra.',
       'Tâm hồn con người là điều không thể đo lường.',
     ],
@@ -66,8 +66,8 @@ export const questions: Question[] = [
     q: 'Một bài đăng viết: "Nghiên cứu cho thấy người dậy sớm thành công hơn, hãy dậy sớm để thành công!" Đâu là phản ứng thận trọng nhất theo tinh thần của bài 1?',
     options: [
       'Tin ngay vì có chữ "nghiên cứu cho thấy".',
-      'Hỏi: nghiên cứu nào, mẫu là ai, "thành công" đo bằng gì, và có thể có yếu tố thứ ba hay không (tương quan chưa chắc là nhân quả).',
-      'Bác bỏ ngay vì chuyện này nghe vô lý.',
+      'Hỏi: nghiên cứu nào, mẫu là ai, "thành công" đo bằng gì, có yếu tố thứ ba không (tương quan chưa chắc là nhân quả).',
+      'Bác bỏ ngay, vì dậy sớm hay dậy muộn là thói quen riêng của mỗi người, nên mọi nghiên cứu về giấc ngủ và thành công đều không đáng đọc.',
       'Chia sẻ cho cả nhà để mọi người cùng quyết định.',
     ],
     answer: 1,
@@ -79,8 +79,8 @@ export const questions: Question[] = [
     options: [
       'Nghiên cứu chắc chắn sai.',
       'Giấc ngủ không liên quan gì đến trí nhớ.',
-      'Bác Sơn nhất định có vấn đề cần chẩn đoán.',
-      'Kết quả nghiên cứu nói về xu hướng của nhóm, không phải quy luật áp dụng đúng cho mọi cá nhân.',
+      'Bác Sơn nhất định có vấn đề về trí nhớ, nên con cháu cần tự chẩn đoán cho bác ngay tại nhà.',
+      'Kết quả nói về xu hướng của nhóm, không phải quy luật đúng với từng người.',
     ],
     answer: 3,
     explain: 'Hầu hết kết quả tâm lý học là xu hướng chung của một nhóm. Một trường hợp ngoại lệ không làm sai xu hướng, và cũng không đủ để gán nhãn cho một người.',
@@ -92,7 +92,7 @@ export const questions: Question[] = [
     q: 'Phòng thí nghiệm của Wundt thường được kể là "đầu tiên" vì lý do nào?',
     options: [
       'Đó là phòng thí nghiệm thường trực dành cho nghiên cứu và đào tạo, lập ở Leipzig năm 1879.',
-      'Đó là nơi đầu tiên trên thế giới có người làm thí nghiệm về giác quan.',
+      'Đó là nơi đầu tiên trên thế giới có người đo giác quan bằng thí nghiệm, trước cả các công trình của Weber, Fechner và Helmholtz.',
       'Đó là nơi lập ra Hội Tâm lý học Hoa Kỳ.',
       'Đó là nơi ra đời phân tâm học.',
     ],
@@ -104,8 +104,8 @@ export const questions: Question[] = [
     q: 'Vì sao nói "Wundt lập phòng thí nghiệm tâm lý học đầu tiên" là một cách kể đơn giản hóa?',
     options: [
       'Vì thực ra Wundt chưa bao giờ lập phòng thí nghiệm nào.',
-      'Vì phòng thí nghiệm đó được lập sau năm 1900.',
-      'Vì các nhà nghiên cứu như Weber, Fechner, Helmholtz đã làm thí nghiệm liên quan trước đó, và James có một phòng trình diễn dùng cho giảng dạy từ năm 1874.',
+      'Vì phòng thí nghiệm đó thực ra chỉ được lập sau năm 1900, tức là sau khi phân tâm học và nhiều phòng thí nghiệm khác đã ra đời ở châu Âu.',
+      'Vì Weber, Fechner, Helmholtz đã làm thí nghiệm liên quan từ trước, và James có phòng trình diễn cho giảng dạy từ năm 1874.',
       'Vì Wundt không thuộc giới nghiên cứu tâm lý học.',
     ],
     answer: 2,
@@ -117,8 +117,8 @@ export const questions: Question[] = [
     options: [
       'Đúng hoàn toàn, vì ai cũng kể như vậy.',
       'Sai hoàn toàn, vì Wundt không quan trọng.',
-      'Không thể đánh giá vì lịch sử không có dữ kiện nào.',
-      'Nên hỏi lại "đầu tiên" theo tiêu chí nào: 1879 là mốc của một phòng thí nghiệm thường trực, còn thí nghiệm về giác quan đã có từ trước; cách nói "phát minh" và "chưa ai" là quá đà.',
+      'Không thể đánh giá được, vì chuyện xảy ra từ thế kỷ 19, tài liệu đã thất lạc gần hết, và lịch sử ngành nào cũng chỉ là cách kể của người đi sau, không còn dữ kiện nào để kiểm chứng.',
+      'Hỏi lại "đầu tiên" theo tiêu chí nào: 1879 là mốc của một phòng thí nghiệm thường trực; thí nghiệm về giác quan đã có trước đó, nên "phát minh" và "chưa ai" là quá đà.',
     ],
     answer: 3,
     explain: 'Mốc 1879 có thật nhưng gắn với một tiêu chí hẹp; nguồn cho thấy các thí nghiệm liên quan đã có trước [[S-NM-03]]. Đánh giá tốt là nêu tiêu chí và chỉ ra chỗ quá đà, không tin cũng không bác bỏ toàn bộ.',
@@ -142,7 +142,7 @@ export const questions: Question[] = [
       'Bà lập phòng thí nghiệm đầu tiên ở Leipzig.',
       'Bà là người sáng lập phân tâm học.',
       'Bà học với James ở Harvard, bị từ chối cấp bằng tiến sĩ vì là phụ nữ, nhưng sau đó là nữ chủ tịch APA đầu tiên (1905).',
-      'Bà là chủ tịch đầu tiên của APA năm 1892.',
+      'Bà là chủ tịch đầu tiên của APA khi hội được thành lập năm 1892, rồi sau đó sang Leipzig làm việc trong phòng thí nghiệm của Wundt.',
     ],
     answer: 2,
     explain: 'Tiểu sử của APA ghi như vậy [[S-NM-05]]. Chủ tịch đầu tiên năm 1892 là G. Stanley Hall [[S-NM-04]].',
@@ -198,8 +198,8 @@ export const questions: Question[] = [
     options: [
       'Vì Freud không bao giờ nói về giấc mơ.',
       'Vì chúng chỉ đúng ở Việt Nam.',
-      'Vì chúng đã bị chứng minh sai hoàn toàn.',
-      'Vì lời giải thích có thể "khớp" với cả những kết quả trái ngược nhau, nên khó thiết kế thí nghiệm cho thấy nó sai.',
+      'Vì tất cả các khái niệm ấy đã bị chứng minh sai hoàn toàn từ lâu, nên ngày nay không còn ai muốn bỏ công kiểm chứng lại nữa.',
+      'Vì lời giải thích có thể "khớp" cả những kết quả trái ngược nhau, nên khó thiết kế thí nghiệm cho thấy nó sai.',
     ],
     answer: 3,
     explain: 'Đây là phê bình về tính "khó bị bác bỏ" (unfalsifiable). Đây là nhận định chung của giáo trình nhập môn, chưa gắn nguồn riêng; ta cũng không nói tất cả ý của Freud đều đã bị chứng minh sai.',
@@ -209,8 +209,8 @@ export const questions: Question[] = [
     q: 'Chị Lan vừa học về "cơ chế phòng vệ". Khi mẹ nói gắt về chuyện dọn nhà, chị nghĩ: "Mẹ đang phòng vệ vì bị chạm vào vấn đề tâm lý." Cách ứng xử nào phù hợp hơn với tinh thần của bài?',
     options: [
       'Nói thẳng với mẹ rằng mẹ đang dùng cơ chế phòng vệ.',
-      'Ghi lại các biểu hiện của mẹ để chẩn đoán.',
-      'Không gán nhãn mẹ bằng khái niệm chưa được kiểm chứng; hỏi nhẹ nhàng, nếu mẹ sẵn lòng, xem mẹ đang lo điều gì, và dừng lại nếu mẹ không muốn nói.',
+      'Âm thầm ghi lại mọi biểu hiện của mẹ trong vài tuần, so với sách để tự chẩn đoán xem mẹ đang dùng cơ chế phòng vệ nào, rồi mới góp ý cho mẹ.',
+      'Không gán nhãn mẹ bằng khái niệm chưa kiểm chứng; nếu mẹ sẵn lòng, hỏi nhẹ nhàng xem mẹ đang lo gì, và dừng nếu mẹ không muốn nói.',
       'Bảo cả nhà rằng mẹ cần đi trị liệu vì phòng vệ.',
     ],
     answer: 2,
@@ -221,7 +221,7 @@ export const questions: Question[] = [
     q: 'Giả sử ai đó nói: "Nếu con ít về thăm nhà thì do xung đột vô thức, và nếu con về thăm nhiều thì cũng do xung đột vô thức." Đây minh họa vấn đề gì?',
     options: [
       'Đây là điều kiện hóa thao tác.',
-      'Đây là bằng chứng mạnh cho giả thuyết vô thức.',
+      'Đây là bằng chứng mạnh cho giả thuyết vô thức, vì cùng một lời giải thích đã đúng được với cả hai kiểu hành vi trái ngược nhau của người con.',
       'Đây là nguyên tắc "gần nhau" của Gestalt.',
       'Lời giải thích giải thích được mọi kết quả nên khó bị bác bỏ, và vì thế không cho ta thêm thông tin kiểm tra được.',
     ],
@@ -246,7 +246,7 @@ export const questions: Question[] = [
     id: 'q4-2', topic: '04-hanh-vi-va-nhan-van', kind: 'kt',
     q: 'Điều kiện hóa cổ điển và điều kiện hóa thao tác khác nhau chủ yếu ở điểm nào?',
     options: [
-      'Cổ điển chỉ áp dụng cho người, thao tác chỉ cho động vật.',
+      'Cổ điển chỉ áp dụng cho người vì cần đến lời nói, còn thao tác chỉ áp dụng cho động vật như chuột và chim bồ câu trong phòng thí nghiệm của Skinner.',
       'Cổ điển liên kết hai kích thích với nhau (ví dụ tiếng chuông và thức ăn); thao tác nhấn mạnh hậu quả của hành vi (củng cố, trừng phạt).',
       'Cổ điển nói về suy nghĩ, thao tác nói về cảm xúc.',
       'Hai khái niệm này giống hệt nhau.',
@@ -266,7 +266,7 @@ export const questions: Question[] = [
     q: 'Cô giáo mỉm cười và khen mỗi khi Bin tự giơ tay phát biểu; Bin giơ tay nhiều dần. Đây là ví dụ của gì, và lưu ý nào đúng?',
     options: [
       'Củng cố trong điều kiện hóa thao tác; điều làm hành vi tăng lên mới là củng cố, và có thể khác nhau ở mỗi em.',
-      'Điều kiện hóa cổ điển; lời khen luôn có tác dụng như nhau với mọi em.',
+      'Điều kiện hóa cổ điển; nụ cười của cô là kích thích trung tính, và lời khen luôn có tác dụng như nhau với mọi em trong lớp.',
       'Trừng phạt; vì Bin bị chú ý.',
       'Tự thể hiện theo Maslow, và đã được chứng minh.',
     ],
@@ -277,7 +277,7 @@ export const questions: Question[] = [
     id: 'q4-5', topic: '04-hanh-vi-va-nhan-van', kind: 'kt',
     q: 'Cách mô tả nào về "tháp nhu cầu Maslow" phù hợp nhất với tinh thần của bài?',
     options: [
-      'Một quy luật đã được chứng minh: bậc dưới phải đủ hết thì mới có bậc trên.',
+      'Một quy luật đã được chứng minh qua nhiều thí nghiệm: nhu cầu bậc dưới phải được đáp ứng đủ hết thì con người mới có nhu cầu bậc trên.',
       'Một danh sách nhu cầu chỉ đúng với người Việt.',
       'Một thuyết đã bị bác bỏ hoàn toàn và không còn giá trị gì.',
       'Một mô hình lịch sử có ích để suy nghĩ; hình kim tự tháp do người sau vẽ, và bằng chứng cho thứ bậc cứng còn yếu.',
@@ -289,7 +289,7 @@ export const questions: Question[] = [
     id: 'q4-6', topic: '04-hanh-vi-va-nhan-van', kind: 'th',
     q: 'Một bài thuyết trình nói: "Theo tháp Maslow, muốn nhân viên hăng hái thì chỉ cần đáp ứng đủ tầng nhu cầu X, chắc chắn họ sẽ làm việc tốt hơn." Phản ứng hợp lý là gì?',
     options: [
-      'Chấp nhận vì tháp Maslow là quy luật khoa học.',
+      'Chấp nhận, vì tháp Maslow là quy luật khoa học đã được kiểm chứng ở mọi nền văn hóa, nên chỉ cần xác định đúng tầng nhu cầu của từng nhân viên.',
       'Bác bỏ vì Maslow chưa từng viết về nhu cầu.',
       'Nghi ngờ kết luận chắc chắn đó: bằng chứng cho thứ bậc cứng còn yếu, nên chỉ nên coi đây là gợi ý để thử, không phải quy luật.',
       'Không cần phân tích gì thêm.',
@@ -322,7 +322,7 @@ export const questions: Question[] = [
     id: 'q5-2', topic: '05-cac-goc-nhin-hien-dai', kind: 'kt',
     q: 'Mô hình sinh học, tâm lý, xã hội (biopsychosocial) của Engel (1977) ban đầu được viết cho lĩnh vực nào, và giá trị chính của nó là gì?',
     options: [
-      'Viết cho giáo dục; nhắc rằng chỉ có yếu tố xã hội quyết định.',
+      'Viết cho giáo dục; nhắc rằng chỉ có yếu tố xã hội như gia đình, nhà trường và bạn bè mới quyết định cách một người học tập.',
       'Viết cho y học; nhắc rằng một hiện tượng thường chịu ảnh hưởng của nhiều nhóm yếu tố cùng lúc.',
       'Viết cho phân tâm học; nhắc rằng chỉ có vô thức quyết định.',
       'Viết cho thống kê; nhắc cách tính trung bình.',
@@ -334,8 +334,8 @@ export const questions: Question[] = [
     id: 'q5-3', topic: '05-cac-goc-nhin-hien-dai', kind: 'th',
     q: 'Một bản tin viết: "Hình quét não cho thấy vùng X sáng lên, vậy là chúng tôi đã đọc được ý nghĩ của người này." Điều nào hợp lý nhất?',
     options: [
-      'Cẩn thận: hiện nay hình quét não phản ánh hoạt động ở mức vùng, thường là so sánh trung bình nhiều người; việc gắn với một vùng não chưa phải là giải thích, và nó không "đọc" từng ý nghĩ riêng.',
-      'Tin chắc rằng khoa học đã đọc được ý nghĩ.',
+      'Cẩn thận: hình quét não phản ánh hoạt động ở mức vùng, thường là trung bình của nhiều người; thấy vùng nào sáng chưa phải là giải thích, càng không phải "đọc" ý nghĩ.',
+      'Tin chắc rằng khoa học đã đọc được ý nghĩ, vì máy quét não hiện đại ghi lại được từng ý nghĩ riêng của mỗi người theo thời gian thực, giống như đọc một trang sách mở sẵn.',
       'Bác bỏ mọi nghiên cứu về não.',
       'Cho rằng não không liên quan gì đến hành vi.',
     ],
@@ -346,8 +346,8 @@ export const questions: Question[] = [
     id: 'q5-4', topic: '05-cac-goc-nhin-hien-dai', kind: 'th',
     q: 'Một học sinh (nhân vật hư cấu) hay ngủ gật trong giờ sáng. Cách tiếp cận nào phù hợp nhất với tinh thần "nhiều góc nhìn"?',
     options: [
-      'Đặt câu hỏi từ nhiều góc: giấc ngủ và sức khỏe, cách ôn bài và khả năng tập trung, hậu quả khi thức khuya, cảm nhận của em, và lịch học thêm, kỳ vọng gia đình; rồi trò chuyện với em và trao đổi với giáo viên.',
-      'Kết luận ngay em nghiện điện thoại.',
+      'Hỏi từ nhiều góc: giấc ngủ và sức khỏe, cách học và sự tập trung, cảm nhận của em, lịch học thêm và kỳ vọng gia đình; rồi trò chuyện với em, trao đổi với giáo viên.',
+      'Kết luận ngay em nghiện điện thoại, vì học sinh bây giờ hay thức khuya lướt mạng; chỉ cần thu điện thoại mỗi tối là em sẽ hết ngủ gật trong các tiết học buổi sáng ở trường.',
       'Kết luận ngay em lười.',
       'Chẩn đoán em mắc một rối loạn tâm thần.',
     ],
@@ -359,7 +359,7 @@ export const questions: Question[] = [
     q: 'Vì sao các giả thuyết tiến hóa về hành vi người được xếp vào loại "còn tranh cãi"?',
     options: [
       'Vì chúng luôn bị chứng minh sai.',
-      'Vì chúng không liên quan gì đến sinh học.',
+      'Vì chúng không liên quan gì đến sinh học, mà chỉ dựa vào những câu chuyện về tổ tiên được truyền miệng từ đời này sang đời khác.',
       'Vì chúng chỉ nói về động vật.',
       'Vì chúng dễ kể thành những câu chuyện nghe hợp lý cho gần như mọi hành vi, mà khó kiểm tra bằng dữ liệu.',
     ],
@@ -370,7 +370,7 @@ export const questions: Question[] = [
     id: 'q5-6', topic: '05-cac-goc-nhin-hien-dai', kind: 'th',
     q: 'Sau khi học về nhiều góc nhìn, bạn của bạn nói: "Vậy là ai giải thích thế nào cũng đúng như nhau." Bạn nên đáp thế nào?',
     options: [
-      'Đồng ý, vì mỗi góc đều đúng như nhau.',
+      'Đồng ý: mỗi góc nhìn đều đúng như nhau, nên khi gặp chuyện trong nhà cứ chọn góc nào mình thấy hợp lý nhất mà giải thích, không cần tìm thêm bằng chứng nào khác nữa.',
       'Không hẳn: nhiều góc giúp ta thấy nhiều yếu tố, nhưng mỗi giải thích vẫn cần bằng chứng, và nhiều yếu tố cùng tác động chưa cho biết yếu tố nào quan trọng hơn.',
       'Bác bỏ mọi góc trừ góc sinh học.',
       'Cho rằng chỉ góc văn hóa là đúng.',
@@ -405,7 +405,7 @@ export const questions: Question[] = [
     options: [
       'Tin ngay vì sách rất bán chạy.',
       'Hỏi về bằng chứng: nghiên cứu nào, mẫu ai, hiệu quả lớn hay nhỏ, đã có ai làm lại chưa; ví dụ thử nghiệm quốc gia về tư duy phát triển cho thấy hiệu quả nhỏ.',
-      'Cho rằng mọi nghiên cứu về hạnh phúc đều vô giá trị.',
+      'Cho rằng mọi nghiên cứu về hạnh phúc và tâm lý học tích cực đều vô giá trị, vì hạnh phúc là cảm nhận riêng của mỗi người nên khoa học không thể đo được, và vì thế cũng chẳng cần đọc.',
       'Cho rằng "tư duy" không liên quan gì đến hành vi.',
     ],
     answer: 1,
@@ -439,8 +439,8 @@ export const questions: Question[] = [
     id: 'q6-6', topic: '06-tam-ly-hoc-hom-nay', kind: 'th',
     q: 'Một giáo viên muốn chia lớp thành nhóm "học nhìn", "học nghe", "học làm" và dạy riêng theo từng nhóm để học tốt hơn. Bạn sẽ góp ý gì?',
     options: [
-      'Khen vì đây là phương pháp đã được chứng minh.',
-      'Nêu rằng tổng quan của Pashler và cộng sự kết luận bằng chứng cho việc dạy theo "phong cách học" còn thiếu; nên chọn cách dạy hợp với nội dung và dùng tự kiểm tra, giãn cách.',
+      'Khen, vì dạy theo phong cách nhìn, nghe, làm của từng học sinh là phương pháp đã được nhiều nghiên cứu chứng minh, nên chia nhóm càng sớm thì cả lớp càng học tốt hơn hẳn.',
+      'Nêu rằng tổng quan của Pashler và cộng sự thấy bằng chứng cho việc dạy theo "phong cách học" còn thiếu; nên chọn cách dạy hợp nội dung, dùng tự kiểm tra và giãn cách.',
       'Bảo giáo viên bỏ hết hình ảnh khỏi bài giảng.',
       'Bảo giáo viên chỉ dùng một cách duy nhất cho mọi người.',
     ],
@@ -452,7 +452,7 @@ export const questions: Question[] = [
     q: 'Một người bạn nói: "Mình học xong website này là có thể nhận tư vấn tâm lý trị liệu có thu phí." Nhận định nào đúng?',
     options: [
       'Đúng, vì website có đầy đủ kiến thức.',
-      'Đúng nếu làm đủ câu hỏi tự kiểm tra.',
+      'Đúng, nếu làm đủ câu hỏi tự kiểm tra, đạt tiêu chí của cả 22 học phần và đánh dấu "Đã xong" trên lộ trình, vì như vậy là đã học tương đương chương trình cử nhân.',
       'Sai: website không cấp bằng và không đủ điều kiện hành nghề; tâm lý lâm sàng cần giấy phép hành nghề, và tư vấn học đường có quy định riêng.',
       'Đúng nếu nhớ hết thuật ngữ.',
     ],

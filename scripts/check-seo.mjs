@@ -39,7 +39,7 @@ for (const f of (await walk(dist)).map(rel).filter((x) => x.endsWith('.html') &&
   const h = await readFile(path.join(dist, f), 'utf8');
   const url = 'https://tamlyhoc.fyi/' + f.replace(/(^|\/)index\.html$/, '$1');
   const ni = noindex(h);
-  const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html'].includes(f);
+  const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html', 'nhat-ky/index.html'].includes(f);
   if (ni !== shouldNoindex) bad(`noindex sai: ${f} (noindex=${ni})`);
   if (ni) { if (inMap.has(url)) bad('noindex nhưng có trong sitemap ' + f); continue; }
   pages++;

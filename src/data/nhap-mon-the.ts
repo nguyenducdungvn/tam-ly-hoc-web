@@ -1,5 +1,6 @@
 // Thẻ ghi nhớ (flashcard) Học phần 1. Mặt trước là câu hỏi hoặc thuật ngữ, mặt sau là đáp án ngắn.
-// topic là slug bài giảng; có thể dùng [[S-NM-xx]] ở mặt sau. Lịch ôn (hộp Leitner) làm ở hạng mục sau.
+// topic là slug bài giảng; có thể dùng [[S-NM-xx]] ở mặt sau. Lịch ôn (hộp Leitner) do src/components/hoc/TheGhiNho.astro lo;
+// id của thẻ là khóa trong lịch ôn đã lưu, đừng đổi id của thẻ đã có (đổi thì thẻ đó tính như thẻ mới).
 export interface Card {
   id: string;
   topic: string;

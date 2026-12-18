@@ -8,6 +8,8 @@ import { splitMh } from '../../../lib/minh-hoa';
 import MinhHoa from '../../../components/minh-hoa/MinhHoa.astro';
 import { courseName } from '../../../data/nhap-mon';
 import BaiXong from '../../../components/BaiXong.astro';
+import NhatKyNut from '../../../components/hoc/NhatKyNut.astro';
+import { courseId } from '../../../data/nhap-mon';
 import '../../../styles/hoc-phan.css';
 import '../../../styles/minh-hoa.css';
 
@@ -54,10 +56,12 @@ const jsonLd = {
     <h2>Làm gì tiếp theo</h2>
     <ul>
       <li><a class="standalone" href={`/hoc-phan/nhap-mon/#cau-hoi-${e.id}`}>Làm câu tự kiểm tra của chủ đề này</a></li>
-      <li><a class="standalone" href="/hoc-phan/nhap-mon/the-ghi-nho/">Ôn thẻ ghi nhớ (flashcard)</a></li>
+      <li><a class="standalone" href="/hoc-phan/nhap-mon/the-ghi-nho/">Ôn thẻ ghi nhớ (flashcard) theo lịch</a></li>
       <li><a class="standalone" href="/thuat-ngu/">Xem bảng thuật ngữ Anh–Việt</a></li>
       {pho.map((p) => <li><a class="standalone" href={`/pho-thong/${p.id}/`}>Bản ngắn cho cả nhà: {p.data.title}</a></li>)}
     </ul>
+
+    <NhatKyNut courseId={courseId} bai={e.id} nhan="Ghi vài dòng vào Nhật ký cho bài này" />
 
     <BaiXong bai={`nm/${e.id}`} />
 

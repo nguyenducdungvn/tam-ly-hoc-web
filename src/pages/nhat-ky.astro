@@ -1,0 +1,103 @@
+---
+// Nhật ký học tập và phản tư. Chỉ lưu trong trình duyệt (khóa "tlh:nhatky"), không gửi lên máy chủ. Trang noindex.
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { hocPhanCoCongCu } from '../data/cong-cu-hoc';
+import { allCourses } from '../data/curriculum';
+import { GIOI_HAN } from '../lib/hoc/kho';
+import '../styles/hoc-phan.css';
+
+const hp = await Promise.all(
+  hocPhanCoCongCu.map(async (h) => {
+    const lessons = ((await getCollection(h.collection)) as { id: string; data: { title: string; order: number } }[])
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((l) => ({ id: l.id, ten: `Bài ${l.data.order}. ${l.data.title}` }));
+    return { id: h.courseId, ten: h.ten, url: h.url, bai: lessons };
+  }),
+);
+const tenHp = Object.fromEntries(allCourses.map((c) => [c.id, c.name]));
+const cfg = JSON.stringify({ hp, tenHp });
+const fmt = (n: number) => n.toLocaleString('vi-VN');
+---
+
+<Layout title="Nhật ký học tập" current="/nhat-ky/" search={false} noindex description="Nhật ký học tập và phản tư, chỉ lưu trong trình duyệt của bạn.">
+  <h1>Nhật ký học tập và phản tư</h1>
+  <p>
+    Ghi lại điều bạn hiểu ra, điều còn băn khoăn, bài phản tư cuối học phần, hay phản tư sau một hoạt động gia đình.
+    Mỗi mục có thể gắn với một học phần, một bài hoặc một hoạt động. Bạn sửa và xóa được bất cứ lúc nào.
+  </p>
+  <section class="note warn" aria-labelledby="nk-rieng-tu">
+    <h2 id="nk-rieng-tu" style="margin-top:0.5rem;font-size:1.15rem">Riêng tư</h2>
+    <ul id="nk-nhac">
+      <li>Nhật ký <strong>chỉ lưu trong trình duyệt trên máy này</strong>, không gửi lên máy chủ, không tự sang máy khác.</li>
+      <li>Không nên ghi tên thật hay chuyện riêng nhạy cảm của người thân. Dùng "một người thân" hoặc tên giả.</li>
+      <li>Ai dùng chung máy hoặc chung trình duyệt có thể đọc được. Muốn mang sang máy khác hoặc xóa hết, dùng trang <a href="/ho-so/">Hồ sơ</a>.</li>
+    </ul>
+  </section>
+  <noscript><p class="noscript">Nhật ký cần bật JavaScript để lưu trong trình duyệt.</p></noscript>
+
+  <div data-nk data-cfg={cfg} hidden>
+    <h2 id="viet" data-nk-form-h>Viết mục mới</h2>
+    <form class="nk-form" data-nk-form autocomplete="off" novalidate>
+      <div class="field">
+        <label for="nk-tieu-de">Tiêu đề (không bắt buộc)</label>
+        <input type="text" id="nk-tieu-de" name="t" maxlength={GIOI_HAN.nkTieuDe} />
+      </div>
+      <div class="field">
+        <label for="nk-noi-dung">Nội dung</label>
+        <textarea id="nk-noi-dung" name="c" rows="8" maxlength={GIOI_HAN.nkNoiDung} required aria-describedby="nk-noi-dung-nhac nk-dem"></textarea>
+        <p class="hint" id="nk-noi-dung-nhac">Chỉ lưu trên máy này. Không nên ghi tên thật hay chuyện riêng nhạy cảm của người thân; ai dùng chung máy có thể đọc.</p>
+        <p class="hint" id="nk-dem" data-nk-dem>0/{fmt(GIOI_HAN.nkNoiDung)} ký tự</p>
+      </div>
+      <div class="field">
+        <label for="nk-hp">Gắn với học phần (không bắt buộc)</label>
+        <select id="nk-hp" name="k" data-nk-hp>
+          <option value="">Không gắn học phần</option>
+          {hp.map((h) => <option value={h.id}>{h.ten}</option>)}
+        </select>
+      </div>
+      <div class="field" data-nk-bai-field hidden>
+        <label for="nk-bai">Gắn với bài (không bắt buộc)</label>
+        <select id="nk-bai" name="b" data-nk-bai>
+          <option value="">Không gắn bài cụ thể</option>
+        </select>
+      </div>
+      <div class="field nk-hd" data-nk-hd-field hidden>
+        <p style="margin:0">Gắn với hoạt động gia đình: <strong data-nk-hd-ten></strong></p>
+        <button type="button" class="btn secondary" data-nk-hd-bo>Bỏ gắn hoạt động này</button>
+      </div>
+      <p class="status nk-loi" data-nk-loi></p>
+      <div class="btn-row">
+        <button type="submit" class="btn" data-nk-luu>Lưu vào nhật ký</button>
+        <button type="button" class="btn secondary" data-nk-huy hidden>Hủy sửa</button>
+      </div>
+    </form>
+
+    <h2 id="cac-muc" tabindex="-1">Các mục đã viết</h2>
+    <div class="deck-controls">
+      <label for="nk-loc" style="margin:0">Lọc:</label>
+      <select id="nk-loc" data-nk-loc>
+        <option value="">Tất cả</option>
+        {hp.map((h) => <option value={`k:${h.id}`}>{h.ten}</option>)}
+        <option value="hd">Hoạt động gia đình</option>
+        <option value="khong">Chưa gắn học phần</option>
+      </select>
+    </div>
+    <p class="muted" data-nk-tong></p>
+    <div class="nk-list" data-nk-list></div>
+    <p class="vh" data-nk-say role="status" aria-live="polite"></p>
+  </div>
+
+  <dialog id="dlg-nk-xoa" aria-labelledby="dlg-nk-xoa-h">
+    <h2 id="dlg-nk-xoa-h" style="margin-top:0">Xóa mục nhật ký này?</h2>
+    <p>Mục <strong data-nk-xoa-ten></strong> sẽ bị xóa khỏi trình duyệt này và không khôi phục được (trừ khi bạn đã xuất file ở trang Hồ sơ).</p>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" data-nk-xoa-khong>Không, giữ lại</button>
+      <button type="button" class="btn danger" data-nk-xoa-co>Có, xóa mục này</button>
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/hoc/nhat-ky';
+  </script>
+</Layout>

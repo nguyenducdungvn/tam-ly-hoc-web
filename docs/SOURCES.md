@@ -162,3 +162,12 @@ Trên các bài, những câu này được gắn nhãn "Nhận định chung" (
 - Mã BIN 12 ngân hàng: Ngân hàng Nhà nước, "List of Bank Identification Numbers", https://sbv.gov.vn/vi/w/bank-identification-numbers (agent chủ đọc 08/12/2026). Mức: Cao. SHB 970443: đối chiếu bằng giải mã mã QR tĩnh do SHB cấp cho tài khoản nhận (08/12/2026), Cao.
 - Mã BIN 12 ngân hàng: theo danh sách NHNN (sbv.gov.vn) như SPEC 13d; cần xác minh lại từng mã trước khi dùng thật.
 - Thư viện vẽ QR: qrcode-generator 2.0.4, giấy phép MIT (kiểm trong node_modules/qrcode-generator/package.json).
+
+## Công cụ học (Hạng mục 4, 18/12/2026)
+
+Không thêm mã nguồn mới. Các khẳng định trên giao diện công cụ học:
+
+- Thẻ ghi nhớ (TheGhiNho.astro): "tự kiểm tra (luyện nhớ lại) và học giãn cách được xếp vào nhóm kỹ thuật hữu ích cao" dẫn **S-NM-15** (Dunlosky và cộng sự, 2013), ở mức xếp hạng đã ghi trong S-NM-15 (TB, agent chủ chưa đọc toàn văn).
+- Tên gọi "hộp Leitner" chỉ dùng như tên thường gọi của cách xếp thẻ vào nhiều hộp theo mức nhớ. Nguồn gốc lịch sử của tên gọi (người đặt ra, năm, sách gốc): **cần xác minh**; website không nêu tên người, năm hay sách.
+- Khoảng ôn 0 / 1 / 3 / 7 / 14 ngày là **quy ước của dự án** (SPEC §14), không phải số liệu nghiên cứu; trên trang có ghi rõ điều này.
+- Không có khẳng định khoa học mới nào khác trong trang /nhat-ky/, /huong-dan/, /rieng-tu/ ở hạng mục này.

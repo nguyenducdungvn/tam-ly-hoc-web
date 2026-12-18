@@ -67,7 +67,7 @@ export const reflection = {
     'Điều gì trong cách nghĩ của chính bạn (thiên lệch "biết rồi mà", ngộ nhận...) đã thay đổi hoặc được bạn nhận ra khi học học phần này? Điều gì bạn làm chưa tốt hoặc còn chưa chắc?',
   ],
   note:
-    'Bài phản tư chỉ để bạn tự học, không ai chấm. Nhật ký học tập trong website (lưu trong trình duyệt) là phần sắp có; hiện bạn có thể viết vào sổ tay hoặc tệp riêng trên máy của mình, và tự đánh dấu đã nộp khi viết xong.',
+    'Bài phản tư chỉ để bạn tự học, không ai chấm. Bạn có thể viết ngay vào Nhật ký học tập của website (nút bên dưới; chỉ lưu trong trình duyệt trên máy này, sửa và xóa được), hoặc vào sổ tay của mình. Viết xong là coi như đã nộp.',
 };
 
 export const passCriteria = {

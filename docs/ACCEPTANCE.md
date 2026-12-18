@@ -218,6 +218,19 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 | O7 | B | ≥3 minh họa theo §13c; mô phỏng ghi rõ là dữ liệu giả; kết quả mô phỏng đúng toán (ví dụ tỉ lệ khoảng tin cậy chứa giá trị thật quanh 95% khi lấy nhiều mẫu) | Thử thực tế |
 | O8 | B | Như M8 (E3, build, astro check, npm test, check-seo, link) | Chạy lệnh |
 
+## P. Học phần 6 Tư duy phản biện và đạo đức (Hạng mục 10, 18/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| P1 | B | Học phần 6 đủ như M1 (6 bài 2.500–4.000 chữ, A2, ≥30 câu, mỗi chủ đề ≥5, ≥30% tình huống, đáp án đúng dài nhất ≤40%, ≥40 thẻ, thuật ngữ); mỗi bài có ít nhất một bài tập áp dụng vào một tình huống đời thường | Đếm, `npm run dem-dap-an` |
+| P2 | B | 2 bài phổ thông mới đạt B7; tổng 14 bài phổ thông | Đếm, đọc |
+| P3 | B | 2 hoạt động gia đình đủ các phần như SPEC §15, đạt D1–D7; thỏa thuận AI và mạng không phải công cụ theo dõi con | Đọc |
+| P4 | B | Mọi nguồn trong SOURCES.md; khái niệm đúng (ngụy biện, suy luận có động cơ, điểm mù thiên lệch, Barnum, giả khoa học, ảo tưởng sự thật, tiêm chủng tâm lý, đọc ngang, nguyên tắc đạo đức); không trình bày như sự thật: "dạy theo phong cách học tập giúp học tốt hơn", "MBTI là công cụ tuyển dụng đáng tin", "máy phát hiện nói dối chính xác", "AI có thể thay nhà trị liệu" | Truy 10 khẳng định, rà |
+| P5 | B | Ví dụ ngụy biện và tin sai đều hư cấu, không nêu người, tổ chức, sản phẩm thật, không chủ đề chính trị/tôn giáo gây chia rẽ; không chê bai người tin; có lời nhắc tìm người thật và đường dây hỗ trợ khi nói về AI và tâm sự | Đọc, grep |
+| P6 | B | Như M6 cho học phần 6 (trang chủ, lộ trình, chương trình, tìm kiếm, công cụ học, /gia-dinh/) | Mở trang, Playwright |
+| P7 | B | ≥3 minh họa theo §13c; minh họa barnum không lưu và không gửi điểm tự chấm; mô phỏng lan truyền ghi rõ là mô hình giả | Thử thực tế |
+| P8 | B | Như M8 (E3, build, astro check, npm test, check-seo, link) | Chạy lệnh |
+
 ## L. Diễn đàn khóa bằng email (Hạng mục 6, 18/12/2026)
 
 Dùng cùng A11, A12, E1, E5, E7 (phần diễn đàn), F1–F3, F7, D7.

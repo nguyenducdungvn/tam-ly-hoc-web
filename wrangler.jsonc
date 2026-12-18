@@ -3,6 +3,7 @@
   "name": "tam-ly-hoc-web",
   "main": "worker/index.ts",
   "build": { "command": "npm run build" },
+  "observability": { "enabled": false },
   "compatibility_date": "2026-12-01",
   // Giữ các biến đặt tay trong bảng điều khiển (TEAM_DOMAIN, POLICY_AUD, ADMIN_EMAILS) khi deploy.
   // Không ghi giá trị thật vào repo. Xem docs/HUONG-DAN-DEPLOY.md, Phần C.

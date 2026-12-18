@@ -18,9 +18,9 @@ const khoa = await taoKhoa('kid-1');
 
 function moiTruong(env: Record<string, string | undefined> = { TEAM_DOMAIN: TEAM, POLICY_AUD: AUD, ADMIN_EMAILS: ` ${QT.toUpperCase()} , khac@x.vn` }) {
   const { sql, db } = sqlNode();
-  const kho = new KhoDienDan(sql);
-  const g = certsGia({ keys: [khoa] });
   const dong = { t: Date.UTC(2026, 11, 18, 3, 0, 0) };
+  const kho = new KhoDienDan(sql, () => dong.t);
+  const g = certsGia({ keys: [khoa] });
   let goiKho = 0;
   const lay = taoLayKhoa(TEAM, g.fetch, () => dong.t);
   const deps = {
@@ -57,7 +57,7 @@ function moiTruong(env: Record<string, string | undefined> = { TEAM_DOMAIN: TEAM
     tatCaPhanHoi.push(text);
     return { status: res.status, body: text ? JSON.parse(text) : null, headers: res.headers, text };
   }
-  return { goi, db, dong, demKho: () => goiKho, tatCaPhanHoi };
+  return { goi, db, dong, kho, demKho: () => goiKho, tatCaPhanHoi };
 }
 
 test('thiếu cấu hình → 503 chua-cau-hinh, kể cả khi JWT hợp lệ; không chạm vào kho', async () => {
@@ -303,9 +303,9 @@ test('đường dẫn và phương thức sai', async () => {
   assert.equal((await m.goi(AN, 'GET', '/api/dien-dan/chu-de/abc')).status, 404);
   assert.equal((await m.goi(AN, 'GET', '/api/dien-dan/chu-de/0')).status, 404);
   assert.equal((await m.goi(AN, 'GET', '/api/dien-dan/chu-de/99')).status, 404);
-  const r = await m.goi(AN, 'DELETE', '/api/dien-dan/toi');
+  const r = await m.goi(AN, 'POST', '/api/dien-dan/toi', { bietDanh: 'x' });
   assert.equal(r.status, 405);
-  assert.equal(r.headers.get('allow'), 'GET, PUT');
+  assert.equal(r.headers.get('allow'), 'GET, PUT, DELETE');
   assert.equal((await m.goi(AN, 'GET', '/api/dien-dan/tra-loi/1')).status, 405);
 });
 
@@ -327,4 +327,141 @@ test('logic thuần: quyền, quản trị, làm sạch văn bản, Origin', () 
   assert.equal(originHopLe('https://tamlyhoc.fyi', u), true);
   assert.equal(originHopLe('http://localhost:4321', u), false);
   assert.equal(originHopLe(null, u), false);
+});
+
+test('nhịp: hàng cũ hơn 10 phút bị dọn ở mọi lời gọi kho (cả đọc), hanDonNhip cho Durable Object đặt alarm', async () => {
+  const m = moiTruong();
+  await m.goi(AN, 'PUT', '/api/dien-dan/toi', { bietDanh: 'An' });
+  const dem = () => m.db.prepare('SELECT COUNT(*) AS n FROM nhip').get()!.n as number;
+  assert.equal(m.kho.hanDonNhip(), null, 'bảng nhịp trống thì không cần hẹn giờ');
+  const t0 = m.dong.t;
+  assert.equal((await m.goi(AN, 'POST', '/api/dien-dan/chu-de', { tieuDe: 'a', noiDung: 'b' })).status, 201);
+  m.dong.t += 1000;
+  assert.equal((await m.goi(AN, 'POST', '/api/dien-dan/chu-de', { tieuDe: 'c', noiDung: 'd' })).status, 201);
+  assert.equal(dem(), 2);
+  assert.equal(m.kho.hanDonNhip(), t0 + GIOI_HAN.nhipCuaSoMs, 'alarm đặt đúng lúc hàng cũ nhất hết hạn');
+  // Chưa tới 10 phút: đọc không xóa gì
+  m.dong.t = t0 + GIOI_HAN.nhipCuaSoMs - 1;
+  await m.goi(BINH, 'GET', '/api/dien-dan/chu-de');
+  assert.equal(dem(), 2);
+  // Tới 10 phút: chỉ một lời gọi ĐỌC của người khác cũng dọn hàng đã hết hạn
+  m.dong.t = t0 + GIOI_HAN.nhipCuaSoMs;
+  await m.goi(BINH, 'GET', '/api/dien-dan/toi');
+  assert.equal(dem(), 1);
+  assert.equal(m.kho.hanDonNhip(), t0 + 1000 + GIOI_HAN.nhipCuaSoMs);
+  // Mô phỏng alarm: không ai gọi, alarm chạy donNhip(now)
+  m.kho.donNhip(t0 + 1000 + GIOI_HAN.nhipCuaSoMs);
+  assert.equal(dem(), 0);
+  assert.equal(m.kho.hanDonNhip(), null, 'trống thì alarm không đặt lại');
+  // Mọi thao tác công khai của kho đều dọn (đọc mã nguồn: mỗi hàm công khai gọi donNhip)
+  const nguon = await import('node:fs').then((fs) => fs.readFileSync(new URL('./kho-dien-dan.ts', import.meta.url), 'utf8'));
+  const lop = nguon.slice(nguon.indexOf('export class KhoDienDan'));
+  const ham = [...lop.matchAll(/^  ([a-zA-Z]+)\(n: NguoiDung[^\n]*\{\n    ([^\n]+)/gm)];
+  assert.ok(ham.length >= 11, String(ham.length));
+  for (const [, ten, dong1] of ham) assert.match(dong1, /^this\.donNhip\((now)?\);$/, ten);
+});
+
+test('biệt danh: bỏ ký tự vô hình/định dạng, bắt buộc có chữ hoặc số, chống giả mạo khi so trùng', async () => {
+  const m = moiTruong();
+  assert.equal((await m.goi(AN, 'PUT', '/api/dien-dan/toi', { bietDanh: 'An' })).status, 200);
+  // "A\u2060n" (word joiner chen giữa) bị lọc thành "An" → trùng
+  for (const gia of ['A\u2060n', 'A\u200Bn', 'A\u00ADn', '\u202EAn', 'An\u{E0041}', 'A\u034Fn', 'Ａn', 'ＡＮ', ' a\u3164n ']) {
+    const r = await m.goi(BINH, 'PUT', '/api/dien-dan/toi', { bietDanh: gia });
+    // ' a\u3164n ' → 'an' sau lọc → trùng; các ca còn lại cũng phải trùng
+    assert.deepEqual([r.status, r.body.loi], [409, 'biet-danh-trung'], JSON.stringify(gia));
+  }
+  // Biệt danh chỉ gồm ký tự vô hình hoặc "trông như khoảng trống" → thiếu
+  for (const vh of ['\u3164', '\u115F', '\u1160', '\uFFA0', '\u2800', '\u180E', '\u200B\u2060', '\uFEFF', '\u{E0041}\u{E0042}', '\u00AD', '\u{1D173}', '\u0000\u0001', '\u3164 \u2800']) {
+    const r = await m.goi(BINH, 'PUT', '/api/dien-dan/toi', { bietDanh: vh });
+    assert.deepEqual([r.status, r.body.loi, r.body.truong], [400, 'du-lieu-thieu', 'bietDanh'], JSON.stringify(vh));
+  }
+  // Còn thấy được nhưng không có chữ hay số → khong-co-chu
+  for (const k of ['...', '\u0301', '😀', '-_-']) {
+    const r = await m.goi(BINH, 'PUT', '/api/dien-dan/toi', { bietDanh: k });
+    assert.deepEqual([r.status, r.body.loi], [400, 'du-lieu-khong-co-chu'], JSON.stringify(k));
+  }
+  // @ toàn chiều rộng cũng bị chặn
+  assert.equal((await m.goi(BINH, 'PUT', '/api/dien-dan/toi', { bietDanh: 'a＠b' })).body.loi, 'du-lieu-sai');
+  // Dạng đã lưu là dạng đã lọc, NFC, gộp khoảng trắng
+  const r = await m.goi(BINH, 'PUT', '/api/dien-dan/toi', { bietDanh: ' Bi\u0300nh\u2060  \u200B Tre ' });
+  assert.deepEqual(r.body, { bietDanh: 'Bình Tre', laQuanTri: false });
+  assert.equal((await m.goi(QT, 'PUT', '/api/dien-dan/toi', { bietDanh: 'BÌNH TRE' })).body.loi, 'biet-danh-trung');
+  assert.equal((await m.goi(QT, 'PUT', '/api/dien-dan/toi', { bietDanh: 'Bình\u3000Tre' })).body.loi, 'biet-danh-trung');
+  // Biệt danh có số là được
+  assert.equal((await m.goi(QT, 'PUT', '/api/dien-dan/toi', { bietDanh: '2026' })).status, 200);
+});
+
+test('tiêu đề và nội dung: lọc ký tự vô hình/điều khiển, không được rỗng sau khi lọc', async () => {
+  const m = moiTruong();
+  await m.goi(AN, 'PUT', '/api/dien-dan/toi', { bietDanh: 'An' });
+  const t = (tieuDe: unknown, noiDung: unknown) => m.goi(AN, 'POST', '/api/dien-dan/chu-de', { tieuDe, noiDung });
+  for (const vh of ['\u3164', '\u2800\u2800', '\u200B', '\u{E0020}', '\u0007']) {
+    const r = await t(vh, 'b');
+    assert.deepEqual([r.status, r.body.truong, r.body.loi], [400, 'tieuDe', 'du-lieu-thieu'], JSON.stringify(vh));
+    const r2 = await t('a', vh + '\n' + vh);
+    assert.deepEqual([r2.status, r2.body.truong, r2.body.loi], [400, 'noiDung', 'du-lieu-thieu'], JSON.stringify(vh));
+  }
+  let r = await t('???', 'b');
+  assert.deepEqual([r.status, r.body.truong, r.body.loi], [400, 'tieuDe', 'du-lieu-khong-co-chu']);
+  // Tiêu đề hợp lệ: ký tự vô hình bị bỏ; nội dung: bỏ ký tự điều khiển (C0, C1, DEL), giữ xuống dòng, tab thành dấu cách
+  r = await t('Câu\u2060 hỏi\u00AD 1', 'Dòng\u0007 1\n\tDòng\u0085 2\u007F\n?');
+  assert.equal(r.status, 201);
+  const x = await m.goi(AN, 'GET', `/api/dien-dan/chu-de/${r.body.id}`);
+  assert.equal(x.body.chuDe.tieuDe, 'Câu hỏi 1');
+  assert.equal(x.body.chuDe.noiDung, 'Dòng 1\n    Dòng 2\n?');
+  // Nội dung chỉ có dấu câu vẫn được (không bắt buộc chữ/số ở nội dung)
+  assert.equal((await m.goi(AN, 'POST', `/api/dien-dan/chu-de/${r.body.id}/tra-loi`, { noiDung: '+1' })).status, 201);
+  assert.equal((await m.goi(AN, 'POST', `/api/dien-dan/chu-de/${r.body.id}/tra-loi`, { noiDung: '\u3164' })).body.loi, 'du-lieu-thieu');
+});
+
+test('xóa hồ sơ của mình: 409 khi còn bài; xoaBai=1 xóa hết bài và hồ sơ; không còn hàng nào chứa email', async () => {
+  const m = moiTruong();
+  const tien = () => (m.dong.t += 1000);
+  await m.goi(AN, 'PUT', '/api/dien-dan/toi', { bietDanh: 'An' });
+  await m.goi(BINH, 'PUT', '/api/dien-dan/toi', { bietDanh: 'Bình' });
+  // Chưa có bài: xóa được ngay
+  await m.goi(QT, 'PUT', '/api/dien-dan/toi', { bietDanh: 'QT' });
+  let r = await m.goi(QT, 'DELETE', '/api/dien-dan/toi');
+  assert.deepEqual([r.status, r.body], [200, { daXoa: { chuDe: 0, traLoi: 0 } }]);
+  assert.deepEqual((await m.goi(QT, 'GET', '/api/dien-dan/toi')).body, { bietDanh: null, laQuanTri: true });
+  // Không có hồ sơ cũng trả 200 (không lộ gì)
+  assert.equal((await m.goi(QT, 'DELETE', '/api/dien-dan/toi')).status, 200);
+
+  tien();
+  const cdAn = (await m.goi(AN, 'POST', '/api/dien-dan/chu-de', { tieuDe: 'Của An', noiDung: 'x' })).body.id;
+  tien();
+  const cdBinh = (await m.goi(BINH, 'POST', '/api/dien-dan/chu-de', { tieuDe: 'Của Bình', noiDung: 'x' })).body.id;
+  tien();
+  await m.goi(BINH, 'POST', `/api/dien-dan/chu-de/${cdAn}/tra-loi`, { noiDung: 'Bình trả lời An' });
+  tien();
+  await m.goi(AN, 'POST', `/api/dien-dan/chu-de/${cdBinh}/tra-loi`, { noiDung: 'An trả lời Bình 1' });
+  tien();
+  await m.goi(AN, 'POST', `/api/dien-dan/chu-de/${cdBinh}/tra-loi`, { noiDung: 'An trả lời Bình 2' });
+  tien();
+  await m.goi(BINH, 'POST', `/api/dien-dan/chu-de/${cdBinh}/tra-loi`, { noiDung: 'Bình tự trả lời' });
+
+  // Còn bài: 409 con-bai, không xóa gì
+  r = await m.goi(AN, 'DELETE', '/api/dien-dan/toi');
+  assert.deepEqual([r.status, r.body.loi], [409, 'con-bai']);
+  assert.equal((await m.goi(AN, 'GET', '/api/dien-dan/toi')).body.bietDanh, 'An');
+  // Tham số sai, thiếu Origin
+  assert.equal((await m.goi(AN, 'DELETE', '/api/dien-dan/toi?xoaBai=true')).status, 400);
+  assert.equal((await m.goi(AN, 'DELETE', '/api/dien-dan/toi?xoaBai=1', undefined, { origin: 'https://evil.example' })).status, 403);
+  assert.equal((await m.goi(AN, 'GET', '/api/dien-dan/toi')).body.bietDanh, 'An');
+
+  // Xóa luôn mọi bài
+  r = await m.goi(AN, 'DELETE', '/api/dien-dan/toi?xoaBai=1');
+  assert.deepEqual([r.status, r.body], [200, { daXoa: { chuDe: 1, traLoi: 2 } }]);
+  for (const bang of ['ho_so', 'chu_de', 'tra_loi', 'nhip']) {
+    assert.equal(m.db.prepare(`SELECT COUNT(*) AS n FROM ${bang} WHERE email = ?`).get(AN)!.n, 0, bang);
+  }
+  // Chủ đề của An biến mất cùng trả lời của Bình trong đó; chủ đề của Bình còn, bộ đếm trả lời đúng
+  assert.equal((await m.goi(BINH, 'GET', `/api/dien-dan/chu-de/${cdAn}`)).status, 404);
+  r = await m.goi(BINH, 'GET', `/api/dien-dan/chu-de/${cdBinh}`);
+  assert.deepEqual(r.body.traLoi.map((t: { noiDung: string }) => t.noiDung), ['Bình tự trả lời']);
+  assert.equal((await m.goi(BINH, 'GET', '/api/dien-dan/chu-de')).body.chuDe[0].soTraLoi, 1);
+  assert.deepEqual((await m.goi(AN, 'GET', '/api/dien-dan/toi')).body, { bietDanh: null, laQuanTri: false });
+  // Biệt danh "An" được giải phóng
+  assert.equal((await m.goi(QT, 'PUT', '/api/dien-dan/toi', { bietDanh: 'an' })).status, 200);
+  for (const t of m.tatCaPhanHoi) assert.ok(!t.includes('@'), t);
 });

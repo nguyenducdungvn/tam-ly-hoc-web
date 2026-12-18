@@ -10,7 +10,8 @@ import type { KetQua, KhoDienDan } from './kho-dien-dan.ts';
 
 type HuaHen<T> = T | Promise<T>;
 /** Các thao tác của kho; Durable Object DienDan cung cấp đúng các hàm này qua RPC. */
-export type KhoApi = { [K in keyof KhoDienDan]: KhoDienDan[K] extends (...a: infer A) => infer R ? (...a: A) => HuaHen<R> : never };
+type KhoNoiBo = Omit<KhoDienDan, 'donNhip' | 'hanDonNhip'>; // hai hàm dọn bảng nhịp chỉ dùng bên trong Durable Object
+export type KhoApi = { [K in keyof KhoNoiBo]: KhoNoiBo[K] extends (...a: infer A) => infer R ? (...a: A) => HuaHen<R> : never };
 
 export interface PhuThuoc {
   env: { TEAM_DOMAIN?: unknown; POLICY_AUD?: unknown; ADMIN_EMAILS?: unknown };
@@ -73,7 +74,7 @@ export async function xuLyDienDan(req: Request, url: URL, d: PhuThuoc): Promise<
   let route: string;
   let id: number | null = null;
   let allow: string;
-  if (sub === '/toi') [route, allow] = ['toi', 'GET, PUT'];
+  if (sub === '/toi') [route, allow] = ['toi', 'GET, PUT, DELETE'];
   else if (sub === '/chu-de') [route, allow] = ['ds', 'GET, POST'];
   else if (/^\/chu-de\/[^/]+$/.test(sub)) [route, allow, id] = ['cd', 'GET, PATCH, DELETE', docId(sub.split('/')[2])];
   else if (/^\/chu-de\/[^/]+\/tra-loi$/.test(sub)) [route, allow, id] = ['tl-moi', 'POST', docId(sub.split('/')[2])];
@@ -99,6 +100,12 @@ export async function xuLyDienDan(req: Request, url: URL, d: PhuThuoc): Promise<
   // 5. Ghi: kiểm Origin (chống CSRF).
   if (!originHopLe(req.headers.get('origin'), url)) return loiRa(403, 'origin');
   if (m === 'DELETE') {
+    if (route === 'toi') {
+      // Xóa hồ sơ của chính mình. ?xoaBai=1: xóa luôn mọi bài của mình (giao diện hỏi xác nhận trước).
+      const xb = url.searchParams.get('xoaBai');
+      if (xb !== null && xb !== '1') return sai('xoaBai', 'sai');
+      return traKetQua(await kho.xoaHoSo(nguoi, xb === '1'));
+    }
     return traKetQua(route === 'cd' ? await kho.xoaChuDe(nguoi, id!) : await kho.xoaTraLoi(nguoi, id!));
   }
   const body = await docThan(req);

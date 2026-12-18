@@ -1,7 +1,7 @@
 // Kiểm thử xác thực JWT Cloudflare Access (ACCEPTANCE L1). Khóa RSA tự tạo bằng WebCrypto, không cần mạng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chuanHoaTeamDomain, kiemTraJwt, taoLayKhoa, TAI_LAI_TOI_THIEU_MS, KHOA_TTL_MS } from './access.ts';
+import { chuanHoaTeamDomain, kiemTraJwt, taoLayKhoa, TAI_LAI_TOI_THIEU_MS, KHOA_TTL_MS, CHO_SAU_LOI_MS, KHOA_CU_TOI_DA_MS } from './access.ts';
 import { AUD, TEAM, b64u, certsGia, jwtCho, kyJwt, payloadHopLe, taoKhoa } from './kiem-thu/jwt-gia.ts';
 
 const NOW = Date.UTC(2026, 11, 18, 3, 0, 0);
@@ -158,4 +158,62 @@ test('chuẩn hóa TEAM_DOMAIN', () => {
   for (const v of ['', '   ', undefined, 5, 'http://nhom-thu.cloudflareaccess.com', 'https://evil.com', 'https://a.cloudflareaccess.com.evil.com', 'https://a.cloudflareaccess.com/x', 'ftp://a.cloudflareaccess.com']) {
     assert.equal(chuanHoaTeamDomain(v), null, String(v));
   }
+});
+
+/** Trang certs giả có thể bật/tắt lỗi. */
+function certsBatTat(keys = [k1]) {
+  const tt = { loi: false, n: 0, keys };
+  const f = (async () => {
+    tt.n++;
+    if (tt.loi) return new Response('lỗi', { status: 502 });
+    return Response.json({ keys: tt.keys.map((k) => k.jwk) });
+  }) as typeof fetch;
+  let t = NOW;
+  const lay = taoLayKhoa(TEAM, f, () => t);
+  return { tt, lay, tien: (ms: number) => (t += ms), dat: (ms: number) => (t = ms) };
+}
+
+test('tải certs lỗi lần đầu: chờ CHO_SAU_LOI_MS mới thử lại; trong lúc chờ vẫn trả lỗi (503), không cho qua', async () => {
+  const c = certsBatTat();
+  c.tt.loi = true;
+  const tok = await jwtCho(k1, 'a@x.vn', NOW);
+  await assert.rejects(kiem(tok, c.lay));
+  assert.equal(c.tt.n, 1);
+  for (let i = 0; i < 5; i++) await assert.rejects(kiem(tok, c.lay));
+  c.tien(CHO_SAU_LOI_MS - 1);
+  await assert.rejects(kiem(tok, c.lay));
+  assert.equal(c.tt.n, 1, 'không gọi lại trang certs trong thời gian chờ');
+  c.tt.loi = false;
+  c.tien(1);
+  assert.equal((await kiem(tok, c.lay)).ok, true);
+  assert.equal(c.tt.n, 2);
+});
+
+test('làm mới theo TTL bị lỗi: dùng tạm khóa cũ (chưa quá KHOA_CU_TOI_DA_MS), chờ rồi thử lại; quá hạn thì 503', async () => {
+  const c = certsBatTat();
+  const tok = await jwtCho(k1, 'a@x.vn', NOW);
+  assert.equal((await kiem(tok, c.lay)).ok, true);
+  c.tt.loi = true;
+  c.tien(KHOA_TTL_MS + 1);
+  assert.equal((await kiem(tok, c.lay)).ok, true, 'dùng khóa cũ');
+  assert.equal(c.tt.n, 2);
+  // Trong thời gian chờ không gọi lại, vẫn dùng khóa cũ
+  assert.equal((await kiem(tok, c.lay)).ok, true);
+  assert.equal(c.tt.n, 2);
+  // Khóa cũ không thay thế kiểm chữ ký: token ký bằng khóa lạ cùng kid vẫn bị từ chối
+  const gia = await taoKhoa('kid-1');
+  assert.deepEqual(await kiem(await jwtCho(gia, 'a@x.vn', NOW), c.lay), { ok: false, ly_do: 'chu-ky' });
+  // kid không có trong bộ khóa cũ khi không làm mới được → lỗi (503), không phải cho qua
+  await assert.rejects(kiem(await jwtCho(k2, 'a@x.vn', NOW), c.lay));
+  // Hết thời gian chờ: thử lại (vẫn lỗi) → vẫn dùng khóa cũ
+  c.tien(CHO_SAU_LOI_MS);
+  assert.equal((await kiem(tok, c.lay)).ok, true);
+  assert.equal(c.tt.n, 3);
+  // Khóa cũ quá 24 giờ: không dùng nữa → 503
+  c.dat(NOW + KHOA_CU_TOI_DA_MS + 1);
+  await assert.rejects(kiem(tok, c.lay));
+  // Trang certs sống lại: tải được, dùng bình thường
+  c.tt.loi = false;
+  c.tien(CHO_SAU_LOI_MS);
+  assert.equal((await kiem(tok, c.lay)).ok, true);
 });

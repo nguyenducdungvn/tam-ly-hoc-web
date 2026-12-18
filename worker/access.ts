@@ -12,6 +12,10 @@ export const LECH_GIO_S = 30;
 export const KHOA_TTL_MS = 60 * 60 * 1000;
 /** Gặp kid lạ: không tải lại bộ khóa nhiều hơn một lần trong khoảng này (chống bị ép gọi liên tục). */
 export const TAI_LAI_TOI_THIEU_MS = 60 * 1000;
+/** Tải bộ khóa lỗi: chờ chừng này rồi mới thử tải lại (không dồn request tới trang certs khi Cloudflare đang lỗi). */
+export const CHO_SAU_LOI_MS = 30 * 1000;
+/** Làm mới bộ khóa bị lỗi: vẫn dùng tạm bộ khóa cũ nếu nó được tải chưa quá chừng này. */
+export const KHOA_CU_TOI_DA_MS = 24 * 60 * 60 * 1000;
 
 const TEAM_RE = /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.cloudflareaccess\.com$/;
 const B64URL_RE = /^[A-Za-z0-9_-]+$/;
@@ -141,28 +145,49 @@ export async function nhapBoKhoa(json: unknown): Promise<Map<string, CryptoKey>>
  * Tạo hàm lấy khóa có bộ nhớ đệm cho một team domain.
  * - Đệm bộ khóa KHOA_TTL_MS; hết hạn thì tải lại.
  * - Gặp kid chưa có: tải lại ngay nếu lần tải trước đã quá TAI_LAI_TOI_THIEU_MS (khóa vừa được xoay).
- * - Lỗi mạng hoặc phản hồi sai: ném lỗi (phía gọi trả 503), không cho qua.
+ * - Tải lỗi: trong CHO_SAU_LOI_MS sau đó không thử tải lại (mọi lời gọi dùng kết quả như lúc lỗi).
+ * - Tải lỗi mà còn bộ khóa cũ tải chưa quá KHOA_CU_TOI_DA_MS: dùng tạm bộ khóa cũ (khóa vẫn phải khớp kid và chữ ký).
+ *   kid không có trong bộ khóa cũ, hoặc không có bộ khóa cũ dùng được: ném lỗi (phía gọi trả 503), không cho qua.
  */
 export function taoLayKhoa(teamDomain: string, fetchFn: typeof fetch = fetch, nowFn: () => number = Date.now): LayKhoa {
   let keys = new Map<string, CryptoKey>();
   let taiLuc = -Infinity;
+  let loiLuc = -Infinity;
   let dangTai: Promise<void> | null = null;
 
   async function tai(): Promise<void> {
-    const res = await fetchFn(teamDomain + '/cdn-cgi/access/certs', { headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error('certs ' + res.status);
-    keys = await nhapBoKhoa(await res.json());
-    taiLuc = nowFn();
+    try {
+      const res = await fetchFn(teamDomain + '/cdn-cgi/access/certs', { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('certs ' + res.status);
+      keys = await nhapBoKhoa(await res.json());
+      taiLuc = nowFn();
+    } catch (e) {
+      loiLuc = nowFn();
+      throw e;
+    }
   }
   function taiMot(): Promise<void> {
     if (!dangTai) dangTai = tai().finally(() => (dangTai = null));
     return dangTai;
   }
+  /** Không làm mới được: dùng tạm bộ khóa cũ nếu còn dùng được và có kid; không thì ném lỗi. */
+  function dungKhoaCu(now: number, kid: string, loi: unknown): CryptoKey {
+    const k = now - taiLuc <= KHOA_CU_TOI_DA_MS ? keys.get(kid) : undefined;
+    if (k) return k;
+    throw loi instanceof Error ? loi : new Error('certs');
+  }
 
   return async (kid: string) => {
     const now = nowFn();
-    if (now - taiLuc > KHOA_TTL_MS) await taiMot();
-    else if (!keys.has(kid) && now - taiLuc > TAI_LAI_TOI_THIEU_MS) await taiMot();
+    const canTai = now - taiLuc > KHOA_TTL_MS || (!keys.has(kid) && now - taiLuc > TAI_LAI_TOI_THIEU_MS);
+    if (canTai) {
+      if (now - loiLuc < CHO_SAU_LOI_MS) return dungKhoaCu(now, kid, new Error('certs: đang chờ sau lỗi'));
+      try {
+        await taiMot();
+      } catch (e) {
+        return dungKhoaCu(now, kid, e);
+      }
+    }
     return keys.get(kid) ?? null;
   };
 }

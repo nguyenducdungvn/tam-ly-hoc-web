@@ -119,18 +119,19 @@ Lưu ý: giao diện Cloudflare hay đổi. Tên nút, tên menu dưới đây *
 ### C6. Nhập ba biến vào Worker
 
 22. Ở dash.cloudflare.com (thoát khỏi Zero Trust), vào **Workers & Pages** → bấm Worker `tam-ly-hoc-web` → **Settings** → **Variables and Secrets** (hoặc "Variables").
-23. Bấm **Add** và thêm lần lượt ba biến (loại **Text** là được; chọn **Secret** cũng được):
+23. Bấm **Add** và thêm lần lượt ba biến. Về loại biến: `TEAM_DOMAIN` và `POLICY_AUD` **nên chọn Text** (không chọn Secret), vì biến loại Text xem lại được trong bảng điều khiển khi cần dò lỗi, còn Secret thì sau khi lưu không xem lại được. Hai giá trị này không phải mật khẩu. `ADMIN_EMAILS` chọn **Text** hay **Secret** đều được (chọn Secret nếu không muốn email hiện trên màn hình cài đặt).
     - `TEAM_DOMAIN` = `https://<tên-nhóm>.cloudflareaccess.com` (có `https://`, không có dấu `/` ở cuối)
     - `POLICY_AUD` = chuỗi AUD đã sao chép ở bước 20
     - `ADMIN_EMAILS` = email của anh (người có quyền xóa mọi bài). Nhiều người thì cách nhau dấu phẩy.
 24. Bấm **Deploy** (hoặc "Save and deploy" / "Save").
     Từ nay, mỗi lần website tự build lại, ba biến này vẫn được giữ (file `wrangler.jsonc` đã có `"keep_vars": true`).
+24a. (Nên làm, để đúng câu "Website không ghi nhật ký các lần gọi diễn đàn" ở trang Quyền riêng tư.) Vẫn ở Worker `tam-ly-hoc-web`, vào **Settings** hoặc tab **Observability** / **Logs**. **Nếu thấy mục** **Workers Logs** (hoặc "Logs", "Observability", "Persist logs") đang **bật**, hãy tắt rồi lưu. Mã của website không tự ghi nhật ký, nhưng tính năng này của Cloudflare nếu bật sẽ lưu thông tin từng lần gọi (đường dẫn, thời điểm) trong tài khoản. Nếu không thấy mục này thì bỏ qua bước này.
 
 ### C7. Thử
 
 25. Mở cửa sổ ẩn danh, vào https://tamlyhoc.fyi/dien-dan/. Trang đăng nhập của Cloudflare hiện ra.
 26. **Email được phép:** nhập email đã có trong policy, bấm gửi; mở hộp thư (xem cả thư rác), nhập mã. Phải vào được trang Diễn đàn. Đặt biệt danh, viết thử một chủ đề, trả lời thử, sửa thử, rồi xóa thử (hộp hỏi lại hiện ra, bấm "Có, xóa hẳn").
-27. **Email không được phép:** mở một cửa sổ ẩn danh khác, nhập một email không có trong danh sách. Không được vào (không nhận được mã, hoặc Cloudflare báo không có quyền).
+27. **Email không được phép:** mở một cửa sổ ẩn danh khác, nhập một email không có trong danh sách. Trang đăng nhập **vẫn có thể báo đã gửi mã** (hoặc hiện ô nhập mã) như với email được mời, nhưng email đó **sẽ không nhận được mã nào**, nên không vào được. Đây là hành vi bình thường, không phải lỗi. Nếu Cloudflare báo thẳng là không có quyền thì cũng đúng.
 28. (Nên làm) Thử với hai người: người thứ hai không thấy nút "Sửa", "Xóa" ở bài của anh; anh (có trong `ADMIN_EMAILS`) thấy nút "Xóa (quản trị)" ở bài của người khác.
 
 ### C8. Thêm hoặc bớt người
@@ -144,4 +145,5 @@ Lưu ý: giao diện Cloudflare hay đổi. Tên nút, tên menu dưới đây *
 - **Trang báo "Diễn đàn chưa mở":** Worker chưa thấy đủ biến. Kiểm tra lại bước 22–24: có đúng tên `TEAM_DOMAIN` và `POLICY_AUD` (viết hoa, gạch dưới), đã bấm Deploy/Save chưa. `TEAM_DOMAIN` phải có dạng `https://<tên-nhóm>.cloudflareaccess.com`.
 - **Trang báo "Bạn chưa đăng nhập" dù đã nhập mã:** kiểm tra ứng dụng Access có **cả hai** đường dẫn `dien-dan` và `api/dien-dan` (bước 10–11), và `POLICY_AUD` đúng là AUD của **chính ứng dụng này** (bước 20). Nếu mở bằng `www.tamlyhoc.fyi`, cần thêm hostname `www` (bước 12) hoặc dùng `tamlyhoc.fyi`.
 - **Trang báo "Diễn đàn đang tạm lỗi":** thử lại sau vài phút. Nếu kéo dài, kiểm tra tên nhóm trong `TEAM_DOMAIN` có đúng không.
-- **Không nhận được mã:** xem thư rác; kiểm tra email đó đã có trong policy (bước 15) và One-time PIN đã bật (bước 6, 16).
+- **Không nhận được mã:** xem thư rác; kiểm tra email đó đã có trong policy (bước 15) và One-time PIN đã bật (bước 6, 16). Lưu ý: với email chưa được mời, trang vẫn có thể báo "đã gửi mã" nhưng sẽ không có thư nào (bước 27).
+- **Một người muốn rời diễn đàn:** người đó tự bấm "Xóa hồ sơ của tôi khỏi diễn đàn" trên trang diễn đàn (xóa biệt danh và email khỏi máy chủ của website; nếu còn bài thì xóa bài trước hoặc chọn xóa luôn mọi bài). Sau đó anh bớt email đó khỏi policy (bước 29–30) nếu muốn họ không vào lại được.

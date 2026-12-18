@@ -46,6 +46,21 @@ if (root) {
   const fmtGio = (ms: number) =>
     new Date(ms).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const demKyTu = (s: string) => [...s].length;
+  // Cùng bộ lọc với máy chủ (worker/dien-dan-logic.ts): ký tự vô hình/định dạng/điều khiển không được tính.
+  const VO_HINH = /[\p{Cf}\p{Default_Ignorable_Code_Point}\p{Cc}\u3164\u115F\u1160\uFFA0\u2800\u180E\u{E0000}-\u{E007F}]/gu;
+  const nhinThay = (s: string) => s.replace(VO_HINH, '').replace(/\s+/g, '');
+  const coChuSo = (s: string) => /[\p{L}\p{N}]/u.test(s);
+  /** Kiểm nhanh phía trình duyệt; máy chủ vẫn kiểm lại. Trả câu báo lỗi hoặc null. */
+  function kiemNhanh(truong: 'tieuDe' | 'noiDung' | 'bietDanh', v: string): string | null {
+    const ten = TEN_TRUONG[truong];
+    if (!nhinThay(v)) return cauThieu(ten);
+    if (truong !== 'noiDung' && !coChuSo(v)) return cauKhongCoChu(ten);
+    if (truong === 'bietDanh' && v.normalize('NFKC').includes('@')) return CAU_A_CONG;
+    return null;
+  }
+  const cauThieu = (ten: string) => `Bạn chưa nhập ${ten}. Khoảng trắng và ký tự vô hình không được tính.`;
+  const cauKhongCoChu = (ten: string) => `${ten[0].toUpperCase() + ten.slice(1)} cần có ít nhất một chữ cái hoặc chữ số.`;
+  const CAU_A_CONG = 'Biệt danh không được chứa dấu @ (để không lộ email).';
   const thongBao = (m: string) => {
     say.textContent = '';
     requestAnimationFrame(() => (say.textContent = m));
@@ -102,9 +117,11 @@ if (root) {
     if (!(e instanceof LoiThaoTac)) return 'Có lỗi không mong muốn. Hãy thử lại.';
     const t = TEN_TRUONG[e.truong || ''] || 'nội dung';
     switch (e.loi) {
-      case 'du-lieu-thieu': return `Bạn chưa nhập ${t}.`;
+      case 'du-lieu-thieu': return cauThieu(t);
+      case 'du-lieu-khong-co-chu': return cauKhongCoChu(t);
       case 'du-lieu-qua-dai': return `${t[0].toUpperCase() + t.slice(1)} dài quá, tối đa ${fmtSo(MAX[e.truong || ''] ?? cfg.noiDung)} ký tự.`;
-      case 'du-lieu-sai': return e.truong === 'bietDanh' ? 'Biệt danh không được chứa dấu @ (để không lộ email).' : `${t[0].toUpperCase() + t.slice(1)} không hợp lệ.`;
+      case 'du-lieu-sai': return e.truong === 'bietDanh' ? CAU_A_CONG : `${t[0].toUpperCase() + t.slice(1)} không hợp lệ.`;
+      case 'con-bai': return 'Bạn còn bài trên diễn đàn. Hãy xóa bài trước, hoặc chọn xóa luôn mọi bài của bạn.';
       case 'biet-danh-trung': return 'Biệt danh này đã có người dùng. Hãy chọn biệt danh khác.';
       case 'can-biet-danh': return 'Bạn cần đặt biệt danh trước khi viết.';
       case 'qua-nhanh': {
@@ -189,8 +206,8 @@ if (root) {
   formBd.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const v = oBd.value.trim();
-    if (!v) return baoLoi(formBd, 'Bạn chưa nhập biệt danh.');
-    if (v.includes('@')) return baoLoi(formBd, 'Biệt danh không được chứa dấu @ (để không lộ email).');
+    const loiBd = kiemNhanh('bietDanh', v);
+    if (loiBd) return baoLoi(formBd, loiBd);
     void gui(formBd, async () => {
       toi = await api<{ bietDanh: string; laQuanTri: boolean }>('PUT', '/toi', { bietDanh: v });
       veToi();
@@ -230,8 +247,8 @@ if (root) {
     ev.preventDefault();
     const tieuDe = (formCd.elements.namedItem('tieuDe') as HTMLInputElement).value;
     const noiDung = (formCd.elements.namedItem('noiDung') as HTMLTextAreaElement).value;
-    if (!tieuDe.trim()) return baoLoi(formCd, 'Bạn chưa nhập tiêu đề.');
-    if (!noiDung.trim()) return baoLoi(formCd, 'Bạn chưa nhập nội dung.');
+    const loiCd = kiemNhanh('tieuDe', tieuDe) ?? kiemNhanh('noiDung', noiDung);
+    if (loiCd) return baoLoi(formCd, loiCd);
     void gui(formCd, async () => {
       const r = await api<{ id: number }>('POST', '/chu-de', { tieuDe, noiDung });
       formCd.reset();
@@ -286,7 +303,8 @@ if (root) {
   formTl.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const ta = formTl.elements.namedItem('noiDung') as HTMLTextAreaElement;
-    if (!ta.value.trim()) return baoLoi(formTl, 'Bạn chưa nhập nội dung.');
+    const loiTl = kiemNhanh('noiDung', ta.value);
+    if (loiTl) return baoLoi(formTl, loiTl);
     const id = chuDeHienTai;
     if (id === null) return;
     void gui(formTl, async () => {
@@ -372,8 +390,8 @@ if (root) {
     ganDem(f);
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
-      if (oT && !oT.value.trim()) return baoLoi(f, 'Bạn chưa nhập tiêu đề.');
-      if (!ta.value.trim()) return baoLoi(f, 'Bạn chưa nhập nội dung.');
+      const loiSua = (oT ? kiemNhanh('tieuDe', oT.value) : null) ?? kiemNhanh('noiDung', ta.value);
+      if (loiSua) return baoLoi(f, loiSua);
       void gui(f, () => luu(oT?.value ?? '', ta.value));
     });
     requestAnimationFrame(() => (oT ?? ta).focus());
@@ -490,6 +508,58 @@ if (root) {
       nut.forEach((b) => (b.disabled = false));
     }
   });
+
+  // ---------- Xóa hồ sơ của mình (có xác nhận) ----------
+  const dlgHs = document.getElementById('dlg-dd-xoa-hs') as HTMLDialogElement;
+  const nutHsCo = $<HTMLButtonElement>('[data-dd-hs-co]', dlgHs);
+  const nutHsCaBai = $<HTMLButtonElement>('[data-dd-hs-ca-bai]', dlgHs);
+  const loiHs = $('[data-dd-hs-loi]', dlgHs);
+  const nutMoHs = $<HTMLButtonElement>('[data-dd-xoa-hs]');
+  let daXoaHs = false;
+  nutMoHs.addEventListener('click', () => {
+    daXoaHs = false;
+    loiHs.textContent = '';
+    nutHsCo.hidden = false;
+    nutHsCaBai.hidden = true;
+    dlgHs.showModal();
+    $<HTMLButtonElement>('[data-dd-hs-khong]', dlgHs).focus();
+  });
+  $('[data-dd-hs-khong]', dlgHs).addEventListener('click', () => dlgHs.close());
+  dlgHs.addEventListener('close', () => {
+    if (!daXoaHs && nutMoHs.isConnected && !nutMoHs.closest('[hidden]')) nutMoHs.focus();
+  });
+  async function xoaHoSo(xoaBai: boolean) {
+    const nut = $$<HTMLButtonElement>('button', dlgHs);
+    nut.forEach((b) => (b.disabled = true));
+    loiHs.textContent = '';
+    try {
+      const r = await api<{ daXoa: { chuDe: number; traLoi: number } }>('DELETE', '/toi' + (xoaBai ? '?xoaBai=1' : ''));
+      daXoaHs = true;
+      dlgHs.close();
+      toi = { bietDanh: null, laQuanTri: !!toi?.laQuanTri };
+      veToi();
+      moBietDanh(false);
+      const bai = r.daXoa.chuDe + r.daXoa.traLoi > 0 ? ` cùng ${fmtSo(r.daXoa.chuDe)} chủ đề và ${fmtSo(r.daXoa.traLoi)} trả lời của bạn` : '';
+      const m = `Đã xóa hồ sơ của bạn khỏi diễn đàn${bai}. Máy chủ không còn biệt danh hay email của bạn. Nếu muốn viết lại, hãy đặt biệt danh mới; nếu không, bạn chỉ cần đóng trang.`;
+      $('[data-dd-bd-gt]').textContent = m;
+      thongBao(m);
+    } catch (e) {
+      if (e instanceof LoiThaoTac && e.loi === 'con-bai') {
+        loiHs.textContent =
+          'Bạn còn bài trên diễn đàn. Hãy đóng hộp này và xóa bài trước, hoặc bấm "Xóa hồ sơ và mọi bài của tôi": mọi chủ đề bạn mở (kèm mọi trả lời trong đó, kể cả của người khác) và mọi trả lời bạn viết sẽ bị xóa hẳn, không khôi phục được.';
+        nutHsCo.hidden = true;
+        nutHsCaBai.hidden = false;
+        $<HTMLButtonElement>('[data-dd-hs-khong]', dlgHs).focus();
+      } else if (e instanceof LoiTrang && e.tt !== 'loi-mang') {
+        dlgHs.close();
+        xuLyLoiTrang(e);
+      } else loiHs.textContent = cauLoi(e);
+    } finally {
+      nut.forEach((b) => (b.disabled = false));
+    }
+  }
+  nutHsCo.addEventListener('click', () => void xoaHoSo(false));
+  nutHsCaBai.addEventListener('click', () => void xoaHoSo(true));
 
   // ---------- Điều hướng theo #hash ----------
   async function dieuHuong(focus: boolean) {

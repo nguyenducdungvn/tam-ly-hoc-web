@@ -2,7 +2,7 @@
 :root { --dd-bad-bg: #fbe4e4; --dd-bad-fg: #7a1414; }
 :root[data-theme='dark'] { --dd-bad-bg: #3a1a1a; --dd-bad-fg: #f4b1b1; }
 
-[data-dd] [hidden], .dd-trang [hidden] { display: none !important; }
+[data-dd] [hidden], .dd-trang [hidden], #dlg-dd-xoa-hs [hidden] { display: none !important; }
 .dd-h-nho { margin-top: 0.5rem; font-size: 1.15rem; }
 .dd-tt h2:focus { outline: none; }
 .dd-tt h2:focus-visible, .dd-bai:focus-visible, #dd-ds-h:focus-visible, .dd-tieu-de-cd:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -31,7 +31,7 @@
 /* Văn bản thuần: giữ xuống dòng, link chỉ là chữ. */
 .dd-noi-dung { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; margin: 0 0 0.5rem; }
 .dd-nut { margin: 0.25rem 0 0.25rem; }
-.dd-xoa { color: var(--dd-bad-fg); border-color: var(--dd-bad-fg); }
+.btn.dd-xoa, .dd-xoa { color: var(--dd-bad-fg); border-color: var(--dd-bad-fg); }
 .dd-tl { margin-top: 0.5rem; }
 
 .dd-trang { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1rem; }

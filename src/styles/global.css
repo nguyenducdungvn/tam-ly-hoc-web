@@ -140,7 +140,7 @@ progress::-moz-progress-bar { background: var(--bar-fg); }
 .course .cr { color: var(--muted); font-size: 0.9rem; }
 .course select { flex: 0 0 auto; }
 
-dialog { background: var(--surface); color: var(--fg); border: 2px solid var(--border-strong); border-radius: 12px; max-width: min(28rem, calc(100vw - 2rem)); padding: 1rem 1.25rem; }
+dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; background: var(--surface); color: var(--fg); border: 2px solid var(--border-strong); border-radius: 12px; max-width: min(28rem, calc(100vw - 2rem)); padding: 1rem 1.25rem; }
 dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 .steps li { margin-bottom: 0.5rem; }
 

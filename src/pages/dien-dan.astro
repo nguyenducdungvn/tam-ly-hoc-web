@@ -65,7 +65,7 @@ const NHAC = 'Không ghi tên thật, chuyện riêng của người thân. Bài
           <div class="field">
             <label for="dd-biet-danh">Biệt danh (tối đa {GH.bietDanh} ký tự)</label>
             <input type="text" id="dd-biet-danh" name="bietDanh" maxlength={GH.bietDanh} required aria-describedby="dd-bd-nhac" />
-            <p class="hint" id="dd-bd-nhac">Không cần dùng tên thật. Không dùng email hay dấu @. Biệt danh không trùng với người khác; bạn đổi được về sau.</p>
+            <p class="hint" id="dd-bd-nhac">Không cần dùng tên thật. Không dùng email hay dấu @. Cần có ít nhất một chữ cái hoặc chữ số; ký tự vô hình bị bỏ đi. Biệt danh không trùng với người khác (không tính hoa thường); bạn đổi được về sau.</p>
           </div>
           <p class="dd-loi" data-dd-loi role="alert"></p>
           <div class="btn-row">
@@ -79,6 +79,7 @@ const NHAC = 'Không ghi tên thật, chuyện riêng của người thân. Bài
         <div class="dd-toi">
           <p>Bạn đang viết với biệt danh <strong data-dd-ten></strong>.</p>
           <button type="button" class="btn secondary" data-dd-doi-bd>Đổi biệt danh</button>
+          <button type="button" class="btn secondary dd-xoa" data-dd-xoa-hs>Xóa hồ sơ của tôi khỏi diễn đàn</button>
         </div>
         <p class="badge" data-dd-qt hidden>Bạn có quyền quản trị: xóa được mọi bài.</p>
 
@@ -140,6 +141,20 @@ const NHAC = 'Không ghi tên thật, chuyện riêng của người thân. Bài
       <div class="btn-row">
         <button type="button" class="btn secondary" data-dd-xoa-khong>Không, giữ lại</button>
         <button type="button" class="btn danger" data-dd-xoa-co>Có, xóa hẳn</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-dd-xoa-hs" aria-labelledby="dlg-dd-xoa-hs-h">
+      <h2 id="dlg-dd-xoa-hs-h" style="margin-top:0">Xóa hồ sơ của bạn khỏi diễn đàn?</h2>
+      <p>
+        Máy chủ sẽ xóa hẳn biệt danh và email của bạn khỏi diễn đàn, không khôi phục được. Nếu bạn còn bài, cần xóa bài trước
+        (hoặc chọn xóa luôn mọi bài ở bước sau). Việc này không gỡ bạn khỏi danh sách mời; muốn thôi được mời, hãy nhắn chủ dự án.
+      </p>
+      <p class="dd-loi" data-dd-hs-loi role="alert"></p>
+      <div class="btn-row">
+        <button type="button" class="btn secondary" data-dd-hs-khong>Không, giữ lại</button>
+        <button type="button" class="btn danger" data-dd-hs-co>Có, xóa hồ sơ</button>
+        <button type="button" class="btn danger" data-dd-hs-ca-bai hidden>Xóa hồ sơ và mọi bài của tôi</button>
       </div>
     </dialog>
   </div>

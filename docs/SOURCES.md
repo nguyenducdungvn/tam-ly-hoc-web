@@ -227,3 +227,11 @@ Không thêm mã nguồn mới. Các khẳng định trên giao diện công c�
 - Tên gọi "hộp Leitner" chỉ dùng như tên thường gọi của cách xếp thẻ vào nhiều hộp theo mức nhớ. Nguồn gốc lịch sử của tên gọi (người đặt ra, năm, sách gốc): **cần xác minh**; website không nêu tên người, năm hay sách.
 - Khoảng ôn 0 / 1 / 3 / 7 / 14 ngày là **quy ước của dự án** (SPEC §14), không phải số liệu nghiên cứu; trên trang có ghi rõ điều này.
 - Không có khẳng định khoa học mới nào khác trong trang /nhat-ky/, /huong-dan/, /rieng-tu/ ở hạng mục này.
+
+### Ghi chú đối chiếu Học phần 3 (agent chủ, 18/12/2026, theo tóm tắt PubMed)
+- S-SH-02 (PMID 19226510): não người đàn ông trưởng thành trung bình 86,1 tỉ tế bào NeuN dương ("nơ-ron") và 84,6 tỉ tế bào không phải nơ-ron; tóm tắt nói thẳng con số quen thuộc "100 tỉ nơ-ron, tế bào đệm gấp 10" là chưa được đo. Nhóm tác giả ở Brazil (Rio de Janeiro). Số não mẫu (4) và phương pháp "phân đoạn đẳng hướng" (isotropic fractionator: hòa tan mô, đếm nhân): phương pháp có trong tóm tắt; số 4 não: TB.
+- S-SH-05 (PMID 23967180): 1.011 người từ 7 đến 29 tuổi; tính lệch bên là đặc điểm cục bộ của từng kết nối, không thấy kiểu "người thiên não trái/phải" trên toàn não.
+- S-SH-09 (PMID 10716738): hồi hải mã SAU của tài xế lớn hơn, phần trước nhỏ hơn; thể tích tương quan với thời gian lái taxi (dương ở phần sau, âm ở phần trước).
+- S-SH-10 (PMID 14737157, không có tóm tắt): luyện tung hứng khoảng 3 tháng, chất xám tăng ở vùng xử lý chuyển động thị giác, giảm bớt khi ngừng tập: TB (theo hiểu biết chung về bài, chưa mở toàn văn).
+- S-SH-24 (PMID 23087664): 242 giáo viên ở một số vùng của Anh và Hà Lan; trung bình tin 49% các ngộ nhận; hiểu biết chung về não nhiều hơn lại dự báo tin ngộ nhận nhiều hơn.
+- S-SH-32 (PMID 21282661): thử nghiệm ngẫu nhiên 120 người lớn tuổi; tập aerobic làm hồi hải mã trước lớn hơn khoảng 2% và cải thiện trí nhớ không gian; nhóm đối chứng giảm thể tích. Nhóm đối chứng tập giãn cơ: TB (không ghi trong tóm tắt).

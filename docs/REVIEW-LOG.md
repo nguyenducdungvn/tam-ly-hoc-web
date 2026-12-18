@@ -145,3 +145,15 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Vòng 1: FAIL. I5: og.png ra 1600×840 (sharp density 96) thay vì 1200×630. Gợi ý: bỏ canonical ở trang noindex, check-seo kiểm kích thước og.png, kiểm Content-Type sitemap sau deploy.
 - Sửa: density 72, tạo lại og.png (1200×630, 18 KB); check-seo kiểm og.png; trang noindex không có canonical.
 - Vòng 2: PASS. I1–I9 đạt; build 0 lỗi, astro check 0, test 8/8; sitemap 20 URL; Lighthouse SEO 100 (trang chủ, một bài học).
+
+---
+
+## Gỡ mời cà phê (18/12/2026, anh Dũng yêu cầu)
+- Agent chủ gỡ Cafe.astro, cafe.ts, vietqr, qr-draw, moi-cafe.ts, thư viện qrcode-generator; giữ nút "Đã học xong bài này" (BaiXong.astro). build/check/test sạch. Commit de00d50.
+
+## Hạng mục 4: Công cụ học (SPEC §14)
+### Vòng 1 (18/12/2026), implementer
+- tlh:quiz, tlh:the (Leitner 5 hộp 0/1/3/7/14 ngày), /nhat-ky/ (tlh:nhatky), xuất/nhập version 2, thành phần dùng chung Quiz/TheGhiNho/NhatKyNut theo courseId; J7: đáp án đúng dài nhất 34/38 → 12/38. build/check/test 12/12, Playwright J1–J5. Commit e51fd35.
+### Vòng 1 (18/12/2026), reviewer: FAIL (19/20 [B]; F4 không kiểm được do thiếu Lighthouse)
+- Lỗi: (1) J8 tên nút "Viết vào Nhật ký" trong /huong-dan/, /rieng-tu/ không khớp nút thật; (2) bài 6 HP1 vẫn nói flashcard theo lịch "ở các phiên bản sau"; (3) lưu thất bại (bộ nhớ đầy) ở nhật ký và thẻ không báo người dùng, thông báo bị ghi đè/ẩn.
+- Gợi ý [N]: nút Nhớ/Chưa nhớ đặt ngay dưới mặt sau thẻ; link "Ôn thẻ" ở Hồ sơ ≥44px; phương án sai kéo dài bằng từ tuyệt đối tạo manh mối mới.

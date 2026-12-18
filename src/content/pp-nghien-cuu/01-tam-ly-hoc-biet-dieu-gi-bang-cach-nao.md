@@ -23,7 +23,7 @@ Bài dùng ba nhãn như các học phần trước:
 
 - <span class="tag tag-vung">Kết quả vững</span>: điều có nguồn đã đối chiếu, được nhiều nghiên cứu hoặc tổng quan ghi nhận.
 - <span class="tag tag-tranh">Còn tranh cãi</span>: giới nghiên cứu chưa thống nhất, hoặc bằng chứng còn yếu.
-- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, hoặc ý của người viết, chưa gắn nguồn riêng cho từng câu.
+- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, ý của người viết, hoặc kết quả của một nghiên cứu đơn lẻ chưa được nhiều nghiên cứu khác xác nhận.
 
 ## Phần 1. Ta vẫn biết mọi thứ bằng cách nào?
 

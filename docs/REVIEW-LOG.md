@@ -194,3 +194,11 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 ### Vòng 1 (18/12/2026), reviewer nội dung: PASS (27/27 [B]). Gợi ý: cân nhãn Draganski/Erickson, "bốn người đàn ông", giấc ngủ là ức chế lan tỏa; câu Gage; thêm S-NM-15; tên Bin trùng; "động hình"; CRH/ACTH; thuật ngữ gần trùng; câu khó hiểu bài 5; ghi chú nội bộ trên trang công khai.
 ### Sửa gợi ý (18/12/2026), implementer: đã sửa đủ 14 mục [N]; build, astro check 0/0/0, npm test 47/47, check-seo OK, dem-dap-an 27,8% và 22,2%, id thuật ngữ không trùng, chữ SVG ≥13px ở 360px. Agent chủ ghi bổ sung SOURCES (S-SH-10 cỡ mẫu, S-SH-21, ghi chú nội dung HP3).
 - Cần người thật xem lại: hộp an toàn đi bộ (bác sĩ), giấc ngủ người cao tuổi, chương S-NM-02 về Pavlov, Lighthouse F4.
+
+## Hạng mục 8: Học phần 4 Phương pháp nghiên cứu (SPEC §18)
+### Vòng 1 (18/12/2026), implementer: 3 tác giả + 1 kỹ sư; 6 bài, phổ thông 09–10, gia đình 09–10, 40 câu (45% tình huống), 48 thẻ, 101 thuật ngữ, 4 minh họa (tin-cay-hieu-luc, tuong-quan, ngau-nhien, nhieu-loi-re). Agent chủ xác minh 23 nguồn (Crossref, PubMed, trang gốc CDC/HHS/WMA/APA/LuatVietnam). Commit b546051.
+### Vòng 1, reviewer kỹ thuật: PASS (17/17 [B]; F4 không kiểm được). Gợi ý: đáp án đúng ngắn nhất 40%; "phân tích gộp" vs "phân tích tổng hợp"; chữ SVG ở cỡ chữ lớn nhất; phím mũi tên ngau-nhien; nút biến thứ ba báo trạng thái hai lần.
+### Vòng 1, reviewer nội dung: FAIL 1 lỗi [B] (C5/N4): tương quan sô-cô-la–Nobel gắn "Kết quả vững". Gợi ý: nhãn cho nghiên cứu đơn lẻ, Watts, Erickson (trí nhớ), Draganski, nhieuLoiRe 64%, tên nhân vật, Quảng Nam, thống nhất thuật ngữ.
+### Vòng 2 (18/12/2026), implementer: sửa lỗi [B] và 9 gợi ý; thống nhất "phân tích gộp" HP1–HP4, Erickson và Draganski thống nhất HP3–HP4. Commit 04ccf38.
+### Vòng 2, reviewer: PASS (13/13 [B]). Agent chủ làm luôn gợi ý: nhãn taxi ở HP3 khớp HP4; định nghĩa "Nhận định chung" gồm cả kết quả của một nghiên cứu đơn lẻ (trang học phần, chú giải trong bài HP3–HP4).
+- Cần người thật xem lại: toàn văn Erickson 2011, Draganski 2004, Pfungst; người Việt làm thử câu hỏi; Lighthouse F4; chữ SVG minh họa Pavlov ở 360px (11,7px, có từ trước).

@@ -27,7 +27,7 @@ Bài dùng ba nhãn như các bài trước:
 
 - <span class="tag tag-vung">Kết quả vững</span>: điều có nguồn đã đối chiếu, được nhiều nghiên cứu hoặc tổng quan ghi nhận.
 - <span class="tag tag-tranh">Còn tranh cãi</span>: giới nghiên cứu chưa thống nhất, hoặc bằng chứng còn yếu.
-- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, hoặc ý của người viết, chưa gắn nguồn riêng cho từng câu.
+- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, ý của người viết, hoặc kết quả của một nghiên cứu đơn lẻ chưa được nhiều nghiên cứu khác xác nhận.
 
 Nhắc lại tinh thần của học phần: não là một tầng giải thích bên cạnh tầng tâm lý và tầng xã hội [[S-NM-09]]. Bài này sẽ cho thấy hai chiều: não ảnh hưởng tới hành vi, nhưng kinh nghiệm sống và môi trường cũng thay đổi não.
 
@@ -79,7 +79,7 @@ Những bức ảnh não với vùng màu đỏ, vàng rực rỡ rất thuyết
 
 ### Các tài xế taxi London
 
-<span class="tag tag-vung">Kết quả vững</span> Năm 2000, nhóm của Eleanor Maguire chụp não các tài xế taxi ở London, những người phải học thuộc mạng lưới đường phố rất phức tạp của thành phố trước khi được cấp phép. So với nhóm người không lái taxi, phần sau của hồi hải mã ở các tài xế lớn hơn, còn phần trước lại nhỏ hơn. Đáng chú ý, người lái taxi càng lâu năm thì phần sau của hồi hải mã càng lớn [[S-SH-09]].
+<span class="tag tag-y">Nhận định chung</span> Một nghiên cứu, mẫu nhỏ: năm 2000, nhóm của Eleanor Maguire chụp não các tài xế taxi ở London, những người phải học thuộc mạng lưới đường phố rất phức tạp của thành phố trước khi được cấp phép. So với nhóm người không lái taxi, phần sau của hồi hải mã ở các tài xế lớn hơn, còn phần trước lại nhỏ hơn. Đáng chú ý, người lái taxi càng lâu năm thì phần sau của hồi hải mã càng lớn [[S-SH-09]].
 
 Cần đọc kỹ giới hạn: đây là nghiên cứu **tương quan** với **mẫu nhỏ** [[S-SH-09]]. Nó không tự chứng minh được rằng lái taxi làm hồi hải mã lớn lên; có thể người có hồi hải mã như vậy dễ trở thành tài xế hơn. Mối liên hệ với số năm lái xe làm giả thuyết "kinh nghiệm thay đổi não" hợp lý hơn, nhưng chưa phải là bằng chứng nhân quả trọn vẹn.
 

@@ -23,7 +23,7 @@ Bài này dùng ba nhãn như các bài trước:
 
 - <span class="tag tag-vung">Kết quả vững</span>: điều có nguồn đã đối chiếu, được nhiều nghiên cứu hoặc tổng quan ghi nhận.
 - <span class="tag tag-tranh">Còn tranh cãi</span>: giới nghiên cứu chưa thống nhất, hoặc bằng chứng còn yếu.
-- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, hoặc ý của người viết, chưa gắn nguồn riêng cho từng câu.
+- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, ý của người viết, hoặc kết quả của một nghiên cứu đơn lẻ chưa được nhiều nghiên cứu khác xác nhận.
 
 Như bài 1 đã nhắc: não là một tầng giải thích, đứng cạnh tầng tâm lý và tầng xã hội [[S-NM-09]]. Bà Tư hồi phục được nhiều hay ít còn phụ thuộc vào việc bà có được tập luyện, có người nhà động viên, có tiền đi lại khám chữa hay không, chứ không chỉ vào vùng não bị tổn thương.
 

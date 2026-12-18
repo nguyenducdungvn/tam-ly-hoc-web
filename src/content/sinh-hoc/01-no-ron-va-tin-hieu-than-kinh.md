@@ -23,7 +23,7 @@ Như các học phần trước, bài dùng ba nhãn:
 
 - <span class="tag tag-vung">Kết quả vững</span>: điều có nguồn đã đối chiếu, được nhiều nghiên cứu hoặc tổng quan ghi nhận.
 - <span class="tag tag-tranh">Còn tranh cãi</span>: giới nghiên cứu chưa thống nhất, hoặc bằng chứng còn yếu.
-- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, hoặc ý của người viết, chưa gắn nguồn riêng cho từng câu.
+- <span class="tag tag-y">Nhận định chung</span>: cách giáo trình thường trình bày, ý của người viết, hoặc kết quả của một nghiên cứu đơn lẻ chưa được nhiều nghiên cứu khác xác nhận.
 
 Mã trong ngoặc vuông như [[S-SH-01]] dẫn tới mục "Nguồn" cuối bài.
 

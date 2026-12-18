@@ -205,6 +205,19 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 
 ---
 
+## O. Học phần 5 Thống kê cho tâm lý học (Hạng mục 9, 18/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| O1 | B | Học phần 5 đủ như M1 (6 bài 2.500–4.000 chữ, A2, ≥30 câu, mỗi chủ đề ≥5, ≥30% tình huống, đáp án đúng dài nhất ≤40%, ≥40 thẻ, thuật ngữ); mỗi bài có ít nhất một bài tập đọc một con số trong tin hay bài báo | Đếm, `npm run dem-dap-an` |
+| O2 | B | 2 bài phổ thông mới đạt B7; tổng 12 bài phổ thông | Đếm, đọc |
+| O3 | B | 2 hoạt động gia đình đủ các phần như SPEC §15, đạt D1–D7; không dùng số đo dễ làm ai tự ti (cân nặng, điểm số) | Đọc |
+| O4 | B | Mọi nguồn trong SOURCES.md; khái niệm thống kê đúng (trung bình, trung vị, độ lệch chuẩn, điểm z, r, hồi quy về trung bình, khoảng tin cậy, giá trị p, sai lầm loại I/II, lực, độ lớn hiệu ứng, nguy cơ tương đối/tuyệt đối); ví dụ tính toán trong bài và câu hỏi đúng số học; không trình bày như sự thật: "p là xác suất giả thuyết không đúng", "p < 0,05 nghĩa là hiệu ứng lớn hay quan trọng", "khoảng tin cậy 95% nghĩa là 95% khả năng giá trị thật nằm trong khoảng này" (không nêu lưu ý), "không có ý nghĩa thống kê nghĩa là không có khác biệt" | Truy 10 khẳng định, tính lại mọi ví dụ số |
+| O5 | B | Số liệu giả để minh họa được ghi rõ; số liệu thật có nguồn; không khuyên dùng hay bỏ thuốc khi nói về nguy cơ | Đọc, grep |
+| O6 | B | Như M6 cho học phần 5 (trang chủ, lộ trình, chương trình, tìm kiếm, công cụ học, /gia-dinh/) | Mở trang, Playwright |
+| O7 | B | ≥3 minh họa theo §13c; mô phỏng ghi rõ là dữ liệu giả; kết quả mô phỏng đúng toán (ví dụ tỉ lệ khoảng tin cậy chứa giá trị thật quanh 95% khi lấy nhiều mẫu) | Thử thực tế |
+| O8 | B | Như M8 (E3, build, astro check, npm test, check-seo, link) | Chạy lệnh |
+
 ## L. Diễn đàn khóa bằng email (Hạng mục 6, 18/12/2026)
 
 Dùng cùng A11, A12, E1, E5, E7 (phần diễn đàn), F1–F3, F7, D7.

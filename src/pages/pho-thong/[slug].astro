@@ -5,7 +5,7 @@ import Sources from '../../components/Sources.astro';
 import { prepare, cites } from '../../lib/cite';
 import { splitMh } from '../../lib/minh-hoa';
 import MinhHoa from '../../components/minh-hoa/MinhHoa.astro';
-import Cafe from '../../components/Cafe.astro';
+import BaiXong from '../../components/BaiXong.astro';
 import '../../styles/hoc-phan.css';
 import '../../styles/minh-hoa.css';
 
@@ -51,7 +51,7 @@ const jsonLd = {
       </p>
     )}
 
-    <Cafe bai={`pt/${e.id}`} />
+    <BaiXong bai={`pt/${e.id}`} />
 
     <nav class="pager" aria-label="Chuyển bài" data-pagefind-ignore>
       {prev ? <a href={`/pho-thong/${prev.id}/`}>← {prev.data.title}</a> : <a href="/pho-thong/">← Tất cả bài cho cả nhà</a>}

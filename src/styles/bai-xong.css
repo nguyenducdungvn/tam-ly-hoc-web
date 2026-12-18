@@ -1,0 +1,5 @@
+/* Nút "Đã học xong bài này" cuối mỗi bài. */
+.bai-xong { border-top: 2px solid var(--border); margin: 2rem 0 1rem; padding-top: 0.5rem; }
+.bai-xong[hidden] { display: none !important; }
+.bai-xong h2 { margin-top: 0.5rem; }
+.bx-btn { min-height: 48px; }

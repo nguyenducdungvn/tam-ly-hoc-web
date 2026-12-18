@@ -117,7 +117,7 @@ Trên các bài, những câu này được gắn nhãn "Nhận định chung" (
 - Bài 6: bức tranh chuyên ngành (gắn S-NM-01 ở mức mục 1.4, S-CT-01); nghề dùng kiến thức tâm lý như lợi thế; khoa học mở; nội dung chi tiết Dunlosky (2013) chỉ theo xếp hạng ghi trong S-NM-15 (TB).
 - Bài phổ thông 2: câu về lão hóa bình thường (S-ND-12) và sa sút trí tuệ (S-ND-13) chỉ ở mức đã ghi trong SOURCES; các dấu hiệu nên đi khám (quên thường xuyên việc quen thuộc, lạc đường nơi quen) là diễn đạt chung, cần chuyên gia y tế xem lại.
 
-## Mời cà phê (VietQR) — SPEC 13d
+## Mời cà phê (VietQR) — SPEC 13d (ĐÃ GỠ BỎ 18/12/2026, giữ để lưu lịch sử)
 - Cấu trúc payload VietQR/EMVCo (tag 00, 01, 38/00 A000000727, 01{00 BIN, 01 số TK}, 02 QRIBFTTA, 53, 54, 58, 62/08, 63 CRC16): đối chiếu bằng giải mã mã tĩnh do ngân hàng cấp (agent chủ, 08/12/2026), và unit test src/lib/vietqr.test.ts. Tài liệu đặc tả NAPAS chính thức: cần xác minh.
 - CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF): agent chủ kiểm bằng cách tính lại đúng CRC E947 của mã tĩnh do ngân hàng cấp (08/12/2026). Mức: Cao.
 - Mã BIN 12 ngân hàng: Ngân hàng Nhà nước, "List of Bank Identification Numbers", https://sbv.gov.vn/vi/w/bank-identification-numbers (agent chủ đọc 08/12/2026). Mức: Cao. SHB 970443: đối chiếu bằng giải mã mã QR tĩnh do SHB cấp cho tài khoản nhận (08/12/2026), Cao.

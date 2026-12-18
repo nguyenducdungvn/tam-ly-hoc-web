@@ -220,6 +220,9 @@ Tối thiểu: (1) dòng thời gian lịch sử tương tác (bài 2–6); (2) 
 
 ### 13d. Nút mời cà phê (anh Dũng yêu cầu ngày 08/12/2026; kênh: mã VietQR chuyển khoản)
 
+> **ĐÃ GỠ BỎ ngày 18/12/2026 theo yêu cầu anh Dũng.** Chỉ giữ nút "Đã học xong bài này" (khóa tlh:bai); bỏ chấm sao, hộp mời, VietQR, thư viện qrcode-generator, tệp cấu hình tài khoản. Trình duyệt người dùng tự xóa khóa cũ tlh:cafe. Nội dung dưới đây chỉ để lưu lịch sử.
+
+
 - **Khi nào hiện:** chỉ sau khi người học (1) đánh dấu "Đã học xong" ≥ 3 bài (thêm nút đánh dấu ở cuối mỗi bài chuyên sâu và phổ thông; lưu trong trình duyệt, khóa riêng, hạng mục công cụ học sau sẽ gộp) VÀ (2) tự chấm chương trình 4–5 sao (ô chấm sao xuất hiện sau khi xong ≥ 3 bài; chỉ lưu trong trình duyệt, không gửi đi). Hộp mời nhỏ, lịch sự, có "Để sau" (ẩn 30 ngày) và "Không hiện nữa"; không bật cửa sổ chặn màn hình. Không có link mời cà phê cố định ở chân trang.
 - **Nội dung hộp:** chọn mức 20.000 / 50.000 / 100.000 / 200.000 đồng hoặc tự nhập (1.000–50.000.000 đồng, chỉ số nguyên); chọn tài khoản nhận nếu có nhiều ngân hàng; trang tự tạo mã VietQR có số tiền và nội dung "Moi cafe tamlyhoc" ngay trong trình duyệt (không gọi dịch vụ ngoài); hiện tên chủ tài khoản, ngân hàng, số tài khoản kèm nút sao chép số tài khoản, số tiền, nội dung; nút "Tải ảnh QR". Lời cảm ơn; nói rõ mời cà phê là tự nguyện, không mở khóa nội dung gì.
 - **Chuẩn mã:** EMVCo/VietQR (NAPAS), giống mã tĩnh do ngân hàng cấp mà agent chủ đã giải mã và đối chiếu ngày 08/12/2026: 000201, 0102 = 12 (có số tiền), 38 { 00 A000000727, 01 { 00 BIN, 01 số TK }, 02 QRIBFTTA }, 5303 704, 54 số tiền, 5802 VN, 62 { 08 nội dung }, 6304 CRC16-CCITT-FALSE (poly 0x1021, init 0xFFFF). Mã BIN theo danh sách NHNN (sbv.gov.vn): Vietcombank 970436, VietinBank 970415, BIDV 970418, Agribank 970405, Techcombank 970407, MB 970422, ACB 970416, VPBank 970432, TPBank 970423, Sacombank 970403, VIB 970441, HDBank 970437.

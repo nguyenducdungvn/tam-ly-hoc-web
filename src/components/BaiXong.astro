@@ -1,0 +1,20 @@
+---
+// Cuối bài: nút "Đã học xong bài này" (lưu trong trình duyệt, khóa "tlh:bai").
+import '../styles/bai-xong.css';
+interface Props { bai: string }
+const { bai } = Astro.props;
+---
+
+<section class="bai-xong" data-bai-xong data-bai={bai} aria-labelledby="bx-h" data-pagefind-ignore hidden>
+  <h2 id="bx-h">Học xong bài này?</h2>
+  <p>
+    <button type="button" class="btn secondary bx-btn" data-bai-btn aria-pressed="false">
+      <span aria-hidden="true" data-mark>○</span> Đã học xong bài này
+    </button>
+  </p>
+  <p class="hint" role="status" aria-live="polite" data-bx-status></p>
+</section>
+
+<script>
+  import '../scripts/bai-xong';
+</script>

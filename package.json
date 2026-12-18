@@ -15,12 +15,11 @@
     "icons": "node scripts/make-icons.mjs",
     "og": "node scripts/make-og.mjs",
     "check:worker": "tsc -p worker/tsconfig.json",
-    "test": "node --test --experimental-strip-types worker/validate.test.ts src/lib/vietqr.test.ts"
+    "test": "node --test --experimental-strip-types worker/validate.test.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
-    "astro": "^7.4.14",
-    "qrcode-generator": "^2.0.4"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

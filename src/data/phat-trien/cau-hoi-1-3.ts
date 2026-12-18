@@ -142,7 +142,7 @@ export const questions: Question[] = [
   },
   {
     id: 'pq2-5', topic: t2, kind: 'kt',
-    q: 'Phân tích tổng hợp của van IJzendoorn và Kroonenberg (1988) về "tình huống lạ" ở nhiều nước cho thấy điều gì?',
+    q: 'Phân tích gộp của van IJzendoorn và Kroonenberg (1988) về "tình huống lạ" ở nhiều nước cho thấy điều gì?',
     options: [
       'Các nước có tỉ lệ các kiểu gắn bó gần như trùng nhau, nên văn hóa không liên quan.',
       'Tỉ lệ các kiểu gắn bó khác nhau giữa các nước và giữa các nghiên cứu trong cùng một nước.',

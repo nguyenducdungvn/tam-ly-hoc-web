@@ -86,7 +86,7 @@ Nhiều câu hỏi tâm lý học là về thay đổi theo thời gian: trí nh
 - **Tương quan dương** (positive correlation): biến này cao thì biến kia cũng thường cao. Ví dụ: chiều cao và cỡ giày.
 - **Tương quan âm** (negative correlation): biến này cao thì biến kia thường thấp. Ví dụ, trong số liệu hư cấu của thầy Sơn: giờ dùng điện thoại nhiều đi cùng điểm thấp.
 
-<span class="tag tag-vung">Kết quả vững</span> Nghiên cứu tài xế taxi London là ví dụ có cả hai chiều: số năm lái taxi tương quan dương với thể tích phần sau của hồi hải mã, và tương quan âm với phần trước [[S-SH-09]].
+<span class="tag tag-y">Nhận định chung</span> Một nghiên cứu (tài xế taxi London, mẫu nhỏ) là ví dụ có cả hai chiều: số năm lái taxi tương quan dương với thể tích phần sau của hồi hải mã, và tương quan âm với phần trước [[S-SH-09]].
 
 ### Hệ số tương quan r, ở mức ý niệm
 
@@ -123,7 +123,7 @@ Số liệu tương quan một lần không phân biệt được ba khả năng
 
 ### Biến thứ ba trong thực tế: thí nghiệm kẹo dẻo làm lại
 
-<span class="tag tag-vung">Kết quả vững</span> Bạn đã gặp ở Học phần 2: câu chuyện phổ biến về thí nghiệm kẹo dẻo nói rằng trẻ chờ được lâu thì về sau thành công hơn. Khi Watts, Duncan và Quan xem xét lại câu hỏi này năm 2018, mối liên hệ yếu hơn nhiều so với câu chuyện phổ biến, và càng yếu hơn khi tính đến hoàn cảnh gia đình cùng các đặc điểm khác của trẻ [[S-PD-12]]. <span class="tag tag-y">Nhận định chung</span> Nói theo ngôn ngữ bài này: một phần đáng kể của tương quan ban đầu có thể đến từ biến thứ ba là hoàn cảnh gia đình, thứ ảnh hưởng tới cả việc trẻ chờ được hay không lẫn kết quả học tập về sau.
+<span class="tag tag-vung">Kết quả vững</span> Bạn đã gặp ở Học phần 2: câu chuyện phổ biến về thí nghiệm kẹo dẻo nói rằng trẻ chờ được lâu thì về sau thành công hơn. Khi Watts, Duncan và Quan xem xét lại câu hỏi này năm 2018, mối liên hệ yếu hơn nhiều so với câu chuyện phổ biến khi tính đến hoàn cảnh gia đình [[S-PD-12]]. <span class="tag tag-y">Nhận định chung</span> Nói theo ngôn ngữ bài này: một phần đáng kể của tương quan ban đầu có thể đến từ biến thứ ba là hoàn cảnh gia đình, thứ ảnh hưởng tới cả việc trẻ chờ được hay không lẫn kết quả học tập về sau.
 
 ### Tài xế taxi: chiều nào gây ra chiều nào?
 
@@ -133,7 +133,7 @@ Số liệu tương quan một lần không phân biệt được ba khả năng
 
 Năm 2012, tạp chí y khoa danh tiếng *New England Journal of Medicine* đăng một bài ngắn của F. H. Messerli với tựa đề đại ý "Tiêu thụ sô-cô-la, chức năng nhận thức, và những người đoạt giải Nobel" [[S-PP-22]].
 
-<span class="tag tag-vung">Kết quả vững</span> Bài viết so sánh giữa các quốc gia và cho thấy một tương quan dương rõ: nước nào người dân ăn nhiều sô-cô-la hơn thì có nhiều người đoạt giải Nobel hơn. Cơ sở dữ liệu y văn PubMed xếp bài này vào chủ đề "Wit and Humor", tức dí dỏm và hài hước [[S-PP-22]].
+<span class="tag tag-y">Nhận định chung</span> Điều đã đối chiếu: bài có báo cáo một tương quan giữa các quốc gia (nước ăn nhiều sô-cô-la hơn có nhiều người đoạt Nobel hơn), và PubMed xếp bài vào chủ đề "Wit and Humor", tức hài hước [[S-PP-22]]. Bản thân tương quan này không phải kết quả khoa học vững.
 
 <span class="tag tag-y">Nhận định chung</span> Cái hay của bài là giọng văn nghiêm trang như một nghiên cứu thật, có số liệu, có biểu đồ, trong khi chủ đề thì rõ ràng là để cười. Một bài như vậy rất dễ bị đọc vội thành tin "ăn sô-cô-la giúp thông minh", đúng loại sai lầm mà nó như đang trêu. Vì thế nó hay được dùng làm ví dụ trong lớp học phương pháp. Hãy thử "mổ xẻ" nó:
 

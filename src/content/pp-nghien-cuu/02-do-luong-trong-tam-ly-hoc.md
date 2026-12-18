@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: "Em đo giúp anh xem nhân viên có hài lòng không"
 
-Chị Hằng (nhân vật hư cấu, chỉ để làm ví dụ) phụ trách nhân sự ở một công ty phần mềm khoảng tám mươi người tại Đà Nẵng. Một sáng thứ hai, giám đốc nhắn: "Dạo này mấy bạn nghỉ việc nhiều quá. Em làm khảo sát đo xem nhân viên có hài lòng không nhé, cuối tháng báo anh con số."
+Chị Hằng (nhân vật hư cấu, chỉ để làm ví dụ) phụ trách nhân sự ở một khách sạn khoảng tám mươi người tại Huế. Một sáng thứ hai, giám đốc nhắn: "Dạo này mấy bạn nghỉ việc nhiều quá. Em làm khảo sát đo xem nhân viên có hài lòng không nhé, cuối tháng báo anh con số."
 
 Chị Hằng tìm được một bảng hỏi tiếng Anh, định dán vào công cụ dịch tự động rồi gửi qua biểu mẫu trực tuyến, yêu cầu ghi họ tên "để tiện theo dõi". Cùng tuần, nhóm chat công ty lan truyền một đường link: "Test 3 phút: Bạn có đang kiệt sức không? Chính xác 95%!"
 
@@ -77,7 +77,7 @@ Cách tính hệ số tin cậy để dành cho học phần Thống kê. Ý c�
 
 ## Phần 4. Độ hiệu lực: đo có đúng cái cần đo không?
 
-Một cách đo có thể rất ổn định mà vẫn đo sai thứ. <span class="tag tag-y">Nhận định chung</span> Nếu dùng chiếc cân chuẩn để "đo chiều cao", kết quả sẽ rất ổn định (độ tin cậy cao) nhưng không phải là chiều cao: người nặng chưa chắc đã cao. **Độ hiệu lực** (validity) là mức độ một cách đo thực sự đo được điều nó định đo, và mức độ các kết luận rút ra từ con số ấy là đúng đắn. Giáo trình thường chia thành mấy loại:
+Một cách đo có thể rất ổn định mà vẫn đo sai thứ. <span class="tag tag-y">Nhận định chung</span> Nếu dùng chiếc cân chuẩn để "đo chiều cao", kết quả sẽ rất ổn định (độ tin cậy cao) nhưng không phải là chiều cao: người nặng chưa chắc đã cao. **Độ hiệu lực** (validity) là mức độ một cách đo thực sự đo được điều nó định đo, và mức độ các kết luận rút ra từ con số ấy là đúng đắn; một số tài liệu tiếng Việt gọi là độ giá trị. Giáo trình thường chia thành mấy loại:
 
 - **Độ hiệu lực nội dung** (content validity): các câu hỏi có bao phủ đủ các mặt của khái niệm không. Bài kiểm tra cuối kỳ Toán lớp 5 chỉ có phép cộng, hay bảng hỏi "hài lòng với công việc" chỉ hỏi về lương, đều thiếu độ hiệu lực nội dung.
 - **Độ hiệu lực tiêu chí** (criterion validity): điểm đo có liên quan đến một tiêu chí bên ngoài mà nó đáng ra phải liên quan không. Nếu điểm "hài lòng" của chị Hằng có giá trị, người điểm thấp có lẽ sẽ nghỉ việc nhiều hơn trong năm sau.
@@ -158,7 +158,7 @@ Quan trọng nhất: nếu bạn lo lắng về sức khỏe tâm thần của m
 
 ## Giới hạn của những gì ta biết
 
-<span class="tag tag-y">Nhận định chung</span> Bài này giới thiệu đo lường ở mức khái niệm. Các loại độ tin cậy và độ hiệu lực theo cách chia thường gặp trong giáo trình; tài liệu chuyên sâu có cách chia và tên gọi khác. Cách tính hệ số tin cậy và quy trình thích ứng bảng hỏi chi tiết nằm ngoài phạm vi bài. Các ý về dịch bảng hỏi và trắc nghiệm trên mạng là nhận định chung, chưa gắn nguồn nghiên cứu riêng. Về thiên lệch mong muốn xã hội, bài chỉ dùng ý chung của bài tổng quan [[S-PP-04]], không đi vào từng yếu tố.
+<span class="tag tag-y">Nhận định chung</span> Bài này giới thiệu đo lường ở mức khái niệm. Các loại độ tin cậy và độ hiệu lực theo cách chia thường gặp trong giáo trình; tài liệu chuyên sâu có thể chia khác. Cách tính hệ số tin cậy nằm ngoài phạm vi bài. Các ý về dịch bảng hỏi và trắc nghiệm trên mạng là nhận định chung, chưa gắn nguồn nghiên cứu riêng. Về thiên lệch mong muốn xã hội, bài chỉ dùng ý chung của bài tổng quan [[S-PP-04]], không đi vào từng yếu tố.
 
 ## Bài tập đọc tin: "92% nhân viên hạnh phúc"
 

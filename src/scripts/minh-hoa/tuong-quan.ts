@@ -17,7 +17,6 @@ $$<HTMLElement>(document, '[data-mh-tq]').forEach((root) => {
     const bat = k === 'bien-thu-ba';
     btns.forEach((b) => b.setAttribute('aria-pressed', String(!bat && b.dataset.tq === k)));
     ba.setAttribute('aria-pressed', String(bat));
-    ba.textContent = (bat ? ba.dataset.tat : ba.dataset.bat) || '';
   }
   btns.forEach((b, i) => {
     b.addEventListener('click', () => ve((muc = b.dataset.tq!)));

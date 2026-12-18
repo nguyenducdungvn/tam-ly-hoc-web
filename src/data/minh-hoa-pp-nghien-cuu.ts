@@ -71,8 +71,7 @@ export const mucTuongQuan: MucTuongQuan[] = [
 ];
 
 export const bienThuBa = {
-  nut: 'Bật biến thứ ba: nhiệt độ',
-  nutTat: 'Tắt biến thứ ba',
+  nut: 'Biến thứ ba: nhiệt độ',
   x: 'Số quạt bán ra mỗi ngày',
   y: 'Số que kem bán ra mỗi ngày',
   nhom: ['Ngày mát', 'Ngày vừa', 'Ngày nóng'],
@@ -108,6 +107,6 @@ export const nhieuLoiRe = {
   tinhHuong: 'Giả sử một loại kẹo bình thường, không có tác dụng gì, được so với kẹo giả dược trên 20 thước đo. Vì kẹo không có tác dụng, mọi khác biệt chỉ do may rủi. Với ngưỡng quy ước phổ biến là 5%, mỗi thước đo vẫn có khoảng 1 trong 20 cơ hội trông như "có khác biệt".',
   nut: 'Thử 20 thước đo',
   nhanCo: 'có vẻ có ý nghĩa',
-  y: 'Thử đủ nhiều thước đo, cách phân tích hay nhóm nhỏ thì gần như lần nào cũng "tìm thấy" một điều gì đó, dù không có gì thật. Nếu chỉ báo cáo thước đo "trúng" và giấu 19 thước đo còn lại, người đọc sẽ tưởng đó là phát hiện. Cách làm này thường được gọi là p-hacking.',
+  y: 'Với 20 thước đo như ở đây, khoảng 2 trong 3 lần thử sẽ "tìm thấy" ít nhất một điều gì đó, dù không có gì thật; thử càng nhiều thước đo, cách phân tích hay nhóm nhỏ thì càng dễ "tìm thấy". Nếu chỉ báo cáo thước đo "trúng" và giấu 19 thước đo còn lại, người đọc sẽ tưởng đó là phát hiện. Cách làm này thường được gọi là p-hacking.',
   tienDangKy: 'Cách chữa: tiền đăng ký, tức là viết trước câu hỏi, thước đo chính và cách phân tích trước khi thấy dữ liệu, rồi báo cáo đủ mọi thước đo đã thử.',
 };

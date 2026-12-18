@@ -105,7 +105,7 @@ export const questions: Question[] = [
   },
   {
     id: 'pq5-2', topic: t5, kind: 'kt',
-    q: 'Phân tích tổng hợp của Roberts, Walton và Viechtbauer (2006) cho thấy gì về nhân cách ở tuổi trưởng thành?',
+    q: 'Phân tích gộp của Roberts, Walton và Viechtbauer (2006) cho thấy gì về nhân cách ở tuổi trưởng thành?',
     options: [
       'Nhân cách cố định hẳn sau tuổi 30.',
       'Nhân cách thay đổi ở tuổi vị thành niên, sau đó gần như đứng yên suốt đời.',
@@ -113,7 +113,7 @@ export const questions: Question[] = [
       'Trung bình vẫn thay đổi ở tuổi trưởng thành, theo hướng chín chắn hơn.',
     ],
     answer: 3,
-    explain: 'Phân tích tổng hợp các nghiên cứu theo dõi dọc cho thấy nhân cách vẫn thay đổi ở tuổi trưởng thành, kể cả sau 30, và trung bình theo hướng chín chắn hơn [[S-PD-16]]. "Trung bình" nghĩa là xu hướng của nhóm, không phải ai cũng đổi giống nhau.',
+    explain: 'Phân tích gộp các nghiên cứu theo dõi dọc cho thấy nhân cách vẫn thay đổi ở tuổi trưởng thành, kể cả sau 30, và trung bình theo hướng chín chắn hơn [[S-PD-16]]. "Trung bình" nghĩa là xu hướng của nhóm, không phải ai cũng đổi giống nhau.',
   },
   {
     id: 'pq5-3', topic: t5, kind: 'th',

@@ -1,6 +1,6 @@
 ---
 // Bài 3, Học phần 4: đồ thị chấm (scatter plot) với dữ liệu giả sinh lúc build bằng số giả ngẫu nhiên có hạt cố định.
-// Nút chọn mức tương quan (mạnh dương, yếu, gần 0, âm) và nút "Bật biến thứ ba" (quạt và kem cùng tăng theo nhiệt độ).
+// Nút chọn mức tương quan (mạnh dương, yếu, gần 0, âm) và nút bật/tắt "Biến thứ ba: nhiệt độ" (nhãn cố định, trạng thái qua aria-pressed) (quạt và kem cùng tăng theo nhiệt độ).
 // r hiển thị được tính lại từ chính các chấm trên hình, làm tròn một chữ số. Không có chuyển động.
 import { mucTuongQuan, bienThuBa, loiNhacTuongQuan, nguonMinhHoaPP } from '../../data/minh-hoa-pp-nghien-cuu';
 import { taoNgauNhien, pearson, soVN } from '../../lib/gia-ngau-nhien';
@@ -54,7 +54,7 @@ const nguon = nguonMinhHoaPP['tuong-quan'][0];
 <figure class="mh mh-tq" data-mh-tq data-mac-dinh="manh">
   <p class="mh-title">Đồ thị chấm: tương quan mạnh, yếu, gần 0, âm</p>
   <p class="mh-warn"><strong>Dữ liệu giả để minh họa.</strong> Các chấm do máy tạo ra, không phải số liệu nghiên cứu thật.</p>
-  <p class="mh-lead">Mỗi chấm là một người (hoặc một ngày). Chọn mức tương quan để xem đám chấm thay đổi thế nào, rồi bấm "{bienThuBa.nut}" để xem hai thứ cùng tăng vì một nguyên nhân chung.</p>
+  <p class="mh-lead">Mỗi chấm là một người (hoặc một ngày). Chọn mức tương quan để xem đám chấm thay đổi thế nào, rồi bật nút "{bienThuBa.nut}" để xem hai thứ cùng tăng vì một nguyên nhân chung.</p>
   <svg class="tq-svg" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
     <line class="tq-truc" x1={X0} y1={Y0} x2={X1} y2={Y0} />
     <line class="tq-truc" x1={X0} y1={Y0} x2={X0} y2={Y1} />
@@ -78,7 +78,7 @@ const nguon = nguonMinhHoaPP['tuong-quan'][0];
     <div class="btn-row tq-btns" role="group" aria-label="Chọn mức tương quan">
       {bo.map((b) => <button type="button" class="btn secondary" data-tq={b.key} aria-pressed="false">{b.ten}</button>)}
     </div>
-    <p class="btn-row"><button type="button" class="btn" data-tq-ba aria-pressed="false" data-tat={bienThuBa.nutTat} data-bat={bienThuBa.nut}>{bienThuBa.nut}</button></p>
+    <p class="btn-row"><button type="button" class="btn" data-tq-ba aria-pressed="false">{bienThuBa.nut}</button></p>
   </div>
   <div class="mh-o" aria-live="polite">
     {bo.map((b) => (

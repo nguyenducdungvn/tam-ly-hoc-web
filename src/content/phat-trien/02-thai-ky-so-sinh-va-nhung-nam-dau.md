@@ -113,7 +113,7 @@ Có ba điều phải nói thật rõ:
 
 Nếu một kiểu gắn bó được coi là "chuẩn" ở Mỹ, liệu nó có phải chuẩn ở Nhật, ở Đức, ở Việt Nam? Năm 1988, van IJzendoorn và Kroonenberg tổng hợp nhiều nghiên cứu dùng tình huống lạ ở nhiều quốc gia khác nhau [[S-PD-08]].
 
-<span class="tag tag-vung">Kết quả vững</span> Phân tích tổng hợp này cho thấy tỉ lệ các kiểu gắn bó khác nhau giữa các nước, và cũng khác nhau giữa các nghiên cứu trong cùng một nước [[S-PD-08]]. Bài không nêu con số cụ thể vì dự án chưa đối chiếu các bảng số liệu trong bài gốc.
+<span class="tag tag-vung">Kết quả vững</span> Phân tích gộp này cho thấy tỉ lệ các kiểu gắn bó khác nhau giữa các nước, và cũng khác nhau giữa các nghiên cứu trong cùng một nước [[S-PD-08]]. Bài không nêu con số cụ thể vì dự án chưa đối chiếu các bảng số liệu trong bài gốc.
 
 <span class="tag tag-y">Nhận định chung</span> Kết quả này thường được hiểu như lời nhắc rằng cách trẻ biểu hiện gắn bó, và cách người lớn hiểu phản ứng ấy, chịu ảnh hưởng của văn hóa và cách chăm con ở từng nơi. Ví dụ để suy nghĩ: một đứa trẻ hầu như chưa bao giờ phải xa người thân có thể phản ứng rất mạnh khi phải xa người chăm sóc trong phòng lạ, và phản ứng ấy cần được hiểu trong bối cảnh đó. Bài chưa có nguồn nghiên cứu gắn bó ở Việt Nam.
 

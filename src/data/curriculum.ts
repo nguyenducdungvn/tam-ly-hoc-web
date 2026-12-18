@@ -75,7 +75,7 @@ export const semesters: Semester[] = [
     id: 3,
     courses: [
       c('tam-benh-hoc', 'Tâm bệnh học đại cương', 4, [1, 3], 'Hiểu cách ngành phân biệt cảm xúc bình thường với rối loạn tâm thần, vì sao chỉ chuyên gia mới chẩn đoán, và khi nào nên khuyên người thân đi khám.'),
-      c('danh-gia', 'Đánh giá tâm lý', 4, [2, 3], 'Hiểu mục đích, độ tin cậy và độ giá trị của công cụ đánh giá tâm lý, và nhận ra giới hạn của các bài trắc nghiệm trực tuyến.'),
+      c('danh-gia', 'Đánh giá tâm lý', 4, [2, 3], 'Hiểu mục đích, độ tin cậy và độ hiệu lực (độ giá trị) của công cụ đánh giá tâm lý, và nhận ra giới hạn của các bài trắc nghiệm trực tuyến.'),
       c('suc-khoe', 'Tâm lý học sức khỏe', 4, [1, 5], 'Giải thích được mối liên hệ giữa căng thẳng, thói quen sống và sức khỏe, và xây dựng được một kế hoạch chăm sóc sức khỏe tinh thần vừa sức cho bản thân.'),
       c('lam-sang', 'Tâm lý học lâm sàng đại cương', 4, [1, 3], 'Mô tả được công việc của nhà tâm lý lâm sàng, các hướng can thiệp đã được nghiên cứu, và ranh giới giữa giúp đỡ của người thân với trị liệu chuyên môn.'),
       c('tham-van', 'Tâm lý học tham vấn nhập môn', 4, [3, 4], 'Thực hành được các kỹ năng lắng nghe và đặt câu hỏi cơ bản trong trò chuyện hằng ngày, và biết giới hạn của việc giúp đỡ không chuyên.'),

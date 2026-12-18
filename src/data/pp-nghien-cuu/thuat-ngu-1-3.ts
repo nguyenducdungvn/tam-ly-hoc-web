@@ -27,8 +27,6 @@ export const terms: TermPP[] = [
   { vi: 'khả năng bị bác bỏ', en: 'falsifiability', def: 'Theo Popper: một lý thuyết khoa học phải hình dung được kết quả quan sát nào sẽ cho thấy nó sai.', course: k, bai: b1 },
   { vi: 'khó bị bác bỏ', en: 'unfalsifiable', def: 'Lời giải thích khớp với mọi kết quả nên không thể thiết kế thí nghiệm cho thấy nó sai.', course: k, bai: b1 },
   { vi: 'bằng chứng giai thoại', en: 'anecdotal evidence', def: 'Chuyện kể từ kinh nghiệm của một vài người; sống động, dễ nhớ nhưng không có so sánh.', course: k, bai: b1 },
-  { vi: 'nghiên cứu trường hợp', en: 'case study', def: 'Tìm hiểu rất sâu một người, một gia đình hay một nhóm nhỏ.', course: k, bai: b1 },
-  { vi: 'nghiên cứu tương quan', en: 'correlational study', def: 'Đo hai hay nhiều biến ở cùng những người và xem chúng có thay đổi cùng nhau không, không can thiệp.', course: k, bai: b1 },
   { vi: 'thực nghiệm', en: 'experiment', def: 'Thiết kế chủ động thay đổi một yếu tố, giữ các yếu tố khác như nhau, thường chia nhóm ngẫu nhiên, rồi so sánh.', course: k, bai: b1 },
   { vi: 'tổng quan hệ thống', en: 'systematic review', def: 'Tìm mọi nghiên cứu về một câu hỏi theo quy trình định trước rồi đánh giá chúng.', course: k, bai: b1 },
   { vi: 'phân tích gộp', en: 'meta-analysis', def: 'Dùng phép tính để gộp kết quả của nhiều nghiên cứu cùng câu hỏi thành một ước lượng chung.', course: k, bai: b1 },

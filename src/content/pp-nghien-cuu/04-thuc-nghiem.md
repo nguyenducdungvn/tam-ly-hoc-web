@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: lớp chạy bộ của anh Kiên
 
-Anh Kiên dạy thể dục ở một trường trung học cơ sở ở Quảng Nam. Vợ anh là chị Duyên, làm nhân sự cho một công ty phần mềm ở Đà Nẵng; bố chị là bác Lộc, năm nay đã nghỉ hưu, sống cùng hai vợ chồng. (Gia đình này là nhân vật hư cấu, dùng xuyên suốt ba bài 4, 5, 6; mọi chi tiết đều do người viết đặt ra.)
+Anh Kiên dạy thể dục ở một trường trung học cơ sở tại một xã ven biển miền Trung. Vợ anh là chị Duyên, làm nhân sự cho một công ty phần mềm ở Đà Nẵng; bố chị là bác Lộc, năm nay đã nghỉ hưu, sống cùng hai vợ chồng. (Gia đình này là nhân vật hư cấu, dùng xuyên suốt ba bài 4, 5, 6; mọi chi tiết đều do người viết đặt ra.)
 
 Đầu năm học, anh Kiên mở một câu lạc bộ chạy bộ buổi sáng, ai muốn thì đăng ký. Cuối học kỳ, anh thấy điểm trung bình môn của các em trong câu lạc bộ cao hơn hẳn các bạn không tham gia. Anh hào hứng kể với vợ: "Chạy bộ làm học sinh học giỏi hơn!"
 
@@ -37,7 +37,7 @@ Một cách nhớ: biến độc lập là cái ta **vặn**, biến phụ thu�
 
 ### Biến nhiễu trong một nghiên cứu nổi tiếng
 
-Ở Học phần 2, ta đã gặp thí nghiệm kẹo dẻo: trẻ nhỏ chờ được lâu hơn để nhận hai chiếc kẹo thay vì một thì về sau có kết quả học tập tốt hơn. Khi Watts, Duncan và Quan làm lại với mẫu lớn hơn và đa dạng hơn, mối liên hệ yếu đi nhiều khi tính đến hoàn cảnh gia đình [[S-PD-12]]. Nói theo ngôn ngữ bài này: hoàn cảnh gia đình là một biến nhiễu ứng viên, vì nó có thể vừa ảnh hưởng đến việc trẻ chờ được bao lâu, vừa ảnh hưởng đến kết quả học tập sau này.
+Ở Học phần 2, ta đã gặp thí nghiệm kẹo dẻo: theo câu chuyện phổ biến, trẻ nhỏ chờ được lâu hơn để nhận hai chiếc kẹo thay vì một thì về sau có kết quả học tập tốt hơn. Khi Watts, Duncan và Quan làm lại năm 2018, mối liên hệ yếu hơn nhiều khi tính đến hoàn cảnh gia đình [[S-PD-12]]. Nói theo ngôn ngữ bài này: hoàn cảnh gia đình là một biến nhiễu ứng viên, vì nó có thể vừa ảnh hưởng đến việc trẻ chờ được bao lâu, vừa ảnh hưởng đến kết quả học tập sau này.
 
 Ví dụ ấy không phải thực nghiệm (không ai phân trẻ vào "nhóm biết chờ"), nhưng nó cho thấy vì sao nhà nghiên cứu lo về biến nhiễu đến vậy.
 
@@ -105,14 +105,14 @@ Vì vậy, trên trang này, hiệu ứng Hawthorne không được trình bày 
 
 Ở Học phần 3, ta đã nhắc đến nghiên cứu của Erickson và cộng sự [[S-SH-32]]. Giờ hãy đọc lại nó bằng con mắt phương pháp.
 
-Trước hết là cách làm: 120 người lớn tuổi được **phân nhóm ngẫu nhiên** vào hai nhóm. Một nhóm tập aerobic (đi bộ nhanh) trong khoảng một năm; nhóm kia là nhóm đối chứng, không tập aerobic. Sau thời gian đó, hồi hải mã phía trước của nhóm tập lớn hơn khoảng 2% và trí nhớ không gian cải thiện, trong khi nhóm đối chứng giảm thể tích hồi hải mã [[S-SH-32]].
+Trước hết là cách làm: 120 người lớn tuổi được **phân nhóm ngẫu nhiên** vào hai nhóm. Một nhóm tập aerobic (đi bộ nhanh) trong khoảng một năm; nhóm kia là nhóm đối chứng, không tập aerobic. Sau thời gian đó, hồi hải mã phía trước của nhóm tập lớn hơn khoảng 2%, trong khi nhóm đối chứng giảm thể tích hồi hải mã; trí nhớ không gian được báo cáo là cải thiện [[S-SH-32]]. <span class="tag tag-y">Nhận định chung</span> Riêng phần trí nhớ, cần đọc toàn văn mới rõ hai nhóm khác nhau đến đâu.
 
 Thử gọi tên từng phần:
 
 | Thành phần | Trong nghiên cứu Erickson |
 |---|---|
 | Biến độc lập | Có tập aerobic (đi bộ nhanh) hay không |
-| Biến phụ thuộc | Thể tích hồi hải mã đo bằng chụp não; điểm trí nhớ không gian |
+| Biến phụ thuộc | Chính: thể tích hồi hải mã đo bằng chụp não (bài còn đo trí nhớ không gian) |
 | Kiểm soát biến nhiễu | Phân nhóm ngẫu nhiên, nên những người "vốn khỏe, vốn năng động" có xu hướng chia đều hai nhóm |
 | Nhóm đối chứng | Người lớn tuổi cùng độ tuổi, cũng tham gia nghiên cứu, nhưng không tập aerobic |
 
@@ -128,7 +128,7 @@ Kiểu nghiên cứu như vậy trong y học thường được gọi là **th�
 
 Bán thực nghiệm vẫn có giá trị, nhưng mọi khác biệt giữa hai lớp (giáo viên khác, giờ học khác, sĩ số khác) đều là biến nhiễu ứng viên. Người làm nghiên cứu tốt sẽ đo trước khi bắt đầu, so sánh hai nhóm ở điểm xuất phát, và nói rõ giới hạn.
 
-Nghiên cứu tập tung hứng ở Học phần 3 [[S-SH-10]] là một ví dụ về việc thay đổi chủ động (cho một nhóm tập) và đo trước, đo sau; nó cũng là ví dụ về mẫu nhỏ, nên kết quả cần được đọc thận trọng.
+Nghiên cứu tập tung hứng ở Học phần 3 [[S-SH-10]] có thay đổi chủ động (cho một nhóm tập), đo trước, đo sau và có nhóm so sánh (người không tập), mẫu nhỏ. Trang này chưa đối chiếu bài gốc về cách chia nhóm, nên không gọi nó là thực nghiệm ngẫu nhiên, và kết quả cần được đọc thận trọng.
 
 ## Hiệu lực nội và hiệu lực ngoại
 
@@ -136,6 +136,8 @@ Hai câu hỏi lớn khi đánh giá một thực nghiệm:
 
 - **Hiệu lực nội** (internal validity): trong chính nghiên cứu này, ta có thể tin rằng biến độc lập gây ra thay đổi ở biến phụ thuộc đến mức nào? Phân nhóm ngẫu nhiên, nhóm đối chứng phù hợp, làm mù, đo lường cẩn thận đều nâng hiệu lực nội. Biến nhiễu, kỳ vọng lọt vào, người tham gia bỏ dở nhiều ở một nhóm đều kéo nó xuống.
 - **Hiệu lực ngoại** (external validity): kết quả có đúng với người khác, nơi khác, hoàn cảnh khác không? Một thí nghiệm làm với sinh viên đại học ở Mỹ trong phòng thí nghiệm mười lăm phút chưa chắc nói được gì về người nông dân ở Đồng Tháp hay bà nội trợ ở Hà Nội.
+
+Cả "độ hiệu lực" ở bài 2 lẫn "hiệu lực nội/ngoại" ở đây đều dịch từ chữ validity.
 
 <span class="tag tag-y">Nhận định chung</span> Hai thứ hay "giằng co" nhau. Phòng thí nghiệm càng kiểm soát chặt (ánh sáng như nhau, lời hướng dẫn như nhau, nhiệm vụ ngắn và đơn giản) thì hiệu lực nội càng cao, nhưng tình huống càng khác đời thực. Ngược lại, nghiên cứu ngoài đời thực gần với cuộc sống hơn nhưng khó kiểm soát hơn.
 

@@ -26,7 +26,7 @@ export const questions: Question[] = [
       'Xu hướng tin rằng mình đã đoán trước được kết quả sau khi biết kết quả ấy.',
       'Xu hướng tìm và diễn giải thông tin theo hướng ủng hộ điều mình đã tin.',
       'Xu hướng làm theo ý kiến số đông trong nhóm để tránh va chạm với người khác.',
-      'Xu hướng đánh giá thấp những thông tin đến từ người lạ trên mạng xã hội.',
+      'Xu hướng nghi ngờ thông tin từ người lạ trên mạng.',
     ],
     answer: 1,
     explain: 'Nickerson (1998) mô tả thiên lệch xác nhận là hiện tượng phổ biến, xuất hiện dưới nhiều dạng: ta tìm và diễn giải bằng chứng nghiêng về điều đã tin [[S-PP-01]]. Phương án A là thiên lệch "biết rồi mà" [[S-NM-12]].',
@@ -36,7 +36,7 @@ export const questions: Question[] = [
     q: 'Theo ý của Popper, một nhận định có "khả năng bị bác bỏ" (falsifiability) nghĩa là gì?',
     options: [
       'Nhận định đã được nhiều thí nghiệm xác nhận nên rất khó bị ai bác bỏ.',
-      'Nhận định được đông đảo nhà khoa học đồng ý trong một thời gian dài.',
+      'Nhận định được đa số nhà khoa học đồng ý.',
       'Có thể hình dung một kết quả mà nếu xảy ra thì nhận định là sai.',
       'Nhận định đã qua bình duyệt của đồng nghiệp trước khi được công bố.',
     ],
@@ -85,7 +85,7 @@ export const questions: Question[] = [
     options: [
       'Lời giải thích đúng, vì đã có nhiều học viên thấy khá hơn sau khóa học.',
       'Lời giải thích khớp với mọi kết quả nên không kiểm tra được.',
-      'Cần thêm vài lời chứng thực của học viên cũ thì mới đánh giá được.',
+      'Cần thêm vài lời chứng thực của học viên cũ.',
       'Lời giải thích đúng với người tin, và chỉ sai với người không tin.',
     ],
     answer: 1,
@@ -135,7 +135,7 @@ export const questions: Question[] = [
     options: [
       'Câu hỏi Có/Không thuộc thang tỉ lệ nên không được tính phần trăm.',
       'Người trả lời không ẩn danh nên dễ chọn câu trả lời "an toàn".',
-      'Tỉ lệ 90% cao bất thường nên nhiều khả năng do nhập liệu nhầm.',
+      'Tỉ lệ 90% cao bất thường, có lẽ do nhập liệu nhầm.',
       'Khảo sát nên hỏi thêm tuổi và quê quán thì kết quả mới chính xác.',
     ],
     answer: 1,
@@ -147,7 +147,7 @@ export const questions: Question[] = [
     options: [
       'Dịch bằng công cụ tự động rồi dùng ngay điểm chuẩn của bản gốc để xếp mức.',
       'Dịch, nhờ người khác dịch ngược, hỏi thử vài người, rồi kiểm tra lại.',
-      'Giữ nguyên tiếng Anh để khỏi sai nghĩa và nhờ con cháu đọc giúp ông bà.',
+      'Giữ nguyên tiếng Anh và nhờ con cháu đọc giúp.',
       'Bỏ bớt những câu khó dịch, giữ các câu còn lại và cách chấm của bản gốc.',
     ],
     answer: 1,
@@ -198,7 +198,7 @@ export const questions: Question[] = [
       'Vì người lớn tuổi thường bỏ cuộc giữa chừng trong các nghiên cứu dài.',
       'Vì nó trộn tác động của tuổi với khác biệt giữa các thế hệ.',
       'Vì phải đo một người nhiều lần nên người ấy dần quen với bài kiểm tra.',
-      'Vì người trẻ thường trả lời theo hướng được xã hội chấp nhận nhiều hơn.',
+      'Vì người trẻ hay trả lời theo hướng dễ được chấp nhận.',
     ],
     answer: 1,
     explain: 'Hai nhóm tuổi lớn lên trong những thời kỳ khác nhau (trường lớp, công nghệ). Kết quả cắt ngang và theo dõi dọc có thể khác nhau về cùng câu hỏi [[S-PD-19]]. Bỏ cuộc và quen bài là điểm yếu của thiết kế theo dõi dọc.',
@@ -217,7 +217,7 @@ export const questions: Question[] = [
   },
   {
     id: 'pp-3-5', topic: t3, kind: 'th',
-    q: 'Cô Duyên (hư cấu) thấy học sinh ngồi bàn đầu có điểm cao hơn, nên định cho cả lớp luân phiên lên bàn đầu để nâng điểm. Điều cần cân nhắc trước tiên là gì?',
+    q: 'Cô Yến (hư cấu) thấy học sinh ngồi bàn đầu có điểm cao hơn, nên định cho cả lớp luân phiên lên bàn đầu để nâng điểm. Điều cần cân nhắc trước tiên là gì?',
     options: [
       'Thu thêm số liệu một học kỳ nữa để kết luận về chỗ ngồi vững hơn hẳn trước khi đổi.',
       'Nên đổi chỗ ngay vì tương quan giữa vị trí ngồi và điểm số đã khá rõ.',

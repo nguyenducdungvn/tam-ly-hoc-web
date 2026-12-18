@@ -28,7 +28,7 @@ Bài không đi vào công thức thống kê; những ý như "may rủi", "ý 
 - **Tái lặp trực tiếp** (direct replication): làm lại càng giống nghiên cứu gốc càng tốt (cùng nhiệm vụ, cùng cách đo, cùng loại người tham gia), để xem kết quả có xuất hiện lại không.
 - **Tái lặp về khái niệm** (conceptual replication): kiểm tra cùng một ý tưởng nhưng bằng cách làm khác (mẫu khác, cách đo khác), để xem ý tưởng có đứng vững khi đổi "vỏ" không.
 
-Ví dụ quen thuộc từ Học phần 2: thí nghiệm kẹo dẻo được Watts và cộng sự làm lại theo kiểu tái lặp về khái niệm, với mẫu lớn và đa dạng hơn. Mối liên hệ giữa khả năng chờ ở tuổi nhỏ và kết quả về sau yếu hơn nhiều khi tính đến hoàn cảnh gia đình [[S-PD-12]]. Kết quả gốc không "bị xóa", nhưng câu chuyện "biết chờ thì thành công" trở nên khiêm tốn hơn nhiều.
+Ví dụ quen thuộc từ Học phần 2: thí nghiệm kẹo dẻo được Watts và cộng sự làm lại theo kiểu tái lặp về khái niệm. Mối liên hệ giữa khả năng chờ ở tuổi nhỏ và kết quả về sau yếu hơn nhiều khi tính đến hoàn cảnh gia đình [[S-PD-12]]. Kết quả gốc không "bị xóa", nhưng câu chuyện "biết chờ thì thành công" trở nên khiêm tốn hơn nhiều.
 
 ## Khủng hoảng tái lặp
 
@@ -49,7 +49,7 @@ Hãy tưởng tượng chị Duyên có dữ liệu khảo sát của 60 nhân v
 - Tính riêng nam, nữ, hay gộp chung? Tính cả nhân viên mới hay không?
 - Thu thêm dữ liệu một tuần nữa nếu kết quả "gần được"?
 
-Mỗi lựa chọn đều có vẻ hợp lý. Nhưng nếu chị **chọn sau khi đã nhìn dữ liệu**, rẽ về phía cho ra kết quả đẹp, thì cuối cùng gần như chắc chắn sẽ tìm được một con đường cho ra "phát hiện". Hình ảnh này được gọi là **khu vườn nhiều lối rẽ** (garden of forking paths).
+Mỗi lựa chọn đều có vẻ hợp lý. Nhưng nếu chị **chọn sau khi đã nhìn dữ liệu**, rẽ về phía cho ra kết quả đẹp, thì cuối cùng rất dễ tìm được một con đường cho ra "phát hiện". Hình ảnh này được gọi là **khu vườn nhiều lối rẽ** (garden of forking paths).
 
 <span class="tag tag-vung">Kết quả vững</span> Năm 2011, Simmons, Nelson và Simonsohn cho thấy rằng chỉ vài kiểu linh hoạt như vậy, khi không được công khai, đã làm khả năng ra **dương tính giả** (false positive) tăng mạnh [[S-PP-15]]. Dương tính giả là khi nghiên cứu báo "có hiệu ứng" trong khi thực ra không có. Việc thử nhiều cách cho đến khi kết quả vượt ngưỡng "có ý nghĩa thống kê" rồi chỉ báo cáo cách đó có tên gọi riêng, ở đây tạm dịch là **săn kết quả có ý nghĩa** (p-hacking).
 

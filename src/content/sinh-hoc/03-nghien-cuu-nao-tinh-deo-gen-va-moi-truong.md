@@ -99,7 +99,7 @@ Nếu não thay đổi khi học, thì ở cấp tế bào điều gì thay đ�
 
 ### Tính dẻo ở người lớn tuổi
 
-<span class="tag tag-tranh">Còn tranh cãi</span> Trong một thử nghiệm năm 2011, nhóm của Erickson cho người lớn tuổi đi bộ nhanh đều đặn trong một năm, so với nhóm chỉ tập giãn cơ. Kết quả: hồi hải mã của nhóm đi bộ lớn hơn so với nhóm đối chứng, và trí nhớ không gian của họ cũng tốt hơn [[S-SH-32]]. Thử nghiệm này có nhóm đối chứng, phân nhóm ngẫu nhiên và mẫu khá lớn (khoảng 120 người), nên đáng tin hơn một nghiên cứu tương quan. Nhưng đây vẫn là một thử nghiệm đơn lẻ trên một nhóm người lớn tuổi cụ thể; chưa thể khái quát rằng ai đi bộ cũng sẽ được như vậy. Ý đáng giữ lại là: não người lớn tuổi vẫn có khả năng thay đổi.
+<span class="tag tag-tranh">Còn tranh cãi</span> Trong một thử nghiệm năm 2011, nhóm của Erickson cho người lớn tuổi đi bộ nhanh đều đặn trong một năm, so với nhóm chỉ tập giãn cơ. Kết quả: hồi hải mã phía trước của nhóm đi bộ lớn hơn khoảng 2%, còn nhóm đối chứng giảm; trí nhớ không gian được báo cáo là cải thiện, nhưng cần đọc toàn văn mới rõ so sánh trí nhớ giữa hai nhóm [[S-SH-32]]. Thử nghiệm này có nhóm đối chứng, phân nhóm ngẫu nhiên và mẫu khá lớn (khoảng 120 người), nên đáng tin hơn một nghiên cứu tương quan. Nhưng đây vẫn là một thử nghiệm đơn lẻ trên một nhóm người lớn tuổi cụ thể; chưa thể khái quát rằng ai đi bộ cũng sẽ được như vậy. Ý đáng giữ lại là: não người lớn tuổi vẫn có khả năng thay đổi.
 
 ### Tính dẻo có giới hạn
 

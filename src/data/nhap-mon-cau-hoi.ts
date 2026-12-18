@@ -409,7 +409,7 @@ export const questions: Question[] = [
       'Cho rằng "tư duy" không liên quan gì đến hành vi.',
     ],
     answer: 1,
-    explain: 'Tâm lý học tích cực có giá trị nhưng lời hứa quá đà thì cần kiểm chứng [[S-NM-08]]. Thử nghiệm quốc gia về tư duy phát triển cho thấy hiệu quả nhỏ [[S-ND-18]], phân tích tổng hợp cho thấy tác dụng yếu [[S-ND-19]].',
+    explain: 'Tâm lý học tích cực có giá trị nhưng lời hứa quá đà thì cần kiểm chứng [[S-NM-08]]. Thử nghiệm quốc gia về tư duy phát triển cho thấy hiệu quả nhỏ [[S-ND-18]], phân tích gộp cho thấy tác dụng yếu [[S-ND-19]].',
   },
   {
     id: 'q6-4', topic: '06-tam-ly-hoc-hom-nay', kind: 'kt',

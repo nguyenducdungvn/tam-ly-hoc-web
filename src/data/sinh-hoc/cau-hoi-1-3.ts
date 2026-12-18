@@ -213,7 +213,7 @@ export const questions: Question[] = [
       'Cho thấy hồi hải mã không liên quan đến định hướng không gian.',
     ],
     answer: 1,
-    explain: 'Đây là nghiên cứu tương quan với mẫu nhỏ [[S-SH-09]]; mối liên hệ với số năm lái xe làm giả thuyết "kinh nghiệm thay đổi não" hợp lý hơn nhưng chưa phải bằng chứng nhân quả trọn vẹn. Thí nghiệm tung hứng có nhóm đối chứng ủng hộ mạnh hơn [[S-SH-10]].',
+    explain: 'Đây là nghiên cứu tương quan với mẫu nhỏ [[S-SH-09]]; mối liên hệ với số năm lái xe làm giả thuyết "kinh nghiệm thay đổi não" hợp lý hơn nhưng chưa phải bằng chứng nhân quả trọn vẹn. Nghiên cứu tung hứng có đo trước, đo sau và có nhóm so sánh (người không tập), mẫu nhỏ, nên ủng hộ mạnh hơn; trang này chưa đối chiếu bài gốc về cách chia nhóm [[S-SH-10]].',
   },
   {
     id: 'sh-3-5', topic: t3, kind: 'th',

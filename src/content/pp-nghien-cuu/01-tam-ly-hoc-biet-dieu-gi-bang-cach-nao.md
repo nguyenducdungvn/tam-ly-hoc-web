@@ -72,7 +72,7 @@ Quay lại cô Loan. Đêm rằm lớp quấy: cô nhớ, vì nó khớp với �
 
 ### Khoa học sửa sai chính nó
 
-<span class="tag tag-vung">Kết quả vững</span> Ở Học phần 2, bạn đã gặp thí nghiệm kẹo dẻo. Câu chuyện phổ biến là đứa trẻ chờ được để nhận thêm kẹo thì về sau thành công hơn. Khi Watts, Duncan và Quan làm lại câu hỏi ấy năm 2018 với dữ liệu một nhóm trẻ khác, mối liên hệ yếu hơn nhiều, và càng yếu khi tính đến hoàn cảnh gia đình [[S-PD-12]]. Ở Học phần 1, bạn cũng đã thấy một dự án lặp lại 100 nghiên cứu tâm lý học, với tỉ lệ cho kết quả có ý nghĩa thấp hơn nhiều so với các nghiên cứu gốc [[S-NM-10]].
+<span class="tag tag-vung">Kết quả vững</span> Ở Học phần 2, bạn đã gặp thí nghiệm kẹo dẻo. Câu chuyện phổ biến là đứa trẻ chờ được để nhận thêm kẹo thì về sau thành công hơn. Khi Watts, Duncan và Quan làm lại câu hỏi ấy năm 2018, mối liên hệ yếu hơn nhiều khi tính đến hoàn cảnh gia đình [[S-PD-12]]. Ở Học phần 1, bạn cũng đã thấy một dự án lặp lại 100 nghiên cứu tâm lý học, với tỉ lệ cho kết quả có ý nghĩa thấp hơn nhiều so với các nghiên cứu gốc [[S-NM-10]].
 
 Hai ví dụ này có thể làm ta nản. Nhưng hãy để ý ai đã phát hiện ra chỗ yếu: chính các nhà khoa học, bằng chính phương pháp khoa học. Việc **tái lặp** (replication), tức là nhóm khác làm lại và xem có thấy kết quả tương tự không, là bước 7 của vòng lặp đang làm đúng việc của nó. Hiểu biết thường ngày hiếm khi có cơ chế tự sửa như vậy: tục ngữ không bao giờ bị "rút lại".
 
@@ -95,7 +95,7 @@ Một trong những câu chuyện hay nhất về kiểm tra cẩn thận là ch
 
 <span class="tag tag-y">Nhận định chung</span> Đầu thế kỷ 20, ở Berlin (Đức), một con ngựa tên Hans trở nên nổi tiếng vì có vẻ làm được tính toán. Chủ của nó, ông Wilhelm von Osten, hỏi một phép tính, và Hans gõ móng xuống đất đúng số lần của đáp án. Nó cũng trả lời được nhiều câu hỏi khác theo cách tương tự. Nhiều người xem tận mắt và tin chắc. Ông von Osten cũng thật lòng tin con ngựa của mình biết nghĩ; theo cách sách vở thường kể, ông không hề cố ý lừa ai.
 
-<span class="tag tag-vung">Kết quả vững</span> Nhà nghiên cứu tâm lý Oskar Pfungst đã tìm hiểu kỹ trường hợp này. Cuốn sách của ông, về sau được dịch sang tiếng Anh, kể lại các phép thử. Phát hiện then chốt: khi người hỏi **không biết đáp án**, Hans không còn trả lời đúng. Con ngựa không tính toán; nó nhận ra những tín hiệu rất nhỏ, vô ý của người hỏi [[S-PP-06]]. Người hỏi không hề biết mình đang ra hiệu.
+<span class="tag tag-y">Nhận định chung</span> Nhà nghiên cứu tâm lý Oskar Pfungst đã tìm hiểu kỹ trường hợp này (một nghiên cứu trường hợp). Cuốn sách của ông, về sau được dịch sang tiếng Anh, kể lại các phép thử. Phát hiện then chốt: khi người hỏi **không biết đáp án**, Hans không còn trả lời đúng. Con ngựa không tính toán; nó nhận ra những tín hiệu rất nhỏ, vô ý của người hỏi [[S-PP-06]]. Người hỏi không hề biết mình đang ra hiệu.
 
 <span class="tag tag-y">Nhận định chung</span> Theo cách thường được kể lại, đó là những thay đổi rất nhỏ ở tư thế hay nét mặt của người hỏi khi số lần gõ vừa chạm tới đáp án, và Hans dừng gõ đúng lúc ấy.
 

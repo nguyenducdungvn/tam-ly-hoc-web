@@ -7,7 +7,7 @@ dieuCanNho:
   - "Arnett đề xuất gọi quãng cuối tuổi teen đến khoảng hai mươi mấy là \"trưởng thành mới nổi\", thời gian khám phá trong tình yêu, công việc, thế giới quan [[S-ND-11]]; khái niệm này chủ yếu dựa trên các nước công nghiệp và còn tranh luận về tính phổ quát."
   - "Erikson mô tả hai căng thẳng của tuổi trưởng thành: gần gũi và cô lập, rồi sáng tạo (chăm lo thế hệ sau) và trì trệ [[S-ND-25]]."
   - "Hazan và Shaver đề xuất nhìn tình yêu người lớn như một quá trình gắn bó [[S-ND-07]]; ý này có ảnh hưởng lớn nhưng vẫn còn được bàn luận."
-  - "Nhân cách không đóng khung sau tuổi 30: một phân tích tổng hợp các nghiên cứu theo dõi dọc cho thấy, trung bình, người ta vẫn thay đổi theo hướng chín chắn hơn ở tuổi trưởng thành [[S-PD-16]]."
+  - "Nhân cách không đóng khung sau tuổi 30: một phân tích gộp các nghiên cứu theo dõi dọc cho thấy, trung bình, người ta vẫn thay đổi theo hướng chín chắn hơn ở tuổi trưởng thành [[S-PD-16]]."
   - "Trí tuệ linh hoạt và trí tuệ kết tinh đi theo hai xu hướng khác nhau khi tuổi tăng [[S-PD-18]]; cách thiết kế nghiên cứu (cắt ngang hay theo dõi dọc) ảnh hưởng đến kết luận [[S-PD-19]]."
   - "\"Khủng hoảng tuổi trung niên\" không phải điều ai cũng trải qua [[S-PD-17]]."
 ---
@@ -62,11 +62,11 @@ Như mọi phần của lý thuyết Erikson, đây là một bản đồ khái 
 
 ## Nhân cách: không đóng khung sau tuổi 30
 
-### Điều một phân tích tổng hợp cho thấy
+### Điều một phân tích gộp cho thấy
 
 "Già rồi, tính khó đổi lắm." Câu này nghe ở rất nhiều nhà, và nhiều người tin rằng qua tuổi 30 thì tính nết đã "đóng khung".
 
-<span class="tag tag-vung">Kết quả vững</span> Năm 2006, Roberts, Walton và Viechtbauer công bố một **phân tích tổng hợp** (meta-analysis), tức một nghiên cứu gộp kết quả của nhiều nghiên cứu khác lại để có bức tranh chung, trên các nghiên cứu theo dõi dọc về **nét nhân cách** (personality traits) [[S-PD-16]]. Kết quả cho thấy nhân cách vẫn thay đổi ở tuổi trưởng thành, kể cả sau 30 tuổi, và về trung bình, người ta thay đổi theo hướng thường được mô tả là "chín chắn hơn" [[S-PD-16]].
+<span class="tag tag-vung">Kết quả vững</span> Năm 2006, Roberts, Walton và Viechtbauer công bố một **phân tích gộp** (meta-analysis), còn gọi là phân tích tổng hợp, tức một nghiên cứu gộp kết quả của nhiều nghiên cứu khác lại để có bức tranh chung, trên các nghiên cứu theo dõi dọc về **nét nhân cách** (personality traits) [[S-PD-16]]. Kết quả cho thấy nhân cách vẫn thay đổi ở tuổi trưởng thành, kể cả sau 30 tuổi, và về trung bình, người ta thay đổi theo hướng thường được mô tả là "chín chắn hơn" [[S-PD-16]].
 
 Hai chữ cần chú ý trong câu trên là **"trung bình"**. Đây là **thay đổi ở mức trung bình** (mean-level change) của cả nhóm. Nó không có nghĩa là ai cũng thay đổi giống nhau, hay ai cũng chín chắn hơn theo thời gian. Có người thay đổi nhiều, có người ít, có người thay đổi theo chiều khác.
 
@@ -123,7 +123,7 @@ Vài điều có thể giúp, như gợi ý chung chứ không phải kết qu�
 
 **"Ai đến tuổi trung niên cũng có khủng hoảng."** Đây là ngộ nhận. Tổng quan của Lachman cho thấy "khủng hoảng tuổi trung niên" không phải điều ai cũng trải qua [[S-PD-17]], và cuốn sách tổng hợp các ngộ nhận tâm lý học đại chúng của Lilienfeld và cộng sự cũng bàn đến hình ảnh này [[S-NM-13]]. Có người gặp biến cố lớn ở tuổi trung niên, như mất việc, ly hôn, bệnh tật, nhưng đó là những biến cố có thể đến ở bất kỳ tuổi nào, không phải một "giai đoạn khủng hoảng" được lập trình sẵn. Gọi mọi khó khăn của người 45 tuổi là "khủng hoảng tuổi trung niên" có thể khiến ta bỏ qua nguyên nhân thật.
 
-**"Qua 30 thì tính nết không đổi nữa."** Phân tích tổng hợp của Roberts và cộng sự cho thấy nhân cách vẫn thay đổi ở tuổi trưởng thành [[S-PD-16]].
+**"Qua 30 thì tính nết không đổi nữa."** Phân tích gộp của Roberts và cộng sự cho thấy nhân cách vẫn thay đổi ở tuổi trưởng thành [[S-PD-16]].
 
 **"Lớn tuổi thì đầu óc kém đi về mọi mặt."** Trí tuệ không phải một khối. Trí tuệ linh hoạt và trí tuệ kết tinh đi theo hai xu hướng khác nhau [[S-PD-18]], và cách thiết kế nghiên cứu có thể làm ta tưởng suy giảm sớm hơn thực tế [[S-PD-19]].
 

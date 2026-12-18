@@ -73,14 +73,14 @@ export const questions: Question[] = [
       'Năng suất tăng mạnh mỗi khi ánh sáng thay đổi, xác nhận câu chuyện quen thuộc.',
       'Dữ liệu không ủng hộ rõ câu chuyện "bị quan sát thì làm tốt hơn" như vẫn kể.',
       'Công nhân làm kém đi rõ rệt khi biết mình đang được các nhà nghiên cứu theo dõi.',
-      'Ánh sáng mạnh là nguyên nhân chính làm tăng năng suất lao động trong nhà máy.',
+      'Ánh sáng mạnh là nguyên nhân chính làm tăng năng suất.',
     ],
     answer: 1,
     explain: 'Dữ liệu gốc không ủng hộ rõ "hiệu ứng Hawthorne" như vẫn được kể [[S-PP-07]]. Vì vậy không nên trình bày hiệu ứng này như một kết quả vững; bài học phương pháp (nhóm đối chứng cũng cần được chú ý như nhóm thực nghiệm) vẫn còn giá trị.',
   },
   {
     id: 'pp-4-6', topic: t4, kind: 'th',
-    q: 'Một thí nghiệm rất chặt chẽ (phân nhóm ngẫu nhiên, mù đôi) làm với 80 sinh viên đại học ở Mỹ, trong phòng thí nghiệm 15 phút. Chị D. (nhân vật hư cấu) muốn áp dụng ngay cho công nhân một nhà máy ở Bình Dương. Câu hỏi nào cần đặt ra trước tiên?',
+    q: 'Một thí nghiệm rất chặt chẽ (phân nhóm ngẫu nhiên, mù đôi) làm với 80 sinh viên đại học ở Mỹ, trong phòng thí nghiệm 15 phút. Chị Oanh (nhân vật hư cấu) muốn áp dụng ngay cho công nhân một nhà máy ở Bình Dương. Câu hỏi nào cần đặt ra trước tiên?',
     options: [
       'Hiệu lực ngoại: kết quả có còn đúng với người khác, hoàn cảnh khác không.',
       'Hiệu lực nội: trong thí nghiệm, có đúng biến độc lập gây ra kết quả không.',
@@ -123,14 +123,14 @@ export const questions: Question[] = [
       'Nghiên cứu kéo dài vài tháng và được dừng ngay khi penicillin trở thành điều trị chuẩn.',
       'Người tham gia được giải thích đầy đủ và ký đồng ý, nhưng sau đó không được trả tiền.',
       'Kéo dài 1932–1972; người mắc bệnh không được cho penicillin dù đã là điều trị chuẩn.',
-      'Là một thí nghiệm tâm lý học về sự vâng lời, làm với sinh viên ở một trường đại học.',
+      'Là một thí nghiệm tâm lý học về sự vâng lời.',
     ],
     answer: 2,
     explain: 'Nghiên cứu Tuskegee kéo dài 1932–1972 với 600 người đàn ông da đen (399 mắc bệnh, 201 không); không xin đồng ý; penicillin là điều trị chuẩn từ 1943 nhưng không được cho; dừng sau khi báo chí đưa tin; Tổng thống Hoa Kỳ xin lỗi năm 1997 [[S-PP-13]].',
   },
   {
     id: 'pp-5-3', topic: t5, kind: 'th',
-    q: 'Chị D. (nhân vật hư cấu) làm khảo sát mức căng thẳng trong công ty. Giám đốc muốn bảng hỏi ghi họ tên để "biết ai căng thẳng mà báo lên". Cách làm nào phù hợp nhất với bài học?',
+    q: 'Chị Duyên (nhân vật hư cấu ở bài 4–5) làm khảo sát mức căng thẳng trong công ty. Giám đốc muốn bảng hỏi ghi họ tên để "biết ai căng thẳng mà báo lên". Cách làm nào phù hợp nhất với bài học?',
     options: [
       'Giữ họ tên nhưng hứa miệng với nhân viên là sẽ không ai xem câu trả lời.',
       'Làm ẩn danh, nói rõ mục đích và quyền bỏ qua câu hỏi, chỉ báo cáo kết quả gộp.',
@@ -207,7 +207,7 @@ export const questions: Question[] = [
     q: 'Tiền đăng ký (preregistration) là gì?',
     options: [
       'Đăng ký tên tác giả với tạp chí trước khi gửi bài để được ưu tiên đăng nhanh.',
-      'Đăng ký người tham gia từ trước, để chắc chắn đủ cỡ mẫu.',
+      'Đăng ký người tham gia từ trước, để đủ cỡ mẫu.',
       'Viết và lưu câu hỏi, giả thuyết, kế hoạch phân tích trước khi thấy kết quả.',
       'Nộp dữ liệu thô cho cơ quan nhà nước trước khi công bố kết quả nghiên cứu.',
     ],
@@ -268,7 +268,7 @@ export const questions: Question[] = [
     options: [
       'Tác giả được sửa giả thuyết sau khi xem kết quả để bài báo mạch lạc hơn.',
       'Bài báo được đăng miễn phí, không cần qua phản biện của nhà khoa học khác.',
-      'Nhà báo được đọc kết quả trước khi bài báo khoa học chính thức ra mắt.',
+      'Nhà báo được đọc kết quả trước khi bài báo ra mắt.',
       'Tạp chí xem xét và chấp nhận kế hoạch nghiên cứu trước khi có kết quả.',
     ],
     answer: 3,

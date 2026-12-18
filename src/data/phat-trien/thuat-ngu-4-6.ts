@@ -39,7 +39,7 @@ export const terms: Term[] = [
   { vi: 'trưởng thành mới nổi', en: 'emerging adulthood', def: 'Khái niệm của Arnett cho quãng cuối tuổi teen đến khoảng hai mươi mấy ở các xã hội công nghiệp; còn tranh luận về tính phổ quát.', course: k, bai: b5 },
   { vi: 'gần gũi và cô lập', en: 'intimacy vs. isolation', def: 'Căng thẳng tâm lý xã hội của tuổi trẻ trong mô hình Erikson: xây quan hệ thân thiết mà không đánh mất mình.', course: k, bai: b5 },
   { vi: 'gắn bó trong tình yêu người lớn', en: 'adult romantic attachment', def: 'Ý tưởng của Hazan và Shaver: tình yêu lãng mạn ở người lớn có thể hiểu như một quá trình gắn bó; còn được bàn luận.', course: k, bai: b5 },
-  { vi: 'phân tích tổng hợp', en: 'meta-analysis', def: 'Nghiên cứu gộp kết quả của nhiều nghiên cứu khác để có bức tranh chung.', course: k, bai: b5 },
+  { vi: 'phân tích gộp', en: 'meta-analysis', def: 'Nghiên cứu gộp kết quả của nhiều nghiên cứu khác để có bức tranh chung.', course: k, bai: b5 },
   { vi: 'nét nhân cách', en: 'personality traits', def: 'Những khuynh hướng suy nghĩ, cảm xúc, hành vi tương đối bền của một người.', course: k, bai: b5 },
   { vi: 'thay đổi ở mức trung bình', en: 'mean-level change', def: 'Thay đổi của điểm trung bình cả nhóm theo thời gian; không có nghĩa ai cũng thay đổi giống nhau.', course: k, bai: b5 },
   { vi: 'trí tuệ linh hoạt', en: 'fluid intelligence', def: 'Khả năng suy luận, giải quyết vấn đề mới, ít dựa vào kiến thức đã học.', course: k, bai: b5 },

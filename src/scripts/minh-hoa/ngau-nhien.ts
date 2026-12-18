@@ -63,7 +63,18 @@ $$<HTMLElement>(document, '[data-mh-nn]').forEach((root) => {
     ls.hidden = k !== 'boc-tham' || lichSu.length === 0;
     lam();
   }
-  cheBtns.forEach((b) => b.addEventListener('click', () => datChe(b.dataset.nnChe!)));
+  cheBtns.forEach((b, i) => {
+    b.addEventListener('click', () => datChe(b.dataset.nnChe!));
+    // Phím mũi tên chuyển giữa hai chế độ như ở đồ thị chấm (tuong-quan).
+    b.addEventListener('keydown', (e) => {
+      const n = cheBtns.length;
+      const to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n : -1;
+      if (to < 0) return;
+      e.preventDefault();
+      cheBtns[to].focus();
+      datChe(cheBtns[to].dataset.nnChe!);
+    });
+  });
   lai.addEventListener('click', lam);
   panels.forEach((p) => (p.hidden = p.dataset.nnO !== che));
 });

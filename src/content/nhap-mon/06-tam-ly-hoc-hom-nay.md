@@ -52,7 +52,7 @@ Hướng này có giá trị: nó nhắc rằng "không có bệnh" chưa đồn
 
 Càng được yêu thích, một lĩnh vực càng dễ bị thương mại hóa: sách, khóa học, câu danh ngôn hứa hẹn thay đổi cuộc đời chỉ bằng "tư duy tích cực". Hãy giữ lại các câu hỏi đã học: dựa trên nghiên cứu nào, mẫu là ai, hiệu quả lớn hay nhỏ, có ai làm lại không?
 
-Một ví dụ mà dự án đã nêu ở trang "Ứng dụng minh họa" là **tư duy phát triển** (growth mindset), niềm tin rằng năng lực có thể phát triển qua nỗ lực. Ý tưởng được phổ biến rộng qua một cuốn sách [[S-ND-17]]. Nhưng một thử nghiệm quốc gia lớn cho thấy hiệu quả lên kết quả học tập là nhỏ [[S-ND-18]], và một phân tích tổng hợp trên tạp chí *Psychological Science* kết luận tác dụng yếu [[S-ND-19]]. Đây là một ví dụ về cách một ý tưởng hấp dẫn có thể được kể to hơn bằng chứng thực sự cho phép. Vì vậy nên nói "đáng thử, kỳ vọng vừa phải" thay vì "chìa khóa của thành công".
+Một ví dụ mà dự án đã nêu ở trang "Ứng dụng minh họa" là **tư duy phát triển** (growth mindset), niềm tin rằng năng lực có thể phát triển qua nỗ lực. Ý tưởng được phổ biến rộng qua một cuốn sách [[S-ND-17]]. Nhưng một thử nghiệm quốc gia lớn cho thấy hiệu quả lên kết quả học tập là nhỏ [[S-ND-18]], và một phân tích gộp (còn gọi là phân tích tổng hợp) trên tạp chí *Psychological Science* kết luận tác dụng yếu [[S-ND-19]]. Đây là một ví dụ về cách một ý tưởng hấp dẫn có thể được kể to hơn bằng chứng thực sự cho phép. Vì vậy nên nói "đáng thử, kỳ vọng vừa phải" thay vì "chìa khóa của thành công".
 
 <span class="tag tag-tranh">Còn tranh cãi</span> Mức độ và điều kiện mà tư duy phát triển có ích vẫn đang được bàn luận.
 

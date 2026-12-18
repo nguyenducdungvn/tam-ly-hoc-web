@@ -175,6 +175,21 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 
 ---
 
+## M. Học phần 3 Tâm lý học sinh học (Hạng mục 7, 18/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| M1 | B | Học phần 3 đủ: 6 bài chuyên sâu (2.500–4.000 chữ), trang học phần đủ A2, ≥30 câu (mỗi chủ đề ≥5, ≥30% tình huống, đáp án đúng là phương án dài nhất ở ≤40% số câu), ≥40 thẻ, thuật ngữ vào /thuat-ngu/ | Đếm, mở trang, `npm run dem-dap-an` |
+| M2 | B | 2 bài phổ thông mới đạt B7; tổng 8 bài phổ thông | Đếm chữ, đọc |
+| M3 | B | 2 hoạt động gia đình đủ các phần trong SPEC §15 và đạt D1–D7; có lời nhắc an toàn sức khỏe ở hoạt động đi bộ | Đọc |
+| M4 | B | Mọi nguồn dùng trong học phần 3 nằm trong docs/SOURCES.md; không trình bày như sự thật các ngộ nhận: "chỉ dùng 10% não", "người não trái/não phải", "thiếu serotonin gây trầm cảm", "một gen quyết định một tính cách", "kiểu thần kinh quyết định số phận"; kết quả trên động vật được ghi rõ | Truy 10 khẳng định ngẫu nhiên, rà ngộ nhận |
+| M5 | B | Không có lời khuyên dùng thuốc, ngừng thuốc, hay thực phẩm chức năng; chỗ nhắc thuốc chống trầm cảm có câu "không tự ý ngừng hoặc đổi thuốc, hỏi bác sĩ" | grep, đọc |
+| M6 | B | Trang chủ (hình đồi), /lo-trinh/, /chuong-trinh/ nhận học phần 3 đã có bài; tìm kiếm tìm được bài học phần 3; công cụ học (quiz, thẻ, nhật ký, xuất/nhập) chạy với học phần 3; hoạt động gia đình mới có trong /gia-dinh/ (noindex) | Mở trang, grep dist, Playwright |
+| M7 | B | ≥3 minh họa theo SPEC §13c (bàn phím, chạm ≥44px, chữ thay thế, reduced-motion, sáng/tối, 360px, ≤15 KB gzip JS mỗi minh họa) | Thử thực tế |
+| M8 | B | Không có tên thật, tuổi, năm sinh hay chi tiết riêng của người thân chủ dự án (E3); build, astro check, npm test, check-seo sạch; không hỏng link nội bộ | grep, chạy lệnh |
+
+---
+
 ## L. Diễn đàn khóa bằng email (Hạng mục 6, 18/12/2026)
 
 Dùng cùng A11, A12, E1, E5, E7 (phần diễn đàn), F1–F3, F7, D7.

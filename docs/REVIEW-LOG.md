@@ -172,3 +172,11 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 ### Vòng 2 (18/12/2026), implementer: sửa 2 lỗi [B] và 6 gợi ý [N] (nhân vật nhất quán, từ tuyệt đối ở phương án sai HP1+HP2 về ~0, nhãn C5, mô tả ≤160 và check-seo kiểm mọi trang, thuật ngữ khớp nguyên văn, chữ SVG ≥13px ở 360px). Commit f781ba2.
 ### Vòng 2 (18/12/2026), reviewer nội dung: PASS (27/27 [B]; F4 không kiểm được). Gợi ý [N] agent chủ đã làm luôn: bảng "nên đi khám" không còn bị khuất cột ở 360px (bỏ min-width trên màn hẹp); xưng hô Na–Tí (Tí con nhà bác, gọi chị Lan là thím); sửa 4 chỗ câu chữ trong câu hỏi.
 - Cần người thật xem lại: hai bảng dấu hiệu nên đi khám (bác sĩ lão khoa/thần kinh), phần thai kỳ bài 2, mô tả Gable 2004 và Driver & Gottman 2004, Horn & Cattell, Lighthouse F4 trên trang thật.
+
+## Hạng mục 6: Diễn đàn khóa bằng Cloudflare Access (SPEC §16)
+### Vòng 1 (18/12/2026), implementer
+- Durable Object DienDan (SQLite, migration v2), API /api/dien-dan/* xác thực JWT Access bằng WebCrypto (RS256, kid, aud, iss, exp/nbf), 503 khi thiếu cấu hình, Origin/JSON/16 KB/nhịp 10 bài/10 phút, quyền tác giả/quản trị, không lộ email; trang /dien-dan/ (noindex, Disallow, không SW/Pagefind, no-store); /rieng-tu/, /huong-dan/, HUONG-DAN-DEPLOY Phần C. npm test 41/41, wrangler dev e2e 16/16, Playwright 173. Commit cc2ad0e.
+### Vòng 1 (18/12/2026), reviewer: FAIL (2 lỗi nhỏ; lớp xác thực đạt mọi ca tấn công kể cả HS256 với khóa công khai, alg none, iss/aud biến thể, TEAM_DOMAIN độc)
+- Lỗi: (1) /rieng-tu/ nói bảng nhịp tự xóa sau 10 phút nhưng mã chỉ xóa ở lần viết kế; (2) biệt danh chứa ký tự vô hình (U+2060, U+3164…) vượt kiểm trùng → mạo danh/biệt danh vô hình.
+- Gợi ý: frame-ancestors 'none' cho /dien-dan/; chờ sau khi tải certs lỗi, dùng khóa cũ khi làm mới lỗi; nói rõ cách xóa hồ sơ; hướng dẫn: email lạ vẫn thấy "đã gửi mã", để TEAM_DOMAIN/POLICY_AUD dạng Text.
+- A11 chỉ kiểm được sau khi chủ dự án bật Access.

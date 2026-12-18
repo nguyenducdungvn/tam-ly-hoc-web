@@ -148,6 +148,33 @@ Ngoài phạm vi MVP: 20 học phần còn lại, ma trận chuẩn đầu ra đ
 
 ---
 
+## J. Công cụ học (Hạng mục 4, 18/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| J1 | B | Kết quả tự kiểm tra lưu theo học phần (tlh:quiz): tải lại vẫn thấy câu đã làm và điểm; "Làm lại từ đầu" và "Chỉ làm lại câu sai" hoạt động | Làm 5 câu, tải lại, thử hai nút |
+| J2 | B | Flashcard Leitner 5 hộp (0/1/3/7/14 ngày): "Chưa nhớ" đưa thẻ về hộp 1 và gặp lại trong phiên; "Nhớ" lên hộp; phiên chỉ gồm thẻ đến hạn; số thẻ đến hạn và số thẻ mỗi hộp đúng sau khi tải lại | Lật 10 thẻ, giả lập ngày (đổi đồng hồ hoặc dữ liệu), đối chiếu |
+| J3 | B | Nhật ký: thêm, sửa, xóa (có xác nhận), lọc theo học phần; gắn sẵn học phần/hoạt động khi mở từ trang bài; còn nguyên sau khi tải lại; có lời nhắc riêng tư ở ô viết | Thao tác thực tế |
+| J4 | B | Xuất JSON gồm hồ sơ, tiến độ, tlh:bai, tlh:quiz, tlh:the, tlh:nhatky; nhập lại khôi phục đúng; dữ liệu nhập sai/độc hại bị làm sạch; "Xóa toàn bộ dữ liệu" xóa hết | Xuất, xóa, nhập lại, so sánh |
+| J5 | B | Không request mạng nào khi làm quiz, ôn thẻ, ghi nhật ký (ngoài bộ đếm ẩn danh) | Tab Network |
+| J6 | B | Mã công cụ học dùng chung theo courseId (chạy cho cả Học phần 1 và 2) | Đọc mã, thử ở cả hai học phần |
+| J7 | N | Tỉ lệ câu có đáp án đúng là phương án dài nhất ≤ 40% mỗi học phần | Script đếm |
+| J8 | B | /huong-dan/ và /rieng-tu/ cập nhật đúng tính năng thật (không còn "sắp có" cho tự kiểm tra, flashcard, nhật ký; liệt kê đủ khóa lưu) | Đọc, đối chiếu |
+
+## K. Học phần 2 và hoạt động gia đình (Hạng mục 5, 18/12/2026)
+
+| ID | Mức | Tiêu chí | Cách kiểm tra |
+|---|---|---|---|
+| K1 | B | Học phần 2 đủ: 6 bài chuyên sâu (2.500–4.000 chữ), trang học phần đủ A2, ≥30 câu (mỗi chủ đề ≥5, ≥30% tình huống), ≥40 thẻ, thuật ngữ vào /thuat-ngu/ | Đếm, mở trang |
+| K2 | B | 3 bài phổ thông mới đạt B7; tổng 6 bài phổ thông | Đếm chữ, đọc |
+| K3 | B | 6 hoạt động gia đình, 2 cho mỗi nhóm, mỗi hoạt động đủ các phần trong SPEC §15 và đạt D1–D7 | Đọc từng hoạt động |
+| K4 | B | Mọi nguồn dùng trong học phần 2 nằm trong docs/SOURCES.md (S-PD hoặc mã đã có); các ngộ nhận ở mục "Không dùng làm khẳng định" không bị trình bày như sự thật | Truy 10 khẳng định ngẫu nhiên, rà ngộ nhận |
+| K5 | B | Trang chủ (hình đồi), /lo-trinh/, /chuong-trinh/ nhận học phần 2 đã có bài; /gia-dinh/ có noindex và không có trong sitemap; tìm kiếm tìm được bài học phần 2 | Mở trang, grep dist |
+| K6 | B | ≥3 minh họa tương tác hoặc hình SVG tự vẽ cho học phần 2 theo nguyên tắc SPEC §13c (bàn phím, chạm ≥44px, chữ thay thế, reduced-motion, sáng/tối, 360px, ≤15 KB gzip JS mỗi minh họa) | Thử thực tế |
+| K7 | B | Không có tên thật, tuổi, năm sinh hay chi tiết riêng của người thân chủ dự án trong nội dung hoặc mã (E3) | grep |
+
+---
+
 ## Mẫu báo cáo của reviewer
 
 ```

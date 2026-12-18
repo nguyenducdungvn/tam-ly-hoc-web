@@ -1,6 +1,6 @@
 ---
 title: "Thai kỳ, sơ sinh và những năm đầu"
-description: "Não trẻ phát triển nhờ tương tác \"giao bóng – đỡ bóng\", giai đoạn cảm giác – vận động của Piaget, gắn bó theo Bowlby, Ainsworth và Harlow, khác biệt văn hóa và những ngộ nhận cần tránh (0–3 tuổi)."
+description: "Những năm đầu (0–3 tuổi): giao bóng – đỡ bóng, giai đoạn cảm giác – vận động của Piaget, gắn bó (Bowlby, Ainsworth, Harlow), văn hóa và ngộ nhận."
 order: 2
 sources: [S-PD-01, S-PD-09, S-PD-05, S-ND-05, S-ND-06, S-PD-07, S-PD-08, S-ND-25, S-PD-02, S-NM-13, S-NM-11, S-ND-24, S-ND-26, S-ND-27, S-ND-28, S-ND-04]
 dieuCanNho:
@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: trò ú òa ở hiên nhà
 
-Chiều nào bà ngoại cũng bế bé Bin ra hiên. Bin mười tháng tuổi. Bà lấy cái khăn sữa che mặt mình, rồi bỏ ra: "Ú òa!" Bin cười như nắc nẻ, đập tay đòi chơi nữa. Lúc bà đứng dậy vào bếp, Bin nhìn theo, mếu máo, rồi bò theo tới tận cửa. Khi chị Hà, mẹ Bin, đi làm về, Bin bỏ cả đồ chơi để giơ tay đòi mẹ bế. Nhưng hôm có cô hàng xóm lạ sang chơi, Bin quay mặt đi, ôm chặt lấy cổ bà.
+Chiều nào bà ngoại cũng bế bé Bin (nhân vật hư cấu) ra hiên. Bin mười tháng tuổi. Bà lấy cái khăn sữa che mặt mình, rồi bỏ ra: "Ú òa!" Bin cười như nắc nẻ, đập tay đòi chơi nữa. Lúc bà đứng dậy vào bếp, Bin nhìn theo, mếu máo, rồi bò theo tới tận cửa. Khi chị Hà, mẹ Bin, đi làm về, Bin bỏ cả đồ chơi để giơ tay đòi mẹ bế. Nhưng hôm có cô hàng xóm lạ sang chơi, Bin quay mặt đi, ôm chặt lấy cổ bà.
 
 Những cảnh quen ấy chứa gần đủ nội dung bài học hôm nay. Trò ú òa liên quan tới cách trẻ hiểu rằng đồ vật và người vẫn còn đó khi bị che khuất. Tiếng cười và tiếng đòi của Bin là những lần "giao bóng" mà người lớn đáp lại. Việc Bin bò theo bà, đòi mẹ và ngại người lạ là dấu hiệu của một mối liên hệ đặc biệt mà tâm lý học gọi là gắn bó.
 

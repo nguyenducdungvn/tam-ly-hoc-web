@@ -2,11 +2,12 @@
 // Lưu trong trình duyệt (khóa "tlh:the"), không gửi gì lên máy chủ.
 import { homNay, ngayVN, type TheTrangThai } from '../../lib/hoc/kho';
 import { cham, chenLai, taoPhien, thongKe, KHOANG_NGAY } from '../../lib/hoc/leitner';
-import { docThe, ghiThe, luuDuoc } from './luu';
+import { baoLoiLuu, cauLoiLuu, docThe, ghiThe } from './luu';
 
 function khoiDong(root: HTMLElement) {
   const course = root.dataset.course!;
-  const ui = root.querySelector<HTMLElement>('[data-the-ui]')!;
+  // Phần điều khiển ở trên thẻ (chủ đề, chế độ, thống kê) và ở dưới thẻ (Lật thẻ, Nhớ / Chưa nhớ...).
+  const uis = Array.from(root.querySelectorAll<HTMLElement>('[data-the-ui]'));
   const deck = root.querySelector<HTMLElement>('[data-deck]')!;
   const cards = Array.from(deck.querySelectorAll<HTMLElement>('[data-card]'));
   const byId = new Map(cards.map((c) => [c.dataset.id!, c]));
@@ -19,7 +20,7 @@ function khoiDong(root: HTMLElement) {
   const flipRow = root.querySelector<HTMLElement>('[data-the-flip-row]')!;
   const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
   const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mode]'));
-  ui.hidden = false;
+  uis.forEach((u) => (u.hidden = false));
   deck.classList.add('deck-on');
 
   let tt: Record<string, TheTrangThai> = docThe()[course] ?? {};
@@ -32,10 +33,19 @@ function khoiDong(root: HTMLElement) {
   const idsLoc = () => cards.filter((c) => !sel.value || c.dataset.topic === sel.value).map((c) => c.dataset.id!);
   const details = (c: HTMLElement) => c.querySelector('details')!;
 
-  function luu() {
+  const loiEl = root.querySelector<HTMLElement>('[data-the-loi]')!;
+  /** Lưu lịch ôn; trả về false nếu không lưu được (đã báo lỗi nhìn thấy được). */
+  function luu(): boolean {
     const all = docThe();
     all[course] = tt;
-    if (!ghiThe(all) || !luuDuoc) say.textContent = 'Trình duyệt không cho lưu: lịch ôn chỉ giữ đến khi đóng trang.';
+    if (ghiThe(all)) {
+      loiEl.hidden = true;
+      return true;
+    }
+    loiEl.textContent = cauLoiLuu('lịch ôn thẻ');
+    loiEl.hidden = false;
+    baoLoiLuu('lịch ôn thẻ');
+    return false;
   }
 
   function moTaHop(id: string) {
@@ -138,13 +148,14 @@ function khoiDong(root: HTMLElement) {
     if (!id) return;
     const st = cham(tt[id], nho, today);
     tt = { ...tt, [id]: st };
-    luu();
+    const daLuu = luu();
     hang = nho ? hang.slice(1) : chenLai(hang.slice(1), id);
     let m = nho
       ? `Đã lên hộp ${st.b}, ôn lại ${KHOANG_NGAY[st.b - 1] === 0 ? 'hôm nay' : `sau ${KHOANG_NGAY[st.b - 1]} ngày (ngày ${ngayVN(st.d)})`}.`
       : 'Đã đưa về hộp 1. Thẻ này sẽ quay lại sau vài thẻ khác.';
     veOn();
     m += hang.length ? ` Còn ${hang.length} thẻ.` : ` ${info.textContent}`;
+    if (!daLuu) m = `${loiEl.textContent} ${m}`;
     say.textContent = m;
     const flip = flipRow.querySelector<HTMLButtonElement>('[data-act="flip"]')!;
     if (hang.length) flip.focus();
@@ -153,7 +164,7 @@ function khoiDong(root: HTMLElement) {
 
   root.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b || !ui.contains(b)) return;
+    if (!b || !uis.some((u) => u.contains(b))) return;
     if (b.dataset.mode) { doiCheDo(b.dataset.mode as 'on' | 'xem'); return; }
     const act = b.dataset.act;
     if (act === 'flip') {

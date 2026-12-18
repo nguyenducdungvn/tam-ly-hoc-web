@@ -1,0 +1,51 @@
+---
+// Một hoạt động thực hành gia đình. noindex (xem gia-dinh/index.astro). Phản tư ghi vào Nhật ký (chỉ lưu trong trình duyệt).
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Toc from '../../components/Toc.astro';
+import Sources from '../../components/Sources.astro';
+import NhatKyNut from '../../components/hoc/NhatKyNut.astro';
+import { prepare, cites } from '../../lib/cite';
+import { tenNhom } from '../../data/gia-dinh';
+import '../../styles/hoc-phan.css';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('giaDinh')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((e, i) => ({ params: { slug: e.id }, props: { e, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { e, prev, next } = Astro.props;
+const { headings } = await render(e);
+const html = prepare(e.rendered?.html ?? '');
+const toc: [string, string][] = headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text]);
+toc.push(['dieu-can-nho', 'Điều cần nhớ'], ['nguon', 'Nguồn']);
+---
+
+<Layout title={e.data.title} description={e.data.description} current="/gia-dinh/" noindex>
+  <article class="lesson gia-dinh">
+    <p class="lesson-meta">
+      <span class="badge">Thực hành gia đình</span>
+      <span class="muted">Nhóm: {tenNhom(e.data.nhom)} · Thời gian: {e.data.thoiGian}</span>
+    </p>
+    <h1>{e.data.title}</h1>
+    <p class="muted">{e.data.description}</p>
+    <p class="hint">Hoạt động tự nguyện, không chẩn đoán, không phải trị liệu. Người thân có quyền không tham gia và dừng bất cứ lúc nào.</p>
+    <Toc items={toc} />
+    <div set:html={html} />
+
+    <section class="note" id="dieu-can-nho" aria-labelledby="dcn-h">
+      <h2 id="dcn-h" style="margin-top:0.5rem">Điều cần nhớ</h2>
+      <ul>
+        {e.data.dieuCanNho.map((t) => <li set:html={cites(t)} />)}
+      </ul>
+    </section>
+
+    <NhatKyNut courseId="phat-trien" hoatDong={`gia-dinh/${e.id}`} ten={e.data.title} tieuDe={`Phản tư của tôi: ${e.data.title}`} nhan="Ghi phản tư của tôi vào Nhật ký" />
+
+    <nav class="pager" aria-label="Chuyển hoạt động" data-pagefind-ignore>
+      {prev ? <a href={`/gia-dinh/${prev.id}/`}>← {prev.data.title}</a> : <a href="/gia-dinh/">← Tất cả hoạt động gia đình</a>}
+      {next ? <a href={`/gia-dinh/${next.id}/`}>{next.data.title} →</a> : <a href="/gia-dinh/">Tất cả hoạt động gia đình →</a>}
+    </nav>
+
+    <Sources codes={e.data.sources} />
+  </article>
+</Layout>

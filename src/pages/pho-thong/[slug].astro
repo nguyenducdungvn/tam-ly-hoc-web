@@ -6,18 +6,29 @@ import { prepare, cites } from '../../lib/cite';
 import { splitMh } from '../../lib/minh-hoa';
 import MinhHoa from '../../components/minh-hoa/MinhHoa.astro';
 import BaiXong from '../../components/BaiXong.astro';
+import { hocPhanTheoId } from '../../data/hoc-phan';
 import '../../styles/hoc-phan.css';
 import '../../styles/minh-hoa.css';
 
 export async function getStaticPaths() {
   const all = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
-  const deep = await getCollection('nhapMon');
-  return all.map((e, i) => ({
-    params: { slug: e.id },
-    props: { e, prev: all[i - 1], next: all[i + 1], deep: deep.find((d) => d.id === e.data.hocSauHon) },
-  }));
+  const deep = [...(await getCollection('nhapMon')), ...(await getCollection('phatTrien'))];
+  return all.map((e, i) => {
+    const hp = e.data.hocPhan ?? 'nhap-mon';
+    const cung = all.filter((x) => (x.data.hocPhan ?? 'nhap-mon') === hp);
+    return {
+      params: { slug: e.id },
+      props: {
+        e, prev: all[i - 1], next: all[i + 1], hp,
+        // Thứ tự của bài trong nhóm bài phổ thông cùng học phần (ví dụ "bài 1/3").
+        thuTu: cung.indexOf(e) + 1, soBai: cung.length,
+        deep: deep.find((d) => d.id === e.data.hocSauHon && d.collection === (hp === 'nhap-mon' ? 'nhapMon' : 'phatTrien')),
+      },
+    };
+  });
 }
-const { e, prev, next, deep } = Astro.props;
+const { e, prev, next, deep, hp, thuTu, soBai } = Astro.props;
+const cfg = hocPhanTheoId(hp)!;
 await render(e);
 const parts = splitMh(prepare(e.rendered?.html ?? ''));
 const jsonLd = {
@@ -32,7 +43,7 @@ const jsonLd = {
 
 <Layout title={e.data.title} description={e.data.description} current="/lo-trinh/" jsonLd={jsonLd}>
   <article class="lesson pho-thong">
-    <p class="lesson-meta"><span class="badge">Tầng Phổ thông</span> <span class="muted">Nhập môn Tâm lý học, bài {e.data.order}/3</span></p>
+    <p class="lesson-meta"><span class="badge">Tầng Phổ thông</span> <span class="muted">Học phần {cfg.so}: {cfg.courseName}, bài {thuTu}/{soBai}</span></p>
     <h1>{e.data.title}</h1>
     <div>
       {parts.map((p) => (p.mh ? <MinhHoa name={p.mh} bai={e.data.order} /> : <Fragment set:html={p.html} />))}
@@ -47,7 +58,7 @@ const jsonLd = {
 
     {deep && (
       <p class="deeper">
-        <a class="btn" href={`/hoc-phan/nhap-mon/${deep.id}/`}>Học sâu hơn: {deep.data.title}</a>
+        <a class="btn" href={`/hoc-phan/${hp}/${deep.id}/`}>Học sâu hơn: {deep.data.title}</a>
       </p>
     )}
 

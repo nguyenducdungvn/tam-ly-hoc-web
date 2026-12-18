@@ -7,6 +7,7 @@ export { KEY_BAI } from '../lib/hoc/kho';
 export function readBai(): string[] {
   return docBai();
 }
-export function writeBai(list: string[]): void {
-  ghiBai(list);
+/** Trả về false nếu không lưu được (bộ nhớ đầy hoặc trình duyệt chặn). */
+export function writeBai(list: string[]): boolean {
+  return ghiBai(list);
 }

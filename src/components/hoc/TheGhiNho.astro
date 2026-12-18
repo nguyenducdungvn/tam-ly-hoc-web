@@ -59,25 +59,8 @@ const hop = [
       </ul>
     </div>
 
-    <div data-panel="on">
-      <p class="deck-info" data-the-info></p>
-      <div class="deck-controls" data-the-flip-row>
-        <button type="button" class="btn" data-act="flip" aria-expanded="false">Lật thẻ</button>
-      </div>
-      <div class="deck-controls the-grade" data-the-grade hidden>
-        <button type="button" class="btn" data-act="nho">Nhớ</button>
-        <button type="button" class="btn secondary" data-act="chua">Chưa nhớ</button>
-      </div>
-    </div>
-    <div data-panel="xem" hidden>
-      <p class="deck-info" data-the-info-xem></p>
-      <div class="deck-controls">
-        <button type="button" class="btn secondary" data-act="prev">Thẻ trước</button>
-        <button type="button" class="btn" data-act="flip" aria-expanded="false">Lật thẻ</button>
-        <button type="button" class="btn secondary" data-act="next">Thẻ sau</button>
-        <button type="button" class="btn secondary" data-act="shuffle">Xáo trộn</button>
-      </div>
-    </div>
+    <p class="deck-info" data-panel="on" data-the-info></p>
+    <p class="deck-info" data-panel="xem" data-the-info-xem hidden></p>
     <p class="vh" data-the-say role="status" aria-live="polite"></p>
   </div>
 
@@ -91,6 +74,28 @@ const hop = [
         <p class="fc-hop muted" data-hop hidden></p>
       </div>
     ))}
+  </div>
+
+  <!-- Nút ngay dưới thẻ: lật xong là thấy "Nhớ / Chưa nhớ", không phải cuộn lên (kể cả màn 360px, chữ to). -->
+  <div class="the-ui the-duoi" data-the-ui hidden data-pagefind-ignore>
+    <div data-panel="on">
+      <div class="deck-controls" data-the-flip-row>
+        <button type="button" class="btn" data-act="flip" aria-expanded="false">Lật thẻ</button>
+      </div>
+      <div class="deck-controls the-grade" data-the-grade hidden>
+        <button type="button" class="btn" data-act="nho">Nhớ</button>
+        <button type="button" class="btn secondary" data-act="chua">Chưa nhớ</button>
+      </div>
+    </div>
+    <div data-panel="xem" hidden>
+      <div class="deck-controls">
+        <button type="button" class="btn secondary" data-act="prev">Thẻ trước</button>
+        <button type="button" class="btn" data-act="flip" aria-expanded="false">Lật thẻ</button>
+        <button type="button" class="btn secondary" data-act="next">Thẻ sau</button>
+        <button type="button" class="btn secondary" data-act="shuffle">Xáo trộn</button>
+      </div>
+    </div>
+    <p class="luu-loi-tai-cho" data-the-loi role="alert" hidden></p>
   </div>
   <noscript><p class="noscript">Không bật JavaScript thì mỗi thẻ vẫn bấm để mở được, nhưng không có lịch ôn, nút xáo trộn và lọc theo chủ đề.</p></noscript>
 </div>

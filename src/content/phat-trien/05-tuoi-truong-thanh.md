@@ -1,6 +1,6 @@
 ---
 title: "Tuổi trưởng thành"
-description: "Trưởng thành mới nổi, tuổi trẻ và trung niên: Arnett, Erikson, gắn bó trong tình yêu, nhân cách vẫn đổi, trí tuệ linh hoạt và kết tinh, khủng hoảng tuổi trung niên không tất yếu, thế hệ kẹp giữa."
+description: "Trưởng thành mới nổi, tuổi trẻ, trung niên: Arnett, Erikson, gắn bó trong tình yêu, nhân cách vẫn đổi, trí tuệ linh hoạt và kết tinh, thế hệ kẹp giữa."
 order: 5
 sources: [S-PD-02, S-ND-11, S-ND-25, S-ND-05, S-ND-07, S-PD-16, S-PD-18, S-PD-19, S-PD-17, S-NM-13, S-NM-11, S-PD-01, S-ND-04]
 dieuCanNho:
@@ -85,8 +85,7 @@ Năm 1967, Horn và Cattell công bố nghiên cứu về sự khác biệt theo
 
 <span class="tag tag-vung">Kết quả vững</span> Hai loại trí tuệ này đi theo hai xu hướng khác nhau khi tuổi tăng: theo cách giáo trình thường tóm tắt, trí tuệ linh hoạt có xu hướng giảm dần từ một thời điểm nào đó ở tuổi trưởng thành, còn trí tuệ kết tinh được duy trì hoặc tiếp tục tăng lâu hơn [[S-PD-18]]. Bài này cố ý không nêu tuổi cụ thể hay mức giảm bằng con số, vì các con số phụ thuộc nhiều vào cách đo và cách thiết kế nghiên cứu.
 
-<!-- minh-hoa: linh-hoat-ket-tinh -->
-<!-- Ý tưởng: hình xu hướng tự vẽ với trục ngang là "tuổi" (chỉ ghi trẻ, trung niên, già, không ghi số) và hai đường: trí tuệ linh hoạt lên rồi giảm dần, trí tuệ kết tinh tăng chậm và giữ lâu hơn; có nút chuyển "cắt ngang / theo dõi dọc" để thấy đường cắt ngang trông giảm sớm hơn. KHÔNG ghi số liệu, có chú thích "hình minh họa xu hướng, không phải dữ liệu thật". -->
+[[MH:linh-hoat-ket-tinh]]
 
 Ở nhà ông bà Bảy, ta dễ thấy cả hai: Minh cài đặt chiếc điện thoại mới cho ông trong năm phút, còn ông Bảy chỉ cần nghe hai câu là biết ngay ai trong họ đang giận ai và nên nói chuyện với ai trước. Cả hai đều là trí tuệ, chỉ là trí tuệ khác loại.
 

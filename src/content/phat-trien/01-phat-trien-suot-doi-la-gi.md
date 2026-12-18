@@ -1,6 +1,6 @@
 ---
 title: "Phát triển suốt đời là gì"
-description: "Quan điểm phát triển suốt đời của Baltes, bẩm sinh và môi trường cùng tác động, mô hình sinh thái Bronfenbrenner, các cách nghiên cứu theo tuổi và vì sao mốc tuổi chỉ là quy ước."
+description: "Quan điểm phát triển suốt đời của Baltes, bẩm sinh và môi trường, mô hình sinh thái Bronfenbrenner, các cách nghiên cứu, và vì sao mốc tuổi chỉ là quy ước."
 order: 1
 sources: [S-PD-01, S-PD-02, S-PD-04, S-PD-19, S-PD-28, S-PD-29, S-PD-30, S-ND-08, S-ND-04, S-NM-10, S-NM-11]
 dieuCanNho:
@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: ba thế hệ dưới một mái nhà
 
-Tối chủ nhật, nhà chị Lan đông đủ. Bà nội ngồi gọt hoa quả, vừa gọt vừa kể chuyện hồi còn đi làm ở hợp tác xã. Anh Minh, chồng chị Lan, loay hoay cài lại điện thoại cho bà vì bà vừa bấm nhầm. Bé Na sáu tuổi đang tập đọc to từng chữ trong quyển truyện tranh. Cậu anh họ của Na, mười lăm tuổi, cắm tai nghe ở góc phòng, thỉnh thoảng ngẩng lên cười một câu rồi lại cúi xuống.
+Tối chủ nhật, nhà chị Lan (một gia đình hư cấu, chỉ để làm ví dụ) đông đủ. Bà nội ngồi gọt hoa quả, vừa gọt vừa kể chuyện hồi còn đi làm ở hợp tác xã. Anh Minh, chồng chị Lan, loay hoay cài lại điện thoại cho bà vì bà vừa bấm nhầm. Bé Na sáu tuổi đang tập đọc to từng chữ trong quyển truyện tranh. Cậu anh họ của Na, mười lăm tuổi, cắm tai nghe ở góc phòng, thỉnh thoảng ngẩng lên cười một câu rồi lại cúi xuống.
 
 Nhiều người sẽ nói: bé Na và cậu anh họ "đang lớn", còn ba người lớn thì "đã lớn xong rồi". Bài học đầu tiên của học phần này hỏi ngược lại: nếu ai trong căn phòng ấy cũng đang thay đổi thì sao? Bà nội vẫn đang học dùng điện thoại. Anh Minh và chị Lan đang học làm cha mẹ của một đứa trẻ vào lớp 1, việc họ chưa từng làm. Mỗi người ở một chặng, nhưng không ai đứng yên.
 
@@ -73,8 +73,7 @@ Nếu môi trường quan trọng như vậy, ta cần một cách để nói v�
 
 Nhà tâm lý học Urie Bronfenbrenner đề xuất cách sắp xếp môi trường ấy thành nhiều lớp lồng vào nhau quanh đứa trẻ, trong cuốn sách năm 1979 về sinh thái học của sự phát triển con người [[S-PD-04]]. Mô hình này thường được gọi là **mô hình sinh thái** (ecological model). Hãy hình dung các vòng tròn đồng tâm, đứa trẻ ở giữa.
 
-<!-- minh-hoa: sinh-thai -->
-<!-- Ý tưởng minh họa: các vòng tròn đồng tâm quanh bé Na (vi hệ, trung hệ, ngoại hệ, vĩ hệ, và vòng thời gian ghi chú là phần giáo trình sau bổ sung); bấm vào từng vòng để hiện tên tiếng Việt, tiếng Anh và một ví dụ gia đình Việt Nam lấy từ bài. -->
+[[MH:sinh-thai]]
 
 Vòng trong cùng là **vi hệ** (microsystem). Đây là những nơi và những người trẻ trực tiếp tiếp xúc hằng ngày: gia đình, lớp học, nhóm bạn, người trông trẻ. Với bé Na: bố mẹ, bà nội, cô giáo, bạn cùng bàn.
 

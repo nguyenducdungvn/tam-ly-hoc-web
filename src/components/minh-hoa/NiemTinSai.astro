@@ -1,0 +1,78 @@
+---
+// Bài 3, Học phần 2: bài tập niềm tin sai, tranh tự vẽ 4 khung, xem từng bước rồi tự đoán.
+// Su và Bo là hai bạn nhỏ hư cấu. Không phải bản sao của tranh trong nghiên cứu gốc.
+import { khungNiemTin } from '../../data/minh-hoa-phat-trien';
+
+type Kid = { x: number; ten: string; lop: string; nghi?: boolean; mo?: boolean };
+const GIO = 96, HOP = 206, DAT = 140;
+const kid = (k: Kid) => k;
+const khung: { kids: Kid[]; bi: 'tay' | 'gio' | 'hop' | 'bay'; cua: boolean }[] = [
+  { kids: [kid({ x: 60, ten: 'Su', lop: 'nt-su' }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'gio', cua: false },
+  { kids: [kid({ x: 22, ten: 'Su', lop: 'nt-su', mo: true }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'gio', cua: true },
+  { kids: [kid({ x: 22, ten: 'Su', lop: 'nt-su', mo: true }), kid({ x: 160, ten: 'Bo', lop: 'nt-bo' })], bi: 'bay', cua: true },
+  { kids: [kid({ x: 42, ten: 'Su', lop: 'nt-su', nghi: true }), kid({ x: 262, ten: 'Bo', lop: 'nt-bo' })], bi: 'hop', cua: true },
+];
+---
+<figure class="mh mh-nt" data-mh-nt>
+  <p class="mh-title">Tự thử: bài tập niềm tin sai</p>
+  <p class="mh-lead">Xem lần lượt bốn khung tranh, rồi đoán: Su sẽ tìm hòn bi ở đâu? Đây là câu chuyện để hiểu ý tưởng của bài tập, không phải bài kiểm tra.</p>
+  <p class="nt-buoc" data-nt-buoc hidden aria-hidden="true"></p>
+  <p class="vh" data-nt-doc aria-live="polite"></p>
+  <ol class="nt-khung">
+    {khung.map((k, i) => (
+      <li class="nt-k" data-nt-k={i}>
+        <svg viewBox="0 0 300 170" aria-hidden="true" focusable="false">
+          <rect class="nt-nen" x="0" y="0" width="300" height="170" rx="10" />
+          <path class="nt-san" d="M0 140H300" />
+          {k.cua && <g class="nt-cua"><rect x="2" y="40" width="40" height="100" rx="3" /><circle cx="34" cy="92" r="3" /></g>}
+          <g class="nt-gio"><path d={`M${GIO - 26} 112H${GIO + 26}L${GIO + 20} ${DAT}H${GIO - 20}Z`} /><path class="nt-quai" d={`M${GIO - 20} 112C${GIO - 18} 92 ${GIO + 18} 92 ${GIO + 20} 112`} /><text x={GIO} y="162" text-anchor="middle">giỏ</text></g>
+          <g class="nt-hop"><rect x={HOP - 26} y="108" width="52" height="32" rx="3" /><path d={`M${HOP - 30} 108H${HOP + 30}`} /><text x={HOP} y="162" text-anchor="middle">hộp</text></g>
+          {k.bi === 'gio' && <circle class="nt-bi" cx={GIO} cy="104" r="7" />}
+          {k.bi === 'hop' && <circle class="nt-bi" cx={HOP} cy="100" r="7" />}
+          {k.bi === 'bay' && <circle class="nt-bi nt-bay" cx={HOP} cy="100" r="7" />}
+          {k.kids.map((c) => (
+            <g class:list={['nt-be', c.lop, { 'nt-mo': c.mo }]} transform={`translate(${c.x} 0)`}>
+              <circle cx="0" cy="66" r="13" />
+              <path d="M-14 124V96C-14 86 14 86 14 96V124Z" />
+              <path class="nt-chan" d="M-7 124V140M7 124V140" />
+              <text x="0" y="40" text-anchor="middle" class="nt-ten">{c.ten}</text>
+              {c.nghi && <g class="nt-nghi"><ellipse cx="44" cy="30" rx="24" ry="16" /><circle cx="22" cy="50" r="4" /><text x="44" y="37" text-anchor="middle">?</text></g>}
+            </g>
+          ))}
+        </svg>
+        <p class="nt-cap"><span class="nt-so">Khung {i + 1}.</span> {khungNiemTin[i]}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="btn-row nt-dieu-khien" data-nt-nut hidden>
+    <button type="button" class="btn secondary" data-nt="truoc">← Khung trước</button>
+    <button type="button" class="btn" data-nt="tiep">Khung tiếp →</button>
+  </div>
+  <div class="nt-hoi" data-nt-hoi>
+    <p class="nt-cau" id="nt-cau"><strong>Bạn đoán xem:</strong> Su sẽ tìm hòn bi ở đâu trước tiên?</p>
+    <div class="btn-row" role="group" aria-labelledby="nt-cau" data-nt-chon hidden>
+      <button type="button" class="btn secondary" data-nt-dap="gio" aria-pressed="false">Trong giỏ</button>
+      <button type="button" class="btn secondary" data-nt-dap="hop" aria-pressed="false">Trong hộp</button>
+    </div>
+    <p class="nt-phan-hoi" data-nt-phan-hoi aria-live="polite"></p>
+    <div class="mh-panel" data-nt-giai>
+      <p>
+        <strong>Lời giải.</strong> Su sẽ tìm trong <strong>giỏ</strong>, vì Su không thấy Bo chuyển hòn bi. Để trả lời như vậy, người trả lời phải tách điều{' '}
+        <strong>mình</strong> biết (bi đang ở trong hộp) khỏi điều <strong>Su</strong> tin (bi vẫn ở trong giỏ). Hiểu rằng người khác có thể tin một điều sai là một bước của
+        thuyết tâm trí <a class="cite" href="#src-S-PD-10" aria-label="Nguồn S-PD-10">[S-PD-10]</a>.
+      </p>
+      <p class="mh-note">
+        Theo cách giáo trình thường tóm tắt các nghiên cứu này, trẻ khoảng 3 tuổi hay trả lời "trong hộp", còn phần lớn trẻ từ khoảng 4 đến 5 tuổi trả lời "trong giỏ".
+        Độ tuổi chỉ là xấp xỉ. Một lần trả lời "sai" của một bé không nói lên điều gì đáng lo.
+      </p>
+      <p class="btn-row" data-nt-lai-hang hidden><button type="button" class="btn secondary" data-nt="lai">Xem lại từ đầu</button></p>
+    </div>
+  </div>
+  <figcaption>
+    Tranh tự vẽ theo cấu trúc chung của bài tập niềm tin sai mà Wimmer và Perner công bố năm 1983 <a class="cite" href="#src-S-PD-10" aria-label="Nguồn S-PD-10">[S-PD-10]</a>:
+    một nhân vật cất đồ vào chỗ A rồi đi ra ngoài, đồ bị chuyển sang chỗ B, nhân vật quay lại. Su và Bo là nhân vật hư cấu; tranh không sao chép hình trong nghiên cứu gốc.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/niem-tin-sai';
+</script>

@@ -1,5 +1,5 @@
 // Thuật ngữ Anh–Việt của Học phần 2, chủ đề 4–6 (các thuật ngữ in đậm kèm tiếng Anh trong bài).
-// bai là slug bài trong src/content/phat-trien/. Kiểu khai báo cục bộ, không sửa src/data/thuat-ngu.ts.
+// bai là slug bài trong src/content/phat-trien/. Kiểu khai báo cục bộ; src/data/thuat-ngu.ts gộp danh sách này vào bảng thuật ngữ chung.
 export interface Term {
   vi: string;
   en: string;

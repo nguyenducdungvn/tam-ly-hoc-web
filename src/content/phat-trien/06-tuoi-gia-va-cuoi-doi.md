@@ -141,9 +141,6 @@ Thay cho các giai đoạn tuần tự, Stroebe và Schut đề xuất **mô hì
 
 <span class="tag tag-vung">Kết quả vững</span> Điểm cốt lõi của mô hình là sự **dao động** qua lại giữa hai hướng; cả hai đều cần thiết [[S-PD-21]].
 
-<!-- minh-hoa: hai-qua-trinh -->
-<!-- Ý tưởng: hình tự vẽ hai cột "hướng về mất mát" và "hướng về khôi phục" với một chấm di chuyển qua lại giữa hai cột theo nhịp không đều (dừng khi prefers-reduced-motion), bấm từng cột để xem ví dụ đời thường; không bắt buộc, chỉ dựng nếu còn ngân sách minh họa. -->
-
 Ví dụ: sau khi một người bạn thân của ông Bảy qua đời, có buổi ông ngồi lặng cả chiều bên bàn cờ trống; hôm sau ông lại cười nói, đi đám cưới cháu họ. Theo mô hình hai quá trình, sự qua lại ấy là một cách đối diện mất mát, không phải dấu hiệu "chưa thương" hay "không vượt qua được".
 
 <span class="tag tag-y">Nhận định chung</span> Trong văn hóa Việt, các nghi lễ như cúng bốn mươi chín ngày, một trăm ngày, giỗ đầu tạo ra những dịp để cả nhà cùng hướng về người đã mất, xen giữa những ngày trở lại nếp sống thường. Học phần chưa có nguồn nghiên cứu về mối liên hệ giữa các nghi lễ này và mô hình hai quá trình, nên đây chỉ là gợi ý để suy nghĩ.

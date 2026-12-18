@@ -1,0 +1,54 @@
+---
+// Bài 4, Học phần 2: dòng đời với tám giai đoạn tâm lý xã hội của Erikson và các giai đoạn nhận thức của Piaget.
+// Bấm từng mốc để xem tên, tuổi (luôn "khoảng"), một ví dụ đời thường, nguồn và bài trình bày mốc ấy.
+import { mocDoi, baiPT } from '../../data/minh-hoa-phat-trien';
+interface Props { bai: number }
+const { bai } = Astro.props;
+const e = mocDoi.filter((m) => m.loai === 'erikson');
+const p = mocDoi.filter((m) => m.loai === 'piaget');
+// Hàng lưới của từng giai đoạn Piaget so với tám hàng của Erikson (chỉ để đặt cạnh nhau cho dễ so, không phải ranh giới tuổi).
+const hangP: Record<string, string> = { p1: '2 / span 2', p2: '4', p3: '5', p4: '6' };
+const macDinh = e.find((m) => m.bai === bai)?.key ?? 'e1';
+const href = (code: string) => `#src-${code}`;
+---
+<figure class="mh mh-dd" data-mh-chon data-mac-dinh={macDinh}>
+  <p class="mh-title">Dòng đời: các giai đoạn của Erikson và Piaget</p>
+  <p class="mh-lead">
+    Đi từ trên xuống là đi từ lúc mới sinh đến tuổi già. Cột trái: tám giai đoạn tâm lý xã hội của Erikson; cột phải: các giai đoạn nhận thức của Piaget.
+    Bấm một mốc để xem chi tiết. Mốc có nhãn "Bài này" là mốc được kể trong bài đang đọc.
+  </p>
+  <div class="dd-grid">
+    <p class="dd-h" style="grid-column:1;grid-row:1">Erikson</p>
+    <p class="dd-h" style="grid-column:2;grid-row:1">Piaget</p>
+    {e.map((m, i) => (
+      <button type="button" class:list={['dd-m', 'dd-e', { here: m.bai === bai }]} style={`grid-column:1;grid-row:${i + 2}`} data-chon={m.key} aria-pressed="false">
+        <span class="dd-so" aria-hidden="true">{m.so}</span>
+        <span class="dd-t">{m.ten}<span class="dd-tuoi">{m.tuoi}</span>{m.bai === bai && <span class="dd-here">Bài này</span>}</span>
+      </button>
+    ))}
+    {p.map((m) => (
+      <button type="button" class:list={['dd-m', 'dd-p', { here: m.bai === bai, xa: m.bai === 0 }]} style={`grid-column:2;grid-row:${hangP[m.key]}`} data-chon={m.key} aria-pressed="false">
+        <span class="dd-t">{m.ten}<span class="dd-tuoi">{m.tuoi}</span>{m.bai === bai && <span class="dd-here">Bài này</span>}</span>
+      </button>
+    ))}
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {mocDoi.map((m) => (
+      <div class="mh-panel" data-o={m.key}>
+        <p>
+          <strong>{m.loai === 'erikson' ? `Erikson, giai đoạn ${m.so}` : `Piaget, giai đoạn ${m.so}`}: {m.ten}</strong> ({m.en}), {m.tuoi}.
+          {' '}{m.text} <a class="cite" href={href(m.nguon)} aria-label={`Nguồn ${m.nguon}`}>[{m.nguon}]</a>
+        </p>
+        {m.bai > 0 && m.bai !== bai && <p><a class="standalone" href={`/hoc-phan/phat-trien/${baiPT[m.bai]}/`}>Đọc trong bài {m.bai}</a></p>}
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    Hình đặt hai lý thuyết cạnh nhau để dễ hình dung; hai cột không khớp nhau từng năm. Tuổi ghi kèm chỉ là xấp xỉ.
+    Các giai đoạn của Erikson là khung lý thuyết giúp suy nghĩ, ra đời từ quan sát lâm sàng, không phải lịch trình đo chính xác <a class="cite" href={href('S-ND-25')} aria-label="Nguồn S-ND-25">[S-ND-25]</a>;
+    nhiều nghiên cứu về sau cho rằng trẻ thường làm được những việc Piaget mô tả sớm hơn ông nghĩ <a class="cite" href={href('S-PD-05')} aria-label="Nguồn S-PD-05">[S-PD-05]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

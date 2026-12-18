@@ -1,10 +1,15 @@
-// Thuật ngữ Anh–Việt. Trang /thuat-ngu/ tự sinh từ đây. Mỗi mục: định nghĩa ngắn và bài có thuật ngữ (slug trong src/content/nhap-mon/).
-// Thuật ngữ phải xuất hiện (kèm tiếng Anh) trong bài tương ứng.
+// Thuật ngữ Anh–Việt. Trang /thuat-ngu/ tự sinh từ đây. Mỗi mục: định nghĩa ngắn và bài có thuật ngữ
+// (slug trong src/content/<học phần>/). Thuật ngữ phải xuất hiện (kèm tiếng Anh) trong bài tương ứng.
+// Học phần 1 viết ngay trong tệp này; Học phần 2 ở src/data/phat-trien/thuat-ngu-1-3.ts và thuat-ngu-4-6.ts.
+import { terms as pt13 } from './phat-trien/thuat-ngu-1-3';
+import { terms as pt46 } from './phat-trien/thuat-ngu-4-6';
+
+export type TermCourse = 'nhap-mon' | 'phat-trien';
 export interface Term {
   vi: string;
   en: string;
   def: string;
-  course: 'nhap-mon';
+  course: TermCourse;
   bai: string;
 }
 
@@ -16,7 +21,7 @@ const b5 = '05-cac-goc-nhin-hien-dai';
 const b6 = '06-tam-ly-hoc-hom-nay';
 const k = 'nhap-mon' as const;
 
-export const terms: Term[] = [
+const termsNhapMon: Term[] = [
   // Bài 1
   { vi: 'tâm lý học', en: 'psychology', def: 'Khoa học nghiên cứu hành vi và các quá trình tinh thần.', course: k, bai: b1 },
   { vi: 'hành vi', en: 'behavior', def: 'Điều người khác có thể quan sát được ở một người hay một con vật.', course: k, bai: b1 },
@@ -76,3 +81,34 @@ export const terms: Term[] = [
   { vi: 'tự kiểm tra', en: 'practice testing', def: 'Tự trả lời câu hỏi để nhớ lại, thay vì chỉ đọc lại; kỹ thuật học hữu ích cao.', course: k, bai: b6 },
   { vi: 'học giãn cách', en: 'distributed practice', def: 'Chia việc học thành nhiều lần cách nhau thay vì học dồn một lần.', course: k, bai: b6 },
 ];
+
+/** Mọi thuật ngữ, theo thứ tự: Học phần 1 rồi Học phần 2. Một thuật ngữ có thể xuất hiện ở nhiều bài (nhiều mục). */
+export const terms: Term[] = [...termsNhapMon, ...pt13, ...pt46];
+
+/** Khóa gộp: cùng tên tiếng Việt và tiếng Anh (không phân biệt hoa thường) coi là một thuật ngữ. */
+export const khoaThuatNgu = (t: Pick<Term, 'vi' | 'en'>) => `${t.vi.toLowerCase().trim()}|${t.en.toLowerCase().trim()}`;
+
+export interface NhomThuatNgu {
+  vi: string;
+  en: string;
+  /** Định nghĩa của lần xuất hiện đầu tiên (Học phần 1 trước, rồi theo thứ tự bài). */
+  def: string;
+  /** Các bài có thuật ngữ này. */
+  noi: { course: TermCourse; bai: string }[];
+}
+
+/** Gộp thuật ngữ trùng (ví dụ "vị thành niên" ở bài 1 và bài 4 Học phần 2): một mục, link tới mọi bài. */
+export function nhomThuatNgu(list: Term[] = terms): NhomThuatNgu[] {
+  const m = new Map<string, NhomThuatNgu>();
+  for (const t of list) {
+    const k = khoaThuatNgu(t);
+    const g = m.get(k);
+    if (g) {
+      if (!g.noi.some((n) => n.course === t.course && n.bai === t.bai)) g.noi.push({ course: t.course, bai: t.bai });
+    } else m.set(k, { vi: t.vi, en: t.en, def: t.def, noi: [{ course: t.course, bai: t.bai }] });
+  }
+  return [...m.values()];
+}
+
+/** Số thuật ngữ khác nhau của một học phần (đã gộp mục trùng). */
+export const soThuatNgu = (course: TermCourse) => nhomThuatNgu(terms.filter((t) => t.course === course)).length;

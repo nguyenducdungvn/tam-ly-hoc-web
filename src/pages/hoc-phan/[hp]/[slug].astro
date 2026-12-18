@@ -1,0 +1,88 @@
+---
+// Bài giảng chuyên sâu (khuôn dùng chung). URL: /hoc-phan/<courseId>/<slug>/
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Toc from '../../../components/Toc.astro';
+import Sources from '../../../components/Sources.astro';
+import { prepare, cites } from '../../../lib/cite';
+import { splitMh } from '../../../lib/minh-hoa';
+import MinhHoa from '../../../components/minh-hoa/MinhHoa.astro';
+import BaiXong from '../../../components/BaiXong.astro';
+import NhatKyNut from '../../../components/hoc/NhatKyNut.astro';
+import { hocPhanTrang, type HocPhanTrang } from '../../../data/hoc-phan';
+import { nguonMinhHoaPT } from '../../../data/minh-hoa-phat-trien';
+import '../../../styles/hoc-phan.css';
+import '../../../styles/minh-hoa.css';
+
+type Bai = CollectionEntry<'nhapMon'> | CollectionEntry<'phatTrien'>;
+export async function getStaticPaths() {
+  const out = [];
+  for (const cfg of hocPhanTrang) {
+    const all = ((await getCollection(cfg.collection)) as Bai[]).sort((a, b) => a.data.order - b.data.order);
+    out.push(...all.map((e, i) => ({ params: { hp: cfg.courseId, slug: e.id }, props: { cfg, e, prev: all[i - 1], next: all[i + 1], n: all.length } })));
+  }
+  return out;
+}
+interface Props { cfg: HocPhanTrang; e: Bai; prev?: Bai; next?: Bai; n: number }
+const { cfg, e, prev, next, n } = Astro.props;
+const { courseId } = cfg;
+const { headings } = await render(e);
+const parts = splitMh(prepare(e.rendered?.html ?? ''));
+const toc: [string, string][] = headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text]);
+toc.push(['dieu-can-nho', 'Điều cần nhớ'], ['nguon', 'Nguồn']);
+const pho = (await getCollection('phoThong')).filter((p) => p.data.hocSauHon === e.id && (p.data.hocPhan ?? 'nhap-mon') === courseId);
+// Nguồn của bài cộng nguồn mà các minh họa trong bài dẫn (nếu bài chưa liệt kê).
+const mhCodes = parts.flatMap((p) => (p.mh ? (nguonMinhHoaPT[p.mh] ?? []) : []));
+const codes = [...new Set([...e.data.sources, ...mhCodes])];
+const base = `/hoc-phan/${courseId}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  headline: e.data.title,
+  description: e.data.description,
+  inLanguage: 'vi',
+  isPartOf: { '@type': 'WebSite', name: 'Tâm lý học tự học', url: 'https://tamlyhoc.fyi/' },
+};
+---
+
+<Layout title={e.data.title} description={e.data.description} current="/lo-trinh/" jsonLd={jsonLd}>
+  <article class="lesson">
+    <p class="lesson-meta">
+      <span class="badge">Tầng Chuyên sâu</span>
+      <span class="muted">{cfg.so === 1 ? cfg.courseName : `Học phần ${cfg.so}: ${cfg.courseName}`}, bài {e.data.order}/{n}</span>
+    </p>
+    <h1>{e.data.title}</h1>
+    <p class="muted">{e.data.description}</p>
+    <Toc items={toc} />
+    <div>
+      {parts.map((p) => (p.mh ? <MinhHoa name={p.mh} bai={e.data.order} /> : <Fragment set:html={p.html} />))}
+    </div>
+
+    <section class="note" id="dieu-can-nho" aria-labelledby="dcn-h">
+      <h2 id="dcn-h" style="margin-top:0.5rem">Điều cần nhớ</h2>
+      <ul>
+        {e.data.dieuCanNho.map((t) => <li set:html={cites(t)} />)}
+      </ul>
+    </section>
+
+    <h2>Làm gì tiếp theo</h2>
+    <ul>
+      <li><a class="standalone" href={`${base}#cau-hoi-${e.id}`}>Làm câu tự kiểm tra của chủ đề này</a></li>
+      <li><a class="standalone" href={`${base}the-ghi-nho/`}>Ôn thẻ ghi nhớ (flashcard) theo lịch</a></li>
+      <li><a class="standalone" href={`/thuat-ngu/#hp-${courseId}`}>Xem bảng thuật ngữ Anh–Việt</a></li>
+      {pho.map((p) => <li><a class="standalone" href={`/pho-thong/${p.id}/`}>Bản ngắn cho cả nhà: {p.data.title}</a></li>)}
+      {cfg.giaDinh && <li><a class="standalone" href="/gia-dinh/">Hoạt động gia đình (tự nguyện) của học phần này</a></li>}
+    </ul>
+
+    <NhatKyNut courseId={courseId} bai={e.id} nhan="Ghi vài dòng vào Nhật ký cho bài này" />
+
+    <BaiXong bai={`${cfg.baiPrefix}/${e.id}`} />
+
+    <nav class="pager" aria-label="Chuyển bài" data-pagefind-ignore>
+      {prev ? <a href={`${base}${prev.id}/`}>← Bài {prev.data.order}: {prev.data.title}</a> : <a href={base}>← Trang học phần</a>}
+      {next ? <a href={`${base}${next.id}/`}>Bài {next.data.order}: {next.data.title} →</a> : <a href={`${base}#phan-tu`}>Bài tập phản tư →</a>}
+    </nav>
+
+    <Sources codes={codes} />
+  </article>
+</Layout>

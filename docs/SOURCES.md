@@ -131,6 +131,19 @@ Quy ước như Học phần 1: "Cao" = agent chủ đã mở metadata Crossref 
 
 **Không dùng làm khẳng định (đã biết là ngộ nhận hoặc thiếu bằng chứng, chỉ được nêu ĐỂ BÁC BỎ hoặc nêu là còn tranh cãi):** "năm giai đoạn đau buồn" là trình tự bắt buộc (S-PD-22); "khủng hoảng tuổi trung niên" là điều tất yếu (S-PD-17, S-NM-13); "mẹ phải tiếp xúc da kề da ngay sau sinh nếu không sẽ không gắn bó" (thuyết "gắn kết vàng" bị hiểu quá mức, không nêu nếu không có nguồn); nghe nhạc Mozart làm trẻ thông minh hơn (S-NM-13 có bàn); mạng xã hội "phá hủy" não trẻ (S-PD-15: còn tranh cãi, tác động trung bình nhỏ).
 
+### Ghi chú nội dung Học phần 2: ý còn ở mức nhận định chung, cần nguồn hoặc người thật xem lại
+
+Do tác giả nội dung Học phần 2 tự báo (18/12/2026). Trên trang, các ý này gắn nhãn "Nhận định chung" hoặc ghi rõ là chưa có nguồn đã đối chiếu; không đưa thành khẳng định cho đến khi có nguồn.
+
+- Bài 1: hệ thời gian (chronosystem) không có trong sách năm 1979 của Bronfenbrenner (S-PD-04), là phần giáo trình sau bổ sung, chưa có nguồn đối chiếu; ví dụ học âm ngôn ngữ (đặc điểm bẩm sinh cần môi trường để bộc lộ) là diễn đạt chung; nhược điểm của thiết kế theo dõi dọc (tốn kém, người tham gia bỏ dở, quen bài kiểm tra) là nhận định chung theo giáo trình.
+- Bài 2: phần thai kỳ (cần chuyên gia y tế xem lại); gắn bó với nhiều người chăm sóc; kiểu gắn bó thứ tư (chưa có nguồn riêng trong danh mục); các phê bình Piaget (trẻ hiểu sớm hơn ông mô tả) chưa có nguồn riêng.
+- Bài 3: độ tuổi trẻ vượt qua bài niềm tin sai (khoảng 3 so với 4–5 tuổi) theo cách giáo trình tóm tắt, chưa đối chiếu bảng số liệu bài gốc S-PD-10; "giàn giáo" (scaffolding) không phải thuật ngữ của chính Vygotsky, nguồn gốc thuật ngữ cần xác minh; kiểu nuôi dạy thứ tư (ngoài ba kiểu trong S-PD-11) cần nguồn; tên và nguồn gốc phiên bản "Sally–Anne" cần xác minh.
+- Bài 4: mô hình "hai hệ thống" của não tuổi vị thành niên là cách tóm tắt chung, chưa có nguồn đã đối chiếu riêng; ý "xung đột cha mẹ – con tuổi teen không tất yếu" cần nguồn riêng.
+- Bài 5: "thế hệ kẹp giữa" (chăm cả cha mẹ già và con) là nhận định chung, chưa có nguồn; mô tả Horn & Cattell (1967) theo cách giáo trình tóm tắt, chưa đối chiếu bài gốc S-PD-18.
+- Bài 6: danh sách chức năng nhận thức giữ được / giảm khi tuổi cao (chỉ ở mức đã ghi trong S-ND-12); bảng "thường gặp" và "nên đi khám" (cần chuyên gia y tế xem lại); liên hệ giữa nghi lễ 49 ngày, 100 ngày, giỗ đầu và mô hình hai quá trình là gợi ý suy nghĩ, chưa có nguồn nghiên cứu.
+- Hoạt động gia đình 01 (Gable và cộng sự 2004, S-PD-26) và 02 (Driver & Gottman 2004, S-PD-27): mô tả nghiên cứu dựa trên tên bài, tóm tắt và ghi chú trong bảng nguồn, tác giả chưa đọc bản gốc.
+- Minh họa tương tác Học phần 2 (implementer, hạng mục 5): chỉ dùng câu chữ đã có trong bài và nguồn trên. Mô hình sinh thái (S-PD-04; vòng thời gian ghi rõ là phần bổ sung sau); dòng đời Erikson (S-ND-25) và Piaget (S-PD-05), tuổi luôn ghi "khoảng"; giai đoạn thứ tư của Piaget chỉ nêu tên tiếng Anh và ghi "học phần chưa trình bày chi tiết", không nêu tuổi; hình trí tuệ linh hoạt và kết tinh (S-PD-18, S-PD-19) không có số trên trục, không vẽ đường "cắt ngang / theo dõi dọc" vì bài chỉ nói hai loại kết quả "không hoàn toàn trùng nhau"; tranh niềm tin sai tự vẽ theo cấu trúc chung của S-PD-10, độ tuổi ghi là xấp xỉ.
+
 ### Trang Ứng dụng: tình huống trong công việc và nghề nghiệp (mã S-UD-)
 
 | Mã | Nguồn | Dùng cho | Mức | Đã xác minh |

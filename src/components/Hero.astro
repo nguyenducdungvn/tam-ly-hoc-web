@@ -41,6 +41,7 @@ const corners = [
   { href: '/gioi-thieu/', label: 'Giới thiệu', ic: 'about', aria: 'Giới thiệu và miễn trừ', x: 90, y: 220 },
   { href: '/pho-thong/', label: 'Bài cho cả nhà', ic: 'family', aria: 'Bài cho cả nhà, tầng Phổ thông', x: 905, y: 520 },
   { href: '/ung-dung/', label: 'Ứng dụng', ic: 'app', aria: 'Ứng dụng minh họa', x: 905, y: 370 },
+  { href: '/gia-dinh/', label: 'Thực hành', ic: 'home-heart', aria: 'Thực hành gia đình (tự nguyện)', x: 905, y: 220 },
 ];
 const pillW = (s: string) => Math.round(s.length * 9.4 + 28);
 const stageName = (id: number) => `HK${id} · Học kỳ ${id}`;
@@ -96,13 +97,14 @@ const stageList = semesters.map((s) => ({ id: s.id, list: items.filter((i) => i.
     <symbol id="ic-about" viewBox="0 0 64 64"><rect class="i-wood" x="28" y="36" width="8" height="24" rx="3"/><rect class="i-card i-line" x="8" y="6" width="48" height="36" rx="9"/><circle class="i-ink" cx="32" cy="16" r="4"/><rect class="i-ink" x="29" y="23" width="6" height="12" rx="3"/></symbol>
     <symbol id="ic-family" viewBox="0 0 64 64"><rect class="i-card i-line" x="11" y="29" width="42" height="29" rx="4"/><path class="i-roof i-line" d="M5 33L32 9l27 24z"/><rect class="i-wood i-line" x="27" y="41" width="11" height="17" rx="3"/><rect class="i-sky i-line" x="14" y="36" width="8" height="8" rx="2"/><rect class="i-sky i-line" x="43" y="36" width="8" height="8" rx="2"/></symbol>
     <symbol id="ic-app" viewBox="0 0 64 64"><rect class="i-card i-line" x="6" y="8" width="52" height="36" rx="6"/><rect class="i-sky" x="11" y="13" width="42" height="26" rx="3"/><path class="i-stroke" d="M17 34l8-8 7 5 9-11 6 6"/><path class="i-line i-card" d="M24 58h16l-3-14H27z"/></symbol>
+    <symbol id="ic-home-heart" viewBox="0 0 64 64"><path class="i-card i-line" d="M32 56C20 47 8 38 8 25c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 13-12 22-24 31z"/><path class="i-stroke" d="M18 25c1-4 4-6 7-6"/></symbol>
     <symbol id="ic-plan" viewBox="0 0 64 64"><path class="i-card i-line" d="M6 14l17-6 18 6 17-6v42l-17 6-18-6-17 6z"/><path class="i-stroke" d="M23 8v42M41 14v42"/><path class="i-stroke" d="M12 38c8-4 10 4 18-2M44 22c4 4 8 0 10 4"/></symbol>
     <symbol id="ic-lock" viewBox="0 0 64 64"><path class="i-stroke" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none"/><rect class="i-card i-line" x="12" y="28" width="40" height="28" rx="6"/><circle class="i-ink" cx="32" cy="41" r="4"/><rect class="i-ink" x="30" y="43" width="4" height="8" rx="2"/></symbol>
   </svg>
 
   <!-- Bản ngang -->
   <div class="hs-wide">
-    <svg viewBox="0 0 1000 660" role="group" aria-label="Cảnh con đường lên đồi: 22 trạm học phần và 5 góc của website" focusable="false">
+    <svg viewBox="0 0 1000 660" role="group" aria-label="Cảnh con đường lên đồi: 22 trạm học phần và 6 góc của website" focusable="false">
       <rect class="sky" width="1000" height="660" rx="22"/>
       <circle class="sun" cx="900" cy="95" r="42"/>
       <g class="cloud"><ellipse cx="150" cy="96" rx="52" ry="17"/><ellipse cx="185" cy="82" rx="32" ry="17"/><ellipse cx="120" cy="86" rx="28" ry="14"/></g>

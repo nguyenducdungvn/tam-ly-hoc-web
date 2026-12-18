@@ -120,7 +120,7 @@ Một bài tổng quan lớn của Dunlosky và cộng sự trên tạp chí *Ps
 Áp dụng cụ thể cho học phần này:
 
 - **Tự kiểm tra:** trước khi đọc đáp án, hãy dừng lại trả lời bằng lời mình. Các câu hỏi tự kiểm tra và flashcard của học phần được làm cho việc này. Cố nhớ lại, dù chưa chắc, có ích hơn việc đọc lại.
-- **Học giãn cách:** thay vì ngồi liền sáu tiếng cho cả học phần, hãy chia mỗi bài thành nhiều buổi ngắn, rồi quay lại ôn sau vài ngày, vài tuần. Website có flashcard ôn lại theo lịch để hỗ trợ việc này ở các phiên bản sau.
+- **Học giãn cách:** thay vì ngồi liền sáu tiếng cho cả học phần, hãy chia mỗi bài thành nhiều buổi ngắn, rồi quay lại ôn sau vài ngày, vài tuần. Website có [thẻ ghi nhớ (flashcard) ôn lại theo lịch](/hoc-phan/nhap-mon/the-ghi-nho/) để hỗ trợ việc này: thẻ chưa nhớ gặp lại sớm, thẻ đã nhớ gặp lại thưa dần.
 - **Hạn chế việc chỉ đọc lại và tô đậm.** Chúng tạo cảm giác "quen mắt", rất dễ nhầm với "đã hiểu" (nhớ lại thiên lệch "biết rồi mà" ở bài 1).
 
 [[MH:cach-hoc]]

@@ -1,0 +1,94 @@
+// Danh mục học phần đã có trang (khuôn dùng chung src/pages/hoc-phan/[hp]/...).
+// Mỗi học phần: thông tin chung (src/data/<học phần>.ts), câu hỏi, thẻ, tên content collection.
+//
+// KHI THÊM HỌC PHẦN MỚI: viết dữ liệu theo khuôn src/data/nhap-mon.ts, thêm một mục vào `hocPhanTrang` dưới đây,
+// thêm collection ở src/content.config.ts, thêm courseLinks ở src/data/curriculum.ts và hocPhanCoCongCu ở src/data/cong-cu-hoc.ts.
+import * as nhapMon from './nhap-mon';
+import { questions as cauNhapMon } from './nhap-mon-cau-hoi';
+import { cards as theNhapMon } from './nhap-mon-the';
+import * as phatTrien from './phat-trien/hoc-phan';
+import { questions as cauPhatTrien, cards as thePhatTrien } from './phat-trien/index';
+import type { PlanBlock, Material } from './nhap-mon';
+
+export interface CauHoi { id: string; topic: string; kind: 'kt' | 'th'; q: string; options: string[]; answer: number; explain: string }
+export interface The { id: string; topic: string; front: string; back: string }
+
+export interface HocPhanTrang {
+  courseId: 'nhap-mon' | 'phat-trien';
+  /** Số thứ tự hiển thị ("Học phần 1"). */
+  so: number;
+  hocKy: number;
+  courseName: string;
+  /** Tên content collection chứa bài chuyên sâu. */
+  collection: 'nhapMon' | 'phatTrien';
+  /** Tiền tố khóa tlh:bai của bài chuyên sâu ("nm" cho Học phần 1 vì lý do lịch sử; học phần sau dùng chính courseId). */
+  baiPrefix: string;
+  /** Mô tả trang (thẻ meta, ≤ 160 ký tự) và mô tả trang thẻ ghi nhớ. */
+  moTa: string;
+  /** Đoạn giới thiệu đầu trang học phần. */
+  gioiThieu: string;
+  /** Khoảng độ dài bài, ví dụ "2.700 đến 3.700". */
+  doDai: string;
+  outcomes: { text: string; apa: number[] }[];
+  plan: PlanBlock[];
+  totalHours: number;
+  blockHours: (b: PlanBlock) => number;
+  materials: Material[];
+  reflection: { title: string; intro: string; prompts: string[]; note: string };
+  passCriteria: { pct: number; text: string };
+  questions: CauHoi[];
+  cards: The[];
+  /** Mã nguồn luôn có trong mục "Nguồn" của trang học phần (ngoài các mã dùng trong giải thích câu hỏi). */
+  nguonGoc: string[];
+  /** Có mục giới thiệu hoạt động gia đình (/gia-dinh/). */
+  giaDinh: boolean;
+}
+
+export const hocPhanTrang: HocPhanTrang[] = [
+  {
+    courseId: 'nhap-mon',
+    so: 1,
+    hocKy: 1,
+    courseName: nhapMon.courseName,
+    collection: 'nhapMon',
+    baiPrefix: 'nm',
+    moTa: 'Học phần 1 (3 tín chỉ, khoảng 150 giờ): mục tiêu, sáu bài giảng tiếng Việt, câu tự kiểm tra, thẻ ghi nhớ, bài phản tư, tiêu chí đạt.',
+    gioiThieu: 'Học phần này giới thiệu tâm lý học là gì, ngành bắt đầu thế nào, các hướng tiếp cận lớn và cách học môn này cho hiệu quả.',
+    doDai: '2.700 đến 3.700',
+    outcomes: nhapMon.outcomes,
+    plan: nhapMon.plan,
+    totalHours: nhapMon.totalHours,
+    blockHours: nhapMon.blockHours,
+    materials: nhapMon.materials,
+    reflection: nhapMon.reflection,
+    passCriteria: nhapMon.passCriteria,
+    questions: cauNhapMon,
+    cards: theNhapMon,
+    nguonGoc: ['S-NM-01', 'S-NM-02', 'S-NM-03', 'S-NM-04', 'S-NM-05', 'S-NM-06', 'S-NM-07', 'S-NM-08', 'S-NM-09', 'S-NM-10', 'S-NM-11', 'S-NM-12', 'S-NM-13', 'S-NM-14', 'S-NM-15', 'S-NM-16', 'S-CT-02'],
+    giaDinh: false,
+  },
+  {
+    courseId: 'phat-trien',
+    so: 2,
+    hocKy: 2,
+    courseName: phatTrien.courseName,
+    collection: 'phatTrien',
+    baiPrefix: 'phat-trien',
+    moTa: 'Học phần 2 (3 tín chỉ, khoảng 150 giờ): con người thay đổi từ lúc sinh đến tuổi già. Sáu bài giảng, câu tự kiểm tra, thẻ ghi nhớ, phản tư, hoạt động gia đình.',
+    gioiThieu: 'Học phần này đi qua cả đời người: phát triển suốt đời là gì, những năm đầu, tuổi mầm non và tuổi đi học, tuổi vị thành niên, tuổi trưởng thành, tuổi già và cuối đời; kèm sáu hoạt động gia đình tự nguyện.',
+    doDai: '3.000 đến 3.600',
+    outcomes: phatTrien.outcomes,
+    plan: phatTrien.plan,
+    totalHours: phatTrien.totalHours,
+    blockHours: phatTrien.blockHours,
+    materials: phatTrien.materials,
+    reflection: phatTrien.reflection,
+    passCriteria: phatTrien.passCriteria,
+    questions: cauPhatTrien,
+    cards: thePhatTrien,
+    nguonGoc: ['S-PD-01', 'S-PD-02', 'S-PD-04', 'S-PD-05', 'S-PD-06', 'S-ND-04', 'S-ND-05', 'S-ND-25', 'S-CT-02'],
+    giaDinh: true,
+  },
+];
+
+export const hocPhanTheoId = (id: string) => hocPhanTrang.find((h) => h.courseId === id);

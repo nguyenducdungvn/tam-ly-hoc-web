@@ -222,4 +222,14 @@ h2[id], h3[id], section[id] { scroll-margin-top: 1rem; }
 .to-top:hover { filter: brightness(1.1); }
 .to-top:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media print { .to-top { display: none; } }
+/* Báo lỗi lưu dữ liệu (src/scripts/hoc/luu.ts): dải cố định cuối màn hình, luôn nhìn thấy. */
+.luu-loi {
+  position: fixed; z-index: 20; left: 0.5rem; right: 0.5rem; bottom: max(0.5rem, env(safe-area-inset-bottom));
+  max-width: 44rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem; border-radius: 12px; border: 3px solid #7a1414; background: #fbe4e4; color: #5a0e0e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); font-weight: 600;
+}
+:root[data-theme='dark'] .luu-loi { border-color: #f4b1b1; background: #3a1a1a; color: #ffe1e1; }
+.luu-loi p { margin: 0; flex: 1 1 16rem; }
+@media print { .luu-loi { display: none; } }
 footer.site .wrap { padding-bottom: calc(1rem + 52px + 1rem); }

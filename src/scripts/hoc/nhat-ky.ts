@@ -1,7 +1,7 @@
 // Trang /nhat-ky/: viết, sửa, xóa (có xác nhận), lọc mục nhật ký. Chỉ lưu trong trình duyệt (khóa "tlh:nhatky").
 // Mọi nội dung người dùng được hiển thị bằng textContent (không chèn HTML).
 import { GIOI_HAN, HOAT_DONG, SLUG, lamSachMucNhatKy, sapXepNhatKy, type MucNhatKy } from '../../lib/hoc/kho';
-import { courseIds, docNhatKy, ghiNhatKy, luuDuoc } from './luu';
+import { baoLoiLuu, cauLoiLuu, courseIds, docNhatKy, ghiNhatKy } from './luu';
 
 interface Cfg { hp: { id: string; ten: string; url: string; bai: { id: string; ten: string }[] }[]; tenHp: Record<string, string> }
 
@@ -153,15 +153,16 @@ if (root) {
     );
   }
 
-  function luu(next: MucNhatKy[]): boolean {
+  /** Ghi danh sách mới. Chỉ khi ghi được mới đổi `list`; lỗi thì báo rõ (trong biểu mẫu và dải cảnh báo cuối màn hình). */
+  function luu(next: MucNhatKy[], viec: string): boolean {
     const ok = ghiNhatKy(next);
-    if (!ok) {
-      loi.textContent = luuDuoc
-        ? 'Không lưu được: bộ nhớ của trình duyệt có thể đã đầy. Hãy xuất dữ liệu ở trang Hồ sơ hoặc xóa bớt mục cũ.'
-        : 'Trình duyệt đang chặn lưu trữ: mục này chỉ giữ đến khi đóng trang. Hãy sao chép nội dung ra chỗ khác.';
+    if (ok) {
+      list = next;
+      return true;
     }
-    list = next;
-    return ok;
+    loi.textContent = cauLoiLuu(viec);
+    baoLoiLuu(viec);
+    return false;
   }
 
   function maMoi(): string {
@@ -192,14 +193,19 @@ if (root) {
     );
     if (!m) { loi.textContent = 'Không lưu được mục này.'; return; }
     const next = sapXepNhatKy(cu ? list.map((x) => (x.id === cu.id ? m : x)) : [m, ...list]);
-    const ok = luu(next);
     const daSua = !!cu;
+    if (!luu(next, daSua ? 'thay đổi của mục nhật ký' : 'mục nhật ký mới')) {
+      // Không lưu được: giữ nguyên chữ trong ô (và chế độ sửa nếu đang sửa), không thêm mục vào danh sách.
+      thongBao(loi.textContent || '');
+      fC.focus();
+      return;
+    }
     ketThucSua();
     datForm({ k: m.k, b: m.b, h: m.h, hn: m.hn });
     // Bỏ lọc nếu mục vừa lưu không hiện với bộ lọc đang chọn.
     if (!locList().some((x) => x.id === m.id)) loc.value = '';
     veList();
-    if (ok) thongBao(daSua ? 'Đã lưu thay đổi.' : 'Đã lưu mục mới vào nhật ký trên máy này.');
+    thongBao(daSua ? 'Đã lưu thay đổi.' : 'Đã lưu mục mới vào nhật ký trên máy này.');
     const art = listEl.querySelector<HTMLElement>(`[data-id="${m.id}"]`);
     if (art) {
       art.tabIndex = -1;
@@ -258,10 +264,13 @@ if (root) {
     if (b.hasAttribute('data-nk-xoa-co') && xoaId) {
       const idx = locList().findIndex((x) => x.id === xoaId);
       const id = xoaId;
-      luu(list.filter((x) => x.id !== id));
-      if (dangSua === id) { ketThucSua(); datForm({}); }
       xoaId = null;
       dlg.close();
+      if (!luu(list.filter((x) => x.id !== id), 'việc xóa mục nhật ký')) {
+        xoaTu?.focus();
+        return;
+      }
+      if (dangSua === id) { ketThucSua(); datForm({}); }
       veList();
       thongBao('Đã xóa mục nhật ký.');
       const rest = listEl.querySelectorAll<HTMLButtonElement>('[data-xoa]');

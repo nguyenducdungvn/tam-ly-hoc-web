@@ -36,6 +36,7 @@ if (root) {
             const l = document.createElement('a');
             l.href = href;
             l.textContent = label;
+            l.className = 'tt-link';
             it.append(' ', l);
           }
           ul.append(it);

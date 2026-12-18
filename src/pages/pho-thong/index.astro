@@ -1,23 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { hocPhanTrang } from '../../data/hoc-phan';
 import '../../styles/hoc-phan.css';
 const all = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
+// Nhóm bài theo học phần (bài không ghi hocPhan thuộc Học phần 1).
+const nhom = hocPhanTrang
+  .map((cfg) => ({ cfg, bai: all.filter((p) => (p.data.hocPhan ?? 'nhap-mon') === cfg.courseId) }))
+  .filter((g) => g.bai.length);
 ---
 
 <Layout title="Bài cho cả nhà (tầng Phổ thông)" current="/lo-trinh/" description="Các bài ngắn, chữ to, ví dụ gia đình Việt, cho người học theo tầng Phổ thông.">
   <div class="pho-thong">
     <h1>Bài cho cả nhà</h1>
     <p>Đây là các bài ngắn, ít thuật ngữ, có ví dụ đời sống gia đình Việt Nam. Mỗi bài đọc dưới mười phút. Bạn có thể bấm nút chỉnh cỡ chữ ở đầu trang để chữ to hơn.</p>
-    <h2>Học phần 1: Nhập môn Tâm lý học</h2>
-    <ul class="lesson-list">
-      {all.map((p) => (
-        <li>
-          <a class="t" href={`/pho-thong/${p.id}/`}>Bài {p.data.order}. {p.data.title}</a>
-          <p>{p.data.description}</p>
-        </li>
-      ))}
-    </ul>
-    <p>Muốn học sâu hơn: xem <a href="/hoc-phan/nhap-mon/">trang học phần Chuyên sâu</a>.</p>
+    {nhom.map(({ cfg, bai }) => (
+      <section aria-labelledby={`pt-${cfg.courseId}`}>
+        <h2 id={`pt-${cfg.courseId}`}>Học phần {cfg.so}: {cfg.courseName}</h2>
+        <ul class="lesson-list">
+          {bai.map((p) => (
+            <li>
+              <a class="t" href={`/pho-thong/${p.id}/`}>Bài {p.data.order}. {p.data.title}</a>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+        <p>Muốn học sâu hơn: xem <a href={`/hoc-phan/${cfg.courseId}/`}>trang Học phần {cfg.so} (tầng Chuyên sâu)</a>.</p>
+      </section>
+    ))}
+    <p>Muốn thử làm cùng người thân: xem <a href="/gia-dinh/">các hoạt động gia đình</a> (tự nguyện, ai cũng có thể dừng bất cứ lúc nào).</p>
   </div>
 </Layout>

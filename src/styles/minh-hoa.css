@@ -196,3 +196,98 @@
   .mh *, .mh *::before, .mh *::after { animation: none !important; transition: none !important; }
 }
 .mh [hidden] { display: none !important; }
+
+/* ===== Học phần 2 ===== */
+.mh-o { margin: 0.5rem 0 0; }
+.mh-panel { border: 2px solid var(--accent); border-radius: 10px; padding: 0.5rem 0.8rem; margin: 0 0 0.5rem; background: var(--bg); }
+.mh-panel p { margin: 0 0 0.4rem; }
+.mh-panel > :last-child { margin-bottom: 0; }
+.mh-panel[hidden] { display: none; }
+.mh-vd { display: inline-block; font-size: 0.8rem; font-weight: 700; background: var(--accent); color: var(--bg); border-radius: 999px; padding: 0 0.6rem; margin-right: 0.3rem; }
+[data-mh-chon] [hidden], [data-mh-nt] [hidden] { display: none !important; }
+[data-mh-chon] .btn[aria-pressed='true']::after { content: ' \2713'; }
+
+/* ---- Mô hình sinh thái ---- */
+.st-svg { width: min(100%, 22rem); margin: 0 auto; }
+.st-r { stroke: var(--border-strong); stroke-width: 2; cursor: pointer; transition: fill-opacity 0.2s; }
+.st-vi { fill: var(--accent); fill-opacity: 0.32; }
+.st-trung { fill: var(--accent); fill-opacity: 0.22; }
+.st-ngoai { fill: var(--warm); fill-opacity: 0.22; }
+.st-vi-mo { fill: var(--warm); fill-opacity: 0.12; }
+.st-thoi-gian { fill: var(--surface); stroke-dasharray: 7 5; }
+.st-r.on { fill: var(--mh-hl); fill-opacity: 0.55; stroke: var(--mh-hl); stroke-width: 4; }
+.st-tre { fill: var(--btn-bg); pointer-events: none; }
+.st-tre-t { fill: var(--btn-fg) !important; font-weight: 700; font-size: 15px; pointer-events: none; }
+.st-t { font-size: 13px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.st-btns .btn { flex: 1 1 9rem; }
+
+/* ---- Dòng đời ---- */
+.dd-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.35rem 0.5rem; position: relative; padding-left: 0.9rem; }
+.dd-grid::before { content: ''; position: absolute; left: 0; top: 2.2rem; bottom: 0.3rem; border-left: 4px solid var(--border-strong); }
+.dd-grid::after { content: ''; position: absolute; left: -7px; bottom: -0.2rem; border: 9px solid transparent; border-top-color: var(--border-strong); }
+.dd-h { margin: 0; font-weight: 700; color: var(--accent); }
+.dd-m { font: inherit; text-align: left; display: flex; align-items: flex-start; gap: 0.4rem; min-height: 48px; padding: 0.35rem 0.5rem; border: 2px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--fg); cursor: pointer; line-height: 1.3; min-width: 0; }
+.dd-p { background: var(--accent-soft); }
+.dd-p.xa { border-style: dashed; }
+.dd-m.here { border-color: var(--accent); border-width: 3px; }
+.dd-m[aria-pressed='true'] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.dd-so { font-weight: 700; min-width: 1.2em; }
+.dd-t { display: flex; flex-direction: column; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.dd-tuoi { font-weight: 400; font-size: 0.85rem; }
+.dd-here { align-self: flex-start; font-size: 0.75rem; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.45rem; margin-top: 0.15rem; }
+.mh-dd .mh-o { margin-top: 0.75rem; }
+
+/* ---- Trí tuệ linh hoạt và kết tinh ---- */
+.lk-svg { width: min(100%, 30rem); margin: 0 auto; }
+.lk-truc { fill: none; stroke: var(--fg); stroke-width: 2; }
+.lk-mui { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
+.lk-nho { font-size: 12px; }
+.lk-g { cursor: pointer; }
+.lk-cham { fill: none; stroke: transparent; stroke-width: 26; pointer-events: stroke; }
+.lk-d { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-width 0.2s; }
+.lk-linh-hoat .lk-d { stroke: var(--accent); }
+.lk-ket-tinh .lk-d { stroke: var(--warm); stroke-dasharray: 10 6; }
+:root:not([data-theme='dark']) .lk-ket-tinh .lk-d { stroke: #9a5b00; }
+.lk-g.on .lk-d { stroke-width: 7; }
+.lk-ten { font-size: 14px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.lk-mau { display: inline-block; width: 1.6em; height: 0; border-top: 4px solid var(--accent); margin-right: 0.4em; vertical-align: middle; }
+.lk-mau-ket-tinh { border-top: 4px dashed #9a5b00; }
+:root[data-theme='dark'] .lk-mau-ket-tinh { border-top-color: var(--warm); }
+.btn[aria-pressed='true'] .lk-mau { border-top-color: currentColor; }
+
+/* ---- Niềm tin sai ---- */
+.nt-khung { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.mh-nt.js .nt-khung { display: block; }
+.nt-k svg { width: min(100%, 26rem); margin: 0 auto; }
+.nt-cap { margin: 0.4rem 0 0; }
+.nt-so { font-weight: 700; }
+.nt-buoc { font-weight: 700; margin: 0 0 0.4rem; color: var(--accent); }
+.nt-nen { fill: var(--accent-soft); }
+.nt-san { stroke: var(--border-strong); stroke-width: 3; }
+.nt-cua rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 2; }
+.nt-cua circle { fill: var(--border-strong); }
+.nt-gio path { fill: #c98a3a; stroke: #6b4418; stroke-width: 2; }
+.nt-gio .nt-quai { fill: none; stroke-width: 3; }
+.nt-hop rect { fill: #8fb3c2; stroke: #2f5361; stroke-width: 2; }
+.nt-hop path { stroke: #2f5361; stroke-width: 3; }
+.nt-gio text, .nt-hop text { font-size: 14px; font-weight: 600; }
+.nt-bi { fill: #b4232a; stroke: #fff; stroke-width: 2; }
+.nt-be circle, .nt-be path { stroke: var(--fg); stroke-width: 2; }
+.nt-be circle { fill: #f3d2b3; }
+.nt-su path { fill: #2d6f9f; }
+.nt-bo path { fill: #d9822b; }
+.nt-be .nt-chan { fill: none; stroke-width: 4; stroke-linecap: round; }
+.nt-mo { opacity: 0.35; }
+.nt-ten { font-size: 14px; font-weight: 700; }
+.nt-nghi ellipse, .nt-nghi circle { fill: var(--surface); stroke: var(--fg); stroke-width: 2; }
+.nt-nghi text { font-size: 18px; font-weight: 700; }
+.nt-k.dang .nt-bay { animation: nt-bay 1.4s ease-in-out both; }
+@keyframes nt-bay { from { transform: translate(-110px, 4px); } 60% { transform: translate(-50px, -30px); } to { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .nt-k.dang .nt-bay { animation: none; }
+  .st-r, .lk-d { transition: none; }
+}
+.nt-hoi { margin-top: 0.75rem; }
+.nt-cau { margin: 0 0 0.25rem; }
+.nt-phan-hoi { font-weight: 600; min-height: 1.6em; margin: 0.25rem 0; }
+.nt-phan-hoi:empty { display: none; }

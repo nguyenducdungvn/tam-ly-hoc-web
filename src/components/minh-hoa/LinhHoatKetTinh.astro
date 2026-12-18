@@ -1,0 +1,52 @@
+---
+// Bài 5, Học phần 2: hai đường xu hướng của trí tuệ linh hoạt và trí tuệ kết tinh theo tuổi.
+// KHÔNG có số trên trục; đây là hình minh họa xu hướng, không phải số liệu.
+import { triTue } from '../../data/minh-hoa-phat-trien';
+const duong: Record<string, string> = {
+  'linh-hoat': 'M48 72C70 60 92 56 112 60C160 70 230 112 318 150',
+  'ket-tinh': 'M48 150C90 132 140 96 196 78C240 66 280 64 318 64',
+};
+const nhan: Record<string, [number, number]> = { 'linh-hoat': [300, 178], 'ket-tinh': [312, 52] };
+---
+<figure class="mh mh-lk" data-mh-chon data-mac-dinh="linh-hoat">
+  <p class="mh-title">Trí tuệ linh hoạt và trí tuệ kết tinh: hai xu hướng khác nhau</p>
+  <p class="mh-lead">Bấm vào một đường trên hình hoặc vào nút bên dưới để xem loại trí tuệ ấy là gì và ví dụ ở nhà ông bà Bảy (nhân vật hư cấu của bài).</p>
+  <p class="mh-warn"><strong>Hình minh họa xu hướng, không phải số liệu.</strong> Trục không có số: hình không cho biết giảm từ tuổi nào hay giảm bao nhiêu. Hai đường không cùng thang đo, nên chỗ hai đường cắt nhau không có ý nghĩa gì.</p>
+  <svg class="lk-svg" viewBox="0 0 340 230" aria-hidden="true" focusable="false">
+    <path class="lk-truc" d="M40 18V190H326" />
+    <path class="lk-mui" d="M34 26L40 14L46 26M318 184L330 190L318 196" />
+    <text class="lk-nho" x="46" y="16">cao hơn</text>
+    <text class="lk-nho" x="76" y="210" text-anchor="middle">Tuổi trẻ</text>
+    <text class="lk-nho" x="184" y="210" text-anchor="middle">Trung niên</text>
+    <text class="lk-nho" x="292" y="210" text-anchor="middle">Tuổi già</text>
+    <text class="lk-nho" x="326" y="226" text-anchor="end">tuổi tăng dần →</text>
+    {triTue.map((t) => (
+      <g class:list={['lk-g', `lk-${t.key}`]} data-hl={t.key}>
+        <path class="lk-cham" d={duong[t.key]} />
+        <path class="lk-d" d={duong[t.key]} />
+        <text class="lk-ten" x={nhan[t.key][0]} y={nhan[t.key][1]} text-anchor="end">{t.key === 'linh-hoat' ? 'Linh hoạt' : 'Kết tinh'}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="btn-row" role="group" aria-label="Chọn loại trí tuệ" hidden data-chi-js>
+    {triTue.map((t) => <button type="button" class="btn secondary" data-chon={t.key} aria-pressed="false"><span class:list={['lk-mau', `lk-mau-${t.key}`]} aria-hidden="true"></span>{t.ten}</button>)}
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {triTue.map((t) => (
+      <div class="mh-panel" data-o={t.key}>
+        <p><strong>{t.ten}</strong> ({t.en}). {t.y}</p>
+        <p><strong>Xu hướng theo tuổi:</strong> {t.xu} <a class="cite" href="#src-S-PD-18" aria-label="Nguồn S-PD-18">[S-PD-18]</a></p>
+        <p><span class="mh-vd">Ví dụ</span> {t.vd}</p>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    Mô tả hình: trục ngang là tuổi người lớn (tuổi trẻ, trung niên, tuổi già), trục đứng là "cao hơn", không có số.
+    Đường "Linh hoạt" (nét liền) lên nhẹ rồi đi xuống dần; đường "Kết tinh" (nét đứt) đi lên chậm rồi giữ ngang tới tuổi già.
+    Xu hướng theo Horn và Cattell (1967) như giáo trình thường tóm tắt <a class="cite" href="#src-S-PD-18" aria-label="Nguồn S-PD-18">[S-PD-18]</a>.
+    Kết quả cắt ngang và theo dõi dọc về trí tuệ người lớn không hoàn toàn trùng nhau, nên hình dáng thật của các đường phụ thuộc cách nghiên cứu <a class="cite" href="#src-S-PD-19" aria-label="Nguồn S-PD-19">[S-PD-19]</a>.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

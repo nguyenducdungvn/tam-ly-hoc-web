@@ -59,8 +59,7 @@ Erikson mô tả đời người qua tám giai đoạn tâm lý xã hội, mỗi
 
 Bài 2 và bài 3 đã giới thiệu bốn giai đoạn đầu của Erikson; các bài 5 và 6 sẽ đi tiếp những giai đoạn sau. Dưới đây là hình dòng đời giúp bạn thấy tuổi vị thành niên nằm ở đâu giữa cả chặng.
 
-<!-- minh-hoa: dong-doi -->
-<!-- Ý tưởng: một trục dòng đời nằm ngang với tám mốc giai đoạn tâm lý xã hội của Erikson (và các giai đoạn Piaget ở phần đầu), bấm vào từng mốc hiện tên căng thẳng chính và một ví dụ đời thường; dùng chung cho cả học phần, ở bài này mốc "bản sắc và mơ hồ vai trò" được làm nổi bật. Không ghi mốc tuổi chính xác, chỉ ghi "khoảng". -->
+[[MH:dong-doi]]
 
 <span class="tag tag-y">Nhận định chung</span> Erikson không coi "mơ hồ vai trò" là thất bại. Theo cách giáo trình thường trình bày, giai đoạn này đòi hỏi các em thử nhiều vai, nghi ngờ, đổi ý; một thời gian chưa rõ ràng là điều bình thường và thậm chí cần thiết. Minh tháng này muốn làm lập trình viên, tháng sau muốn làm đầu bếp: người lớn dễ coi là "không có chí", nhưng nhìn theo Erikson, em đang thử những phiên bản khác nhau của chính mình.
 

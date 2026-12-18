@@ -25,6 +25,7 @@ import { totalCredits } from '../data/curriculum';
       ['tu-kiem-tra', '11. Làm câu tự kiểm tra'],
       ['the-ghi-nho', '12. Ôn thẻ ghi nhớ theo lịch'],
       ['nhat-ky', '13. Viết nhật ký học tập'],
+      ['gia-dinh', '14. Thực hành gia đình'],
       ['sap-co', 'Tính năng sắp có'],
       ['cach-hoc', 'Cách học một bài (7 bước)'],
       ['cach-hoc-chuyen-sau', 'Phiên bản Chuyên sâu'],
@@ -150,7 +151,7 @@ import { totalCredits } from '../data/curriculum';
 
   <h2 id="tu-kiem-tra">11. Làm câu tự kiểm tra</h2>
   <ol class="steps">
-    <li>Mở trang học phần, ví dụ <a href="/hoc-phan/nhap-mon/#tu-kiem-tra">Học phần 1, mục "Câu tự kiểm tra"</a>. Cuối mỗi bài giảng cũng có link "Làm câu tự kiểm tra của chủ đề này".</li>
+    <li>Mở trang học phần, ví dụ <a href="/hoc-phan/nhap-mon/#tu-kiem-tra">Học phần 1, mục "Câu tự kiểm tra"</a> hoặc <a href="/hoc-phan/phat-trien/#tu-kiem-tra">Học phần 2</a>. Cuối mỗi bài giảng cũng có link "Làm câu tự kiểm tra của chủ đề này".</li>
     <li>Đọc câu hỏi, tự nghĩ câu trả lời, rồi bấm vào một phương án (A, B, C hoặc D).</li>
     <li>Đáp án đúng và lời giải thích hiện ra ngay dưới câu. Phương án đúng có viền xanh, phương án bạn chọn sai có viền đỏ, kèm chữ "Đúng" hoặc "Bạn chọn, chưa đúng".</li>
     <li>Kết quả được lưu trên máy này: tải lại trang hay mở lại hôm sau vẫn thấy câu đã làm, điểm từng bài và tổng điểm.</li>
@@ -160,7 +161,7 @@ import { totalCredits } from '../data/curriculum';
 
   <h2 id="the-ghi-nho">12. Ôn thẻ ghi nhớ theo lịch</h2>
   <ol class="steps">
-    <li>Mở trang thẻ ghi nhớ của học phần, ví dụ <a href="/hoc-phan/nhap-mon/the-ghi-nho/">Thẻ ghi nhớ Học phần 1</a>.</li>
+    <li>Mở trang thẻ ghi nhớ của học phần, ví dụ <a href="/hoc-phan/nhap-mon/the-ghi-nho/">Thẻ ghi nhớ Học phần 1</a> hoặc <a href="/hoc-phan/phat-trien/the-ghi-nho/">Học phần 2</a>.</li>
     <li>Dòng đầu cho biết "Hôm nay có ... thẻ đến hạn" và bảng nhỏ cho biết số thẻ mới và số thẻ trong từng hộp (hộp 1 đến hộp 5).</li>
     <li>Ở chế độ "Ôn theo lịch", đọc mặt trước, tự nhớ câu trả lời, rồi bấm "Lật thẻ".</li>
     <li>Tự chấm: bấm "Nhớ" nếu bạn nhớ đúng, thẻ lên một hộp và sẽ gặp lại sau 1, 3, 7 hoặc 14 ngày. Bấm "Chưa nhớ" nếu chưa nhớ, thẻ về hộp 1 và quay lại sau vài thẻ khác ngay trong lượt này.</li>
@@ -170,7 +171,7 @@ import { totalCredits } from '../data/curriculum';
 
   <h2 id="nhat-ky">13. Viết nhật ký học tập</h2>
   <ol class="steps">
-    <li>Mở <a href="/nhat-ky/">Nhật ký học tập</a> (có link ở chân mọi trang và ở trang Hồ sơ), hoặc bấm nút "Viết vào Nhật ký" ở cuối bài giảng, ở mục "Bài tập phản tư" của trang học phần. Mở từ nút ở trang bài thì học phần và bài đã được chọn sẵn.</li>
+    <li>Mở <a href="/nhat-ky/">Nhật ký học tập</a> (có link ở chân mọi trang và ở trang Hồ sơ), hoặc bấm một trong các nút: "Ghi vài dòng vào Nhật ký cho bài này" ở cuối mỗi bài giảng chuyên sâu; "Viết bài phản tư vào Nhật ký" ở mục "Bài tập phản tư" của trang học phần; "Ghi phản tư của tôi vào Nhật ký" ở cuối mỗi hoạt động gia đình. Mở từ các nút này thì học phần, bài hoặc hoạt động đã được chọn sẵn.</li>
     <li>Viết tiêu đề (không bắt buộc) và nội dung. Có thể chọn gắn với một học phần và một bài.</li>
     <li>Bấm "Lưu vào nhật ký". Mục mới hiện ở đầu danh sách "Các mục đã viết".</li>
     <li>Muốn sửa, bấm "Sửa" ở mục đó, sửa trong biểu mẫu, rồi bấm "Lưu thay đổi" (hoặc "Hủy sửa").</li>
@@ -179,17 +180,28 @@ import { totalCredits } from '../data/curriculum';
   </ol>
   <p class="note">Nhật ký chỉ lưu trong trình duyệt trên máy này. Không nên ghi tên thật hay chuyện riêng nhạy cảm của người thân; ai dùng chung máy có thể đọc được. Muốn mang sang máy khác, dùng "Xuất dữ liệu (JSON)" ở trang Hồ sơ.</p>
 
+  <h2 id="gia-dinh">14. Thực hành gia đình</h2>
+  <p>Khu <a href="/gia-dinh/">Thực hành gia đình</a> có sáu hoạt động nhỏ đi kèm Học phần 2, hai hoạt động cho mỗi nhóm: vợ chồng; cha mẹ và con; con cháu và ông bà.</p>
+  <ol class="steps">
+    <li>Mở <a href="/gia-dinh/">Thực hành gia đình</a> (có link ở chân mọi trang, ở trang chủ và ở trang <a href="/hoc-phan/phat-trien/#gia-dinh">Học phần 2</a>).</li>
+    <li>Chọn một hoạt động hợp với nhà mình. Đọc hết các mục, nhất là "Đồng ý trước khi làm", "Điều không làm" và "Khi nào dừng lại".</li>
+    <li>Hỏi ý người thân bằng lời thật, nói rõ mục đích. Có thể dùng "Câu mở lời mẫu". Người thân không muốn thì thôi; ai cũng có thể dừng bất cứ lúc nào.</li>
+    <li>Làm theo "Các bước". Hoạt động không dùng để chẩn đoán, gán nhãn hay chấm điểm ai.</li>
+    <li>Làm xong, đọc mục "Phản tư của tôi", rồi bấm nút "Ghi phản tư của tôi vào Nhật ký" ở cuối trang. Nhật ký mở ra với hoạt động đã được gắn sẵn. Viết cả điều mình làm chưa tốt.</li>
+    <li>Nếu thấy dấu hiệu nghiêm trọng ở bản thân hay người thân, xem hộp "Khi nào nên tìm chuyên gia" trong hoạt động để biết nơi liên hệ.</li>
+  </ol>
+  <p class="note">Phản tư chỉ lưu trong trình duyệt trên máy này. Đừng ghi tên thật, tuổi, năm sinh hay chuyện riêng của người thân.</p>
+
   <h2 id="sap-co">Tính năng sắp có</h2>
-  <p>Các tính năng này chưa dùng được; khi có, trang này sẽ được cập nhật.</p>
+  <p>Tính năng này chưa dùng được; khi có, trang này sẽ được cập nhật.</p>
   <ul>
-    <li>Khu thực hành gia đình (khóa bằng email được mời) <span class="soon">sắp có</span></li>
     <li>Diễn đàn cho người được mời <span class="soon">sắp có</span></li>
   </ul>
 
   <h2 id="cach-hoc">Cách học một bài (7 bước)</h2>
   <p>
-    Đây là quy trình gợi ý cho một bài học, ví dụ một bài của <a href="/hoc-phan/nhap-mon/">Học phần 1</a>.
-    Bước nào cần tính năng chưa có đều được ghi "sắp có"; lúc đó bạn vẫn làm được bằng giấy bút.
+    Đây là quy trình gợi ý cho một bài học, ví dụ một bài của <a href="/hoc-phan/nhap-mon/">Học phần 1</a> hoặc <a href="/hoc-phan/phat-trien/">Học phần 2</a>.
+    Mọi bước đều làm được trên website; bạn cũng có thể dùng giấy bút nếu thích.
   </p>
 
   <section class="tier-box" aria-labelledby="cach-hoc-chuyen-sau">
@@ -200,7 +212,7 @@ import { totalCredits } from '../data/curriculum';
       <li><strong>Tự kiểm tra.</strong> Cuối bài, bấm "Làm câu tự kiểm tra của chủ đề này". Làm câu hỏi mà chưa nhìn đáp án; sau đó đọc giải thích, nhất là ở câu làm sai. Dùng "Chỉ làm lại câu sai" sau vài ngày. Xem <a href="#tu-kiem-tra">phần 11</a>.</li>
       <li><strong>Ôn bằng flashcard.</strong> Mở trang thẻ ghi nhớ, chọn chủ đề của bài, ôn các thẻ đến hạn; thẻ chưa nhớ gặp lại sớm hơn thẻ đã nhớ. Xem <a href="#the-ghi-nho">phần 12</a>.</li>
       <li><strong>Viết phản tư.</strong> Bấm "Ghi vài dòng vào Nhật ký cho bài này" ở cuối bài. Viết ngắn: điều mình hiểu mới, điều còn băn khoăn, và nơi mình có thể kiểm chứng. Xem <a href="#nhat-ky">phần 13</a>.</li>
-      <li><strong>Thực hành (nếu bài có).</strong> Chỉ làm với người thân khi họ đồng ý, biết mục đích và có thể dừng bất cứ lúc nào. Không dùng để chẩn đoán hay gán nhãn ai. <span class="soon">khu thực hành sắp có</span></li>
+      <li><strong>Thực hành (nếu bài có).</strong> Chỉ làm với người thân khi họ đồng ý, biết mục đích và có thể dừng bất cứ lúc nào. Không dùng để chẩn đoán hay gán nhãn ai. Xem các hoạt động ở <a href="/gia-dinh/">Thực hành gia đình</a> (<a href="#gia-dinh">phần 14</a>).</li>
       <li><strong>Đánh dấu hoàn thành.</strong> Cuối mỗi bài, bấm "Đã học xong bài này". Khi đã đạt tiêu chí của học phần (ví dụ ít nhất 80% câu tự kiểm tra đúng và viết xong bài phản tư), vào <a href="/lo-trinh/">Lộ trình</a> và đổi trạng thái học phần thành "Đã xong".</li>
     </ol>
   </section>
@@ -214,7 +226,7 @@ import { totalCredits } from '../data/curriculum';
       <li><strong>Tự hỏi mình vài câu.</strong> Xem mình nhớ được gì, không cần đúng hết. Muốn thử câu hỏi có đáp án, bấm "Học sâu hơn" rồi làm câu tự kiểm tra (<a href="#tu-kiem-tra">phần 11</a>).</li>
       <li><strong>Xem lại thẻ nhớ.</strong> Vài thẻ mỗi ngày là đủ. Bấm "Lật thẻ", rồi chọn "Nhớ" hoặc "Chưa nhớ" (<a href="#the-ghi-nho">phần 12</a>).</li>
       <li><strong>Viết hoặc nói vài câu.</strong> Bài này làm mình nghĩ đến chuyện gì trong nhà? Có thể kể cho người thân nghe, hoặc viết vào <a href="/nhat-ky/">Nhật ký</a>. Đừng ghi tên thật của người thân.</li>
-      <li><strong>Thử làm một việc nhỏ (nếu bài có gợi ý).</strong> Chỉ làm khi người kia đồng ý. Họ không muốn thì thôi, không sao. <span class="soon">sắp có</span></li>
+      <li><strong>Thử làm một việc nhỏ (nếu bài có gợi ý).</strong> Chỉ làm khi người kia đồng ý. Họ không muốn thì thôi, không sao. Các việc nhỏ để làm cùng người thân nằm ở <a href="/gia-dinh/">Thực hành gia đình</a>.</li>
       <li><strong>Đánh dấu "Đã xong".</strong> Cuối bài, bấm "Đã học xong bài này". Học xong cả học phần thì vào Lộ trình, chọn "Đã xong".</li>
     </ol>
     <p>Chữ nhỏ quá? Xem phần 6 ở trên, chọn "A 22".</p>

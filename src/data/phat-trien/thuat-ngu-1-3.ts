@@ -1,5 +1,5 @@
 // Thuật ngữ Anh–Việt Học phần 2, chủ đề 1–3. Định dạng như src/data/thuat-ngu.ts nhưng course = 'phat-trien'.
-// Kiểu khai báo cục bộ vì Term trong thuat-ngu.ts hiện chỉ nhận 'nhap-mon'.
+// Kiểu khai báo cục bộ, tương thích với Term trong src/data/thuat-ngu.ts (tệp đó gộp danh sách này vào bảng thuật ngữ chung).
 // Mỗi thuật ngữ xuất hiện in đậm kèm tiếng Anh trong bài tương ứng (slug trong src/content/phat-trien/).
 export interface TermPT {
   vi: string;

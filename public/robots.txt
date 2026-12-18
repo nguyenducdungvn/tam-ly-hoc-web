@@ -1,5 +1,4 @@
 # Cho phép mọi bot lập chỉ mục; chỉ chặn đường dẫn API.
-# Khi có khu gia đình/diễn đàn (khóa bằng Cloudflare Access) thì thêm Disallow cho các đường dẫn đó.
 User-agent: *
 Allow: /
 Disallow: /api/

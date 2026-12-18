@@ -1,0 +1,31 @@
+---
+// Trang thẻ ghi nhớ (khuôn dùng chung). URL: /hoc-phan/<courseId>/the-ghi-nho/
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { codesIn } from '../../../lib/cite';
+import Sources from '../../../components/Sources.astro';
+import TheGhiNho from '../../../components/hoc/TheGhiNho.astro';
+import { NGUON_PHUONG_PHAP_THE } from '../../../lib/hoc/nguon';
+import { hocPhanTrang, type HocPhanTrang } from '../../../data/hoc-phan';
+import '../../../styles/hoc-phan.css';
+
+export function getStaticPaths() {
+  return hocPhanTrang.map((cfg) => ({ params: { hp: cfg.courseId }, props: { cfg } }));
+}
+interface Props { cfg: HocPhanTrang }
+const { cfg } = Astro.props;
+const { cards, courseId } = cfg;
+const lessons = ((await getCollection(cfg.collection)) as { id: string; data: { title: string; order: number } }[]).sort((a, b) => a.data.order - b.data.order);
+const topics = lessons.map((l) => ({ id: l.id, title: l.data.title, order: l.data.order }));
+const codes = [...new Set([...NGUON_PHUONG_PHAP_THE, ...codesIn(cards.map((c) => c.back))])].sort();
+// Giữ tên trang Học phần 1 như cũ ("Nhập môn Tâm lý học"); học phần sau dùng tên đầy đủ.
+const ten = cfg.so === 1 ? 'Nhập môn Tâm lý học' : cfg.courseName;
+---
+
+<Layout title={`Thẻ ghi nhớ: ${ten}`} current="/lo-trinh/" description={`${cards.length} thẻ ghi nhớ cho Học phần ${cfg.so}, ôn theo lịch năm hộp: thẻ chưa nhớ gặp lại sớm, thẻ đã nhớ gặp lại thưa dần.`}>
+  <h1>Thẻ ghi nhớ: {ten}</h1>
+  <p>Có {cards.length} thẻ. Hãy nghĩ câu trả lời trước, rồi mới bấm "Lật thẻ".</p>
+  <p><a class="standalone" href={`/hoc-phan/${courseId}/`}>← Trang học phần</a></p>
+  <TheGhiNho courseId={courseId} cards={cards} topics={topics} />
+  <Sources codes={codes} />
+</Layout>

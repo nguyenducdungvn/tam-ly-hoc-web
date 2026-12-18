@@ -1,0 +1,41 @@
+---
+// Bài 1, Học phần 2: các vòng của mô hình sinh thái Bronfenbrenner, bấm từng vòng để xem giải thích và ví dụ gia đình Việt.
+import { vongSinhThai } from '../../data/minh-hoa-phat-trien';
+// Bán kính ngoài của từng vòng (từ trong ra ngoài): vi, trung, ngoại, vĩ, thời gian.
+const R = [48, 76, 104, 132, 156];
+const C = 160;
+const rings = vongSinhThai.map((v, i) => ({ ...v, r: R[i], ty: C - (i === 0 ? 30 : (R[i] + R[i - 1]) / 2) + 5 }));
+---
+<figure class="mh mh-st" data-mh-chon data-mac-dinh="vi">
+  <p class="mh-title">Mô hình sinh thái: các vòng quanh bé Na</p>
+  <p class="mh-lead">Bấm (hoặc chạm) vào một vòng trên hình hay vào nút tên vòng để xem vòng ấy là gì và ví dụ trong nhà bé Na (nhân vật hư cấu của bài).</p>
+  <div class="st-wrap">
+    <svg class="st-svg" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+      {[...rings].reverse().map((v) => (
+        <circle class:list={['st-r', `st-${v.key}`, { 'st-bs': v.boSung }]} cx={C} cy={C} r={v.r} data-hl={v.key} />
+      ))}
+      <circle class="st-tre" cx={C} cy={C} r="20" />
+      <text class="st-tre-t" x={C} y={C + 5} text-anchor="middle">Na</text>
+      {rings.map((v) => <text class="st-t" x={C} y={v.ty} text-anchor="middle">{v.ten}</text>)}
+    </svg>
+  </div>
+  <div class="btn-row st-btns" role="group" aria-label="Chọn vòng của mô hình" hidden data-chi-js>
+    {rings.map((v) => <button type="button" class="btn secondary" data-chon={v.key} aria-pressed="false">{v.ten}{v.boSung ? ' (bổ sung sau)' : ''}</button>)}
+  </div>
+  <div class="mh-o" aria-live="polite">
+    {rings.map((v) => (
+      <div class="mh-panel" data-o={v.key}>
+        <p><strong>{v.ten}</strong> ({v.en}). {v.y}</p>
+        <p><span class="mh-vd">Ví dụ</span> {v.vd}</p>
+        {v.boSung && <p class="mh-note">Vòng này không có trong cuốn sách năm 1979 của Bronfenbrenner; nhiều giáo trình về sau vẽ thêm. Trên hình, vòng ngoài cùng có nét đứt để nhắc điều đó.</p>}
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    Hình vẽ các vòng tròn đồng tâm, đứa trẻ ở giữa: vi hệ, trung hệ, ngoại hệ, vĩ hệ theo cuốn sách năm 1979 của Bronfenbrenner <a class="cite" href="#src-S-PD-04" aria-label="Nguồn S-PD-04">[S-PD-04]</a>; vòng ngoài nét đứt (hệ thời gian) là phần giáo trình sau bổ sung, bài chưa có nguồn đã đối chiếu.
+    Độ rộng các vòng chỉ để dễ nhìn, không thể hiện vòng nào ảnh hưởng mạnh hơn.
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/minh-hoa/chon';
+</script>

@@ -20,6 +20,13 @@ const noindex = (h) => /<meta[^>]+name="robots"[^>]*noindex/i.test(h);
 
 const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
 if (!/Disallow: \/api\//.test(robots) || !/Sitemap: https:\/\/tamlyhoc\.fyi\/sitemap\.xml/.test(robots)) bad('robots.txt');
+// Không chặn /gia-dinh/ trong robots.txt (tránh lộ đường dẫn; dùng noindex thay thế).
+if (/Disallow:\s*\/gia-dinh/i.test(robots)) bad('robots.txt không được chặn /gia-dinh/');
+// Khu gia đình phải có trong service worker để đọc offline.
+{
+  const sw = await readFile(path.join(dist, 'sw.js'), 'utf8');
+  for (const u of ['"/gia-dinh/"']) if (!sw.includes(u)) bad('sw.js thiếu ' + u);
+}
 
 const xml = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -39,7 +46,8 @@ for (const f of (await walk(dist)).map(rel).filter((x) => x.endsWith('.html') &&
   const h = await readFile(path.join(dist, f), 'utf8');
   const url = 'https://tamlyhoc.fyi/' + f.replace(/(^|\/)index\.html$/, '$1');
   const ni = noindex(h);
-  const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html', 'nhat-ky/index.html'].includes(f);
+  // Khu thực hành gia đình (/gia-dinh/ và mọi hoạt động) công khai nhưng noindex, không vào sitemap (SPEC §15).
+  const shouldNoindex = ['404.html', 'offline/index.html', 'ho-so/index.html', 'tim-kiem/index.html', 'nhat-ky/index.html'].includes(f) || f.startsWith('gia-dinh/');
   if (ni !== shouldNoindex) bad(`noindex sai: ${f} (noindex=${ni})`);
   if (ni) { if (inMap.has(url)) bad('noindex nhưng có trong sitemap ' + f); continue; }
   pages++;

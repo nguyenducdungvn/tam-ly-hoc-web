@@ -1,31 +1,46 @@
 ---
+// Trang học phần (khuôn dùng chung cho mọi học phần trong src/data/hoc-phan.ts).
+// URL: /hoc-phan/<courseId>/ (ví dụ /hoc-phan/nhap-mon/, /hoc-phan/phat-trien/).
 import { getCollection } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Toc from '../../../components/Toc.astro';
 import Sources from '../../../components/Sources.astro';
 import { codesIn } from '../../../lib/cite';
 import { apaGoals } from '../../../data/curriculum';
-import { courseId, outcomes, plan, totalHours, blockHours, materials, reflection, passCriteria, courseName } from '../../../data/nhap-mon';
-import { questions } from '../../../data/nhap-mon-cau-hoi';
-import { cards } from '../../../data/nhap-mon-the';
-import { terms } from '../../../data/thuat-ngu';
+import { hocPhanTrang, type HocPhanTrang } from '../../../data/hoc-phan';
+import { soThuatNgu } from '../../../data/thuat-ngu';
+import { nhomGiaDinh } from '../../../data/gia-dinh';
 import Quiz from '../../../components/hoc/Quiz.astro';
 import NhatKyNut from '../../../components/hoc/NhatKyNut.astro';
 import '../../../styles/hoc-phan.css';
 
-const lessons = (await getCollection('nhapMon')).sort((a, b) => a.data.order - b.data.order);
-const pho = (await getCollection('phoThong')).sort((a, b) => a.data.order - b.data.order);
+export function getStaticPaths() {
+  return hocPhanTrang.map((cfg) => ({ params: { hp: cfg.courseId }, props: { cfg } }));
+}
+interface Props { cfg: HocPhanTrang }
+const { cfg } = Astro.props;
+const { courseId, questions, cards, passCriteria, reflection, totalHours, blockHours } = cfg;
+type Bai = { id: string; data: { title: string; description: string; order: number; hocPhan?: string } };
+const lessons = ((await getCollection(cfg.collection)) as Bai[]).sort((a, b) => a.data.order - b.data.order);
+const pho = ((await getCollection('phoThong')) as Bai[])
+  .filter((p) => (p.data.hocPhan ?? 'nhap-mon') === courseId)
+  .sort((a, b) => a.data.order - b.data.order);
+const giaDinh = cfg.giaDinh ? ((await getCollection('giaDinh')) as (Bai & { data: { nhom: string; thoiGian: string } })[]).sort((a, b) => a.data.order - b.data.order) : [];
 const topics = lessons.map((l) => ({ id: l.id, title: l.data.title, order: l.data.order }));
 const nTh = questions.filter((q) => q.kind === 'th').length;
 const pctTh = Math.round((nTh / questions.length) * 100);
 const must = Math.ceil((passCriteria.pct / 100) * questions.length);
-const nTerms = terms.filter((t) => t.course === 'nhap-mon').length;
+const nTerms = soThuatNgu(courseId);
+const soChu = (n: number) => ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'][n] ?? String(n);
+const theMoiChuDe = topics.map((t) => cards.filter((c) => c.topic === t.id).length);
+const theMin = Math.min(...theMoiChuDe), theMax = Math.max(...theMoiChuDe);
+const theChuDe = theMin === theMax ? `mỗi chủ đề ${theMin} thẻ` : `mỗi chủ đề từ ${theMin} đến ${theMax} thẻ`;
 
-const baseCodes = ['S-NM-01', 'S-NM-02', 'S-NM-03', 'S-NM-04', 'S-NM-05', 'S-NM-06', 'S-NM-07', 'S-NM-08', 'S-NM-09', 'S-NM-10', 'S-NM-11', 'S-NM-12', 'S-NM-13', 'S-NM-14', 'S-NM-15', 'S-NM-16', 'S-CT-02'];
-const sourceCodes = [...new Set([...baseCodes, ...codesIn(questions.map((q) => q.explain))])].sort();
+const sourceCodes = [...new Set([...cfg.nguonGoc, ...codesIn(questions.map((q) => q.explain))])].sort();
 const toc: [string, string][] = [
   ['muc-tieu', 'Mục tiêu đầu ra'],
-  ['bai-giang', 'Bài giảng (6 chủ đề) và bài cho cả nhà'],
+  ['bai-giang', `Bài giảng (${lessons.length} chủ đề) và bài cho cả nhà`],
+  ...(cfg.giaDinh ? [['gia-dinh', `Hoạt động gia đình (${giaDinh.length} hoạt động)`] as [string, string]] : []),
   ['tai-lieu', 'Tài liệu chính và phụ'],
   ['ke-hoach', 'Kế hoạch học theo giờ'],
   ['tu-kiem-tra', `Câu tự kiểm tra (${questions.length} câu)`],
@@ -37,15 +52,15 @@ const toc: [string, string][] = [
 ];
 ---
 
-<Layout title={courseName} current="/lo-trinh/" description="Học phần 1 (3 tín chỉ, khoảng 150 giờ): mục tiêu, sáu bài giảng tiếng Việt, câu tự kiểm tra, thẻ ghi nhớ, bài phản tư, tiêu chí đạt.">
+<Layout title={cfg.courseName} current="/lo-trinh/" description={cfg.moTa}>
   <p class="hp-meta">
-    <span class="badge">Học kỳ 1</span>
+    <span class="badge">Học kỳ {cfg.hocKy}</span>
     <span class="badge">3 tín chỉ, khoảng {totalHours} giờ</span>
     <span class="badge">Tầng Chuyên sâu</span>
   </p>
-  <h1>Học phần 1: {courseName}</h1>
+  <h1>Học phần {cfg.so}: {cfg.courseName}</h1>
   <p>
-    Học phần này giới thiệu tâm lý học là gì, ngành bắt đầu thế nào, các hướng tiếp cận lớn và cách học môn này cho hiệu quả.
+    {cfg.gioiThieu}{" "}
     Bài giảng viết bằng tiếng Việt, tự đọc hiểu được mà không cần mở tài liệu tiếng Anh. Học để hiểu biết, không cấp bằng và không thay thế tư vấn hay trị liệu.
     Học trên website này cũng không đủ điều kiện để hành nghề tâm lý.
   </p>
@@ -54,14 +69,14 @@ const toc: [string, string][] = [
     <span class="tag tag-vung">Kết quả vững</span>
     <span class="tag tag-tranh">Còn tranh cãi</span>
     <span class="tag tag-y">Nhận định chung</span>
-    (nhận định chung là cách giáo trình nhập môn thường trình bày hoặc ý kiến của người viết, chưa gắn nguồn riêng).
+    (nhận định chung là cách giáo trình thường trình bày hoặc ý kiến của người viết, chưa gắn nguồn riêng).
   </p>
   <Toc items={toc} />
 
   <h2 id="muc-tieu">Mục tiêu đầu ra</h2>
   <p>Sau khi học, người học có thể:</p>
   <ol class="outcomes">
-    {outcomes.map((o) => (
+    {cfg.outcomes.map((o) => (
       <li>
         {o.text}
         <br />
@@ -72,28 +87,57 @@ const toc: [string, string][] = [
   </ol>
   <p class="muted">Năm mục tiêu APA nêu ở trang <a href="/chuong-trinh/">Chương trình</a>; mức độ nguồn S-CT-02: cần kiểm thêm.</p>
 
-  <h2 id="bai-giang">Bài giảng: sáu chủ đề</h2>
-  <p>Mỗi bài khoảng 2.700 đến 3.700 chữ, có hộp "Điều cần nhớ" cuối bài.</p>
+  <h2 id="bai-giang">Bài giảng: {soChu(lessons.length)} chủ đề</h2>
+  <p>Mỗi bài khoảng {cfg.doDai} chữ, có hộp "Điều cần nhớ" cuối bài.</p>
   <ol class="lesson-list" style="list-style:none">
     {lessons.map((l) => (
       <li>
-        <a class="t" href={`/hoc-phan/nhap-mon/${l.id}/`}>Bài {l.data.order}. {l.data.title}</a>
-        <p class="bai-tick" data-tick={`nm/${l.id}`} hidden data-pagefind-ignore>✓ Bạn đã đánh dấu học xong bài này</p>
+        <a class="t" href={`/hoc-phan/${courseId}/${l.id}/`}>Bài {l.data.order}. {l.data.title}</a>
+        <p class="bai-tick" data-tick={`${cfg.baiPrefix}/${l.id}`} hidden data-pagefind-ignore>✓ Bạn đã đánh dấu học xong bài này</p>
         <p>{l.data.description}</p>
         <p><a class="standalone" href={`#cau-hoi-${l.id}`}>Câu tự kiểm tra của bài này</a></p>
       </li>
     ))}
   </ol>
-  <h3>Tầng Phổ thông: ba bài cho cả nhà</h3>
-  <p>Bài ngắn, chữ to, ví dụ gia đình Việt, có link "Học sâu hơn" sang bài chuyên sâu.</p>
-  <ul class="lesson-list">
-    {pho.map((p) => (
-      <li>
-        <a class="t" href={`/pho-thong/${p.id}/`}>{p.data.title}</a>
-        <p>{p.data.description}</p>
-      </li>
-    ))}
-  </ul>
+  {pho.length > 0 && (
+    <>
+      <h3>Tầng Phổ thông: {soChu(pho.length)} bài cho cả nhà</h3>
+      <p>Bài ngắn, chữ to, ví dụ gia đình Việt, có link "Học sâu hơn" sang bài chuyên sâu.</p>
+      <ul class="lesson-list">
+        {pho.map((p) => (
+          <li>
+            <a class="t" href={`/pho-thong/${p.id}/`}>{p.data.title}</a>
+            <p>{p.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {cfg.giaDinh && (
+    <>
+      <h2 id="gia-dinh">Hoạt động gia đình</h2>
+      <p>
+        Học phần này có {soChu(giaDinh.length)} hoạt động nhỏ để làm cùng người thân, hai hoạt động cho mỗi nhóm: vợ chồng; cha mẹ và con; con cháu và ông bà.
+        Mọi hoạt động đều <strong>tự nguyện</strong>: chỉ làm khi người thân đồng ý, biết mục đích và có thể dừng bất cứ lúc nào.
+        Hoạt động không dùng để chẩn đoán hay gán nhãn ai, và không thay thế tư vấn hay trị liệu. Phản tư sau mỗi hoạt động chỉ lưu trong trình duyệt trên máy bạn.
+      </p>
+      {nhomGiaDinh.map((g) => (
+        <>
+          <h3>{g.ten}</h3>
+          <ul class="lesson-list">
+            {giaDinh.filter((a) => a.data.nhom === g.key).map((a) => (
+              <li>
+                <a class="t" href={`/gia-dinh/${a.id}/`}>{a.data.title}</a>
+                <p>{a.data.description} <span class="muted">({a.data.thoiGian})</span></p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <p><a class="btn secondary" href="/gia-dinh/">Mở khu thực hành gia đình</a></p>
+    </>
+  )}
 
   <h2 id="tai-lieu">Tài liệu chính và phụ</h2>
   <p>Tài liệu tiếng Việt được ưu tiên. Tài liệu tiếng Anh được ghi rõ và chỉ để đọc thêm.</p>
@@ -101,7 +145,7 @@ const toc: [string, string][] = [
     <table>
       <thead><tr><th>Vai trò</th><th>Tài liệu</th><th>Ngôn ngữ</th><th>Ghi chú</th></tr></thead>
       <tbody>
-        {materials.map((m) => (
+        {cfg.materials.map((m) => (
           <tr>
             <td data-label="Vai trò">{m.role === 'chính' ? 'Chính' : 'Phụ'}</td>
             <td data-label="Tài liệu">{m.title}{m.code && <> <a class="cite" href={`#src-${m.code}`} aria-label={`Nguồn ${m.code}`}>[{m.code}]</a></>}</td>
@@ -118,7 +162,7 @@ const toc: [string, string][] = [
     Khối lượng ước tính khoảng {totalHours} giờ (3 tín chỉ, mỗi tín chỉ khoảng 50 giờ theo quy ước, xem <a href="/chuong-trinh/">Chương trình</a>).
     Bạn học theo nhịp riêng, không cần theo tuần. Số giờ chỉ là ước tính để bạn tự liệu sức.
   </p>
-  {plan.map((b) => (
+  {cfg.plan.map((b) => (
     <section class="plan-block">
       <h3><span>{b.title}</span><span class="muted">{blockHours(b)} giờ</span></h3>
       <ul>
@@ -138,10 +182,10 @@ const toc: [string, string][] = [
 
   <h2 id="the-ghi-nho">Thẻ ghi nhớ (flashcard)</h2>
   <p>
-    Có {cards.length} thẻ, mỗi chủ đề {cards.length / lessons.length} thẻ. Nghĩ câu trả lời trước rồi mới lật thẻ, sau đó tự chấm "Nhớ" hoặc "Chưa nhớ".
+    Có {cards.length} thẻ, {theChuDe}. Nghĩ câu trả lời trước rồi mới lật thẻ, sau đó tự chấm "Nhớ" hoặc "Chưa nhớ".
     Website xếp lịch ôn theo năm hộp (ôn lại sau 0, 1, 3, 7, 14 ngày): thẻ chưa nhớ gặp lại sớm, thẻ đã nhớ gặp lại thưa dần. Lịch ôn lưu trong trình duyệt trên máy này.
   </p>
-  <p><a class="btn" href="/hoc-phan/nhap-mon/the-ghi-nho/">Mở thẻ ghi nhớ</a></p>
+  <p><a class="btn" href={`/hoc-phan/${courseId}/the-ghi-nho/`}>Mở thẻ ghi nhớ</a></p>
 
   <h2 id="phan-tu">{reflection.title}</h2>
   <p>{reflection.intro}</p>
@@ -161,7 +205,7 @@ const toc: [string, string][] = [
 
   <h2 id="thuat-ngu">Thuật ngữ Anh–Việt của học phần</h2>
   <p>Có {nTerms} thuật ngữ, mỗi mục có định nghĩa ngắn và link về bài có thuật ngữ đó.</p>
-  <p><a class="btn" href="/thuat-ngu/">Mở bảng thuật ngữ</a></p>
+  <p><a class="btn" href={`/thuat-ngu/#hp-${courseId}`}>Mở bảng thuật ngữ</a></p>
 
   <Sources codes={sourceCodes} />
 </Layout>

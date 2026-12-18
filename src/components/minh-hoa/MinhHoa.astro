@@ -1,5 +1,6 @@
 ---
 // Bộ chọn: tên trong thẻ [[MH:...]] của Markdown -> component minh họa.
+// Học phần 2: sinh-thai (bài 1), niem-tin-sai (bài 3), dong-doi (bài 4), linh-hoat-ket-tinh (bài 5). `bai` là số thứ tự bài trong học phần.
 import DongThoiGian from './DongThoiGian.astro';
 import ChuyenDongBieuKien from './ChuyenDongBieuKien.astro';
 import HinhNen from './HinhNen.astro';
@@ -12,6 +13,10 @@ import BietRoiMa from './BietRoiMa.astro';
 import BonViec from './BonViec.astro';
 import CachHoc from './CachHoc.astro';
 import PhoThongHinh from './PhoThongHinh.astro';
+import SinhThai from './SinhThai.astro';
+import DongDoi from './DongDoi.astro';
+import LinhHoatKetTinh from './LinhHoatKetTinh.astro';
+import NiemTinSai from './NiemTinSai.astro';
 interface Props { name: string; bai?: number }
 const { name, bai = 0 } = Astro.props;
 ---
@@ -31,3 +36,7 @@ const { name, bai = 0 } = Astro.props;
 {name === 'pt-nghi-cam-lam' && <PhoThongHinh kieu="nghi-cam-lam" />}
 {name === 'pt-khong-phai' && <PhoThongHinh kieu="khong-phai" />}
 {name === 'pt-nam-cau' && <PhoThongHinh kieu="nam-cau" />}
+{name === 'sinh-thai' && <SinhThai />}
+{name === 'dong-doi' && <DongDoi bai={bai} />}
+{name === 'linh-hoat-ket-tinh' && <LinhHoatKetTinh />}
+{name === 'niem-tin-sai' && <NiemTinSai />}

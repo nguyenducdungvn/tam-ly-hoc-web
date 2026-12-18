@@ -1,6 +1,6 @@
 ---
 title: "Tuổi mầm non và tuổi đi học"
-description: "Giai đoạn tiền thao tác và thao tác cụ thể của Piaget cùng các phê bình, Vygotsky và vùng phát triển gần nhất, thuyết tâm trí, kiểu nuôi dạy của Baumrind, thí nghiệm kẹo dẻo được làm lại, và Erikson (khoảng 3–11 tuổi)."
+description: "Khoảng 3–11 tuổi: Piaget và các phê bình, Vygotsky và vùng phát triển gần nhất, thuyết tâm trí, kiểu nuôi dạy, thí nghiệm kẹo dẻo làm lại, và Erikson."
 order: 3
 sources: [S-PD-01, S-PD-05, S-PD-06, S-PD-10, S-PD-11, S-PD-12, S-ND-25, S-NM-10, S-NM-11, S-ND-26, S-ND-27, S-ND-28, S-ND-04]
 dieuCanNho:
@@ -13,7 +13,7 @@ dieuCanNho:
 
 ## Mở đầu: hai cốc nước ở bàn ăn
 
-Bữa sáng, chị Lan rót cho bé Na (5 tuổi) và anh họ Tí (9 tuổi) hai cốc sữa bằng nhau, trong hai cái cốc giống hệt nhau. Na hài lòng. Rồi chị rót cốc của Tí sang một cái cốc cao và hẹp hơn cho Tí dễ cầm. Na lập tức phụng phịu: "Anh Tí được nhiều hơn!" Tí cười phá lên: "Vẫn thế mà, mẹ chỉ đổ sang cốc khác thôi." Na nhất định không chịu.
+Bữa sáng, chị Lan (gia đình hư cấu ở bài 1) rót cho bé Na (5 tuổi) và anh họ Tí (9 tuổi) hai cốc sữa bằng nhau, trong hai cái cốc giống hệt nhau. Na hài lòng. Rồi chị rót cốc của Tí sang một cái cốc cao và hẹp hơn cho Tí dễ cầm. Na lập tức phụng phịu: "Anh Tí được nhiều hơn!" Tí cười phá lên: "Vẫn thế mà, mẹ chỉ đổ sang cốc khác thôi." Na nhất định không chịu.
 
 Đây là phiên bản đời thường của một bài tập nổi tiếng. Na không "vô lý", cũng không "tham". Theo cách nhìn của Jean Piaget, Na đang suy nghĩ theo cách đặc trưng của tuổi mầm non, còn Tí đã chuyển sang một cách suy nghĩ khác [[S-PD-05]].
 
@@ -89,8 +89,7 @@ Người lớn trả lời ngay: ở chỗ A, vì bạn ấy không biết đồ
 
 Phiên bản hai búp bê với một hòn bi, hay gọi là bài Sally–Anne, là một biến thể phổ biến cùng cấu trúc; nguồn gốc phiên bản này chưa có trong danh mục nguồn của dự án.
 
-<!-- minh-hoa: niem-tin-sai -->
-<!-- Ý tưởng minh họa: dải tranh tự vẽ 4 khung (hai bạn nhỏ, một giỏ và một hộp; bạn thứ nhất cất bi vào giỏ rồi ra ngoài; bạn thứ hai chuyển bi sang hộp; bạn thứ nhất quay lại), người học tự chọn "bạn ấy sẽ tìm ở đâu?" rồi mới hiện giải thích về niềm tin sai, có ghi chú độ tuổi chỉ là xấp xỉ. -->
+[[MH:niem-tin-sai]]
 
 Có thể kể câu chuyện này cho một bé trong nhà như trò chơi, nếu bé thích. Nhưng đây là bài tập nghiên cứu, không phải bài kiểm tra trí thông minh; một lần trả lời "sai" không nói lên điều gì đáng lo.
 

@@ -1,30 +1,51 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { terms } from '../data/thuat-ngu';
+import { terms, nhomThuatNgu, type TermCourse } from '../data/thuat-ngu';
+import { hocPhanTrang } from '../data/hoc-phan';
 import '../styles/hoc-phan.css';
-const lessons = await getCollection('nhapMon');
-const sorted = [...terms].sort((a, b) => a.vi.localeCompare(b.vi, 'vi'));
-const info = (slug: string) => lessons.find((l) => l.id === slug)!;
+
+// Mỗi học phần một mục; trong mục, thuật ngữ xếp theo vần tiếng Việt. Thuật ngữ trùng trong một học phần được gộp
+// thành một mục có link tới mọi bài (ví dụ "vị thành niên" ở bài 1 và bài 4 Học phần 2).
+const hp = await Promise.all(
+  hocPhanTrang.map(async (cfg) => {
+    const lessons = (await getCollection(cfg.collection)) as { id: string; data: { title: string; order: number } }[];
+    const list = nhomThuatNgu(terms.filter((t) => t.course === cfg.courseId)).sort((a, b) => a.vi.localeCompare(b.vi, 'vi'));
+    return { cfg, lessons, list };
+  }),
+);
+const tong = hp.reduce((a, h) => a + h.list.length, 0);
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const info = (lessons: { id: string; data: { title: string; order: number } }[], bai: string) => lessons.find((l) => l.id === bai)!;
+const idOf = (course: TermCourse, en: string) => (course === 'nhap-mon' ? `tn-${en.toLowerCase().replace(/[^a-z]+/g, '-')}` : `tn-${course}-${slug(en)}`);
 ---
 
 <Layout title="Thuật ngữ Anh–Việt" current="/thuat-ngu/" description="Bảng thuật ngữ tâm lý học Anh–Việt, mỗi mục có định nghĩa ngắn và link về bài có thuật ngữ.">
   <h1>Thuật ngữ Anh–Việt</h1>
   <p>
-    Bảng này tự sinh từ dữ liệu của các học phần. Hiện có {terms.length} thuật ngữ của Học phần 1.
+    Bảng này tự sinh từ dữ liệu của các học phần. Hiện có {tong} thuật ngữ:
+    {hp.map((h, i) => <>{i > 0 && '; '}<a href={`#hp-${h.cfg.courseId}`}>Học phần {h.cfg.so}</a> có {h.list.length} mục</>)}.
     Mỗi mục có định nghĩa ngắn và link về bài có thuật ngữ đó.
   </p>
   <p class="muted">Định nghĩa viết ngắn để dễ nhớ; để hiểu đầy đủ, hãy đọc bài giảng tương ứng.</p>
-  <dl class="glossary">
-    {sorted.map((t) => {
-      const l = info(t.bai);
-      return (
-        <>
-          <dt id={`tn-${t.en.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{t.vi} <span class="en">({t.en})</span></dt>
-          <dd>{t.def}</dd>
-          <dd class="where">Xem trong bài: <a href={`/hoc-phan/nhap-mon/${t.bai}/`}>Bài {l.data.order}. {l.data.title}</a></dd>
-        </>
-      );
-    })}
-  </dl>
+  {hp.map(({ cfg, lessons, list }) => (
+    <section aria-labelledby={`hp-${cfg.courseId}`}>
+      <h2 id={`hp-${cfg.courseId}`}>Học phần {cfg.so}: {cfg.courseName}</h2>
+      <dl class="glossary">
+        {list.map((t) => (
+          <>
+            <dt id={idOf(cfg.courseId, t.en)}>{t.vi} <span class="en">({t.en})</span></dt>
+            <dd>{t.def}</dd>
+            <dd class="where">
+              Xem trong bài:{' '}
+              {t.noi.map((n, i) => {
+                const l = info(lessons, n.bai);
+                return <>{i > 0 && '; '}<a href={`/hoc-phan/${n.course}/${n.bai}/`}>Bài {l.data.order}. {l.data.title}</a></>;
+              })}
+            </dd>
+          </>
+        ))}
+      </dl>
+    </section>
+  ))}
 </Layout>

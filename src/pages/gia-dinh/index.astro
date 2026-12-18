@@ -1,0 +1,46 @@
+---
+// Khu thực hành gia đình: 6 hoạt động (2 cho mỗi nhóm). Công khai nhưng noindex (không đưa lên công cụ tìm kiếm bên ngoài,
+// không có trong sitemap; ô tìm kiếm của chính website vẫn tìm được). robots.txt KHÔNG chặn (SPEC §15).
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { nhomGiaDinh } from '../../data/gia-dinh';
+import '../../styles/hoc-phan.css';
+const all = (await getCollection('giaDinh')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Thực hành gia đình" current="/gia-dinh/" noindex description="Sáu hoạt động nhỏ để làm cùng người thân: vợ chồng, cha mẹ và con, con cháu và ông bà. Tự nguyện, không chẩn đoán.">
+  <h1>Thực hành gia đình</h1>
+  <p>
+    Đây là sáu hoạt động nhỏ để làm cùng người thân, đi kèm <a href="/hoc-phan/phat-trien/">Học phần 2: Tâm lý học phát triển suốt đời</a>.
+    Mỗi nhóm có hai hoạt động. Mỗi hoạt động mất khoảng 10 đến 30 phút, có các bước, câu mở lời mẫu, điều không nên làm, và khi nào nên dừng.
+  </p>
+  <section class="note" aria-labelledby="gd-nguyen-tac">
+    <h2 id="gd-nguyen-tac" style="margin-top:0.5rem">Trước khi bắt đầu</h2>
+    <ul>
+      <li><strong>Tự nguyện.</strong> Chỉ làm khi người thân đồng ý. Họ được biết mục đích và có thể dừng bất cứ lúc nào, không cần giải thích. Người thân không muốn tham gia thì thôi, không nài, không giận.</li>
+      <li><strong>Không chẩn đoán, không gán nhãn.</strong> Hoạt động để gần nhau hơn và để mình tự học, không để "phân tích" hay chấm điểm ai. Đây không phải trị liệu.</li>
+      <li><strong>Phản tư lưu trong máy bạn.</strong> Cuối mỗi hoạt động có mẫu "Phản tư của tôi" và nút ghi vào <a href="/nhat-ky/">Nhật ký</a>. Nhật ký chỉ lưu trong trình duyệt trên máy này, không gửi lên máy chủ. Đừng ghi tên thật, tuổi, năm sinh hay chuyện riêng của người thân.</li>
+      <li><strong>Khi có dấu hiệu nghiêm trọng</strong> (buồn bã kéo dài, ý nghĩ làm hại bản thân, bạo lực, xung đột không kiểm soát được, người cao tuổi quên nhiều đến mức ảnh hưởng sinh hoạt), hãy tìm chuyên gia. Mỗi hoạt động có hộp "Khi nào nên tìm chuyên gia" kèm nơi liên hệ.</li>
+    </ul>
+  </section>
+
+  {nhomGiaDinh.map((g) => (
+    <section aria-labelledby={`nhom-${g.key}`}>
+      <h2 id={`nhom-${g.key}`}>{g.ten}</h2>
+      <ul class="lesson-list">
+        {all.filter((a) => a.data.nhom === g.key).map((a) => (
+          <li>
+            <a class="t" href={`/gia-dinh/${a.id}/`}>{a.data.title}</a>
+            <p class="muted">Thời gian: {a.data.thoiGian}</p>
+            <p>{a.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="muted">
+    Các hoạt động là gợi ý của website dựa trên những ý có nguồn trong học phần; chúng chưa được nghiên cứu thử như một chương trình và không hứa kết quả.
+    Cách dùng: xem <a href="/huong-dan/#gia-dinh">Hướng dẫn, phần 14</a>.
+  </p>
+</Layout>

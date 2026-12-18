@@ -2,7 +2,7 @@
 // Chọn đáp án thì mới hiện đáp án đúng và giải thích. Lựa chọn lưu trong trình duyệt (khóa "tlh:quiz", theo học phần),
 // tải lại trang vẫn còn. Không gửi gì lên máy chủ.
 import { homNay, ngayVN } from '../../lib/hoc/kho';
-import { docQuiz, ghiQuiz, luuDuoc } from './luu';
+import { baoLoiLuu, cauLoiLuu, docQuiz, ghiQuiz } from './luu';
 
 function khoiDong(root: HTMLElement) {
   const course = root.dataset.course!;
@@ -26,8 +26,10 @@ function khoiDong(root: HTMLElement) {
     hp.n = total;
     const d = docQuiz();
     d[course] = hp;
-    const ok = ghiQuiz(d);
-    if (!ok || !luuDuoc) status.textContent = 'Trình duyệt không cho lưu: kết quả chỉ giữ đến khi đóng trang.';
+    if (!ghiQuiz(d)) {
+      status.textContent = cauLoiLuu('kết quả tự kiểm tra');
+      baoLoiLuu('kết quả tự kiểm tra');
+    }
   }
 
   function ve(q: HTMLElement) {

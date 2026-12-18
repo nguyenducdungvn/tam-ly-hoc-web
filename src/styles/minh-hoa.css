@@ -311,7 +311,7 @@
 .nr-khe-nen { fill: var(--accent-soft); stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .nr-cdt circle { fill: var(--mh-hl); opacity: 0; }
 .nr-sau { fill: var(--accent-soft); stroke: var(--border-strong); stroke-width: 3; pointer-events: none; }
-.nr-t { font-size: 15px; fill: var(--muted) !important; pointer-events: none; }
+.nr-t { font-size: 18px; fill: var(--muted) !important; pointer-events: none; }
 .nr-p.on .nr-ve, .nr-p.chay .nr-ve { stroke: var(--mh-hl); }
 .nr-my.on rect, .nr-my.chay rect, .nr-ctc.on circle, .nr-ctc.chay circle { fill: var(--mh-hl); }
 .nr-th.on > circle, .nr-th.chay > circle { fill: var(--mh-hl); }
@@ -323,11 +323,12 @@
 @keyframes nr-qua { from { transform: translateX(-10px); opacity: 0.2; } to { transform: translateX(6px); opacity: 1; } }
 .nr-so { display: none; pointer-events: none; }
 .nr-so circle { fill: var(--btn-bg); }
-.nr-so text { fill: var(--btn-fg) !important; font-size: 13px; font-weight: 700; }
+.nr-so text { fill: var(--btn-fg) !important; font-size: 18px; font-weight: 700; }
 .mh-nr.tinh .nr-so { display: inline; }
 .mh-nr.tinh .nr-cdt circle { opacity: 1; }
 .nr-btns .btn { flex: 1 1 8.5rem; }
 .nr-chay { margin-top: 0.6rem; }
+.nr-chay .btn[aria-disabled='true'] { cursor: progress; }
 .nr-buoc-h { margin: 0.3rem 0 0.2rem; font-weight: 600; }
 .nr-buoc { margin: 0 0 0.3rem; padding-left: 1.6rem; }
 .nr-buoc li { padding: 0.1rem 0.3rem; border-radius: 6px; }
@@ -350,7 +351,7 @@
 .nao-sau .nao-cham { stroke: transparent; stroke-width: 18; stroke-dasharray: none; pointer-events: stroke; }
 .nao-sau.on path:not(.nao-cham), .nao-sau.on ellipse { stroke: var(--mh-hl); stroke-width: 5; fill-opacity: 1; }
 .nao-t { font-size: 18px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
-.nao-nho { font-size: 13px; font-weight: 400; fill: var(--muted) !important; }
+.nao-nho { font-size: 18px; font-weight: 400; fill: var(--muted) !important; }
 .nao-nhom { margin: 0.5rem 0 0; font-weight: 600; }
 .nao-btns .btn { flex: 1 1 8.5rem; }
 
@@ -359,7 +360,7 @@
 .hpa-p { cursor: pointer; }
 .hpa-p rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; transition: fill 0.2s; }
 .hpa-t { font-size: 17px; font-weight: 700; pointer-events: none; }
-.hpa-n { font-size: 13px; fill: var(--muted) !important; pointer-events: none; }
+.hpa-n { font-size: 15px; fill: var(--muted) !important; pointer-events: none; }
 .hpa-di line { stroke: var(--fg); stroke-width: 3; }
 .hpa-di text { font-size: 15px; font-weight: 700; }
 .hpa-mui { fill: var(--fg); }
@@ -367,7 +368,7 @@
 .hpa-ph .hpa-ve { fill: none; stroke: var(--fg); stroke-width: 3; stroke-dasharray: 8 5; }
 .hpa-ph circle { fill: var(--surface); stroke: var(--fg); stroke-width: 2.5; }
 .hpa-ph text { font-size: 20px; font-weight: 700; pointer-events: none; }
-.hpa-ph .hpa-ph-t { font-size: 14px; font-weight: 600; }
+.hpa-ph .hpa-ph-t { font-size: 15px; font-weight: 600; }
 .hpa-p.on rect { fill: var(--mh-hl); fill-opacity: 0.45; stroke: var(--mh-hl); stroke-width: 4; }
 .hpa-ph.on .hpa-ve { stroke: var(--mh-hl); stroke-width: 4; }
 .hpa-ph.on circle { stroke: var(--mh-hl); }
@@ -377,7 +378,7 @@
 .ngu-svg { width: min(100%, 34rem); margin: 0 auto; }
 .ngu-hang { cursor: pointer; }
 .ngu-nen { fill: transparent; transition: fill 0.2s; }
-.ngu-ten { font-size: 16px; font-weight: 700; }
+.ngu-ten { font-size: 18px; font-weight: 700; }
 .ngu-doan { fill: var(--accent); fill-opacity: 0.35; }
 .ngu-hang[data-hl='nrem-sau'] .ngu-doan { fill: var(--accent); fill-opacity: 0.8; }
 .ngu-hang[data-hl='rem'] .ngu-doan { fill: var(--warm); fill-opacity: 0.9; }
@@ -387,13 +388,13 @@
 .ngu-duong { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
 .ngu-truc, .ngu-ck line { stroke: var(--border-strong); stroke-width: 2; }
 .ngu-ck { cursor: pointer; }
-.ngu-ck text { font-size: 16px; font-weight: 700; }
+.ngu-ck text { font-size: 18px; font-weight: 700; }
 .ngu-cot { fill: transparent; pointer-events: none; }
 .ngu-ck-nen { fill: transparent; }
 .ngu-ck.on .ngu-cot { fill: var(--mh-hl); fill-opacity: 0.16; stroke: var(--mh-hl); stroke-width: 2; stroke-dasharray: 5 4; }
 .ngu-ck.on .ngu-ck-nen { fill: var(--mh-hl); fill-opacity: 0.35; }
 .ngu-ck-btns .btn { flex: 1 1 6.5rem; }
-.ngu-nho { font-size: 15px; fill: var(--muted) !important; }
+.ngu-nho { font-size: 18px; fill: var(--muted) !important; }
 .ngu-btns .btn { flex: 1 1 8rem; }
 .ngu-xu-huong { margin: 0.5rem 0 0; font-weight: 600; }
 

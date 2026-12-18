@@ -104,7 +104,7 @@ Cần đọc kết quả này thận trọng:
 
 ### Pavlov và giấc ngủ
 
-<span class="tag tag-tranh">Còn tranh cãi</span> Pavlov còn đề xuất rằng giấc ngủ là sự **ức chế lan tỏa** rộng khắp vỏ não; ông quan sát thấy chó trong phòng thí nghiệm dễ buồn ngủ khi chịu những kích thích đơn điệu kéo dài [[S-SH-29]]. Đây là một giả thuyết của thời đó. Như bài 5 đã trình bày, khoa học giấc ngủ ngày nay mô tả giấc ngủ là một trạng thái chủ động, có cấu trúc chu kỳ (NREM, REM), được điều khiển bởi áp lực ngủ và đồng hồ sinh học. Ý của Pavlov nên được xem như một mốc lịch sử.
+<span class="tag tag-y">Nhận định chung</span> Pavlov còn đề xuất rằng giấc ngủ là sự **ức chế lan tỏa** rộng khắp vỏ não; ông quan sát thấy chó trong phòng thí nghiệm dễ buồn ngủ khi chịu những kích thích đơn điệu kéo dài [[S-SH-29]]. Đây là một giả thuyết lịch sử, nay **đã được thay thế**, không còn là vấn đề tranh cãi trong khoa học giấc ngủ. Như bài 5 đã trình bày, khoa học giấc ngủ ngày nay mô tả giấc ngủ là một trạng thái chủ động, có cấu trúc chu kỳ (NREM, REM), được điều khiển bởi áp lực ngủ và đồng hồ sinh học. Ý của Pavlov nên được xem như một mốc lịch sử.
 
 ## Hai hệ thống tín hiệu
 

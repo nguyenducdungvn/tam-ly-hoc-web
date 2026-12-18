@@ -38,7 +38,7 @@ export const questions: Question[] = [
       'Kích thích càng mạnh thì từng xung điện phát ra càng lớn.',
       'Một nơ-ron hoặc nhận tín hiệu từ tất cả nơ-ron khác, hoặc không nhận từ nơ-ron nào.',
       'Đã vượt ngưỡng thì xung phát đủ độ lớn; chưa tới ngưỡng thì không phát.',
-      'Khi một nơ-ron phát xung thì mọi nơ-ron trong não cùng phát theo.',
+      'Khi một nơ-ron phát xung thì các nơ-ron nối với nó cũng phát xung theo.',
     ],
     answer: 2,
     explain: 'Điện thế hoạt động phát ra với độ lớn đầy đủ khi vượt ngưỡng, không có "phát một nửa"; cường độ kích thích được mã hóa bằng tần số xung và số nơ-ron cùng phát [[S-SH-01]].',
@@ -60,7 +60,7 @@ export const questions: Question[] = [
     q: 'Một trang mạng viết: "Dopamine là chất hạnh phúc. Muốn con vui, hãy tăng dopamine cho con." Nhận xét nào phù hợp nhất với bài học?',
     options: [
       'Đúng, vì dopamine là chất dẫn truyền chính quyết định cảm xúc vui.',
-      'Đúng một phần: chỉ cần thêm serotonin là đủ để con vui.',
+      'Đúng một phần: nên tăng cả serotonin lẫn dopamine để con vui hơn.',
       'Sai, vì dopamine thuộc hệ nội tiết chứ không phải chất dẫn truyền.',
       'Nhãn "chất hạnh phúc" sai lệch: dopamine có nhiều vai trò, cảm xúc phụ thuộc cả mạng lưới và hoàn cảnh.',
     ],
@@ -83,7 +83,7 @@ export const questions: Question[] = [
     id: 'sh-1-6', topic: t1, kind: 'th',
     q: 'Chị Hạnh chạm mũi dao vào ngón tay và rụt tay lại trước khi kịp thấy đau. Giải thích nào phù hợp với bài học?',
     options: [
-      'Vỏ não đã xử lý xong cơn đau rồi mới ra lệnh rụt tay, chỉ là mọi việc diễn ra quá nhanh nên chị không để ý thứ tự.',
+      'Vỏ não đã xử lý xong cơn đau rồi mới ra lệnh rụt tay, chỉ là quá trình ấy diễn ra quá nhanh nên chị không để ý thứ tự.',
       'Cung phản xạ ở tủy sống có thể làm tay rụt lại trước khi tín hiệu lên tới vỏ não và được ý thức.',
       'Tay rụt lại nhờ hệ đối giao cảm, vốn làm cơ thể thư giãn.',
       'Đây là phản xạ có điều kiện chị học được từ nhỏ khi bị dao cắt.',
@@ -217,12 +217,12 @@ export const questions: Question[] = [
   },
   {
     id: 'sh-3-5', topic: t3, kind: 'th',
-    q: 'Chị Mai đọc rằng một đặc điểm tính khí có hệ số di truyền khoảng 50%, rồi nói: "Vậy một nửa tính nóng của thằng Bin là do gen." Chỗ sai là gì?',
+    q: 'Chị Mai đọc rằng một đặc điểm tính khí có hệ số di truyền khoảng 50%, rồi nói: "Vậy một nửa tính nóng của thằng Tôm là do gen." Chỗ sai là gì?',
     options: [
       'Hệ số di truyền nói về khác biệt trong một quần thể, không chia được tính cách của một người.',
       'Con số đúng phải cao hơn nhiều, vì tính cách gần như do gen quyết định.',
       'Hệ số di truyền dùng cho chiều cao chứ không dùng cho tâm lý.',
-      'Phải nhân đôi con số vì Bin có cả gen của bố lẫn của mẹ.',
+      'Phải nhân đôi con số vì Tôm có cả gen của bố lẫn của mẹ.',
     ],
     answer: 0,
     explain: 'Hệ số di truyền là phần trăm khác biệt giữa các người trong một quần thể, ở một môi trường, có thể quy cho khác biệt gen; nó không nói về một người [[S-SH-12]]. Hầu hết đặc điểm có cả phần di truyền và phần môi trường [[S-SH-11]].',

@@ -100,7 +100,7 @@ export const hocPhanTrang: HocPhanTrang[] = [
     baiPrefix: 'sinh-hoc',
     moTa: 'Học phần 3 (3 tín chỉ, khoảng 150 giờ): não, hệ thần kinh, hormone, giấc ngủ và hành vi. Sáu bài giảng, câu tự kiểm tra, thẻ ghi nhớ, phản tư.',
     gioiThieu: 'Học phần này đi qua nền tảng sinh học của tâm lý: nơ-ron và xi-náp, tổ chức hệ thần kinh và các vùng não, cách nghiên cứu não cùng tính dẻo, gen và môi trường, hệ nội tiết và căng thẳng, giấc ngủ và nhịp sinh học, hoạt động thần kinh cấp cao theo Pavlov. Não là một tầng giải thích bên cạnh tâm lý và xã hội, không phải lời giải thích duy nhất. Kèm hai hoạt động gia đình tự nguyện.',
-    doDai: '3.200 đến 4.000',
+    doDai: '3.100 đến 4.000',
     outcomes: sinhHoc.outcomes,
     plan: sinhHoc.plan,
     totalHours: sinhHoc.totalHours,

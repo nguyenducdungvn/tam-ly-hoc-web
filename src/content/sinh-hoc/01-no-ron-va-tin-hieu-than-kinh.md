@@ -44,7 +44,7 @@ Trong thời gian dài, tế bào đệm bị coi như "keo dán" thụ động.
 
 Bạn có thể từng đọc rằng não người có "một trăm tỉ nơ-ron" và "số tế bào đệm gấp mười lần". Hai con số tròn trĩnh ấy được nhắc đi nhắc lại trong sách báo suốt nhiều năm, nhưng không có ai đếm thật một cách cẩn thận.
 
-<span class="tag tag-vung">Kết quả vững</span> Năm 2009, nhóm nghiên cứu của Azevedo và Herculano-Houzel ở Brazil dùng một phương pháp đếm mới: hòa tan mô não thành một dung dịch đồng đều, rồi đếm số nhân tế bào trong từng mẫu nhỏ và nhân lên. Họ ước tính não của bốn người đàn ông trưởng thành có trung bình khoảng 86 tỉ nơ-ron, và số tế bào không phải nơ-ron xấp xỉ bằng số nơ-ron, chứ không phải gấp mười [[S-SH-02]] [[S-SH-03]].
+<span class="tag tag-vung">Kết quả vững</span> Năm 2009, nhóm nghiên cứu của Azevedo và Herculano-Houzel ở Brazil dùng một phương pháp đếm mới: hòa tan mô não thành một dung dịch đồng đều, rồi đếm số nhân tế bào trong từng mẫu nhỏ và nhân lên. Họ ước tính não người đàn ông trưởng thành có trung bình khoảng 86 tỉ nơ-ron, và số tế bào không phải nơ-ron xấp xỉ bằng số nơ-ron, chứ không phải gấp mười [[S-SH-02]] [[S-SH-03]].
 
 Điều đáng học ở đây không phải con số 86 hay 100, mà là: **một con số được lặp lại nhiều lần chưa chắc đã được đo**. Khi có người chịu đếm, con số thay đổi. Hãy mang theo câu hỏi "ai đã đo, đo thế nào?"
 

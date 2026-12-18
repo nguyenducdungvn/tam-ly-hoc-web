@@ -186,3 +186,11 @@ Anh Dũng chọn làm trước công cụ học ngày 08/12/2026 (SPEC §7, §13
 - Gợi ý [N] agent chủ đã làm: /rieng-tu/ nói rõ nhật ký đăng nhập của Cloudflare Access và bản sao lưu tự động (khoảng 30 ngày); hướng dẫn: nhập biến ở Variables and Secrets (không phải Build variables), thêm bước thử xóa hồ sơ, bỏ chữ "báo em".
 - Gợi ý [N] để sau: emoji ghép bị tách (bỏ ZWJ/VS16), chữ khoanh tròn bị từ chối, tham số xoaBai lặp, giới hạn dấu tổ hợp chồng tầng.
 - Cần người thật xem sau khi bật Access: A11/A12 với email thật, www, header trên trang thật, Workers Logs tắt, biến còn sau khi build lại.
+
+## Hạng mục 7: Học phần 3 Tâm lý học sinh học (SPEC §17)
+### Vòng 1 (18/12/2026), implementer
+- 3 tác giả song song (bài 1–3; bài 4–6; phổ thông 07–08 + gia đình 07–08 + dữ liệu học phần), 1 kỹ sư nối trang và 4 minh họa (no-ron, ban-do-nao, truc-hpa, nhip-ngu; dùng lại pavlov ở bài 6). 36 câu (50% tình huống), 52 thẻ, 128 thuật ngữ, 151 giờ. Agent chủ đối chiếu bảng giờ ngủ (PubMed 29073412), Watson 2015 (PMC4434546), 6 tóm tắt PubMed. Commit 2f28554, 1c854df.
+### Vòng 1 (18/12/2026), reviewer kỹ thuật: PASS (19/19 [B] chấm được; F4 không kiểm được). Gợi ý: id trùng trên /thuat-ngu/; chữ SVG <13px ở 360px; nút nơ-ron mất tiêu điểm; 4 phương án sai có từ tuyệt đối; 14 thuật ngữ không khớp nguyên văn; doDai.
+### Vòng 1 (18/12/2026), reviewer nội dung: PASS (27/27 [B]). Gợi ý: cân nhãn Draganski/Erickson, "bốn người đàn ông", giấc ngủ là ức chế lan tỏa; câu Gage; thêm S-NM-15; tên Bin trùng; "động hình"; CRH/ACTH; thuật ngữ gần trùng; câu khó hiểu bài 5; ghi chú nội bộ trên trang công khai.
+### Sửa gợi ý (18/12/2026), implementer: đã sửa đủ 14 mục [N]; build, astro check 0/0/0, npm test 47/47, check-seo OK, dem-dap-an 27,8% và 22,2%, id thuật ngữ không trùng, chữ SVG ≥13px ở 360px. Agent chủ ghi bổ sung SOURCES (S-SH-10 cỡ mẫu, S-SH-21, ghi chú nội dung HP3).
+- Cần người thật xem lại: hộp an toàn đi bộ (bác sĩ), giấc ngủ người cao tuổi, chương S-NM-02 về Pavlov, Lighthouse F4.

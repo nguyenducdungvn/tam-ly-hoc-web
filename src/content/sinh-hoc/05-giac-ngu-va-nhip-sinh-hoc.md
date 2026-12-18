@@ -2,7 +2,7 @@
 title: "Giấc ngủ và nhịp sinh học"
 description: "Đồng hồ sinh học và áp lực ngủ, các giai đoạn NREM và REM, cần ngủ bao lâu theo tuổi, vì sao tuổi teen ngủ muộn, màn hình, trí nhớ, và khi nào nên đi khám."
 order: 5
-sources: [S-SH-19, S-SH-20, S-SH-21, S-SH-22, S-SH-23, S-SH-26, S-SH-27, S-NM-09, S-NM-02, S-ND-04]
+sources: [S-SH-19, S-SH-20, S-SH-21, S-SH-22, S-SH-23, S-SH-26, S-SH-27, S-NM-09, S-NM-02, S-NM-15, S-ND-04]
 dieuCanNho:
   - "Giấc ngủ được điều khiển bởi hai quá trình phối hợp: áp lực ngủ tăng dần khi ta thức, và đồng hồ sinh học khoảng 24 giờ [[S-SH-21]]."
   - "Một đêm ngủ gồm nhiều chu kỳ, mỗi chu kỳ đi qua các giai đoạn NREM rồi REM; đầu đêm nhiều ngủ sâu, gần sáng nhiều REM [[S-SH-22]]."
@@ -56,7 +56,7 @@ Hình dưới đây vẽ nhịp ngủ của một đêm điển hình theo dạn
 
 [[MH:nhip-ngu]]
 
-Điều này có một hệ quả thực tế. Vy ngủ từ một giờ đến sáu giờ: em không chỉ ngủ thiếu "một phần năm" mà có thể mất phần lớn của những chu kỳ cuối đêm, giàu REM. <span class="tag tag-y">Nhận định chung</span> Ngủ ít không chỉ là ngủ "ngắn hơn" mà còn làm thay đổi tỉ lệ các giai đoạn ngủ.
+Điều này có một hệ quả thực tế. Vy ngủ từ một giờ đến sáu giờ, tức khoảng 5 tiếng, ít hơn nhiều so với mức 8–10 tiếng được khuyến nghị cho tuổi em (xem bảng ở mục dưới) [[S-SH-19]]. Phần bị cắt đi lại là những chu kỳ cuối đêm, đúng lúc giấc REM chiếm nhiều nhất, nên em có thể mất một phần REM lớn hơn nhiều so với phần thời gian ngủ bị mất. <span class="tag tag-y">Nhận định chung</span> Ngủ ít không chỉ là ngủ "ngắn hơn" mà còn làm thay đổi tỉ lệ các giai đoạn ngủ.
 
 ## Cần ngủ bao nhiêu?
 
@@ -92,7 +92,7 @@ Bảng theo bản tóm tắt kết quả của S-SH-19. Cần hiểu đúng ba �
 
 ### Một "cơn bão hoàn hảo"
 
-Mary Carskadon, một nhà nghiên cứu giấc ngủ tuổi vị thành niên, mô tả giấc ngủ tuổi teen như một **"cơn bão hoàn hảo"** (perfect storm): nhiều yếu tố sinh học và xã hội cùng đẩy về một hướng [[S-SH-21]].
+Mary Carskadon, một nhà nghiên cứu giấc ngủ tuổi vị thành niên, mô tả giấc ngủ tuổi teen như một **cơn bão hoàn hảo** (perfect storm): nhiều yếu tố sinh học và xã hội cùng đẩy về một hướng [[S-SH-21]].
 
 <span class="tag tag-vung">Kết quả vững</span> Về sinh học, bài tổng quan của Carskadon nêu hai thay đổi trong tuổi vị thành niên [[S-SH-21]]:
 
@@ -123,7 +123,7 @@ Vậy câu "con gái gì mà ngủ trưa trật" của bà Hoa nên được hi�
 
 <span class="tag tag-tranh">Còn tranh cãi</span> Về cơ chế, Rasch và Born nghiêng về giả thuyết rằng trong giấc ngủ sóng chậm, các ký ức mới được "phát lại" ở hồi hải mã (vùng não đã gặp ở bài 2 và câu chuyện H.M. ở bài 3) và dần chuyển sang lưu ở vỏ não [[S-SH-22]]. Một phần bằng chứng về sự "phát lại" này đến từ nghiên cứu trên động vật gặm nhấm. Vai trò riêng của giấc ngủ REM với trí nhớ còn được bàn luận nhiều hơn.
 
-<span class="tag tag-y">Nhận định chung</span> Bài học thực tế cho Vy trước kỳ thi: thức trắng đêm để học thêm có thể làm mất chính khoảng thời gian bộ não dùng để củng cố những gì đã học trong ngày. Kết hợp với cách học ở Học phần 1 (tự kiểm tra, học giãn cách), ngủ đủ là một phần của học hiệu quả, không phải "thời gian chết".
+<span class="tag tag-y">Nhận định chung</span> Bài học thực tế cho Vy trước kỳ thi: thức trắng đêm để học thêm có thể làm mất chính khoảng thời gian bộ não dùng để củng cố những gì đã học trong ngày. Kết hợp với cách học ở Học phần 1 (tự kiểm tra, học giãn cách [[S-NM-15]]), ngủ đủ là một phần của học hiệu quả, không phải "thời gian chết".
 
 ### Hệ glymphatic: một kết quả hấp dẫn trên chuột
 

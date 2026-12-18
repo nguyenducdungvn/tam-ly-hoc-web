@@ -14,6 +14,8 @@ $$<HTMLElement>(document, '[data-mh-nr]').forEach((root) => {
   // Bước 1–4 của danh sách ứng với vị trí nào trên đường đi (chỉ số trong `duong`); bước 5 là lúc qua khe xi-náp.
   const moc = [0, 1, 2, duong.length - 1];
   let timers: number[] = [];
+  // Đang chạy: không dùng nut.disabled (nút bị vô hiệu sẽ mất tiêu điểm bàn phím); dùng cờ busy và aria-disabled.
+  let busy = false;
 
   const dat = (i: number) => (xung.style.transform = `translate(${duong[i][0]}px, ${duong[i][1]}px)`);
   function toBuoc(b: number) {
@@ -25,11 +27,13 @@ $$<HTMLElement>(document, '[data-mh-nr]').forEach((root) => {
   function xong() {
     root.classList.remove('dang-chay');
     hls.forEach((h) => h.classList.remove('chay'));
-    nut.disabled = false;
+    busy = false;
+    nut.removeAttribute('aria-disabled');
     nut.textContent = 'Xem lại tín hiệu đi';
   }
 
   nut.addEventListener('click', () => {
+    if (busy) return;
     timers.forEach(clearTimeout);
     timers = [];
     if (reduced()) {
@@ -40,7 +44,8 @@ $$<HTMLElement>(document, '[data-mh-nr]').forEach((root) => {
     }
     root.classList.remove('tinh');
     root.classList.add('dang-chay');
-    nut.disabled = true;
+    busy = true;
+    nut.setAttribute('aria-disabled', 'true');
     xung.classList.remove('hien');
     dat(0);
     let t = 50;

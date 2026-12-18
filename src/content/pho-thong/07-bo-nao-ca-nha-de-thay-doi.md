@@ -15,13 +15,13 @@ dieuCanNho:
 
 ## Ông bảo "não ông cứng rồi"
 
-Nhà cô Mai có ba thế hệ. Cháu Bin muốn dạy ông nội gọi video cho cô út ở xa.
+Nhà cô Mai có ba thế hệ: ông nội, vợ chồng cô Mai và Tít, con trai cô. Tít muốn dạy ông nội gọi video cho cô út ở xa.
 
 Ông xua tay: "Thôi, già rồi, não cứng rồi, học không vào đâu."
 
-Bố của Bin thì hay nói về mình: "Bố là người não trái, chỉ giỏi tính toán. Vẽ vời là không được."
+Bố của Tít thì hay nói về mình: "Bố là người não trái, chỉ giỏi tính toán. Vẽ vời là không được."
 
-Còn mẹ Bin vừa đọc trên mạng: "Người ta chỉ dùng có 10% bộ não thôi đấy!"
+Còn cô Mai, mẹ Tít, vừa đọc trên mạng: "Người ta chỉ dùng có 10% bộ não thôi đấy!"
 
 Ba câu nói, nghe rất quen. Bài này xem lại từng câu.
 
@@ -37,7 +37,7 @@ Hai ví dụ từ nghiên cứu:
 
 Nhưng cần nói rõ: nghiên cứu này có ít người tham gia. Và nó chỉ cho thấy hai điều đi cùng nhau, chưa chứng minh chắc chắn cái nào gây ra cái nào.
 
-**Tập tung hứng.** Một nhóm người lớn chưa biết tung hứng được cho tập tung ba quả bóng. Sau thời gian tập, ảnh chụp não cho thấy một số vùng liên quan đến nhìn chuyển động có thay đổi. Khi họ ngừng tập, phần thay đổi đó giảm lại [[S-SH-10]].
+**Tập tung hứng.** Một nhóm người lớn chưa biết tung hứng được cho tập tung ba quả bóng. Sau thời gian tập, ảnh chụp não cho thấy một số vùng liên quan đến nhìn chuyển động có thay đổi. Khi họ ngừng tập, phần thay đổi đó giảm lại [[S-SH-10]]. Nghiên cứu này cũng chỉ có ít người tham gia, nên cần thêm nghiên cứu lớn hơn.
 
 Ví dụ thứ hai cho thấy: não thay đổi khi ta tập, và có thể thay đổi ngược lại khi ta bỏ tập. Giống như cơ bắp vậy.
 
@@ -45,7 +45,7 @@ Ví dụ thứ hai cho thấy: não thay đổi khi ta tập, và có thể thay
 
 Các nhà tâm lý học phát triển cho rằng con người còn thay đổi và còn học được suốt đời, không chỉ lúc nhỏ [[S-PD-02]].
 
-Học khi tuổi cao có thể chậm hơn. Ông của Bin có thể cần cháu chỉ lại vài lần. Điều đó bình thường. Chậm hơn không có nghĩa là không học được.
+Học khi tuổi cao có thể chậm hơn. Ông của Tít có thể cần cháu chỉ lại vài lần. Điều đó bình thường. Chậm hơn không có nghĩa là không học được.
 
 Câu "già rồi học không vào" nghe như khiêm tốn. Nhưng nghĩ như vậy về người già là một kiểu **định kiến theo tuổi**. Tổ chức Y tế Thế giới cảnh báo định kiến này có hại cho người cao tuổi [[S-ND-14]].
 
@@ -82,7 +82,7 @@ Nhiều người tin rằng có người "thiên não trái" nên giỏi logic, 
 
 Đúng là hai nửa não có một số việc mỗi bên làm nhiều hơn [[S-SH-06]]. Nhưng một nghiên cứu chụp não của rất nhiều người không thấy ai là "người não trái" hay "người não phải" cả [[S-SH-05]]. Hai nửa não luôn làm việc cùng nhau. Đây cũng là một ngộ nhận phổ biến trong trường học [[S-SH-24]].
 
-Quay lại bố của Bin. Bố giỏi tính toán có thể vì bố đã luyện nhiều năm. Bố chưa giỏi vẽ có thể vì bố ít vẽ. Đó không phải là "số phận của não". Nếu muốn, bố vẫn tập vẽ được.
+Quay lại bố của Tít. Bố giỏi tính toán có thể vì bố đã luyện nhiều năm. Bố chưa giỏi vẽ có thể vì bố ít vẽ. Đó không phải là "số phận của não". Nếu muốn, bố vẫn tập vẽ được.
 
 ## Não chỉ là một phần câu chuyện
 

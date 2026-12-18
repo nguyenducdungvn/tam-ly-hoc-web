@@ -108,7 +108,7 @@ export const questions: Question[] = [
     q: 'Câu nào mô tả đúng cấu trúc một đêm ngủ của người lớn?',
     options: [
       'Giấc ngủ sâu kéo dài đều suốt đêm, REM chỉ xuất hiện vài phút trước khi thức dậy.',
-      'Một chu kỳ dài duy nhất trong đêm, bắt đầu bằng REM rồi chuyển dần sang ngủ sâu đến sáng.',
+      'Cả đêm là một chu kỳ dài, bắt đầu bằng REM rồi chuyển dần sang ngủ sâu đến sáng.',
       'Các chu kỳ khoảng 90 phút, nhưng REM chiếm ưu thế đầu đêm còn ngủ sâu chiếm ưu thế gần sáng.',
       'Nhiều chu kỳ khoảng 90 phút; đầu đêm nhiều ngủ sâu, gần sáng nhiều REM.',
     ],

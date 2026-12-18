@@ -2,7 +2,7 @@
 title: "Tổ chức hệ thần kinh và các vùng não"
 description: "Thần kinh trung ương và ngoại biên, giao cảm và đối giao cảm, các thùy vỏ não, hệ viền; Phineas Gage, não tách đôi, ngộ nhận não trái/phải và 10%."
 order: 2
-sources: [S-SH-05, S-SH-06, S-SH-07, S-SH-24, S-SH-33, S-NM-02, S-NM-09, S-NM-13, S-ND-04]
+sources: [S-SH-05, S-SH-06, S-SH-07, S-SH-24, S-SH-33, S-NM-02, S-NM-09, S-NM-13, S-NM-15, S-ND-04]
 dieuCanNho:
   - "Hệ thần kinh gồm phần trung ương (não và tủy sống) và phần ngoại biên; trong phần ngoại biên, hệ thần kinh tự chủ có nhánh giao cảm (chuẩn bị đối phó) và nhánh đối giao cảm (nghỉ ngơi, hồi phục) [[S-NM-02]]."
   - "Mỗi vùng não có những chức năng nổi bật, nhưng hành vi và suy nghĩ hình thành từ các mạng gồm nhiều vùng phối hợp, không phải \"một vùng làm một việc\"."
@@ -49,7 +49,7 @@ Hệ ngoại biên lại gồm hai phần:
 
 Hệ thần kinh tự chủ có hai nhánh hoạt động như hai chiều của một chiếc bập bênh:
 
-- **Hệ giao cảm** (sympathetic nervous system): chuẩn bị cơ thể đối phó với thử thách hay nguy hiểm. Tim đập nhanh, thở nhanh, đồng tử giãn, máu dồn về cơ, tiêu hóa chậm lại.
+- **Hệ thần kinh giao cảm** (sympathetic nervous system): chuẩn bị cơ thể đối phó với thử thách hay nguy hiểm. Tim đập nhanh, thở nhanh, đồng tử giãn, máu dồn về cơ, tiêu hóa chậm lại.
 - **Hệ đối giao cảm** (parasympathetic nervous system): đưa cơ thể về trạng thái nghỉ ngơi, hồi phục. Tim đập chậm lại, tiêu hóa hoạt động trở lại.
 
 Hãy nghĩ tới buổi thi vấn đáp tốt nghiệp: lúc ngồi chờ gọi tên, tim đập thình thịch, lòng bàn tay ướt, miệng khô; đó là lúc nhánh giao cảm hoạt động mạnh. Thi xong, ra quán ăn bát bún bò, người thả lỏng, buồn ngủ; nhánh đối giao cảm đã "lên tiếng". <span class="tag tag-y">Nhận định chung</span> Hai nhánh không bật tắt như công tắc mà luôn cùng hoạt động ở mức khác nhau, cân bằng lẫn nhau. Bài 4 sẽ quay lại phản ứng căng thẳng và hệ nội tiết.
@@ -128,7 +128,7 @@ Câu chuyện thường được kể tiếp: sau tai nạn, Gage "trở thành 
 
 ### Những gì thật sự được ghi lại
 
-<span class="tag tag-tranh">Còn tranh cãi</span> Nhà tâm lý học Malcolm Macmillan đã dành nhiều năm thu thập mọi tư liệu về Gage. Ông chỉ ra rằng nhiều câu chuyện về Gage, kể cả trong sách giáo khoa, đã bị phóng đại hoặc thêm thắt dần theo thời gian, và nguồn đáng tin gần như duy nhất về sự thay đổi tính cách của Gage là ghi chép của bác sĩ John Harlow, người trực tiếp chữa trị cho ông [[S-SH-33]]. Theo Macmillan, các tư liệu cũng gợi ý rằng về sau Gage vẫn làm được những công việc đòi hỏi tự lo liệu, nghĩa là bức tranh "hỏng hẳn suốt đời" có thể không đúng [[S-SH-33]].
+<span class="tag tag-tranh">Còn tranh cãi</span> Nhà tâm lý học Malcolm Macmillan đã dành nhiều năm thu thập mọi tư liệu về Gage. Ông chỉ ra rằng nhiều câu chuyện về Gage, kể cả trong sách giáo khoa, đã bị phóng đại hoặc thêm thắt dần theo thời gian, và nguồn đáng tin gần như duy nhất về sự thay đổi tính cách của Gage là ghi chép của bác sĩ John Harlow, người trực tiếp chữa trị cho ông [[S-SH-33]]. <span class="tag tag-tranh">Còn tranh cãi</span> Theo Macmillan, một số tư liệu gợi ý (chứ chưa chứng minh) rằng về sau Gage có thể vẫn làm được những công việc đòi hỏi tự lo liệu; nếu vậy, bức tranh "hỏng hẳn suốt đời" có thể không đúng [[S-SH-33]].
 
 Bài học từ Gage vì thế có hai lớp:
 
@@ -167,7 +167,7 @@ Một ngộ nhận khác cũng rất phổ biến: con người chỉ dùng 10% 
 - Như chuyện bà Tư cho thấy, tổn thương ở hầu như bất kỳ vùng nào cũng có thể gây ra hậu quả; nếu 90% não "không dùng", thì phần lớn tổn thương lẽ ra không gây ảnh hưởng gì.
 - Não là cơ quan tiêu tốn nhiều năng lượng; khó hình dung cơ thể nuôi một cơ quan lớn như vậy mà phần lớn để không.
 
-Muốn học tốt hơn thì không cần "mở khóa" phần não nào, mà dùng những cách học có bằng chứng như tự kiểm tra và ôn giãn cách, như đã nói ở Học phần 1.
+Muốn học tốt hơn thì không cần "mở khóa" phần não nào, mà dùng những cách học có bằng chứng như tự kiểm tra và ôn giãn cách, như đã nói ở Học phần 1 [[S-NM-15]].
 
 ## Giới hạn của những gì ta biết
 

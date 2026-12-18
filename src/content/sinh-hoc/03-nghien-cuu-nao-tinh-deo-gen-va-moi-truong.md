@@ -21,7 +21,7 @@ Câu đùa ấy hóa ra gần với một nghiên cứu nổi tiếng về các 
 2. Não có thật sự thay đổi khi ta học và luyện tập không, kể cả khi đã lớn?
 3. Phần nào trong con người ta là do gen, phần nào do môi trường, và câu hỏi ấy có nên đặt như vậy không?
 
-Một chuyện nhỏ khác: chị gái anh Quân là chị Mai (hư cấu) hay than: "Thằng Bin nhà chị nóng tính giống hệt bố nó, gen rồi, chịu." Cuối bài, ta sẽ quay lại câu nói này.
+Một chuyện nhỏ khác: chị gái anh Quân là chị Mai (hư cấu) hay than: "Thằng Tôm nhà chị nóng tính giống hệt bố nó, gen rồi, chịu." Cuối bài, ta sẽ quay lại câu nói này.
 
 Bài dùng ba nhãn như các bài trước:
 
@@ -87,9 +87,9 @@ Anh Quân trong ví dụ của chúng ta chưa từng được chụp não, nên
 
 ### Tập tung hứng ba quả bóng
 
-<span class="tag tag-vung">Kết quả vững</span> Để vượt qua giới hạn của nghiên cứu tương quan, năm 2004 nhóm của Draganski làm một thí nghiệm: một nhóm người trưởng thành tập tung hứng ba quả bóng trong vài tháng, nhóm còn lại không tập. Chụp não trước và sau cho thấy ở nhóm tập, chất xám tăng ở một số vùng liên quan đến nhìn và theo dõi vật chuyển động; sau một thời gian ngừng tập, phần tăng ấy giảm bớt [[S-SH-10]].
+Để vượt qua giới hạn của nghiên cứu tương quan, năm 2004 nhóm của Draganski làm một thí nghiệm: một nhóm người trưởng thành tập tung hứng ba quả bóng trong vài tháng, nhóm còn lại không tập. Chụp não trước và sau cho thấy ở nhóm tập, chất xám tăng ở một số vùng liên quan đến nhìn và theo dõi vật chuyển động; sau một thời gian ngừng tập, phần tăng ấy giảm bớt [[S-SH-10]].
 
-Vì có so sánh trước và sau, cùng với một nhóm không tập, thí nghiệm này ủng hộ mạnh hơn ý "luyện tập thay đổi não". Kết quả "ngừng tập thì giảm lại" cũng đáng chú ý: não thay đổi theo những gì ta dùng thường xuyên. <span class="tag tag-y">Nhận định chung</span> Chụp MRI cho biết thể tích chất xám thay đổi, nhưng chưa cho biết chính xác ở cấp tế bào điều gì đã xảy ra.
+<span class="tag tag-tranh">Còn tranh cãi</span> Đây là một nghiên cứu **mẫu nhỏ**: mỗi nhóm chỉ khoảng một chục người. Vì có so sánh trước và sau, cùng với một nhóm không tập, thí nghiệm này ủng hộ mạnh hơn nghiên cứu tương quan cho ý "luyện tập thay đổi não", nhưng với mẫu nhỏ như vậy, cần thêm những nghiên cứu lớn hơn mới nói chắc được mức độ thay đổi. Kết quả "ngừng tập thì giảm lại" cũng đáng chú ý: não thay đổi theo những gì ta dùng thường xuyên. <span class="tag tag-y">Nhận định chung</span> Chụp MRI cho biết thể tích chất xám thay đổi, nhưng chưa cho biết chính xác ở cấp tế bào điều gì đã xảy ra.
 
 ### Tăng cường dài hạn: học ở cấp xi-náp
 
@@ -99,7 +99,7 @@ Nếu não thay đổi khi học, thì ở cấp tế bào điều gì thay đ�
 
 ### Tính dẻo ở người lớn tuổi
 
-<span class="tag tag-tranh">Còn tranh cãi</span> Trong một thử nghiệm năm 2011, nhóm của Erickson cho người lớn tuổi đi bộ nhanh đều đặn trong một năm, so với nhóm chỉ tập giãn cơ. Kết quả: hồi hải mã của nhóm đi bộ lớn hơn so với nhóm đối chứng, và trí nhớ không gian của họ cũng tốt hơn [[S-SH-32]]. Đây là một thử nghiệm đơn lẻ; chưa thể nói chắc rằng ai đi bộ cũng sẽ được như vậy. Ý đáng giữ lại là: não người lớn tuổi vẫn có khả năng thay đổi.
+<span class="tag tag-tranh">Còn tranh cãi</span> Trong một thử nghiệm năm 2011, nhóm của Erickson cho người lớn tuổi đi bộ nhanh đều đặn trong một năm, so với nhóm chỉ tập giãn cơ. Kết quả: hồi hải mã của nhóm đi bộ lớn hơn so với nhóm đối chứng, và trí nhớ không gian của họ cũng tốt hơn [[S-SH-32]]. Thử nghiệm này có nhóm đối chứng, phân nhóm ngẫu nhiên và mẫu khá lớn (khoảng 120 người), nên đáng tin hơn một nghiên cứu tương quan. Nhưng đây vẫn là một thử nghiệm đơn lẻ trên một nhóm người lớn tuổi cụ thể; chưa thể khái quát rằng ai đi bộ cũng sẽ được như vậy. Ý đáng giữ lại là: não người lớn tuổi vẫn có khả năng thay đổi.
 
 ### Tính dẻo có giới hạn
 
@@ -159,14 +159,14 @@ Bạn có thể từng đọc tin "phát hiện gen trầm cảm", "gen chiến 
 
 ## Ví dụ vận dụng: "Gen rồi, chịu"
 
-Quay lại câu chị Mai than: "Thằng Bin nóng tính giống bố nó, gen rồi, chịu." Thử nhìn bằng bài học, chỉ để luyện cách nghĩ, không để kết luận về Bin:
+Quay lại câu chị Mai than: "Thằng Tôm nóng tính giống bố nó, gen rồi, chịu." Thử nhìn bằng bài học, chỉ để luyện cách nghĩ, không để kết luận về Tôm:
 
 - **Không có gen nóng tính.** Không có một gen quyết định một tính cách [[S-SH-13]]; phần di truyền nếu có đến từ rất nhiều gen nhỏ, đan với môi trường [[S-SH-11]].
-- **Hệ số di truyền không nói về Bin.** Kể cả khi một nghiên cứu nói tính khí có phần di truyền đáng kể, điều đó nói về khác biệt trong một quần thể, không cho biết bao nhiêu phần "nóng tính" của Bin là do gen [[S-SH-12]].
-- **Giống bố có thể vì nhiều lý do.** Bin sống cùng bố, nghe bố quát khi bực, có thể học theo cách phản ứng ấy. Gen và môi trường trong gia đình đi cùng nhau, khó tách riêng.
+- **Hệ số di truyền không nói về Tôm.** Kể cả khi một nghiên cứu nói tính khí có phần di truyền đáng kể, điều đó nói về khác biệt trong một quần thể, không cho biết bao nhiêu phần "nóng tính" của Tôm là do gen [[S-SH-12]].
+- **Giống bố có thể vì nhiều lý do.** Tôm sống cùng bố, nghe bố quát khi bực, có thể học theo cách phản ứng ấy. Gen và môi trường trong gia đình đi cùng nhau, khó tách riêng.
 - **"Chịu" là bỏ sót tính dẻo.** Não và hành vi thay đổi theo kinh nghiệm [[S-SH-10]]. Cả nhà có thể cùng tập những cách xử lý cơn giận khác, và việc đó có ý nghĩa.
 
-Chị Mai không cần gắn cho Bin nhãn "con nóng tính bẩm sinh". Nếu cơn giận của con gây ra chuyện nghiêm trọng hoặc kéo dài, chị có thể nói chuyện với giáo viên hoặc tìm chuyên gia tâm lý học đường, thay vì tự kết luận.
+Chị Mai không cần gắn cho Tôm nhãn "con nóng tính bẩm sinh". Nếu cơn giận của con gây ra chuyện nghiêm trọng hoặc kéo dài, chị có thể nói chuyện với giáo viên hoặc tìm chuyên gia tâm lý học đường, thay vì tự kết luận.
 
 ## Cách học bài này
 

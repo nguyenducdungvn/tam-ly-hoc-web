@@ -46,7 +46,7 @@ Con cháu rủ ông bà đi bộ chậm 15–30 phút, vừa đi vừa trò chuy
 
 ## An toàn khi đi bộ
 
-<span class="tag tag-y">Nhận định chung</span> Đây là lời nhắc an toàn chung do người viết soạn, không thay thế lời dặn của bác sĩ. Cần chuyên gia y tế xem lại.
+<span class="tag tag-y">Nhận định chung</span> Đây là lời nhắc an toàn chung do người viết soạn. Những điều này không thay thế lời dặn của bác sĩ.
 
 - **Hỏi bác sĩ trước** nếu ông bà có bệnh tim, huyết áp chưa ổn định, bệnh khớp, đau lưng, hay đã từng bị ngã, hay chóng mặt. Hỏi xem ông bà nên đi bao lâu, đi thế nào.
 - **Tốc độ theo ông bà.** Cháu đi theo ông bà, không kéo ông bà theo mình. Vừa đi vừa nói chuyện được là tốc độ vừa phải.

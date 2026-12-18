@@ -47,7 +47,7 @@ Khi não "đánh giá" một tình huống là đe dọa hoặc đòi hỏi nhi�
 
 ### Đường nhanh: hệ giao cảm và adrenaline
 
-<span class="tag tag-vung">Kết quả vững</span> Trong vài giây, vùng dưới đồi kích hoạt **hệ thần kinh giao cảm** (sympathetic nervous system), nhánh của hệ thần kinh tự chủ mà bài 2 đã giới thiệu. Hệ giao cảm tác động trực tiếp lên tim, phổi, mạch máu, và ra lệnh cho phần lõi tuyến thượng thận tiết **adrenaline** (adrenaline, còn gọi là epinephrine) và **noradrenaline** (noradrenaline) vào máu [[S-SH-16]].
+<span class="tag tag-vung">Kết quả vững</span> Trong vài giây, vùng dưới đồi kích hoạt **hệ thần kinh giao cảm** (sympathetic nervous system), nhánh của hệ thần kinh tự chủ mà bài 2 đã giới thiệu. Hệ giao cảm tác động trực tiếp lên tim, phổi, mạch máu, và ra lệnh cho phần lõi tuyến thượng thận tiết **adrenaline** (epinephrine) và **noradrenaline** (norepinephrine) vào máu [[S-SH-16]].
 
 Đây là lý do anh Tùng thấy người nóng bừng chỉ một nhịp sau cú tạt đầu xe, trước cả khi kịp nghĩ "suýt nữa thì nguy". Tim đập nhanh, thở nhanh, đường huyết tăng để cơ bắp có năng lượng, còn tiêu hóa tạm "xếp hàng chờ": cảm giác cồn cào, miệng khô của chị Ngân có thể hiểu theo hướng ấy.
 
@@ -55,8 +55,8 @@ Khi não "đánh giá" một tình huống là đe dọa hoặc đòi hỏi nhi�
 
 <span class="tag tag-vung">Kết quả vững</span> Song song với đường nhanh, một chuỗi tín hiệu nội tiết khởi động, gọi là **trục dưới đồi – tuyến yên – tuyến thượng thận** (hypothalamic–pituitary–adrenal axis, viết tắt **HPA**) [[S-SH-16]] [[S-SH-18]]. Chuỗi này gồm ba bước:
 
-1. Vùng dưới đồi tiết một hormone giải phóng (viết tắt CRH) xuống tuyến yên.
-2. Tuyến yên đáp lại bằng cách tiết hormone ACTH vào máu.
+1. Vùng dưới đồi tiết một hormone giải phóng (corticotropin-releasing hormone, viết tắt CRH) xuống tuyến yên.
+2. Tuyến yên đáp lại bằng cách tiết hormone kích thích vỏ thượng thận (adrenocorticotropic hormone, viết tắt ACTH) vào máu.
 3. ACTH theo máu tới phần vỏ tuyến thượng thận, làm tuyến này tiết **cortisol** (cortisol).
 
 Cortisol giúp cơ thể huy động năng lượng (ví dụ làm tăng đường huyết), điều chỉnh hoạt động miễn dịch và nhiều quá trình khác. Vì phải đi qua nhiều bước, đường này chậm hơn: cortisol thường lên cao sau vài chục phút, chứ không trong vài giây như adrenaline [[S-SH-18]].

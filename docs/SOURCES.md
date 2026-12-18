@@ -235,3 +235,13 @@ Không thêm mã nguồn mới. Các khẳng định trên giao diện công c�
 - S-SH-10 (PMID 14737157, không có tóm tắt): luyện tung hứng khoảng 3 tháng, chất xám tăng ở vùng xử lý chuyển động thị giác, giảm bớt khi ngừng tập: TB (theo hiểu biết chung về bài, chưa mở toàn văn).
 - S-SH-24 (PMID 23087664): 242 giáo viên ở một số vùng của Anh và Hà Lan; trung bình tin 49% các ngộ nhận; hiểu biết chung về não nhiều hơn lại dự báo tin ngộ nhận nhiều hơn.
 - S-SH-32 (PMID 21282661): thử nghiệm ngẫu nhiên 120 người lớn tuổi; tập aerobic làm hồi hải mã trước lớn hơn khoảng 2% và cải thiện trí nhớ không gian; nhóm đối chứng giảm thể tích. Nhóm đối chứng tập giãn cơ: TB (không ghi trong tóm tắt).
+- S-SH-10: cỡ mẫu "mỗi nhóm khoảng một chục người" (bài gốc: khoảng 12 người tập tung hứng, 12 người đối chứng): TB, chưa mở toàn văn.
+- S-NM-15 dùng ở HP3 bài 2 và 5 chỉ ở mức "tự kiểm tra và ôn giãn cách được xếp hiệu quả cao", như HP1.
+- S-SH-21 (Carskadon 2011) bàn cả mô hình hai quá trình (áp lực ngủ và nhịp sinh học) và mốc tiết melatonin buổi tối (DLMO) ở tuổi teen; bài 5 dùng ở mức ý chính: TB.
+
+### Ghi chú nội dung Học phần 3: ý còn ở mức nhận định chung, cần nguồn hoặc người thật xem lại
+- Giấc ngủ người cao tuổi (ngủ nông hơn, hay thức giấc, có thể liên quan bệnh hoặc thuốc): bài 5 và phổ thông 08, chưa có nguồn riêng.
+- Hộp "An toàn khi đi bộ" (gia-dinh/08): ngưỡng dừng, dấu hiệu gọi cấp cứu: cần bác sĩ xem lại.
+- Hai hệ thống tín hiệu, bảng kiểu thần kinh ứng với khí chất, ức chế ngoài/trong, động hình: theo S-NM-02, chưa đối chiếu từng trang.
+- Chi tiết thí nghiệm Selye 1936 (thượng thận to, mô bạch huyết teo, loét dạ dày ở chuột) và việc Gage về sau còn làm được việc (S-SH-33): chưa đọc toàn văn.
+- H.M. học được kỹ năng vận động (bài 3): theo các nghiên cứu về sau, chưa có mã riêng.

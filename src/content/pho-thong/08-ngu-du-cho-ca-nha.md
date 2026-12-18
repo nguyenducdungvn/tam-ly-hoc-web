@@ -31,7 +31,14 @@ Nhà anh Phong là nhân vật giả, chỉ để làm ví dụ.
 
 **Người lớn.** Hai hội y học giấc ngủ ở Mỹ đã cùng đưa ra khuyến nghị: người lớn nên ngủ **từ 7 giờ trở lên** mỗi đêm [[S-SH-20]]. Anh Phong ngủ năm, sáu tiếng là thiếu so với mức này.
 
-**Trẻ em và tuổi teen.** Trẻ cần ngủ **nhiều hơn** người lớn. Trẻ càng nhỏ thường cần càng nhiều [[S-SH-19]]. Một nhóm chuyên gia đã đưa ra mức khuyến nghị riêng cho từng nhóm tuổi [[S-SH-19]]. Bài này không chép bảng số đó. Nếu muốn biết con mình nên ngủ bao nhiêu, hãy hỏi bác sĩ nhi khoa.
+**Trẻ em và tuổi teen.** Trẻ cần ngủ **nhiều hơn** người lớn. Trẻ càng nhỏ thường cần càng nhiều [[S-SH-19]]. Một nhóm chuyên gia đã đưa ra mức khuyến nghị riêng cho từng nhóm tuổi. Vài mốc chính, tính theo giờ mỗi ngày [[S-SH-19]]:
+
+- Trẻ tuổi đi học (6–13 tuổi): **9–11 giờ**.
+- Tuổi teen (14–17 tuổi): **8–10 giờ**.
+- Người lớn: **7–9 giờ**.
+- Người cao tuổi (từ 65 tuổi): **7–8 giờ**.
+
+Bảng đầy đủ cho mọi lứa tuổi, kể cả trẻ nhỏ, có ở [bài học sâu hơn về giấc ngủ](/hoc-phan/sinh-hoc/05-giac-ngu-va-nhip-sinh-hoc/#theo-từng-lứa-tuổi). Cậu con lớp chín nhà anh Phong thuộc nhóm tuổi teen.
 
 Các con số này là **khuyến nghị** của chuyên gia, không phải luật. Mỗi người có thể hơi khác. Điều nên để ý là: sau khi ngủ, mình có tỉnh táo và làm việc được trong ngày không.
 
@@ -65,7 +72,7 @@ Nhưng phần lớn các nghiên cứu này chỉ thấy hai điều **đi cùng
 
 ## Giấc ngủ của ông bà
 
-<span class="tag tag-y">Nhận định chung</span> Khi tuổi cao, nhiều người thấy giấc ngủ thay đổi: buồn ngủ sớm hơn, dậy sớm hơn, đêm hay tỉnh giấc hơn. Ý này người viết nêu theo hiểu biết chung, chưa có nguồn riêng trong danh mục của website. Cần chuyên gia y tế xem lại.
+<span class="tag tag-y">Nhận định chung</span> Khi tuổi cao, nhiều người thấy giấc ngủ thay đổi: buồn ngủ sớm hơn, dậy sớm hơn, đêm hay tỉnh giấc hơn. Ý này người viết nêu theo hiểu biết chung. Những điều này không thay thế lời dặn của bác sĩ.
 
 Bà ngoại dậy sớm không có nghĩa là bà "khó tính" hay "có bệnh". Nhưng nếu bà mất ngủ kéo dài, mệt cả ngày, hoặc buồn bã, thì nên đưa bà đi khám (xem hộp cuối bài).
 

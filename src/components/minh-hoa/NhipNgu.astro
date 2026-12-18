@@ -4,7 +4,7 @@ import { giaiDoanNgu, chuKyNgu, demNgu } from '../../data/minh-hoa-sinh-hoc';
 import PhanGiaiThich from './PhanGiaiThich.astro';
 // Hàng của từng giai đoạn (trên xuống): thức, REM, NREM nông, NREM sâu (cách vẽ quen thuộc của biểu đồ giấc ngủ).
 const hang: Record<string, number> = { thuc: 34, rem: 82, 'nrem-nong': 130, 'nrem-sau': 178 };
-const X0 = 104, X1 = 396;
+const X0 = 118, X1 = 396;
 const tong = demNgu.reduce((a, [, d]) => a + d, 0);
 const dv = (X1 - X0) / tong;
 let x = X0;
@@ -31,12 +31,12 @@ const chuKy = chuKyNgu.map((c, i) => ({ key: c.key, x: X0 + (1 + 9 * i) * dv, w:
         <rect class="ngu-cot" x={c.x} y="10" width={c.w} height="194" />
         <rect class="ngu-ck-nen" x={c.x} y="208" width={c.w} height="26" />
         <line x1={c.x} y1="208" x2={c.x} y2="218" />
-        <text x={c.x + c.w / 2} y="228" text-anchor="middle">{i + 1}</text>
+        <text x={c.x + c.w / 2} y="229" text-anchor="middle">{i + 1}</text>
       </g>
     ))}
     <line class="ngu-truc" x1={X0} y1="208" x2={X1} y2="208" />
     <text class="ngu-nho" x={X0} y="254">Đi ngủ</text>
-    <text class="ngu-nho" x={(X0 + X1) / 2} y="254" text-anchor="middle">chu kỳ 1 → 5</text>
+    <text class="ngu-nho" x="2" y="229">Chu kỳ</text>
     <text class="ngu-nho" x={X1} y="254" text-anchor="end">Gần sáng</text>
   </svg>
   <div hidden data-chi-js>
